@@ -521,6 +521,12 @@ def historia(root, corte, dias=45):
         if p:
             t = leer(p)
             sem = semaforo(seccion(t, r"§\s*0") or t)
+        else:
+            p = buscar(c, "lectura_*.md")
+            if p:
+                fm, _ = split_frontmatter(leer(p))
+                if fm.get("semaforo") in SEM_COLOR.values():
+                    sem = {"color": fm["semaforo"], "etiqueta": str(fm.get("etiqueta", "")), "vector": fm.get("vector")}
         H["sem"].append(sem)
     return H
 
@@ -697,7 +703,7 @@ def main():
             elif fid == "lectura":
                 fm, cuerpo = split_frontmatter(leer(p))
                 cuerpo = re.sub(r"^\s*# .*\n", "", cuerpo, count=1)
-                data[fid] = {"html": md_html(limpiar(cuerpo)), "fm": fm}
+                data[fid] = {"html": md_html(limpiar(cuerpo)), "fm": fm, "md": limpiar(cuerpo)}
             elif fid in ("mercado", "riesgo"):
                 data[fid] = {}  # solo se registra su frescura: el panel no se publica
             elif fid == "x":
@@ -743,6 +749,15 @@ def main():
         data["informe"]["lectura_publica"] = True
         fm = lec.get("fm") or {}
         # sin informe del día, el semáforo puede venir del encabezado de la lectura
+        # sin informe del día, el resumen y el veredicto salen de la lectura
+        if not data["informe"].get("resumen_html"):
+            r = seccion(lec["md"], r"Resumen")
+            if r:
+                data["informe"]["resumen_html"] = md_html(r.strip())
+        if not data["informe"].get("veredicto_html"):
+            v = seccion(lec["md"], r"Postura")
+            if v:
+                data["informe"]["veredicto_html"] = md_html(re.sub(r"\*No es asesoramiento financiero\.\*", "", v).strip())
         if not data["informe"].get("semaforo") and fm.get("semaforo") in SEM_COLOR.values():
             data["informe"]["semaforo"] = {"color": fm["semaforo"], "etiqueta": str(fm.get("etiqueta", fm["semaforo"])).strip(),
                                            "vector": fm.get("vector")}
