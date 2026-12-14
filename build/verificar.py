@@ -23,7 +23,8 @@ CANDADO = os.path.join(ROOT, "operacion/candado.sha256")
 LECTURA_SECCIONES = ["Resumen", "Cuadrante macro", "Acciones y amplitud", "Cripto",
                      "Qué cambió hoy", "Escenarios", "Postura"]
 PROHIBIDO_PAGINA = [r"github\.com/Ragnarok", r"\b[\w-]+\.md\b", r"árbitro", r"umbral", r"gatillo",
-                    r"chatgpt\.com", r"drive\.google", r"isFailed", r"_primitives"]
+                    r"chatgpt\.com", r"drive\.google", r"isFailed", r"_primitives",
+                    r"\[(?:arb|met|pan|cg|acta|inf|ins)[ ,\]]", r"lectura privada"]
 LIM = {"lectura": 750, "x": 700, "mem_chars": 6000, "hilos": 6, "tesis": 5, "bitacora": 10}
 
 fallas, avisos = [], []

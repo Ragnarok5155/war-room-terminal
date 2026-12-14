@@ -81,12 +81,13 @@ def buscar(carpeta, patron):
 
 
 LINK_PRIVADO = re.compile(r"\[([^\]]+)\]\((https?://(?:chatgpt\.com|chat\.openai\.com|drive\.google\.com|docs\.google\.com)[^)]*)\)")
-TAG_INTERNO = re.compile(r"\s*`\[(?:acta|inf|met|cg|pan)[^`]*\]`")
+TAG_INTERNO = re.compile(r"\s*`?\[(?:acta|inf|met|cg|pan|arb|ins|crit)[^\]]*\]`?|\s*\[(?:arb|met|pan|cg|acta|inf|ins)(?:[ ,][^\]]*)?\]")
+NOTA_PRIVADA = re.compile(r"\*\*Nota de lectura privada:?\*\*.*", re.S)
 
 
 def limpiar(texto):
     """Quita enlaces a espacios privados (ChatGPT, Drive) y etiquetas internas de trazabilidad."""
-    return TAG_INTERNO.sub("", LINK_PRIVADO.sub(r"\1", texto))
+    return NOTA_PRIVADA.sub("", TAG_INTERNO.sub("", LINK_PRIVADO.sub(r"\1", texto)))
 
 
 # Frases que delatan umbrales, contadores o reglas propias: no se publican.
@@ -749,18 +750,19 @@ def main():
         data["informe"]["lectura_publica"] = True
         fm = lec.get("fm") or {}
         # sin informe del día, el semáforo puede venir del encabezado de la lectura
-        # sin informe del día, el resumen y el veredicto salen de la lectura
-        if not data["informe"].get("resumen_html"):
-            r = seccion(lec["md"], r"Resumen")
-            if r:
-                data["informe"]["resumen_html"] = md_html(r.strip())
-        if not data["informe"].get("veredicto_html"):
-            v = seccion(lec["md"], r"Postura")
-            if v:
-                data["informe"]["veredicto_html"] = md_html(re.sub(r"\*No es asesoramiento financiero\.\*", "", v).strip())
-        if not data["informe"].get("semaforo") and fm.get("semaforo") in SEM_COLOR.values():
-            data["informe"]["semaforo"] = {"color": fm["semaforo"], "etiqueta": str(fm.get("etiqueta", fm["semaforo"])).strip(),
-                                           "vector": fm.get("vector")}
+        # con lectura pública, el resumen y la postura salen SIEMPRE de ella (texto ya curado)
+        r = seccion(lec["md"], r"Resumen")
+        if r:
+            data["informe"]["resumen_html"] = md_html(r.strip())
+        v = seccion(lec["md"], r"Postura")
+        if v:
+            data["informe"]["veredicto_html"] = md_html(re.sub(r"\*No es asesoramiento financiero\.\*", "", v).strip())
+        # semáforo: el color manda el informe; etiqueta y vector, el encabezado de la lectura
+        if fm.get("semaforo") in SEM_COLOR.values():
+            sem = data["informe"].get("semaforo") or {}
+            data["informe"]["semaforo"] = {"color": sem.get("color") or fm["semaforo"],
+                                           "etiqueta": str(fm.get("etiqueta") or sem.get("etiqueta") or fm["semaforo"]).strip(),
+                                           "vector": fm.get("vector") or sem.get("vector")}
     data.pop("lectura", None)
 
     raiz = os.path.dirname(os.path.normpath(entrada))
