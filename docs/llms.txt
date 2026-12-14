@@ -1,0 +1,6 @@
+# WAR ROOM TERMINAL
+
+> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.
+
+- [Corte del día en texto](https://ragnarok5155.github.io/war-room-terminal/hoy.md): semáforo, cotizaciones, series oficiales, cripto, agenda, contexto del mes, lectura y lista X curada.
+- [Datos del corte en JSON](https://ragnarok5155.github.io/war-room-terminal/hoy.json)

@@ -1,0 +1,238 @@
+# WAR ROOM TERMINAL · corte 14/12/2026
+
+Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.
+
+**Semáforo de régimen:** Rojo profundo ↓
+
+**Régimen macro:** SLOWDOWN · score −41,9
+**Condiciones financieras:** −1,45 ▼ (dato 2026-12-09)
+
+## Cotizaciones del cierre
+
+| Símbolo | Último | Var. % |
+|---|---|---|
+| SPY | 697.37 | −1,12% |
+| QQQ | 631.80 | −1,37% |
+| IWM | 260.91 | −0,89% |
+| DIA | 485.35 | −0,99% |
+| VIX | 24.92 | +7,23% |
+| MOVE | 92.35 | +5,41% |
+| DXY | 105.928 | +0,41% |
+| US02Y | 4.721% | −0,84% |
+| US10Y | 4.851% | −0,94% |
+| US30Y | 5.233% | −0,89% |
+| XAUUSD | 3,659.915 | −1,93% |
+| SI1! | 42.070 | −3,69% |
+| CL1! | 77.53 | +0,43% |
+| BRN1! | 84.78 | +0,01% |
+| HG1! | 5.3075 | −2,86% |
+| USDJPY | 161.776 | +0,24% |
+| EURUSD | 1.07422 | −0,38% |
+| HYG | 76.08 | −0,05% |
+| TLT | 82.34 | +0,68% |
+| BTCUSDT | 46,263.11 | −2,81% |
+| ETHUSDT | 1,419.09 | −3,45% |
+| SOLUSDT | 56.20 | −2,21% |
+| MSTR | 59.02 | −1,89% |
+| COIN | 94.68 | −2,92% |
+
+## Series oficiales (FRED)
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.99% | 2026-12-11 |
+| BB OAS | 2.3% | 2026-12-11 |
+| B OAS | 4.21% | 2026-12-11 |
+| HY agregado OAS | 3.8% | 2026-12-11 |
+| CCC y peor OAS | 13.8% | 2026-12-11 |
+| Treasury 2Y | 4.74% | 2026-12-11 |
+| Treasury 10Y | 4.88% | 2026-12-11 |
+| Treasury 30Y | 5.26% | 2026-12-11 |
+| Curva 10Y-2Y | 0.14% | 2026-12-14 |
+| Curva 10Y-3M | 0.47% | 2026-12-14 |
+| Breakeven 10Y | 2.08% | 2026-12-14 |
+| Prima por plazo 10Y (Kim-Wright) | 0.9048% | 2026-12-04 |
+| Fed funds efectiva | 4.14% | 2026-12-11 |
+| SOFR | 4.13% | 2026-12-11 |
+| EFFR | 4.14% | 2026-12-11 |
+| VIX | 23.25 | 2026-12-11 |
+| VXN (Nasdaq 100) | 31.02 | 2026-12-11 |
+| OVX (crudo) | 40.02 | 2026-12-11 |
+| Balance de la Fed | 6743107.0 | 2026-12-09 |
+| Cuenta del Tesoro (TGA) | 867519.0 | 2026-12-09 |
+| Reverse repo overnight | 0.329 | 2026-12-14 |
+| Condiciones financieras (Chicago Fed) | -0.422 | 2026-12-04 |
+| Estres financiero (St. Louis Fed) | -0.4519 | 2026-12-04 |
+| Brent spot (EIA) | 101.36 | 2026-12-08 |
+| WTI spot Cushing (EIA) | 84.21 | 2026-12-08 |
+| Dolar amplio (Fed) | 125.1602 | 2026-12-11 |
+| Hipoteca 30Y | 7.23% | 2026-12-10 |
+| Nasdaq Composite | 23587.96 | 2026-12-11 |
+| BTC Coinbase | 47723.92 | 2026-12-13 |
+| SKEW (Cboe) | 140.92 | 2026-12-11 |
+| VVIX (Cboe) | 106.25 | 2026-12-11 |
+| JGB 10Y (Ministerio de Finanzas) | 2.586% | 2026-12-11 |
+| JGB 30Y (Ministerio de Finanzas) | 3.895% | 2026-12-11 |
+| JGB 40Y (Ministerio de Finanzas) | 3.969% | 2026-12-11 |
+| Distancia CCC - BB | 1150.0 | 2026-12-11 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.79% | 2026-12-11 |
+| Spread Brent - WTI spot (EIA) | 17.150000000000006 | 2026-12-08 |
+| Liquidez neta (Fed - TGA - RRP) | 5875.307 | 2026-12-09 |
+
+## Cripto
+
+- BTC (US$): 46.429
+- BTC 24 h %: −3,15
+- Dominancia BTC %: 55,17
+- Miedo/codicia: 7
+- Funding BTC %: 0,0059
+- Liquidaciones 24 h (US$): US$320,7 M
+- Liquidaciones 24 h, % largos: 79,90
+- CVD spot 15 m (US$): −US$79,3 M
+
+## Agenda de alto impacto (hora de Buenos Aires)
+
+- mar 15/12 10:30 · USD · Core PPI m/m (consenso 0.2%, anterior 0.3%)
+- mar 15/12 10:30 · USD · PPI m/m (consenso -0.1%, anterior 0.3%)
+- mié 16/12 10:30 · USD · Core Retail Sales m/m (consenso -0.1%, anterior 0.6%)
+- mié 16/12 10:30 · USD · Retail Sales m/m (consenso 0.0%, anterior 0.2%)
+- jue 17/12 10:15 · EUR · Main Refinancing Rate (consenso 2.90%, anterior 2.65%)
+- jue 17/12 10:15 · EUR · Monetary Policy Statement (consenso —, anterior —)
+- jue 17/12 10:45 · EUR · ECB Press Conference (consenso —, anterior —)
+- vie 18/12 00:30 · JPY · BOJ Policy Rate (consenso <1.50%, anterior <1.25%)
+- vie 18/12 00:30 · JPY · Monetary Policy Statement (consenso —, anterior —)
+- vie 18/12 03:30 · JPY · BOJ Press Conference (consenso —, anterior —)
+
+## Contexto del mes (22 sesiones)
+
+- **Régimen.** El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 15 sesiones así. El score fue de −26,3 a −41,9.
+- **Condiciones.** El FCI fue de −0,71 a −1,45: condiciones financieras más tensas.
+- **Semáforo.** El semáforo del informe estuvo en rojo en 7 de 7 lecturas disponibles desde el 04/12.
+- **Acciones.** En la ventana: SPY −7,5%, QQQ −7,1%, IWM −6,0%. SPY está −7,5% bajo su máximo del período (13/11).
+- **Tasas y dólar.** Rendimientos: el 2 años −14 pb hasta 4,72%; el 10 años −29 pb hasta 4,85%; DXY +2,4%; USDJPY +1,3%.
+- **Materias primas.** Oro −5,5%, WTI −12,8%, cobre −12,6%.
+- **Volatilidad.** El VIX se movió entre 18,41 (02/12) y 37,13 (20/11); cierra en 24,92.
+- **Cripto.** BTC −28,8% en la ventana: de US$65.181 a US$46.407, con máximo de US$65.181 el 16/11 y mínimo de US$46.407 el 14/12. Miedo/codicia promedio 10, mínimo 4.
+- **Flujos ETF.** ETF de BTC: −77.309 BTC netos en 20 días publicados; 15 con salidas.
+- **Liquidaciones.** Liquidaciones capturadas: US$13,34 B en 21 sesiones, 63% de largos en promedio.
+
+## Lectura del día
+
+### Resumen
+
+**Rojo profundo, vector a la baja, con el tablero incompleto.** El rebote tecnológico del viernes se revirtió: QQQ −1,37% y SPY −1,12%, con Nvidia y los semiconductores a la cabeza. El crédito oficial siguió deteriorándose: el high yield subió a 3,80% y la brecha entre CCC y BB se mantiene en 1.150 pb (datos del 11/12). Los bonos funcionaron como refugio. BTC ronda US$46.400 con miedo extremo y una purga de largos que se aceleró en la última hora. Nada de lo visto abre una ruta de reentrada.
+
+### Cuadrante macro
+
+**Desaceleración con condiciones restrictivas, crédito tensionado y refugio en bonos.** El MRI sigue en desaceleración y su score empeoró a −41,9.
+
+- **Crédito:** high yield 3,80% (+4 pb) y grado de inversión 0,99% (+2 pb). El deterioro empieza a llegar también a la deuda de mejor calidad.
+- **Tasas:** el 10 años cerró en 4,85% y el 2 años en 4,72%, mínimos de cuatro meses. Las expectativas de inflación (breakeven 2,08%) están en el piso del año.
+- **Volatilidad:** el VIX subió 7,2% a 24,92 y el MOVE 5,4% a 92,35.
+- **Dólar:** DXY 105,93 (+0,41%), estadísticamente extendido. El yen sigue presionado en 161,78, con decisión del Banco de Japón el 18/12.
+
+### Acciones y amplitud
+
+La venta se concentró en las grandes tecnológicas: el equiponderado cayó menos (RSP −0,82%) que el índice (SPY −1,12%). Es dispersión defensiva, no una mejora de la participación: en NYSE hubo 222 nuevos mínimos contra 16 máximos y el panel de amplitud sigue sin cobertura suficiente. Tecnología (XLK −1,88%) lideró las bajas; consumo básico casi no se movió (XLP −0,26%). Oracle superó lo esperado y sube fuera de hora, pero es un caso aislado.
+
+### Cripto
+
+- **BTC:** US$46.407, −3,15% en 24 h; miedo/codicia en 7.
+- **Derivados:** el interés abierto en BTC bajó 1,81%. Hay posiciones cortas acumuladas por encima del precio que podrían forzar un rebote brusco.
+- **Liquidaciones:** US$321 M en 24 h, 80% de posiciones largas.
+- **ETF:** salida de −4.200 BTC el 11/12, la mayor de la semana; el dato del lunes todavía no salió.
+- **Flujo spot:** las órdenes de compra en el libro son pasivas y la compra ejecutada no confirma absorción.
+
+### Qué cambió hoy
+
+- El rebote de tecnología del viernes **se revirtió** en una rueda.
+- La cola de crédito como freno a la reentrada **se reforzó**: el high yield volvió a ampliarse.
+- La purga de largos en BTC **se confirmó**, aunque los cortos acumulados arriba dejan abierta la puerta a un rebote técnico.
+- El dólar como único refugio **tuvo su primera sesión a favor**: subieron dólar y bonos mientras caían las acciones. Hace falta una segunda para darla por buena.
+- Los bonos como cobertura diaria **funcionaron**, sin que eso los vuelva una cobertura estructural.
+- La entrada sostenida a los ETF de BTC **se revirtió**.
+
+### Escenarios
+
+| Escenario | Peso | Qué lo confirmaría |
+|---|---|---|
+| Deterioro con rebotes técnicos estrechos | 65% | Crédito todavía tensionado, amplitud débil y venta spot en BTC |
+| Rango frágil con alivio transitorio de volatilidad | 25% | La volatilidad baja pero el crédito no se repara; rebotes incompletos |
+| Reparación amplia y salida ordenada del rojo | 10% | Compresión del crédito, participación amplia y absorción spot y de ETF en BTC |
+
+Los pesos son juicio de mesa, no probabilidades estadísticas. El escenario de deterioro ganó cinco puntos frente al 11/12.
+
+**Próximos catalizadores:** PPI de EE. UU. mañana 15/12 a las 10:30 BA, nueva publicación oficial de crédito, flujo ETF del lunes, Micron el 17/12 y Banco de Japón el 18/12.
+
+### Postura
+
+Defensiva. El lunes sumó estrés visible en precios y en cripto sin abrir una ruta validada de reentrada: el crédito sigue tensionado y la amplitud no se puede confirmar. Se conserva liquidez, una cobertura limitada en bonos y cero riesgo agresivo. Un rebote por cierre de cortos en BTC sería microestructura, no compra spot.
+
+*No es asesoramiento financiero.*
+
+## Lista X curada (redes sociales, con contraste)
+
+Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas: **◆ dato** publicado como hecho · **▲ consenso** de la lista · **▼ contraria** · **◇ rumor** sin confirmar. Cada bloque cierra con el contraste contra los datos del terminal.
+
+### Lo que movió el día
+
+- **◆ Venta en tecnología y semis.** S&P 500 −1,00% a 6.995, Nasdaq −1,07%, Dow −0,89% (FirstSquawk). Para zerohedge, el Dow y el S&P entran en corrección; Kevin Gordon ubica al S&P a unos 118 puntos del mínimo del 20/11.
+- **◆ Nvidia −3,1%** y semiconductores −3%, tras confirmarse que Jensen Huang no asistió a la cena del G20 con Trump y Xi (DeItaone). Kobeissi estima ~US$800.000 M de capitalización perdida.
+- **▼ Oracle como contrapunto.** Ingresos de US$22.090 M (vs. 21.310 esperados), EPS 2,04 (vs. 1,89), nube +80%; la acción sube más de 6% fuera de hora.
+
+> Contraste: QQQ −1,37%, XLK −1,88% y SPY −1,12% en TradingView. El equiponderado (RSP −0,82%) cayó menos: la venta se concentró en las grandes tecnológicas.
+
+### Fed y tasas
+
+- **◆ Bowman** propone actualizar los niveles regulatorios de los bancos con ajustes automáticos cada cinco años y suma supervisión sobre IA.
+- **◆ Treasuries** en mínimos de 4 meses en medio de la venta (zerohedge).
+
+> Contraste: US10Y 4,85% (−0,94%), US02Y 4,72%; TLT +0,68%. Los bonos funcionaron como refugio.
+
+### Dólar y posicionamiento
+
+- **◆ Deutsche Bank** advierte que una venta fuerte en acciones de IA podría arrastrar también al dólar, como en la burbuja puntocom.
+- **◆ Hogares de EE. UU.:** sus tenencias de acciones cayeron US$1 billón en el tercer trimestre; siguen cerca de máximos como porcentaje de sus activos.
+- **◆ MSCI ACWI** va camino a su cuarta caída mensual seguida, la racha más larga desde 2011.
+
+> Contraste: DXY 105,93 (+0,41%), USDJPY 161,78. Por ahora el dólar sube con la venta de tecnología, no cae.
+
+### Commodities
+
+- **◆ Reserva estratégica de petróleo de EE. UU.** en mínimo histórico: 263,1 M de barriles (DeItaone).
+- **◆ Irak frenó el bombeo** por el oleoducto Kirkuk-Ceyhan; **Venezuela** produce 1,3 M de barriles diarios, máximo desde 2019.
+- **◆ Gas europeo** por debajo de €70/MWh por primera vez en la temporada; **oro** cae casi 2%.
+
+> Contraste: WTI 77,53 (+0,43%) y Brent 84,78 (+0,01%); oro 3.659,9 (−1,93%). La oferta extra pesa más que los cortes y la tensión con Irán.
+
+### Geopolítica
+
+- **◆ Irán:** ataque con drones a una base usada por EE. UU. en Kuwait y misiles reportados hacia el estrecho de Ormuz. Teherán exige siete condiciones para reabrirlo; Arabia Saudí pide libertad de navegación.
+- **◆ Más frentes:** Israel ataca en el valle de la Bekaa (Líbano) y Arabia Saudí bombardea Hodeida (Yemen).
+- **◆ G20:** Trump busca un alto el fuego permanente en Ucrania y "cerrar un acuerdo con Irán"; Putin reconoce su aporte. La tregua comercial EE. UU.-China vence el 10/01.
+
+> Canal a precios: tecnología y volatilidad. El crudo casi no reaccionó a la escalada.
+
+### Cripto
+
+- **▲ Miedo extremo:** índice de miedo cripto en 5–6 (DeItaone). Barchart lo llama "extremadamente alcista" para BTC; BeInCrypto eleva metas de XRP a 2029.
+
+> Contraste: BTC en US$46.407 (−3,15%), miedo/codicia en 7, liquidaciones de US$321 M con 80% de largos. La lista casi no cubrió el estrés cripto.
+
+### Rumores
+
+- **◇ Nscale** negocia una garantía financiera con Nvidia: la lista lo lee como financiamiento circular de IA.
+- **◇ Anthropic ($ANT):** JPMorgan la llama "la empresa más importante del planeta"; todas las coberturas iniciales recomiendan comprar.
+- **◇ Financelot** sugiere que "algo viene" por la suba de la correlación implícita, como en abril de 2025.
+- **◇ Micron** reporta el jueves; un recorte de márgenes golpearía todo el ciclo de memoria.
+
+### Contradicciones abiertas
+
+1. Rebote táctico tipo diciembre de 2018 vs. corrección que se profundiza; Kevin Gordon: "si vamos a un mercado bajista, ya estamos en uno".
+2. Euforia por Anthropic y Oracle vs. venta en semis y alertas de financiamiento circular.
+3. Escalada en Ormuz vs. crudo plano y reservas de EE. UU. en mínimo.
+
+**Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
+
+---
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-14T23:52:20+00:00

@@ -22,7 +22,7 @@ PLANTILLA = os.path.join(ROOT, "site/terminal.html")
 CANDADO = os.path.join(ROOT, "operacion/candado.sha256")
 LECTURA_SECCIONES = ["Resumen", "Cuadrante macro", "Acciones y amplitud", "Cripto",
                      "Qué cambió hoy", "Escenarios", "Postura"]
-PROHIBIDO_PAGINA = [r"github\.com/Ragnarok", r"\b[\w-]+\.md\b", r"árbitro", r"umbral", r"gatillo",
+PROHIBIDO_PAGINA = [r"github\.com/Ragnarok", r"\b(?!hoy\.md\b)[\w-]+\.md\b", r"árbitro", r"umbral", r"gatillo",
                     r"chatgpt\.com", r"drive\.google", r"isFailed", r"_primitives",
                     r"\[(?:arb|met|pan|cg|acta|inf|ins)[ ,\]]", r"lectura privada"]
 LIM = {"lectura": 750, "x": 700, "mem_chars": 6000, "hilos": 6, "tesis": 5, "bitacora": 10}
@@ -122,6 +122,13 @@ def main():
         datos = pag[pag.find("const D="):]
         hall = [p for p in PROHIBIDO_PAGINA if re.search(p, datos, re.I)]
         (falla(f"referencias prohibidas en la página: {hall}") if hall else ok("sin referencias internas ni reglas"))
+    md = os.path.join(ROOT, "docs/hoy.md")
+    if not os.path.exists(md):
+        falla("falta docs/hoy.md (versión para IA)")
+    else:
+        txt = open(md, encoding="utf-8").read()
+        hall = [p for p in PROHIBIDO_PAGINA if re.search(p, txt, re.I)]
+        (falla(f"referencias prohibidas en la versión IA: {hall}") if hall else ok(f"versión IA sin referencias internas ({len(txt.split())} palabras)"))
 
     # 4 · textos del editor
     print("4 · Textos del día")

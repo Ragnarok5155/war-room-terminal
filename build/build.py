@@ -645,6 +645,73 @@ def contexto_mes(H):
 
 
 # ----------------------------------------------------------------------- main
+URL_SITIO = "https://ragnarok5155.github.io/war-room-terminal/"
+
+
+def texto_ia(data, lectura_md, x_md):
+    """Versión en texto plano del corte, para que una IA pueda leer el link."""
+    m = data["meta"]; inf = data.get("informe") or {}; sem = inf.get("semaforo") or {}
+    c = dt.date.fromisoformat(m["corte"]).strftime("%d/%m/%Y")
+    L = [f"# WAR ROOM TERMINAL · corte {c}", "",
+         "Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. "
+         "Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; "
+         "algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.", ""]
+    if sem:
+        L += [f"**Semáforo de régimen:** {sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
+    reg = (data.get("regimen") or {})
+    mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
+    if mri:
+        L.append(f"**Régimen macro:** {mri.get('regimen')} · score {fmt(mri.get('score'))}")
+    if fci.get("nivel") is not None:
+        L.append(f"**Condiciones financieras:** {fmt(fci['nivel'], 2)} {fci.get('dir','')} (dato {fci.get('data_as_of','')})")
+    L.append("")
+    tape = (data.get("metricas") or {}).get("tape") or []
+    if tape:
+        L += ["## Cotizaciones del cierre", "", "| Símbolo | Último | Var. % |", "|---|---|---|"]
+        L += [f"| {t['sym']} | {t['last']} | {sg(t.get('chg'), 2)} |" for t in tape]
+        L.append("")
+    series = (data.get("fred") or {}).get("series") or []
+    if series:
+        L += ["## Series oficiales (FRED)", "", "| Serie | Nivel | Fecha del dato |", "|---|---|---|"]
+        L += [f"| {x.get('desc')} | {x.get('nivel')}{'%' if x.get('unidad')=='pct' else ''} | {x.get('fecha_obs')} |"
+              for x in series if x.get("nivel") is not None]
+        L.append("")
+    k = {}
+    for cg in ("cg_mercado", "cg_liq", "cg_flow"):
+        k.update((data.get(cg) or {}).get("kpi") or {})
+    if k:
+        L += ["## Cripto", ""]
+        filas = [("BTC (US$)", k.get("btc_precio")), ("BTC 24 h %", k.get("btc_24h_pct")),
+                 ("Dominancia BTC %", k.get("btc_dominance_pct")), ("Miedo/codicia", k.get("fear_greed")),
+                 ("Funding BTC %", k.get("btc_funding_pct")), ("Liquidaciones 24 h (US$)", k.get("liq_24h_total")),
+                 ("Liquidaciones 24 h, % largos", k.get("liq_24h_long_pct")),
+                 ("CVD spot 15 m (US$)", k.get("cvd_15m_spot"))]
+        dec = {"BTC (US$)": 0, "Miedo/codicia": 0, "Funding BTC %": 4}
+        def num_es(n, v):
+            if isinstance(v, (int, float)) and abs(v) >= 1e6:
+                return ("−" if v < 0 else "") + "US$" + fmt(abs(v) / 1e6, 1) + " M"
+            return fmt(v, dec.get(n, 2)) if isinstance(v, (int, float)) else str(v)
+        L += [f"- {n}: {num_es(n, v)}" for n, v in filas if v is not None]
+        L.append("")
+    agenda = [e for e in ((data.get("calendario") or {}).get("agenda") or []) if e.get("importancia") == "High"][:10]
+    if agenda:
+        L += ["## Agenda de alto impacto (hora de Buenos Aires)", ""]
+        L += [f"- {e['fecha_ba']} · {e['moneda']} · {e['evento']} (consenso {e.get('consenso') or '—'}, anterior {e.get('anterior') or '—'})" for e in agenda]
+        L.append("")
+    frases = (data.get("mes") or {}).get("frases") or []
+    if frases:
+        L += [f"## Contexto del mes ({data['mes'].get('n')} sesiones)", ""]
+        L += [f"- **{f['t']}.** {f['txt']}" for f in frases]
+        L.append("")
+    if lectura_md:
+        L += ["## Lectura del día", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
+    if x_md:
+        x = re.sub(r"(?m)^# .*\n", "", x_md, count=1).strip()
+        L += ["## Lista X curada (redes sociales, con contraste)", "", re.sub(r"(?m)^## ", "### ", x), ""]
+    L += ["---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
+    return "\n".join(L)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--entrada", help="carpeta entrada/AAAA-MM-DD (por defecto, la mas reciente)")
@@ -708,7 +775,7 @@ def main():
             elif fid in ("mercado", "riesgo"):
                 data[fid] = {}  # solo se registra su frescura: el panel no se publica
             elif fid == "x":
-                data[fid] = {"html": md_html(limpiar(leer(p))), "curado": not x_crudo}
+                data[fid] = {"html": md_html(limpiar(leer(p))), "curado": not x_crudo, "md": limpiar(leer(p))}
             else:
                 data[fid] = {}
             obs = corte.isoformat()
@@ -763,7 +830,9 @@ def main():
             data["informe"]["semaforo"] = {"color": sem.get("color") or fm["semaforo"],
                                            "etiqueta": str(fm.get("etiqueta") or sem.get("etiqueta") or fm["semaforo"]).strip(),
                                            "vector": fm.get("vector") or sem.get("vector")}
+    lectura_md = lec.get("md") or ""
     data.pop("lectura", None)
+    x_md = (data.get("x") or {}).pop("md", "")
 
     raiz = os.path.dirname(os.path.normpath(entrada))
     H = historia(raiz, corte)
@@ -776,6 +845,20 @@ def main():
         f.write(js)
     plantilla = leer(os.path.join(ROOT, "site/terminal.html"))
     html = plantilla.replace("/*__DATA__*/null", js.replace("</", "<\\/"))
+    # versión para IA: texto oculto a la vista pero legible sin JavaScript
+    ia = texto_ia(data, lectura_md, x_md)
+    with open(os.path.join(a.out, "hoy.md"), "w", encoding="utf-8") as f:
+        f.write(ia)
+    with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, series oficiales, cripto, agenda, contexto del mes, lectura y lista X curada.\n"
+                f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
+    bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
+              'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
+              + md_html(ia) + '</article>')
+    html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel="alternate" type="text/markdown" href="hoy.md">', 1)
+    i = html.rfind("</body>")
+    html = html[:i] + bloque + "\n" + html[i:] if i >= 0 else html + bloque
     with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
     # archivo historico del dia
