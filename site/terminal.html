@@ -513,7 +513,7 @@ mod("MET","Metricas · watchlist",["metricas"],"Mercados","94 símbolos cross-as
   if(!MET.simbolos.length)return missing("metricas");
   const rows=MET.simbolos.filter(s=>METG==="Todos"||s.grupo===METG);
   setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;refresh("MET")});
-    el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{LINK.sym=rows[+tr.dataset.i].sym;refresh("MET");refresh("DES");if(!winVisible("DES"))open("DES")})});
+    el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{LINK.sym=rows[+tr.dataset.i].sym;refresh("MET");refresh("DES");if(window.innerWidth<=900)setActive("DES");else if(!winVisible("DES"))open("DES")})});
   return`<div class="chips">${["Todos",...MET.grupos].map(g=>`<button class="chip ${g===METG?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`+
    table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"Ventana",f:r=>spark(HI.sym[r.sym],64,16)},
      ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`:'<span class="mute">—</span>'}})),
@@ -580,7 +580,9 @@ function fill(el){const code=el.dataset.code;const body=el.querySelector(".wbd")
   el.querySelector(".wh").ondblclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="max"]').onclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="link"]').onclick=()=>{const u=location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
-function refresh(code){document.querySelectorAll(`.win[data-code="${code}"]`).forEach(el=>{const n=document.createElement("div");n.innerHTML=winHTML(code,el.parentElement.id==="max");const nw=n.firstElementChild;el.replaceWith(nw);fill(nw)})}
+function refresh(code){document.querySelectorAll(`.win[data-code="${code}"]`).forEach(el=>{const n=document.createElement("div");n.innerHTML=winHTML(code,el.parentElement.id==="max");const nw=n.firstElementChild;
+  if(el.classList.contains("act"))nw.classList.add("act"); /* conserva la ventana visible en celular */
+  el.replaceWith(nw);fill(nw)})}
 const winVisible=c=>!!document.querySelector(`#desk .win[data-code="${c}"]`);
 function flash(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),700)}
 
