@@ -1,0 +1,75 @@
+name: Terminal
+
+# Se reconstruye cuando subís la carpeta del día a entrada/ (o a mano
+# desde Actions → Terminal → Run workflow). Toma lo último de cada recolector.
+on:
+  push:
+    paths: ["entrada/**", "site/**", "build/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terminal
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Repos de datos. Si siguen privados, crear el secreto REPOS_TOKEN
+      # (token fine-grained, solo lectura de Contents en esos tres repos).
+      - uses: actions/checkout@v4
+        continue-on-error: true   # sin REPOS_TOKEN se publica igual, con esas ventanas en FALTA
+        with:
+          repository: Ragnarok5155/fred-arbitro
+          path: _src/fred-arbitro
+          token: ${{ secrets.REPOS_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        continue-on-error: true   # sin REPOS_TOKEN se publica igual, con esas ventanas en FALTA
+        with:
+          repository: Ragnarok5155/cripto-radar
+          path: _src/cripto-radar
+          token: ${{ secrets.REPOS_TOKEN || github.token }}
+      - uses: actions/checkout@v4
+        continue-on-error: true   # sin REPOS_TOKEN se publica igual, con esas ventanas en FALTA
+        with:
+          repository: Ragnarok5155/ken-french-arbitro
+          path: _src/ken-french-arbitro
+          token: ${{ secrets.REPOS_TOKEN || github.token }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r build/requirements.txt
+
+      - name: Construir terminal
+        run: python build/build.py
+
+      - name: Verificar (identidad visual, contenido y memoria)
+        run: python build/verificar.py
+
+      - name: Publicar en docs/
+        id: commit
+        run: |
+          git config user.name "war-room-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios en docs/."
+          else
+            git commit -m "terminal: corte $(ls entrada | tail -1)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Avisar en Discord
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          SITE_URL: https://ragnarok5155.github.io/war-room-terminal/
+        run: python build/discord.py

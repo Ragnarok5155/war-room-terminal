@@ -1,0 +1,49 @@
+# Reglas editoriales
+
+## Qué nunca se publica
+
+Nada de esto puede aparecer en `lectura_*.md`, `x-curado_*.md` ni en la página:
+
+1. **Umbrales y reglas propias:** niveles de corte, bandas, contadores ("1/2", "×2"), condiciones de activación o de salida, distancias a un umbral ("a 32 pb de…").
+2. **Funcionamiento interno** de indicadores, paneles o repos: componentes, ponderaciones, ventanas de cálculo, versiones, métodos de extracción.
+3. **Referencias internas:** nombres de archivos, repos, carpetas, scripts, commits, horarios de corrida, enlaces a ChatGPT, Drive o GitHub.
+4. **Proceso:** inventarios, arbitraje entre fuentes, errores, brechas y controles.
+5. **Datos inventados.** Si no está en un insumo, no existe.
+
+Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatilidad), el semáforo, el régimen, los escenarios con sus pesos y cualquier lectura cualitativa ("el crédito sigue ampliándose").
+
+## Voz
+
+- Español neutro, directo. Frases cortas. Primero el dato, después la lectura.
+- Sin relleno ni frases de IA ("en un contexto de", "cabe destacar", "es importante señalar", "en resumen").
+- Antítesis del tipo "X, no Y": máximo 3 por texto y 1 por sección.
+- Palabras de función sin tope: régimen, vector, hilo, tesis, cartera. "Estructural": máximo 3 por texto.
+- Sin emojis, salvo el semáforo del frontmatter (que no se muestra).
+- Siglas: la primera mención se explica ("HY, high yield"), salvo VIX, BTC, ETF, Fed, IPC.
+- Cierre de la Lectura: siempre *No es asesoramiento financiero.*
+
+## Números
+
+- Formato argentino: `1.154`, `3,76%`, `US$46.749`, `−0,33%` (signo menos tipográfico).
+- Fechas `DD/MM`. Horas en Buenos Aires.
+- Puntos básicos como `pb`. Variaciones con signo explícito.
+- Cada cifra con su fecha si no es del día.
+
+## Coherencia
+
+- El semáforo, el veredicto y los escenarios cuentan la misma historia. Si el semáforo es rojo, la postura no puede ser agresiva.
+- Los pesos de los escenarios suman exactamente 100%.
+- Lo que la Lectura afirma sobre el período tiene que coincidir con el panel **MES** (que se calcula solo).
+
+## Lista X
+
+- Fuente única: los archivos de X del día. El contraste con datos usa solo `metricas`, `coinglass-*` y `docs/hoy.json`.
+- Cada punto lleva una sola marca: **◆ dato**, **▲ consenso**, **▼ contraria**, **◇ rumor**.
+- Un número roto o dudoso del original se omite o se reemplaza por el de los datos, aclarándolo.
+- La lista X es el **canal de rumores**: el violeta del terminal le pertenece solo a ella.
+
+## Memoria y continuidad
+
+- Los hilos tienen nombre estable, número de orden y uno de tres estados: **abierto**, **girado** o **cerrado**. Ningún hilo desaparece sin pasar por *cerrado*.
+- Renombrar un hilo exige publicar los dos nombres una vez.
+- La memoria guarda estado y decisiones, no datos que ya están en `entrada/`.

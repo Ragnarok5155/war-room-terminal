@@ -1,0 +1,780 @@
+#!/usr/bin/env python3
+"""WAR ROOM TERMINAL — build.
+
+Junta los insumos del dia (carpeta entrada/AAAA-MM-DD) y las salidas de los
+recolectores (fred-arbitro, edgar-arbitro, cripto-radar, ken-french-arbitro)
+en un solo contrato `hoy.json`, y lo incrusta en el terminal (docs/index.html).
+
+Uso:
+  python build/build.py --entrada entrada/2026-12-11 \
+      --fred ../fred-arbitro --cripto ../cripto-radar --kf ../ken-french-arbitro
+
+Nunca inventa valores: si un insumo falta, el modulo queda marcado FALTA.
+"""
+import argparse, datetime as dt, glob, json, os, re, sys
+
+import markdown
+import yaml
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSION = "0.2.0"
+MD = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists"])
+
+
+# ---------------------------------------------------------------- utilidades
+def leer(path):
+    if path.lower().endswith(".docx"):
+        from docx2md import convertir
+        return convertir(path)
+    with open(path, encoding="utf-8") as f:
+        return f.read()
+
+
+def jload(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def md_html(texto):
+    MD.reset()
+    html = MD.convert(texto)
+    # enlaces externos siempre en pestaña nueva
+    return html.replace("<a href=", '<a target="_blank" rel="noopener" href=')
+
+
+def split_frontmatter(texto):
+    """Devuelve (dict_frontmatter, cuerpo). Tolera comentarios dentro del bloque."""
+    if not texto.startswith("---"):
+        return {}, texto
+    fin = texto.find("\n---", 3)
+    if fin == -1:
+        return {}, texto
+    bloque = texto[3:fin]
+    cuerpo = texto[fin + 4:]
+    try:
+        fm = yaml.safe_load(bloque) or {}
+    except yaml.YAMLError:
+        fm = {}  # respaldo línea por línea: un frontmatter roto no debe perder los escalares buenos
+        for ln in bloque.splitlines():
+            m = re.match(r"^([a-z][a-z0-9_]*):\s*(.*)$", ln)
+            if not m or not m.group(2):
+                continue
+            try:
+                fm[m.group(1)] = yaml.safe_load(m.group(2))
+            except yaml.YAMLError:
+                fm[m.group(1)] = m.group(2)
+    return fm, cuerpo
+
+
+def buscar(carpeta, patron):
+    """Primero el .md; si no existe, el mismo nombre exportado como .md.docx."""
+    for p in (patron, patron + ".docx", patron.replace(".md", ".docx")):
+        hits = sorted(glob.glob(os.path.join(carpeta, p)))
+        if hits:
+            return hits[0]
+    return None
+
+
+LINK_PRIVADO = re.compile(r"\[([^\]]+)\]\((https?://(?:chatgpt\.com|chat\.openai\.com|drive\.google\.com|docs\.google\.com)[^)]*)\)")
+TAG_INTERNO = re.compile(r"\s*`\[(?:acta|inf|met|cg|pan)[^`]*\]`")
+
+
+def limpiar(texto):
+    """Quita enlaces a espacios privados (ChatGPT, Drive) y etiquetas internas de trazabilidad."""
+    return TAG_INTERNO.sub("", LINK_PRIVADO.sub(r"\1", texto))
+
+
+# Frases que delatan umbrales, contadores o reglas propias: no se publican.
+REGLA = re.compile(r"[<>≥≤]\s?\d|×\s?\d|\b\d/\d\b|umbral|criterio|regla|gatillo|contador|banda\b|\bpb de margen", re.I)
+REF_INTERNA = re.compile(r"`[^`]*\.(?:md|json|csv|py|yml)`|\b[\w/-]+\.(?:md|json|csv)\b|github\.com\S*|\bárbitro\b|\bradar\b|\bcommit\b|\bworkflow\b", re.I)
+
+
+def sin_reglas(texto):
+    """Quita, frase por frase, las que mencionan umbrales o referencias internas."""
+    out = []
+    for parrafo in texto.split("\n\n"):
+        if parrafo.lstrip().startswith("|"):
+            continue  # tablas: casi siempre llevan reglas o fuentes
+        frases = re.split(r"(?<=[.;])\s+(?=[A-ZÁÉÍÓÚ¿(*])", parrafo)
+        keep = [f for f in frases if not REGLA.search(f) and not REF_INTERNA.search(f)]
+        if keep:
+            out.append(" ".join(keep))
+    return "\n\n".join(out)
+
+
+def secciones(texto, nivel="## "):
+    """Divide en [(titulo, bloque)] por encabezados del nivel dado."""
+    partes = re.split(r"^(?=" + re.escape(nivel) + r")", texto, flags=re.M)
+    out = []
+    for p in partes:
+        if p.startswith(nivel):
+            t = p.split("\n", 1)[0][len(nivel):].strip()
+            out.append((t, p))
+    return out
+
+
+def fecha(s):
+    if not s:
+        return None
+    try:
+        return dt.date.fromisoformat(str(s)[:10])
+    except ValueError:
+        return None
+
+
+def dias_habiles(desde, hasta):
+    """Dias habiles entre dos fechas (desde < hasta → positivo)."""
+    if not desde or not hasta:
+        return None
+    signo = 1
+    if desde > hasta:
+        desde, hasta, signo = hasta, desde, -1
+    n, d = 0, desde
+    while d < hasta:
+        d += dt.timedelta(days=1)
+        if d.weekday() < 5:
+            n += 1
+    return n * signo
+
+
+def frescura(obs, corte, tolerancia=1):
+    """OK / REZAGO / ATRASADO / FALTA respecto de la fecha de corte del informe."""
+    o = fecha(obs)
+    if not o:
+        return {"estado": "FALTA", "obs": None, "rezago": None}
+    r = dias_habiles(o, corte)
+    if r is None:
+        est = "FALTA"
+    elif r <= tolerancia:
+        est = "OK"
+    elif r <= tolerancia + 2:
+        est = "REZAGO"
+    else:
+        est = "ATRASADO"
+    return {"estado": est, "obs": o.isoformat(), "rezago": r}
+
+
+NUM = re.compile(r"[−\-]?[\d.,]+")
+
+
+def num(s):
+    """'46,508.65 USDT' → 46508.65 ; '−0.88%' → -0.88 ; '—' → None."""
+    if s is None:
+        return None
+    s = str(s).strip().replace("−", "-")
+    m = NUM.search(s)
+    if not m or s in ("—", "-"):
+        return None
+    t = m.group(0).replace(",", "")
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def tablas_md(texto):
+    """Itera (h2, h3, cabecera, filas) de las tablas markdown del texto."""
+    h2 = h3 = None
+    lineas = texto.splitlines()
+    i = 0
+    while i < len(lineas):
+        ln = lineas[i]
+        if ln.startswith("## "):
+            h2, h3 = ln[3:].strip(), None
+        elif ln.startswith("### "):
+            h3 = ln[4:].strip()
+        elif ln.startswith("|") and i + 1 < len(lineas) and re.match(r"^\|[\s\-:|]+\|$", lineas[i + 1].strip()):
+            cab = [c.strip() for c in ln.strip().strip("|").split("|")]
+            filas, j = [], i + 2
+            while j < len(lineas) and lineas[j].startswith("|"):
+                filas.append([c.strip() for c in lineas[j].strip().strip("|").split("|")])
+                j += 1
+            yield h2, h3, cab, filas
+            i = j
+            continue
+        i += 1
+
+
+def seccion(texto, titulo_regex):
+    """Texto de la seccion ## cuyo titulo matchea, hasta la proxima ## ."""
+    m = re.search(r"^## " + titulo_regex + r".*$", texto, re.M)
+    if not m:
+        return ""
+    resto = texto[m.end():]
+    n = re.search(r"^## ", resto, re.M)
+    return resto[: n.start()] if n else resto
+
+
+# ------------------------------------------------------------- manuales (TV)
+TAPE = ["SPY", "QQQ", "IWM", "DIA", "VIX", "MOVE", "DXY", "US02Y", "US10Y", "US30Y",
+        "XAUUSD", "SI1!", "CL1!", "BRN1!", "HG1!", "USDJPY", "EURUSD", "HYG", "TLT",
+        "BTCUSDT", "ETHUSDT", "SOLUSDT", "MSTR", "COIN"]
+
+
+def parse_metricas(path):
+    texto = leer(path)
+    cap = re.search(r"\*\*Captura:\*\*\s*([\d-]+ [\d:]+)", texto)
+    simbolos = {}
+    orden_grupos = []
+    for h2, h3, cab, filas in tablas_md(texto):
+        if not h2 or "Símbolo" not in cab[0]:
+            continue
+        bloque = {"Precio y volumen": "pv", "Performance": "perf",
+                  "Técnicos": "tec", "Riesgo": "risk"}.get(h2)
+        if not bloque:
+            continue
+        for f in filas:
+            sym = f[0]
+            s = simbolos.setdefault(sym, {"sym": sym, "grupo": h3})
+            if bloque == "pv" and h3 not in orden_grupos:
+                orden_grupos.append(h3)
+            s[bloque] = dict(zip(cab[1:], f[1:]))
+    for s in simbolos.values():
+        pv = s.get("pv", {})
+        s["last"] = pv.get("Último")
+        s["chg"] = num(pv.get("Chg%"))
+        s["volr"] = num(pv.get("Vol/Prom"))
+    tape = []
+    for t in TAPE:
+        if t in simbolos and simbolos[t].get("last"):
+            s = simbolos[t]
+            tape.append({"sym": t, "last": re.sub(r"\s+[A-Z]+(\s*/\s*[A-Z]+)?$", "", s["last"]), "chg": s["chg"]})
+    return {
+        "captura": cap.group(1) if cap else None,
+        "grupos": orden_grupos,
+        "simbolos": list(simbolos.values()),
+        "tape": tape,
+    }
+
+
+REGIMENES = r"(EXPANSI[OÓ]N|EXPANSION|SLOWDOWN|CONTRACTION|CONTRACCI[OÓ]N|RECOVERY|NEUTRAL|RECESSION|GOLDILOCKS|REFLATION|STAGFLATION)"
+
+
+def regimen_kpi(t):
+    out = {}
+    m = re.search(r"R[ÉE]GIMEN ACTUAL", t, re.I)
+    if m:
+        ventana = t[m.end(): m.end() + 500]
+        r = re.search(REGIMENES, ventana)
+        sc = re.search(r"Score[^\d\-−]{0,12}([-−]?\d+(?:\.\d+)?)", ventana)
+        if r:
+            out["mri"] = {"regimen": r.group(1), "score": float(sc.group(1).replace("−", "-")) if sc else None}
+            for k, rx in {"conf": r"CONF\W{0,6}([\d.]+)%", "health": r"HEALTH\W{0,6}([\d.]+)/100 (\w+)",
+                          "amplitud": r"AMPLITUD\W{0,6}(\d/5)", "desde": r"Desde ([^·|\n]+)"}.items():
+                mm = re.search(rx, t)
+                if mm:
+                    out["mri"][k] = mm.group(1).strip() if k != "health" else f"{mm.group(1)} {mm.group(2)}"
+            vec = re.search(r"VECTOR RAW:?\**\s*\|?\s*([^\n|]+)", t)
+            if vec:
+                out["mri"]["vector"] = vec.group(1).strip(" *")
+    m = re.search(r"FCI \*{0,2}(-?\d+\.\d+) ?([▲▼→])?\*{0,2} — percentil \*{0,2}(\d+)", t)
+    if m:
+        out["fci"] = {"nivel": float(m.group(1)), "dir": m.group(2) or "", "pct": int(m.group(3))}
+        r = re.search(r"RÉGIMEN: ([^*|\n]+)", t)
+        if r:
+            out["fci"]["regimen"] = r.group(1).strip()
+        f = re.search(r"Data as of (\d{4}-\d{2}-\d{2})", t)
+        if f:
+            out["fci"]["data_as_of"] = f.group(1)
+    return out
+
+
+def parse_regimen(path):
+    t = leer(path)
+    return regimen_kpi(t)
+
+
+def parse_coinglass(path):
+    fm, cuerpo = split_frontmatter(leer(path))
+    return _cg(fm, cuerpo)
+
+
+def _cg(fm, cuerpo):
+    for k in ("anomalias", "schema", "viewport", "doc"):
+        fm.pop(k, None)
+    fm = {k: (v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else v) for k, v in fm.items()}
+    return {"kpi": fm}
+
+
+SEM_RX = re.compile(r"(?:\*\*\s*(🔴|🟠|🟡|🟢)\s*([^*]+?)\*\*)|(?:(🔴|🟠|🟡|🟢)\s*\*\*\s*([^*]+?)\*\*)")
+SEM_COLOR = {"🔴": "rojo", "🟠": "naranja", "🟡": "amarillo", "🟢": "verde"}
+# secciones del informe que SÍ se publican; §1 (inventario), §2 (arbitraje) y §10 (brechas) son proceso interno
+LECTURA_OK = re.compile(r"^§\s*(0|3|4|5|6|7|8|9|11)\b")
+
+
+def semaforo(texto):
+    m = SEM_RX.search(texto)
+    if not m:
+        return None
+    emo, etq = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
+    etq = etq.strip().rstrip(".")
+    vec = re.search(r"vector\s*([↑↓→↗↘])", etq, re.I)
+    return {"color": SEM_COLOR[emo], "etiqueta": re.split(r",", etq)[0].strip(),
+            "vector": vec.group(1) if vec else None}
+
+
+def parse_informe(path):
+    t = limpiar(leer(path))
+    out = {}
+    s0 = seccion(t, r"§\s*0")
+    out["semaforo"] = semaforo(s0 or t)
+    out["resumen_html"] = md_html(sin_reglas(s0.strip())) if s0 else None
+    s11 = seccion(t, r"§\s*11")
+    if s11:
+        s11 = re.split(r"\n\*\*Fuentes de trabajo", s11)[0]
+        out["veredicto_html"] = md_html(sin_reglas(s11.strip()))
+    # respaldo si falta la lectura pública: solo §0 y §11 filtrados
+    partes = []
+    if s0:
+        partes.append("## Resumen\n\n" + sin_reglas(s0.strip()))
+    if s11:
+        partes.append("## Postura\n\n" + sin_reglas(s11.strip()))
+    out["lectura_html"] = md_html("\n\n".join(partes)) if partes else None
+    out["lectura_publica"] = False
+    return out
+
+
+ACTA_OK = re.compile(r"^A(2|3|4|5|6|7|10)\b")
+
+
+def parse_acta(path):
+    t = limpiar(leer(path))
+    partes = [b for tt, b in secciones(t) if ACTA_OK.match(tt)]
+    titulo = re.search(r"^# (.+)$", t, re.M)
+    cab = f"# {titulo.group(1).strip()}\n\n" if titulo else ""
+    return {"html": md_html(cab + "\n\n".join(partes)) if partes else md_html(t)}
+
+
+def parse_docx(path):
+    import docx
+    d = docx.Document(path)
+    # Los .docx exportados ya traen sintaxis markdown dentro de los parrafos.
+    texto = "\n\n".join(p.text for p in d.paragraphs if p.text.strip())
+    return {"html": md_html(texto)}
+
+
+# --------------------------------------------------------------- recolectores
+def parse_fred(base, corte):
+    est = jload(os.path.join(base, "estado/estado.json"))
+    cal = jload(os.path.join(base, "estado/calendario.json"))
+    res = jload(os.path.join(base, "estado/resultados.json"))
+    edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
+    out = {}
+    if est:
+        series = []
+        for s in est.get("series", []):
+            series.append({k: s.get(k) for k in (
+                "id", "bloque", "desc", "unidad", "fecha_obs", "nivel", "cambio", "z",
+                "percentil_1a", "frescura", "estado_fuente")})
+        obs = max((s["fecha_obs"] for s in series if s.get("fecha_obs")), default=None)
+        out["fred"] = {
+            "generado_utc": est.get("generado_utc"),
+            "series": series,
+            "correlacion": est.get("correlacion_acciones_tasas"),
+            "fallos": est.get("fallos", []),
+            "fresh": frescura(obs, corte),
+        }
+    if cal:
+        out["calendario"] = {
+            "generado_utc": cal.get("generado_utc"),
+            "publicados": [p for p in cal.get("publicados", []) if not p.get("repetido")],
+            "discursos": cal.get("discursos", []),
+            "arbitro_bls": cal.get("arbitro_bls", []),
+            "agenda": cal.get("agenda", []),
+            "fresh": frescura(cal.get("fecha_ny"), corte),
+        }
+    if res:
+        out["resultados"] = {
+            "generado_utc": res.get("generado_utc"),
+            "publicados": res.get("publicados", []),
+            "agenda": res.get("agenda", []),
+            "fresh": frescura(res.get("fecha_ny"), corte),
+        }
+    if edg:
+        out["edgar"] = {
+            "checked_at_utc": edg.get("checked_at_utc"),
+            "companies": f'{edg.get("companies_ok")}/{edg.get("companies_total")}',
+            "new": edg.get("new", []),
+            "recent": edg.get("recent", []),
+            "errors": edg.get("errors", []),
+            "fresh": frescura(edg.get("session_ny"), corte),
+        }
+    return out
+
+
+def parse_cripto(base, corte):
+    p = os.path.join(base, f"datos/{corte.isoformat()}.json")
+    if not os.path.exists(p):
+        cand = sorted(glob.glob(os.path.join(base, "datos/20*.json")))
+        cand = [c for c in cand if os.path.basename(c)[:10] <= corte.isoformat()]
+        p = cand[-1] if cand else None
+    d = jload(p) if p else None
+    if not d:
+        return {}
+    oi = d.get("interes_abierto", {})
+    return {"radar": {
+        "fecha": d.get("fecha"),
+        "generado_utc": d.get("generado_utc"),
+        "globales": d.get("globales"),
+        "altseason": d.get("altseason"),
+        "miedo_codicia": d.get("miedo_codicia"),
+        "top": (d.get("top") or {}).get("monedas", []),
+        "rsi": d.get("rsi"),
+        "okx": d.get("derivados_okx", []),
+        "largo_corto": d.get("largo_corto"),
+        "oi": {
+            "coingecko": (oi.get("coingecko_agregado") or {}).get("interes_abierto_perpetuos_usd"),
+            "por_exchange": (oi.get("coingecko_agregado") or {}).get("por_exchange", []),
+            "hyperliquid": (oi.get("hyperliquid") or {}).get("interes_abierto_total_usd"),
+            "hyperliquid_mayores": (oi.get("hyperliquid") or {}).get("mayores", []),
+            "deribit_btc": (oi.get("deribit") or {}).get("interes_abierto_btc_usd"),
+        },
+        "dvol": d.get("volatilidad_implicita"),
+        "fresh": frescura(d.get("fecha"), corte, tolerancia=0),
+    }}
+
+
+def parse_kf(base, corte):
+    wr = jload(os.path.join(base, "estado/war_room.json"))
+    ul = jload(os.path.join(base, "estado/ultimo.json"))
+    if not wr:
+        return {}
+    md = None
+    p = os.path.join(base, "estado/ultimo.md")
+    if os.path.exists(p):
+        sec = seccion(leer(p), r"Últimos meses publicados")
+        md = md_html(re.sub(r"^FF3 y FF5[^\n]*\n", "", sec.strip(), flags=re.M)) if sec else None
+    vigente = wr.get("valid_until_utc", "")[:10] >= corte.isoformat()
+    return {"kf": {
+        "verdict": wr.get("verdict"),
+        "integrity": wr.get("integrity"),
+        "latest_month": wr.get("latest_month_by_dataset"),
+        "valid_until_utc": wr.get("valid_until_utc"),
+        "last_success_at_utc": wr.get("last_success_at_utc"),
+        "datasets": (ul or {}).get("datasets"),
+        "html": md,
+        "fresh": {"estado": "OK" if vigente and wr.get("integrity") == "COMPLETA" else "ATRASADO",
+                  "obs": wr.get("last_success_at_utc", "")[:10], "rezago": None},
+    }}
+
+
+# ------------------------------------------------------------ contexto mensual
+def fmt(v, d=1):
+    """Número en formato es-AR."""
+    s = f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return ("−" if v < 0 else "") + s
+
+
+def sg(v, d=1, suf="%"):
+    return ("+" if v > 0 else "") + fmt(v, d) + suf
+
+
+def ddmm(f):
+    return f"{f[8:10]}/{f[5:7]}"
+
+
+def historia(root, corte, dias=45):
+    """Series diarias a partir de todas las carpetas entrada/AAAA-MM-DD hasta el corte."""
+    carpetas = []
+    for c in sorted(glob.glob(os.path.join(root, "20??-??-??"))):
+        f = fecha(os.path.basename(c))
+        if f and corte - dt.timedelta(days=dias) <= f <= corte:
+            carpetas.append((f.isoformat(), c))
+    H = {"fechas": [f for f, _ in carpetas], "sym": {}, "cg": {}, "mri": [], "fci": [], "sem": []}
+    CGK = ["btc_precio", "btc_24h_pct", "fear_greed", "btc_funding_pct", "oi_btc_total",
+           "coinbase_premium_pct", "etf_ultimo_dia", "etf_flujo_ultimo_dia_btc"]
+    LQK = ["liq_24h_total", "liq_24h_long_pct"]
+    n = len(carpetas)
+    for k in CGK + LQK:
+        H["cg"][k] = [None] * n
+    for i, (f, c) in enumerate(carpetas):
+        p = buscar(c, "metricas_*.md")
+        if p:
+            try:
+                for s in parse_metricas(p)["simbolos"]:
+                    v = num(s.get("last"))
+                    if v is not None:
+                        H["sym"].setdefault(s["sym"], [None] * n)[i] = v
+            except Exception:
+                pass
+        for pat, keys in (("coinglass-mercado_*.md", CGK), ("coinglass-liquidaciones_*.md", LQK)):
+            p = buscar(c, pat)
+            if p:
+                try:
+                    fm, _ = split_frontmatter(leer(p))
+                    for k in keys:
+                        v = fm.get(k)
+                        H["cg"][k][i] = v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else v
+                except Exception:
+                    pass
+        p = buscar(c, "regimen-macro_*.md")
+        r = regimen_kpi(leer(p)) if p else {}
+        H["mri"].append(r.get("mri"))
+        H["fci"].append(r.get("fci", {}).get("nivel") if r.get("fci") else None)
+        p = buscar(c, "analisis_macro_*.md")
+        sem = None
+        if p:
+            t = leer(p)
+            sem = semaforo(seccion(t, r"§\s*0") or t)
+        H["sem"].append(sem)
+    return H
+
+
+def _extremos(fs, vs):
+    pares = [(f, v) for f, v in zip(fs, vs) if isinstance(v, (int, float))]
+    if len(pares) < 2:
+        return None
+    ini, fin = pares[0], pares[-1]
+    mx = max(pares, key=lambda x: x[1])
+    mn = min(pares, key=lambda x: x[1])
+    return {"ini": ini, "fin": fin, "max": mx, "min": mn, "chg": (fin[1] / ini[1] - 1) * 100 if ini[1] else None}
+
+
+def contexto_mes(H):
+    """Narrativa factual del período, calculada; sin modelo de lenguaje."""
+    fs = H["fechas"]
+    if len(fs) < 3:
+        return None
+    fr = []
+    S = H["sym"]
+
+    def e(sym):
+        return _extremos(fs, S.get(sym, []))
+
+    # régimen
+    mri = [(f, m) for f, m in zip(fs, H["mri"]) if m]
+    if len(mri) >= 2:
+        ult = mri[-1][1]["regimen"]
+        cambio = None
+        for j in range(len(mri) - 1, 0, -1):
+            if mri[j - 1][1]["regimen"] != mri[j][1]["regimen"]:
+                cambio = j
+                break
+        sc0, sc1 = mri[0][1].get("score"), mri[-1][1].get("score")
+        scs = f" El score fue de {fmt(sc0)} a {fmt(sc1)}." if sc0 is not None and sc1 is not None else ""
+        if cambio is not None:
+            prev = mri[cambio - 1][1]["regimen"]
+            fr.append({"t": "Régimen", "txt": f"El MRI pasó de {prev} a {ult} en la lectura del {ddmm(mri[cambio][0])} y lleva {len(mri) - cambio} sesiones así.{scs}"})
+        else:
+            fr.append({"t": "Régimen", "txt": f"El MRI se mantuvo en {ult} en las {len(mri)} lecturas del período.{scs}"})
+    fci = [(f, v) for f, v in zip(fs, H["fci"]) if v is not None]
+    if len(fci) >= 2:
+        d = fci[-1][1] - fci[0][1]
+        fr.append({"t": "Condiciones", "txt": f"El FCI fue de {fmt(fci[0][1], 2)} a {fmt(fci[-1][1], 2)}: condiciones financieras {'más tensas' if d < 0 else 'más laxas' if d > 0 else 'sin cambio'}."})
+    sem = [s for s in H["sem"] if s]
+    if sem:
+        rojos = sum(1 for s in sem if s["color"] == "rojo")
+        primero = next(f for f, s in zip(fs, H["sem"]) if s)
+        fr.append({"t": "Semáforo", "txt": f"El semáforo del informe estuvo en rojo en {rojos} de {len(sem)} lecturas disponibles desde el {ddmm(primero)}."})
+    # acciones
+    eq = [(x, e(x)) for x in ("SPY", "QQQ", "IWM") if e(x)]
+    if eq:
+        txt = ", ".join(f"{x} {sg(v['chg'])}" for x, v in eq)
+        spy = e("SPY")
+        dd_txt = ""
+        if spy:
+            dd = (spy["fin"][1] / spy["max"][1] - 1) * 100
+            dd_txt = f" SPY está {fmt(dd)}% bajo su máximo del período ({ddmm(spy['max'][0])})." if dd < -0.5 else " SPY cierra cerca de su máximo del período."
+        fr.append({"t": "Acciones", "txt": f"En la ventana: {txt}.{dd_txt}"})
+    # tasas y dólar
+    partes = []
+    for x, nom in (("US02Y", "2 años"), ("US10Y", "10 años")):
+        v = e(x)
+        if v:
+            partes.append(f"el {nom} {sg((v['fin'][1] - v['ini'][1]) * 100, 0, ' pb')} hasta {fmt(v['fin'][1], 2)}%")
+    for x in ("DXY", "USDJPY"):
+        v = e(x)
+        if v:
+            partes.append(f"{x} {sg(v['chg'])}")
+    if partes:
+        fr.append({"t": "Tasas y dólar", "txt": "Rendimientos: " + "; ".join(partes) + "."})
+    # commodities
+    cm = [(nom, e(x)) for x, nom in (("XAUUSD", "oro"), ("CL1!", "WTI"), ("HG1!", "cobre")) if e(x)]
+    if cm:
+        txt = ", ".join(f"{n} {sg(v['chg'])}" for n, v in cm)
+        fr.append({"t": "Materias primas", "txt": txt[0].upper() + txt[1:] + "."})
+    v = e("VIX")
+    if v:
+        fr.append({"t": "Volatilidad", "txt": f"El VIX se movió entre {fmt(v['min'][1], 2)} ({ddmm(v['min'][0])}) y {fmt(v['max'][1], 2)} ({ddmm(v['max'][0])}); cierra en {fmt(v['fin'][1], 2)}."})
+    # cripto
+    cg = H["cg"]
+    b = _extremos(fs, cg["btc_precio"]) or e("BTCUSDT")
+    if b:
+        t = f"BTC {sg(b['chg'])} en la ventana: de US${fmt(b['ini'][1], 0)} a US${fmt(b['fin'][1], 0)}, con máximo de US${fmt(b['max'][1], 0)} el {ddmm(b['max'][0])} y mínimo de US${fmt(b['min'][1], 0)} el {ddmm(b['min'][0])}."
+        fg = [v for v in cg["fear_greed"] if isinstance(v, (int, float))]
+        if fg:
+            t += f" Miedo/codicia promedio {fmt(sum(fg) / len(fg), 0)}, mínimo {fmt(min(fg), 0)}."
+        fr.append({"t": "Cripto", "txt": t})
+    etf = {}
+    for d, v in zip(cg["etf_ultimo_dia"], cg["etf_flujo_ultimo_dia_btc"]):
+        if d and isinstance(v, (int, float)):
+            etf[str(d)[:10]] = v
+    if len(etf) >= 3:
+        tot = sum(etf.values())
+        neg = sum(1 for v in etf.values() if v < 0)
+        fr.append({"t": "Flujos ETF", "txt": f"ETF de BTC: {sg(tot, 0, ' BTC')} netos en {len(etf)} días publicados; {neg} con salidas."})
+    lq = [(v, p) for v, p in zip(cg["liq_24h_total"], cg["liq_24h_long_pct"]) if isinstance(v, (int, float))]
+    if len(lq) >= 3:
+        tot = sum(v for v, _ in lq)
+        lp = [p for _, p in lq if isinstance(p, (int, float))]
+        fr.append({"t": "Liquidaciones", "txt": f"Liquidaciones capturadas: US${fmt(tot / 1e9, 2)} B en {len(lq)} sesiones" + (f", {fmt(sum(lp) / len(lp), 0)}% de largos en promedio." if lp else ".")})
+    # mayores movimientos
+    excl = re.compile(r"^(US|JP)\d|/|^M2SL$|^CPC$")
+    mov = []
+    for sym, vs in S.items():
+        if excl.search(sym):
+            continue
+        x = _extremos(fs, vs)
+        if x and x["chg"] is not None and x["ini"][0] == fs[0]:
+            mov.append((sym, round(x["chg"], 2)))
+    mov.sort(key=lambda z: z[1])
+    return {"desde": fs[0], "hasta": fs[-1], "n": len(fs), "frases": fr,
+            "peores": mov[:5], "mejores": mov[-5:][::-1]}
+
+
+# ----------------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--entrada", help="carpeta entrada/AAAA-MM-DD (por defecto, la mas reciente)")
+    ap.add_argument("--fred", default=os.path.join(ROOT, "_src/fred-arbitro"))
+    ap.add_argument("--cripto", default=os.path.join(ROOT, "_src/cripto-radar"))
+    ap.add_argument("--kf", default=os.path.join(ROOT, "_src/ken-french-arbitro"))
+    ap.add_argument("--out", default=os.path.join(ROOT, "docs"))
+    a = ap.parse_args()
+
+    entrada = a.entrada or sorted(glob.glob(os.path.join(ROOT, "entrada/20??-??-??")))[-1]
+    corte = fecha(os.path.basename(os.path.normpath(entrada)))
+    if not corte:
+        sys.exit(f"La carpeta de entrada debe llamarse AAAA-MM-DD: {entrada}")
+
+    data = {"meta": {
+        "producto": "WAR ROOM TERMINAL",
+        "version": VERSION,
+        "corte": corte.isoformat(),
+        "generado_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    }, "fuentes": []}
+
+    def fuente(fid, nombre, tipo, archivo, fresh, nota=""):
+        data["fuentes"].append({"id": fid, "nombre": nombre, "tipo": tipo, "nota": nota, **fresh})
+
+    # --- manuales
+    manual = {
+        "metricas": ("metricas_*.md", "TradingView · watchlist"),
+        "mercado": ("mercado_*.md", "Paneles · mercado"),
+        "regimen": ("regimen-macro_*.md", "Paneles · régimen"),
+        "riesgo": ("riesgo-credito_*.md", "Paneles · riesgo"),
+        "cg_mercado": ("coinglass-mercado_*.md", "CoinGlass · mercado"),
+        "cg_liq": ("coinglass-liquidaciones_*.md", "CoinGlass · liquidaciones"),
+        "cg_flow": ("coinglass-orderflow_*.md", "CoinGlass · order flow"),
+        "cg_onchain": ("coinglass-onchain_*.md", "CoinGlass · on-chain"),
+        "informe": ("analisis_macro_*.md", "War Room · informe"),
+        "lectura": ("lectura_*.md", "War Room · lectura pública"),
+        "x": ("x-curado_*.md", "Lista X · curada"),
+    }
+    for fid, (patron, nombre) in manual.items():
+        p = buscar(entrada, patron)
+        x_crudo = False
+        if fid == "x" and not p:
+            p = buscar(entrada, "x-analisis_*.docx") or buscar(entrada, "*An*lisis*.docx")
+            x_crudo = bool(p)
+        if not p:
+            fuente(fid, nombre, "manual", None, {"estado": "FALTA", "obs": None, "rezago": None})
+            continue
+        try:
+            if fid == "metricas":
+                data[fid] = parse_metricas(p)
+            elif fid == "regimen":
+                data[fid] = parse_regimen(p)
+            elif fid.startswith("cg_"):
+                data[fid] = parse_coinglass(p)
+            elif fid == "informe":
+                data[fid] = parse_informe(p)
+            elif fid == "lectura":
+                fm, cuerpo = split_frontmatter(leer(p))
+                cuerpo = re.sub(r"^\s*# .*\n", "", cuerpo, count=1)
+                data[fid] = {"html": md_html(limpiar(cuerpo)), "fm": fm}
+            elif fid in ("mercado", "riesgo"):
+                data[fid] = {}  # solo se registra su frescura: el panel no se publica
+            elif fid == "x":
+                data[fid] = {"html": md_html(limpiar(leer(p))), "curado": not x_crudo}
+            else:
+                data[fid] = {}
+            obs = corte.isoformat()
+            if fid.startswith("cg_"):
+                obs = data[fid]["kpi"].get("fecha") or obs
+            fuente(fid, nombre, "manual", os.path.basename(p), frescura(obs, corte, 0),
+                   "sin curar: falta x-curado" if fid == "x" and x_crudo else "")
+        except Exception as e:  # un insumo roto no tumba el terminal
+            fuente(fid, nombre, "manual", os.path.basename(p),
+                   {"estado": "ERROR", "obs": None, "rezago": None}, f"{type(e).__name__}: {e}")
+
+    # --- recolectores
+    for fid, (fn, base, nombre) in {
+        "repos_fred": (parse_fred, a.fred, None),
+        "repos_cripto": (parse_cripto, a.cripto, None),
+        "repos_kf": (parse_kf, a.kf, None),
+    }.items():
+        if not os.path.isdir(base):
+            continue
+        data.update(fn(base, corte))
+
+    for k, nombre, archivo in [
+        ("fred", "FRED · 38 series", "fred-arbitro/estado/estado.json"),
+        ("calendario", "Calendario económico", "fred-arbitro/estado/calendario.json"),
+        ("resultados", "Resultados · Nasdaq", "fred-arbitro/estado/resultados.json"),
+        ("edgar", "SEC EDGAR · 33 emisores", "edgar-arbitro/estado/ultimo.json"),
+        ("radar", "Mercado cripto", "cripto-radar/datos/AAAA-MM-DD.json"),
+        ("kf", "Ken French · factores", "ken-french-arbitro/estado/war_room.json"),
+    ]:
+        if k in data:
+            fuente(k, nombre, "auto", archivo, data[k]["fresh"])
+        else:
+            fuente(k, nombre, "auto", archivo, {"estado": "FALTA", "obs": None, "rezago": None})
+
+    lec = data.get("lectura") or {}
+    if lec.get("html"):
+        data.setdefault("informe", {})
+        data["informe"]["lectura_html"] = lec["html"]
+        data["informe"]["lectura_publica"] = True
+        fm = lec.get("fm") or {}
+        # sin informe del día, el semáforo puede venir del encabezado de la lectura
+        if not data["informe"].get("semaforo") and fm.get("semaforo") in SEM_COLOR.values():
+            data["informe"]["semaforo"] = {"color": fm["semaforo"], "etiqueta": str(fm.get("etiqueta", fm["semaforo"])).strip(),
+                                           "vector": fm.get("vector")}
+    data.pop("lectura", None)
+
+    raiz = os.path.dirname(os.path.normpath(entrada))
+    H = historia(raiz, corte)
+    data["hist"] = H
+    data["mes"] = contexto_mes(H)
+
+    os.makedirs(a.out, exist_ok=True)
+    js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(a.out, "hoy.json"), "w", encoding="utf-8") as f:
+        f.write(js)
+    plantilla = leer(os.path.join(ROOT, "site/terminal.html"))
+    html = plantilla.replace("/*__DATA__*/null", js.replace("</", "<\\/"))
+    with open(os.path.join(a.out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    # archivo historico del dia
+    os.makedirs(os.path.join(a.out, "archivo"), exist_ok=True)
+    with open(os.path.join(a.out, "archivo", f"{corte.isoformat()}.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+
+    # límite del archivo histórico: últimas 30 páginas
+    viejos = sorted(glob.glob(os.path.join(a.out, "archivo", "20??-??-??.html")))[:-30]
+    for v in viejos:
+        os.remove(v)
+
+    print(f"corte {corte} · {len(js)/1024:.0f} KB")
+    for s in data["fuentes"]:
+        print(f'  {s["estado"]:9} {s["tipo"]:6} {s["id"]:11} obs={s["obs"]} {s["nota"]}')
+
+
+if __name__ == "__main__":
+    main()

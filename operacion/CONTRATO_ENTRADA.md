@@ -1,0 +1,53 @@
+# Contrato de entrada
+
+Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercado (hora de Buenos Aires), no la de subida. Fin de semana: no hay carpeta.
+
+## Insumos que sube Elías
+
+| Insumo | Nombre esperado | Formato | Obligatorio |
+|---|---|---|---|
+| Watchlist TradingView (94 símbolos) | `metricas_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
+| Paneles de régimen | `regimen-macro_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
+| Paneles de mercado | `mercado_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| Paneles de riesgo | `riesgo-credito_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| CoinGlass · mercado | `coinglass-mercado_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
+| CoinGlass · liquidaciones | `coinglass-liquidaciones_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
+| CoinGlass · order flow | `coinglass-orderflow_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| CoinGlass · on-chain | `coinglass-onchain_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| Informe War Room | `analisis_macro_*.md` | `.md` | No (fuente del semáforo) |
+| Lista X · análisis | `x-analisis_AAAA-MM-DD.docx` | `.docx` | No |
+| Lista X · recopilatorio | `x-posts_AAAA-MM-DD.docx` | `.docx` | No |
+
+## Lo que escribe el editor (Claude)
+
+| Archivo | Ubicación |
+|---|---|
+| `x-curado_AAAA-MM-DD.md` | misma carpeta del día |
+| `lectura_AAAA-MM-DD.md` | misma carpeta del día |
+| `memoria/memoria.md` | raíz del repo, se sobrescribe |
+
+## Normalización de nombres
+
+Los nombres que exporta cada herramienta varían. El editor los renombra (sin tocar el contenido) así:
+
+| Si el archivo se llama… | Renombrar a |
+|---|---|
+| `_Análisis completo de los mercados…docx` o similar con “Análisis” | `x-analisis_AAAA-MM-DD.docx` |
+| `_Recopilatorio de posts…docx`, `posts de x…docx` | `x-posts_AAAA-MM-DD.docx` |
+| `_Panorama del día…docx` | `x-analisis_AAAA-MM-DD.docx` |
+| Cualquier nombre con `~`, `(`, `)` o espacios dobles | El nombre esperado de la tabla |
+| `coinglass-*_AAAA-MM-DD.md.docx` | Se deja: el build lee `.md.docx` |
+
+Si un archivo trae una fecha distinta de la carpeta (por ejemplo, CoinGlass del día anterior), no se renombra: se reporta en el inventario.
+
+## Recolectores automáticos (no se suben)
+
+El workflow los descarga en cada corrida desde GitHub. El editor no los toca.
+
+| Repo | Aporta |
+|---|---|
+| fred-arbitro | 38 series FRED, calendario económico, resultados Nasdaq, SEC EDGAR |
+| cripto-radar | CoinMarketCap, OKX, Hyperliquid, Deribit, Kraken |
+| ken-french-arbitro | Factores FF3, FF5 y momentum |
+
+Para leerlos durante un corte local: clonarlos al lado del repo y pasar `--fred`, `--cripto` y `--kf` al build.
