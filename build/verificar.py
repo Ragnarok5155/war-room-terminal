@@ -111,9 +111,16 @@ def main():
         macro = (d.get("macro_releases") or {}).get("eventos") or []
         earnings = (d.get("earnings_intelligence") or {}).get("publicados") or []
         if any(x.get("z_sorpresa") is not None or x.get("verificacion") not in
-               ("PENDIENTE_FUENTE_PRIMARIA", "PENDIENTE_VARIANTE")
+               ("PENDIENTE_FUENTE_PRIMARIA", "PENDIENTE_VARIANTE", "COTEJADO_BLS")
                for x in macro):
-            falla("publicaciones macro: z-score o verificación sin fuente primaria")
+            falla("publicaciones macro: z-score o estado de verificación inválido")
+        if any((x.get("publicado_oficial") is None or not x.get("periodo_observacion") or
+                not str(x.get("fuente_primaria_url") or "").startswith("https://api.bls.gov/"))
+               for x in macro if x.get("verificacion") == "COTEJADO_BLS"):
+            falla("publicaciones macro: cotejo BLS incompleto")
+        if any(x.get("publicado_oficial") is not None or x.get("fuente_primaria_url") is not None
+               for x in macro if x.get("verificacion") != "COTEJADO_BLS"):
+            falla("publicaciones macro: dato BLS atribuido sin cotejo")
         if any(x.get("requiere_desambiguacion") and x.get("sorpresa") is not None for x in macro):
             falla("publicaciones macro: sorpresa calculada para variante ambigua")
         if any(x.get("verificacion") != "PENDIENTE_SEC" or x.get("ingresos_publicados") is not None

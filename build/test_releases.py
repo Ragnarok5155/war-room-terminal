@@ -44,6 +44,27 @@ class ReleasesTest(unittest.TestCase):
         self.assertEqual(row["verificacion"], "PENDIENTE_SEC")
         self.assertEqual(row["fuente_eps"], "Nasdaq (tercero)")
 
+    def test_bls_cpi_requires_exact_variant_period_and_value(self):
+        base = {"fecha_ny": "2026-12-15", "hora_ba": "15/12 10:30",
+                "pais": "EE. UU.", "evento": "CPI", "variante": "a/a",
+                "repetido": True, "publicado": "3.1%", "consenso": "2.8%"}
+        arb = {"evento": "CPI (a/a)", "nasdaq": "3.1%", "bls": 3.1,
+               "periodo_bls": "2026-11", "veredicto": "OK"}
+        verified = macro_releases({"publicados": [base], "arbitro_bls": [arb]})[0]
+        self.assertEqual(verified["verificacion"], "COTEJADO_BLS")
+        self.assertEqual(verified["publicado_oficial"], 3.1)
+        self.assertEqual(verified["periodo_observacion"], "2026-11")
+        self.assertEqual(verified["fuente_primaria_url"],
+                         "https://api.bls.gov/publicAPI/v1/timeseries/data/CUUR0000SA0")
+        for change in ({"periodo_bls": "2026-10"}, {"veredicto": "DISCREPANCIA: gana BLS"},
+                       {"nasdaq": "2.9%"}, {"evento": "CPI (m/m)"}):
+            altered = {**arb, **change}
+            pending = macro_releases({"publicados": [base], "arbitro_bls": [altered]})[0]
+            self.assertEqual(pending["verificacion"], "PENDIENTE_FUENTE_PRIMARIA")
+            self.assertIsNone(pending["publicado_oficial"])
+        duplicate = macro_releases({"publicados": [base, dict(base)], "arbitro_bls": [arb]})
+        self.assertTrue(all(x["verificacion"] == "PENDIENTE_FUENTE_PRIMARIA" for x in duplicate))
+
 
 if __name__ == "__main__":
     unittest.main()
