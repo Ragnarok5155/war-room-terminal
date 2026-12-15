@@ -51,7 +51,7 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | Curva 10Y-2Y | 0.14% | 2026-12-14 |
 | Curva 10Y-3M | 0.47% | 2026-12-14 |
 | Breakeven 10Y | 2.08% | 2026-12-14 |
-| Prima por plazo 10Y (Kim-Wright) | 0.9048% | 2026-12-04 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8474% | 2026-12-11 |
 | Fed funds efectiva | 4.14% | 2026-12-11 |
 | SOFR | 4.14% | 2026-12-14 |
 | EFFR | 4.14% | 2026-12-14 |
@@ -114,11 +114,11 @@ Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresa
 | 2026-12-15 | Spanish Consumer Confidence | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.28% / +0.07% / pendiente |
 | 2026-12-15 | Reserve Assets Total | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.28% / +0.07% / pendiente |
 | 2026-12-15 | ADP Employment Change Weekly | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.06% / -1.26% / pendiente |
-| 2026-12-15 | Core PPI | 0,2 % | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | Core PPI | −0,2 % | - (n=1) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
+| 2026-12-15 | Core PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
+| 2026-12-15 | Core PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
 | 2026-12-15 | NY Empire State Manufacturing Index | 5,5  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI | −6,0 % | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI | 5,8 % | - (n=1) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
+| 2026-12-15 | PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
+| 2026-12-15 | PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
 | 2026-12-15 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
 | 2026-12-15 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
 | 2026-12-15 | Redbook | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.76% / -1.37% / pendiente |
@@ -509,4 +509,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T20:04:21+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T20:08:56+00:00
