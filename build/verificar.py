@@ -109,6 +109,11 @@ def main():
         faltan = [k for k in ("meta", "fuentes", "hist", "mes", "macro_releases", "earnings_intelligence") if k not in d]
         (falla(f"bloques ausentes en hoy.json: {faltan}") if faltan else ok("bloques del contrato presentes"))
         macro = (d.get("macro_releases") or {}).get("eventos") or []
+        historial = (d.get("macro_releases") or {}).get("historial_observado") or []
+        if any(x.get("fuente") != "Nasdaq (tercero)" or not x.get("observado_utc") or
+               x.get("estado_observacion") not in ("Primera observación", "Cambio observado")
+               for x in historial):
+            falla("historial de publicaciones: procedencia o estado incompleto")
         earnings = (d.get("earnings_intelligence") or {}).get("publicados") or []
         if any(x.get("z_sorpresa") is not None or x.get("verificacion") not in
                ("PENDIENTE_FUENTE_PRIMARIA", "PENDIENTE_VARIANTE", "COTEJADO_BLS")
