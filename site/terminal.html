@@ -362,6 +362,15 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
   const pub=C.publicados.filter(r=>!r.fecha_ny||r.fecha_ny<=D.meta.corte);
   let h=H(`Publicados · ${pub.length}`)+table([{h:"Hora BA",f:r=>`<span class="mute">${esc(r.hora_ba)}</span>`},{h:"Evento",f:r=>`${esc(r.evento)}<div class="mute" style="font-size:11px">${esc(r.pais)}</div>`},
     {h:"Dato",n:1,f:r=>`<b class="${beat(r)}">${esc(r.publicado||"—")}</b>`},{h:"Cons.",n:1,f:r=>esc(r.consenso||"—")},{h:"Ant.",n:1,f:r=>`<span class="mute">${esc(r.anterior||"—")}</span>`}],[...pub].reverse());
+  const mr=D.macro_releases||{},hist=mr.historial_observado||[];
+  if(hist.length){
+    h+=H(`Historial observado · ${hist.length}`)+
+      `<div class="note">Capturas de Nasdaq (tercero). Una diferencia entre capturas no confirma una revisión oficial. <a href="hoy.json" target="_blank" rel="noopener">Historial completo en JSON</a>.</div>`+
+      table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Fecha NY",f:r=>esc(r.fecha_ny)},
+        {h:"Evento",f:r=>`${esc(r.evento)}<div class="mute" style="font-size:11px">${esc(r.pais)} · ${esc(r.variante||r.ordinal)}</div>`},
+        {h:"Dato",n:1,f:r=>esc(r.publicado||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
+        {h:"Estado",f:r=>esc(r.estado_observacion)}],hist.slice(-20).reverse());
+  }
   if(C.arbitro_bls?.length)h+=H("Dato oficial BLS")+table([{h:"Evento",f:r=>esc(r.evento)},{h:"Nasdaq",n:1,f:r=>esc(r.nasdaq)},{h:"BLS",n:1,f:r=>esc(r.bls)},{h:"Período",f:r=>esc(r.periodo_bls)},{h:"",f:r=>`<span class="tag ${r.veredicto==="OK"?"pos":"neg"}">${esc(r.veredicto)}</span>`}],C.arbitro_bls);
   if(C.discursos?.length)h+=H("Discursos")+table([{h:"Hora BA",f:r=>`<span class="mute">${esc(r.hora_ba)}</span>`},{h:"País",f:r=>esc(r.pais)},{h:"Evento",f:r=>esc(r.evento)}],C.discursos);
   return h});
