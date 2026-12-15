@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""WAR ROOM TERMINAL - build.
+"""WAR ROOM TERMINAL — build.
 
 Junta los insumos del dia (carpeta entrada/AAAA-MM-DD) y las salidas de los
 recolectores (fred-arbitro, edgar-arbitro, cripto-radar, ken-french-arbitro)
@@ -44,7 +44,7 @@ def jload(path):
 def md_html(texto):
     MD.reset()
     html = MD.convert(texto)
-    # enlaces externos siempre en pesta�a nueva
+    # enlaces externos siempre en pestaña nueva
     return html.replace("<a href=", '<a target="_blank" rel="noopener" href=')
 
 
@@ -60,7 +60,7 @@ def split_frontmatter(texto):
     try:
         fm = yaml.safe_load(bloque) or {}
     except yaml.YAMLError:
-        fm = {}  # respaldo l�nea por l�nea: un frontmatter roto no debe perder los escalares buenos
+        fm = {}  # respaldo línea por línea: un frontmatter roto no debe perder los escalares buenos
         for ln in bloque.splitlines():
             m = re.match(r"^([a-z][a-z0-9_]*):\s*(.*)$", ln)
             if not m or not m.group(2):
@@ -92,8 +92,8 @@ def limpiar(texto):
 
 
 # Frases que delatan umbrales, contadores o reglas propias: no se publican.
-REGLA = re.compile(r"[<>==]\s?\d|�\s?\d|\b\d/\d\b|umbral|criterio|regla|gatillo|contador|banda\b|\bpb de margen", re.I)
-REF_INTERNA = re.compile(r"`[^`]*\.(?:md|json|csv|py|yml)`|\b[\w/-]+\.(?:md|json|csv)\b|github\.com\S*|\b�rbitro\b|\bradar\b|\bcommit\b|\bworkflow\b", re.I)
+REGLA = re.compile(r"[<>≥≤]\s?\d|×\s?\d|\b\d/\d\b|umbral|criterio|regla|gatillo|contador|banda\b|\bpb de margen", re.I)
+REF_INTERNA = re.compile(r"`[^`]*\.(?:md|json|csv|py|yml)`|\b[\w/-]+\.(?:md|json|csv)\b|github\.com\S*|\bárbitro\b|\bradar\b|\bcommit\b|\bworkflow\b", re.I)
 
 
 def sin_reglas(texto):
@@ -102,7 +102,7 @@ def sin_reglas(texto):
     for parrafo in texto.split("\n\n"):
         if parrafo.lstrip().startswith("|"):
             continue  # tablas: casi siempre llevan reglas o fuentes
-        frases = re.split(r"(?<=[.;])\s+(?=[A-Z�����(*])", parrafo)
+        frases = re.split(r"(?<=[.;])\s+(?=[A-ZÁÉÍÓÚ¿(*])", parrafo)
         keep = [f for f in frases if not REGLA.search(f) and not REF_INTERNA.search(f)]
         if keep:
             out.append(" ".join(keep))
@@ -130,7 +130,7 @@ def fecha(s):
 
 
 def dias_habiles(desde, hasta):
-    """Dias habiles entre dos fechas (desde < hasta  positivo)."""
+    """Dias habiles entre dos fechas (desde < hasta → positivo)."""
     if not desde or not hasta:
         return None
     signo = 1
@@ -161,16 +161,16 @@ def frescura(obs, corte, tolerancia=1):
     return {"estado": est, "obs": o.isoformat(), "rezago": r}
 
 
-NUM = re.compile(r"[-\-]?[\d.,]+")
+NUM = re.compile(r"[−\-]?[\d.,]+")
 
 
 def num(s):
-    """'46,508.65 USDT'  46508.65 ; '-0.88%'  -0.88 ; '-'  None."""
+    """'46,508.65 USDT' → 46508.65 ; '−0.88%' → -0.88 ; '—' → None."""
     if s is None:
         return None
-    s = str(s).strip().replace("-", "-")
+    s = str(s).strip().replace("−", "-")
     m = NUM.search(s)
-    if not m or s in ("-", "-"):
+    if not m or s in ("—", "-"):
         return None
     t = m.group(0).replace(",", "")
     try:
@@ -224,10 +224,10 @@ def parse_metricas(path):
     simbolos = {}
     orden_grupos = []
     for h2, h3, cab, filas in tablas_md(texto):
-        if not h2 or "S�mbolo" not in cab[0]:
+        if not h2 or "Símbolo" not in cab[0]:
             continue
         bloque = {"Precio y volumen": "pv", "Performance": "perf",
-                  "T�cnicos": "tec", "Riesgo": "risk"}.get(h2)
+                  "Técnicos": "tec", "Riesgo": "risk"}.get(h2)
         if not bloque:
             continue
         for f in filas:
@@ -238,7 +238,7 @@ def parse_metricas(path):
             s[bloque] = dict(zip(cab[1:], f[1:]))
     for s in simbolos.values():
         pv = s.get("pv", {})
-        s["last"] = pv.get("�ltimo")
+        s["last"] = pv.get("Último")
         s["chg"] = num(pv.get("Chg%"))
         s["volr"] = num(pv.get("Vol/Prom"))
     tape = []
@@ -254,30 +254,30 @@ def parse_metricas(path):
     }
 
 
-REGIMENES = r"(EXPANSI[O�]N|EXPANSION|SLOWDOWN|CONTRACTION|CONTRACCI[O�]N|RECOVERY|NEUTRAL|RECESSION|GOLDILOCKS|REFLATION|STAGFLATION)"
+REGIMENES = r"(EXPANSI[OÓ]N|EXPANSION|SLOWDOWN|CONTRACTION|CONTRACCI[OÓ]N|RECOVERY|NEUTRAL|RECESSION|GOLDILOCKS|REFLATION|STAGFLATION)"
 
 
 def regimen_kpi(t):
     out = {}
-    m = re.search(r"R[�E]GIMEN ACTUAL", t, re.I)
+    m = re.search(r"R[ÉE]GIMEN ACTUAL", t, re.I)
     if m:
         ventana = t[m.end(): m.end() + 500]
         r = re.search(REGIMENES, ventana)
-        sc = re.search(r"Score[^\d\--]{0,12}([--]?\d+(?:\.\d+)?)", ventana)
+        sc = re.search(r"Score[^\d\-−]{0,12}([-−]?\d+(?:\.\d+)?)", ventana)
         if r:
-            out["mri"] = {"regimen": r.group(1), "score": float(sc.group(1).replace("-", "-")) if sc else None}
+            out["mri"] = {"regimen": r.group(1), "score": float(sc.group(1).replace("−", "-")) if sc else None}
             for k, rx in {"conf": r"CONF\W{0,6}([\d.]+)%", "health": r"HEALTH\W{0,6}([\d.]+)/100 (\w+)",
-                          "amplitud": r"AMPLITUD\W{0,6}(\d/5)", "desde": r"Desde ([^�|\n]+)"}.items():
+                          "amplitud": r"AMPLITUD\W{0,6}(\d/5)", "desde": r"Desde ([^·|\n]+)"}.items():
                 mm = re.search(rx, t)
                 if mm:
                     out["mri"][k] = mm.group(1).strip() if k != "health" else f"{mm.group(1)} {mm.group(2)}"
             vec = re.search(r"VECTOR RAW:?\**\s*\|?\s*([^\n|]+)", t)
             if vec:
                 out["mri"]["vector"] = vec.group(1).strip(" *")
-    m = re.search(r"FCI \*{0,2}(-?\d+\.\d+) ?([])?\*{0,2} - percentil \*{0,2}(\d+)", t)
+    m = re.search(r"FCI \*{0,2}(-?\d+\.\d+) ?([▲▼→])?\*{0,2} — percentil \*{0,2}(\d+)", t)
     if m:
         out["fci"] = {"nivel": float(m.group(1)), "dir": m.group(2) or "", "pct": int(m.group(3))}
-        r = re.search(r"R�GIMEN: ([^*|\n]+)", t)
+        r = re.search(r"RÉGIMEN: ([^*|\n]+)", t)
         if r:
             out["fci"]["regimen"] = r.group(1).strip()
         f = re.search(r"Data as of (\d{4}-\d{2}-\d{2})", t)
@@ -303,10 +303,10 @@ def _cg(fm, cuerpo):
     return {"kpi": fm}
 
 
-SEM_RX = re.compile(r"(?:\*\*\s*(??|??|??|??)\s*([^*]+?)\*\*)|(?:(??|??|??|??)\s*\*\*\s*([^*]+?)\*\*)")
-SEM_COLOR = {"??": "rojo", "??": "naranja", "??": "amarillo", "??": "verde"}
-# secciones del informe que S� se publican; �1 (inventario), �2 (arbitraje) y �10 (brechas) son proceso interno
-LECTURA_OK = re.compile(r"^�\s*(0|3|4|5|6|7|8|9|11)\b")
+SEM_RX = re.compile(r"(?:\*\*\s*(🔴|🟠|🟡|🟢)\s*([^*]+?)\*\*)|(?:(🔴|🟠|🟡|🟢)\s*\*\*\s*([^*]+?)\*\*)")
+SEM_COLOR = {"🔴": "rojo", "🟠": "naranja", "🟡": "amarillo", "🟢": "verde"}
+# secciones del informe que SÍ se publican; §1 (inventario), §2 (arbitraje) y §10 (brechas) son proceso interno
+LECTURA_OK = re.compile(r"^§\s*(0|3|4|5|6|7|8|9|11)\b")
 
 
 def semaforo(texto):
@@ -315,7 +315,7 @@ def semaforo(texto):
         return None
     emo, etq = (m.group(1), m.group(2)) if m.group(1) else (m.group(3), m.group(4))
     etq = etq.strip().rstrip(".")
-    vec = re.search(r"vector\s*([??])", etq, re.I)
+    vec = re.search(r"vector\s*([↑↓→↗↘])", etq, re.I)
     return {"color": SEM_COLOR[emo], "etiqueta": re.split(r",", etq)[0].strip(),
             "vector": vec.group(1) if vec else None}
 
@@ -323,14 +323,14 @@ def semaforo(texto):
 def parse_informe(path):
     t = limpiar(leer(path))
     out = {}
-    s0 = seccion(t, r"�\s*0")
+    s0 = seccion(t, r"§\s*0")
     out["semaforo"] = semaforo(s0 or t)
     out["resumen_html"] = md_html(sin_reglas(s0.strip())) if s0 else None
-    s11 = seccion(t, r"�\s*11")
+    s11 = seccion(t, r"§\s*11")
     if s11:
         s11 = re.split(r"\n\*\*Fuentes de trabajo", s11)[0]
         out["veredicto_html"] = md_html(sin_reglas(s11.strip()))
-    # respaldo si falta la lectura p�blica: solo �0 y �11 filtrados
+    # respaldo si falta la lectura pública: solo §0 y §11 filtrados
     partes = []
     if s0:
         partes.append("## Resumen\n\n" + sin_reglas(s0.strip()))
@@ -471,7 +471,7 @@ def parse_kf(base, corte):
     md = None
     p = os.path.join(base, "estado/ultimo.md")
     if os.path.exists(p):
-        sec = seccion(leer(p), r"�ltimos meses publicados")
+        sec = seccion(leer(p), r"Últimos meses publicados")
         md = md_html(re.sub(r"^FF3 y FF5[^\n]*\n", "", sec.strip(), flags=re.M)) if sec else None
     vigente = wr.get("valid_until_utc", "")[:10] >= corte.isoformat()
     return {"kf": {
@@ -489,9 +489,9 @@ def parse_kf(base, corte):
 
 # ------------------------------------------------------------ contexto mensual
 def fmt(v, d=1):
-    """N�mero en formato es-AR."""
+    """Número en formato es-AR."""
     s = f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    return ("-" if v < 0 else "") + s
+    return ("−" if v < 0 else "") + s
 
 
 def sg(v, d=1, suf="%"):
@@ -544,7 +544,7 @@ def historia(root, corte, dias=45):
         sem = None
         if p:
             t = leer(p)
-            sem = semaforo(seccion(t, r"�\s*0") or t)
+            sem = semaforo(seccion(t, r"§\s*0") or t)
         else:
             p = buscar(c, "lectura_*.md")
             if p:
@@ -566,7 +566,7 @@ def _extremos(fs, vs):
 
 
 def contexto_mes(H):
-    """Narrativa factual del per�odo, calculada; sin modelo de lenguaje."""
+    """Narrativa factual del período, calculada; sin modelo de lenguaje."""
     fs = H["fechas"]
     if len(fs) < 3:
         return None
@@ -576,7 +576,7 @@ def contexto_mes(H):
     def e(sym):
         return _extremos(fs, S.get(sym, []))
 
-    # r�gimen
+    # régimen
     mri = [(f, m) for f, m in zip(fs, H["mri"]) if m]
     if len(mri) >= 2:
         ult = mri[-1][1]["regimen"]
@@ -589,18 +589,18 @@ def contexto_mes(H):
         scs = f" El score fue de {fmt(sc0)} a {fmt(sc1)}." if sc0 is not None and sc1 is not None else ""
         if cambio is not None:
             prev = mri[cambio - 1][1]["regimen"]
-            fr.append({"t": "R�gimen", "txt": f"El MRI pas� de {prev} a {ult} en la lectura del {ddmm(mri[cambio][0])} y lleva {len(mri) - cambio} sesiones as�.{scs}"})
+            fr.append({"t": "Régimen", "txt": f"El MRI pasó de {prev} a {ult} en la lectura del {ddmm(mri[cambio][0])} y lleva {len(mri) - cambio} sesiones así.{scs}"})
         else:
-            fr.append({"t": "R�gimen", "txt": f"El MRI se mantuvo en {ult} en las {len(mri)} lecturas del per�odo.{scs}"})
+            fr.append({"t": "Régimen", "txt": f"El MRI se mantuvo en {ult} en las {len(mri)} lecturas del período.{scs}"})
     fci = [(f, v) for f, v in zip(fs, H["fci"]) if v is not None]
     if len(fci) >= 2:
         d = fci[-1][1] - fci[0][1]
-        fr.append({"t": "Condiciones", "txt": f"El FCI fue de {fmt(fci[0][1], 2)} a {fmt(fci[-1][1], 2)}: condiciones financieras {'m�s tensas' if d < 0 else 'm�s laxas' if d > 0 else 'sin cambio'}."})
+        fr.append({"t": "Condiciones", "txt": f"El FCI fue de {fmt(fci[0][1], 2)} a {fmt(fci[-1][1], 2)}: condiciones financieras {'más tensas' if d < 0 else 'más laxas' if d > 0 else 'sin cambio'}."})
     sem = [s for s in H["sem"] if s]
     if sem:
         rojos = sum(1 for s in sem if s["color"] == "rojo")
         primero = next(f for f, s in zip(fs, H["sem"]) if s)
-        fr.append({"t": "Sem�foro", "txt": f"El sem�foro del informe estuvo en rojo en {rojos} de {len(sem)} lecturas disponibles desde el {ddmm(primero)}."})
+        fr.append({"t": "Semáforo", "txt": f"El semáforo del informe estuvo en rojo en {rojos} de {len(sem)} lecturas disponibles desde el {ddmm(primero)}."})
     # acciones
     eq = [(x, e(x)) for x in ("SPY", "QQQ", "IWM") if e(x)]
     if eq:
@@ -609,11 +609,11 @@ def contexto_mes(H):
         dd_txt = ""
         if spy:
             dd = (spy["fin"][1] / spy["max"][1] - 1) * 100
-            dd_txt = f" SPY est� {fmt(dd)}% bajo su m�ximo del per�odo ({ddmm(spy['max'][0])})." if dd < -0.5 else " SPY cierra cerca de su m�ximo del per�odo."
+            dd_txt = f" SPY está {fmt(dd)}% bajo su máximo del período ({ddmm(spy['max'][0])})." if dd < -0.5 else " SPY cierra cerca de su máximo del período."
         fr.append({"t": "Acciones", "txt": f"En la ventana: {txt}.{dd_txt}"})
-    # tasas y d�lar
+    # tasas y dólar
     partes = []
-    for x, nom in (("US02Y", "2 a�os"), ("US10Y", "10 a�os")):
+    for x, nom in (("US02Y", "2 años"), ("US10Y", "10 años")):
         v = e(x)
         if v:
             partes.append(f"el {nom} {sg((v['fin'][1] - v['ini'][1]) * 100, 0, ' pb')} hasta {fmt(v['fin'][1], 2)}%")
@@ -622,7 +622,7 @@ def contexto_mes(H):
         if v:
             partes.append(f"{x} {sg(v['chg'])}")
     if partes:
-        fr.append({"t": "Tasas y d�lar", "txt": "Rendimientos: " + "; ".join(partes) + "."})
+        fr.append({"t": "Tasas y dólar", "txt": "Rendimientos: " + "; ".join(partes) + "."})
     # commodities
     cm = [(nom, e(x)) for x, nom in (("XAUUSD", "oro"), ("CL1!", "WTI"), ("HG1!", "cobre")) if e(x)]
     if cm:
@@ -630,15 +630,15 @@ def contexto_mes(H):
         fr.append({"t": "Materias primas", "txt": txt[0].upper() + txt[1:] + "."})
     v = e("VIX")
     if v:
-        fr.append({"t": "Volatilidad", "txt": f"El VIX se movi� entre {fmt(v['min'][1], 2)} ({ddmm(v['min'][0])}) y {fmt(v['max'][1], 2)} ({ddmm(v['max'][0])}); cierra en {fmt(v['fin'][1], 2)}."})
+        fr.append({"t": "Volatilidad", "txt": f"El VIX se movió entre {fmt(v['min'][1], 2)} ({ddmm(v['min'][0])}) y {fmt(v['max'][1], 2)} ({ddmm(v['max'][0])}); cierra en {fmt(v['fin'][1], 2)}."})
     # cripto
     cg = H["cg"]
     b = _extremos(fs, cg["btc_precio"]) or e("BTCUSDT")
     if b:
-        t = f"BTC {sg(b['chg'])} en la ventana: de US${fmt(b['ini'][1], 0)} a US${fmt(b['fin'][1], 0)}, con m�ximo de US${fmt(b['max'][1], 0)} el {ddmm(b['max'][0])} y m�nimo de US${fmt(b['min'][1], 0)} el {ddmm(b['min'][0])}."
+        t = f"BTC {sg(b['chg'])} en la ventana: de US${fmt(b['ini'][1], 0)} a US${fmt(b['fin'][1], 0)}, con máximo de US${fmt(b['max'][1], 0)} el {ddmm(b['max'][0])} y mínimo de US${fmt(b['min'][1], 0)} el {ddmm(b['min'][0])}."
         fg = [v for v in cg["fear_greed"] if isinstance(v, (int, float))]
         if fg:
-            t += f" Miedo/codicia promedio {fmt(sum(fg) / len(fg), 0)}, m�nimo {fmt(min(fg), 0)}."
+            t += f" Miedo/codicia promedio {fmt(sum(fg) / len(fg), 0)}, mínimo {fmt(min(fg), 0)}."
         fr.append({"t": "Cripto", "txt": t})
     etf = {}
     for d, v in zip(cg["etf_ultimo_dia"], cg["etf_flujo_ultimo_dia_btc"]):
@@ -647,7 +647,7 @@ def contexto_mes(H):
     if len(etf) >= 3:
         tot = sum(etf.values())
         neg = sum(1 for v in etf.values() if v < 0)
-        fr.append({"t": "Flujos ETF", "txt": f"ETF de BTC: {sg(tot, 0, ' BTC')} netos en {len(etf)} d�as publicados; {neg} con salidas."})
+        fr.append({"t": "Flujos ETF", "txt": f"ETF de BTC: {sg(tot, 0, ' BTC')} netos en {len(etf)} días publicados; {neg} con salidas."})
     lq = [(v, p) for v, p in zip(cg["liq_24h_total"], cg["liq_24h_long_pct"]) if isinstance(v, (int, float))]
     if len(lq) >= 3:
         tot = sum(v for v, _ in lq)
@@ -672,25 +672,25 @@ URL_SITIO = "https://ragnarok5155.github.io/war-room-terminal/"
 
 
 def texto_ia(data, lectura_md, x_md):
-    """Versi�n en texto plano del corte, para que una IA pueda leer el link."""
+    """Versión en texto plano del corte, para que una IA pueda leer el link."""
     m = data["meta"]; inf = data.get("informe") or {}; sem = inf.get("semaforo") or {}
     c = dt.date.fromisoformat(m["corte"]).strftime("%d/%m/%Y")
-    L = [f"# WAR ROOM TERMINAL � corte {c}", "",
-         "Terminal diario de mercados financieros (macro, cr�dito, tasas, acciones y cripto), en espa�ol. "
-         "Este texto es la versi�n para lectura por IA de la p�gina publicada. Las cifras son del corte indicado; "
-         "algunas series oficiales llegan con d�as de rezago y se marca su fecha. No es asesoramiento financiero.", ""]
+    L = [f"# WAR ROOM TERMINAL · corte {c}", "",
+         "Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. "
+         "Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; "
+         "algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.", ""]
     if sem:
-        L += [f"**Sem�foro de r�gimen:** {sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
+        L += [f"**Semáforo de régimen:** {sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
     reg = (data.get("regimen") or {})
     mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
     if mri:
-        L.append(f"**R�gimen macro:** {mri.get('regimen')} � score {fmt(mri.get('score'))}")
+        L.append(f"**Régimen macro:** {mri.get('regimen')} · score {fmt(mri.get('score'))}")
     if fci.get("nivel") is not None:
         L.append(f"**Condiciones financieras:** {fmt(fci['nivel'], 2)} {fci.get('dir','')} (dato {fci.get('data_as_of','')})")
     L.append("")
     tape = (data.get("metricas") or {}).get("tape") or []
     if tape:
-        L += ["## Cotizaciones del cierre", "", "| S�mbolo | �ltimo | Var. % |", "|---|---|---|"]
+        L += ["## Cotizaciones del cierre", "", "| Símbolo | Último | Var. % |", "|---|---|---|"]
         L += [f"| {t['sym']} | {t['last']} | {sg(t.get('chg'), 2)} |" for t in tape]
         L.append("")
     series = (data.get("fred") or {}).get("series") or []
@@ -701,13 +701,13 @@ def texto_ia(data, lectura_md, x_md):
         L.append("")
     macro = (data.get("macro_releases") or {}).get("eventos") or []
     if macro:
-        L += ["## Publicaciones macroecon�micas recientes", "",
-              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificaci�n |",
+        L += ["## Publicaciones macroeconómicas recientes", "",
+              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |",
               "|---|---|---|---|---|---|---|---|---|"]
         for e in macro[:20]:
             val = e["sorpresa"]
-            sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "-")
-            nombre = e.get('evento') or '-'
+            sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
+            nombre = e.get('evento') or '—'
             if e.get('variante'):
                 nombre += f" ({e['variante']})"
             elif e.get('requiere_desambiguacion'):
@@ -716,16 +716,16 @@ def texto_ia(data, lectura_md, x_md):
             pre = e.get("sorpresa_prepublicacion")
             pretexto = f"{pre:+g} pp" if pre is not None else "-"
             L.append(f"| {e.get('hora_ba') or '-'} | {nombre} | "
-                     f"{e.get('publicado') or '-'} | {e.get('consenso') or '-'} | "
+                     f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
                      f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | "
-                     f"{e.get('veredicto') or '-'}: {e.get('justificacion') or 'sin clasificaci�n'} | {cotejo} |")
+                     f"{e.get('veredicto') or '—'}: {e.get('justificacion') or 'sin clasificación'} | {cotejo} |")
         L.append("")
     verified = data.get("eventos_verificados") or {}
     if verified:
-        L += ["## Eventos vinculados y reacci�n observada", "",
+        L += ["## Eventos vinculados y reacción observada", "",
               "Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresas previas comparables. "
-              "Una reacci�n de precios no demuestra causalidad. Sin cotizaci�n intrad�a, la ventana queda pendiente.", "",
-              "| Fecha NY | Evento | Sorpresa | Z hist�rico | Revisiones BLS | BTC 15m / 1h / 24h |",
+              "Una reacción de precios no demuestra causalidad. Sin cotización intradía, la ventana queda pendiente.", "",
+              "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones BLS | BTC 15m / 1h / 24h |",
               "|---|---|---:|---:|---|---|"]
         for e in verified.get("eventos", [])[-20:]:
             k = e.get("clave") or []
@@ -746,21 +746,21 @@ def texto_ia(data, lectura_md, x_md):
     historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
     if historial_pub:
         L += ["## Historial de publicaciones observadas", "",
-              "Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisi�n oficial.", "",
+              "Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión oficial.", "",
               "| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |",
               "|---|---|---|---|---|---|"]
         for h in historial_pub[-20:]:
             L.append(f"| {h.get('observado_utc') or '-'} | {h.get('fecha_ny') or '-'} | "
-                     f"{h.get('pais') or '-'} � {h.get('evento') or '-'} | "
+                     f"{h.get('pais') or '-'} · {h.get('evento') or '-'} | "
                      f"{h.get('publicado') or '-'} | {h.get('anterior') or '-'} | "
                      f"{h['estado_observacion']} |")
         L.append("")
     bls = (data.get("macro_releases") or {}).get("bls_observaciones") or []
     if bls:
         L += ["## Versiones observadas de series oficiales BLS", "",
-              "Fuente primaria: BLS API v1. La primera captura es una l�nea base hist�rica, no la fecha de publicaci�n. Los cambios indican detecci�n, no su causa.", "",
-              f"�ltima consulta exitosa: {data['macro_releases'].get('ultima_consulta_bls_utc') or '-'}.", "",
-              "| Serie | Per�odo | Valor | Estado | Observado UTC |",
+              "Fuente primaria: BLS API v1. La primera captura es una línea base histórica, no la fecha de publicación. Los cambios indican detección, no su causa.", "",
+              f"Última consulta exitosa: {data['macro_releases'].get('ultima_consulta_bls_utc') or '-'}.", "",
+              "| Serie | Período | Valor | Estado | Observado UTC |",
               "|---|---|---:|---|---|"]
         ultimos = {}
         for b in bls:
@@ -772,7 +772,7 @@ def texto_ia(data, lectura_md, x_md):
         if cambios:
             L += ["", "### Cambios oficiales detectados", ""]
             for b in cambios[-20:]:
-                L.append(f"- {b['serie']} {b['periodo']}: {b.get('valor_previo') or '-'}  {b['valor']} "
+                L.append(f"- {b['serie']} {b['periodo']}: {b.get('valor_previo') or '—'} → {b['valor']} "
                          f"(observado {b['observado_utc']}).")
         L.append("")
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
@@ -782,12 +782,12 @@ def texto_ia(data, lectura_md, x_md):
               "| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |",
               "|---|---|---|---|---|---|---|---|"]
         for e in earnings[:20]:
-            L.append(f"| {e.get('fecha') or '-'} | {e.get('ticker') or '-'} | "
-                     f"{e['eps_publicado'] if e.get('eps_publicado') is not None else '-'} | "
-                     f"{e['eps_consenso'] if e.get('eps_consenso') is not None else '-'} | "
-                     f"{str(e['eps_sorpresa_pct']) + '%' if e.get('eps_sorpresa_pct') is not None else '-'} | "
-                      f"{e['eps_gaap_sec'] if e.get('eps_gaap_sec') is not None else '-'} | "
-                      f"{e['ingresos_publicados'] if e.get('ingresos_publicados') is not None else '-'} | "
+            L.append(f"| {e.get('fecha') or '—'} | {e.get('ticker') or '—'} | "
+                     f"{e['eps_publicado'] if e.get('eps_publicado') is not None else '—'} | "
+                     f"{e['eps_consenso'] if e.get('eps_consenso') is not None else '—'} | "
+                     f"{str(e['eps_sorpresa_pct']) + '%' if e.get('eps_sorpresa_pct') is not None else '—'} | "
+                      f"{e['eps_gaap_sec'] if e.get('eps_gaap_sec') is not None else '—'} | "
+                      f"{e['ingresos_publicados'] if e.get('ingresos_publicados') is not None else '—'} | "
                       f"{e.get('fuente_primaria_url') or 'Pendiente SEC'} |")
         L.append("")
     k = {}
@@ -803,14 +803,14 @@ def texto_ia(data, lectura_md, x_md):
         dec = {"BTC (US$)": 0, "Miedo/codicia": 0, "Funding BTC %": 4}
         def num_es(n, v):
             if isinstance(v, (int, float)) and abs(v) >= 1e6:
-                return ("-" if v < 0 else "") + "US$" + fmt(abs(v) / 1e6, 1) + " M"
+                return ("−" if v < 0 else "") + "US$" + fmt(abs(v) / 1e6, 1) + " M"
             return fmt(v, dec.get(n, 2)) if isinstance(v, (int, float)) else str(v)
         L += [f"- {n}: {num_es(n, v)}" for n, v in filas if v is not None]
         L.append("")
     agenda = [e for e in ((data.get("calendario") or {}).get("agenda") or []) if e.get("importancia") == "High"][:10]
     if agenda:
         L += ["## Agenda de alto impacto (hora de Buenos Aires)", ""]
-        L += [f"- {e['fecha_ba']} � {e['moneda']} � {e['evento']} (consenso {e.get('consenso') or '-'}, anterior {e.get('anterior') or '-'})" for e in agenda]
+        L += [f"- {e['fecha_ba']} · {e['moneda']} · {e['evento']} (consenso {e.get('consenso') or '—'}, anterior {e.get('anterior') or '—'})" for e in agenda]
         L.append("")
     frases = (data.get("mes") or {}).get("frases") or []
     if frases:
@@ -818,11 +818,11 @@ def texto_ia(data, lectura_md, x_md):
         L += [f"- **{f['t']}.** {f['txt']}" for f in frases]
         L.append("")
     if lectura_md:
-        L += ["## Lectura del d�a", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
+        L += ["## Lectura del día", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
     if x_md:
         x = re.sub(r"(?m)^# .*\n", "", x_md, count=1).strip()
         L += ["## Lista X curada (redes sociales, con contraste)", "", re.sub(r"(?m)^## ", "### ", x), ""]
-    L += ["---", f"P�gina interactiva: {URL_SITIO} � Versi�n texto: {URL_SITIO}hoy.md � Generado {m['generado_utc']}"]
+    L += ["---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
     return "\n".join(L)
 
 
@@ -852,17 +852,17 @@ def main():
 
     # --- manuales
     manual = {
-        "metricas": ("metricas_*.md", "TradingView � watchlist"),
-        "mercado": ("mercado_*.md", "Paneles � mercado"),
-        "regimen": ("regimen-macro_*.md", "Paneles � r�gimen"),
-        "riesgo": ("riesgo-credito_*.md", "Paneles � riesgo"),
-        "cg_mercado": ("coinglass-mercado_*.md", "CoinGlass � mercado"),
-        "cg_liq": ("coinglass-liquidaciones_*.md", "CoinGlass � liquidaciones"),
-        "cg_flow": ("coinglass-orderflow_*.md", "CoinGlass � order flow"),
-        "cg_onchain": ("coinglass-onchain_*.md", "CoinGlass � on-chain"),
-        "informe": ("analisis_macro_*.md", "War Room � informe"),
-        "lectura": ("lectura_*.md", "War Room � lectura p�blica"),
-        "x": ("x-curado_*.md", "Lista X � curada"),
+        "metricas": ("metricas_*.md", "TradingView · watchlist"),
+        "mercado": ("mercado_*.md", "Paneles · mercado"),
+        "regimen": ("regimen-macro_*.md", "Paneles · régimen"),
+        "riesgo": ("riesgo-credito_*.md", "Paneles · riesgo"),
+        "cg_mercado": ("coinglass-mercado_*.md", "CoinGlass · mercado"),
+        "cg_liq": ("coinglass-liquidaciones_*.md", "CoinGlass · liquidaciones"),
+        "cg_flow": ("coinglass-orderflow_*.md", "CoinGlass · order flow"),
+        "cg_onchain": ("coinglass-onchain_*.md", "CoinGlass · on-chain"),
+        "informe": ("analisis_macro_*.md", "War Room · informe"),
+        "lectura": ("lectura_*.md", "War Room · lectura pública"),
+        "x": ("x-curado_*.md", "Lista X · curada"),
     }
     for fid, (patron, nombre) in manual.items():
         p = buscar(entrada, patron)
@@ -912,12 +912,12 @@ def main():
         data.update(fn(base, corte))
 
     for k, nombre, archivo in [
-        ("fred", "FRED � 38 series", "fred-arbitro/estado/estado.json"),
-        ("calendario", "Calendario econ�mico", "fred-arbitro/estado/calendario.json"),
-        ("resultados", "Resultados � Nasdaq", "fred-arbitro/estado/resultados.json"),
-        ("edgar", "SEC EDGAR � 33 emisores", "edgar-arbitro/estado/ultimo.json"),
+        ("fred", "FRED · 38 series", "fred-arbitro/estado/estado.json"),
+        ("calendario", "Calendario económico", "fred-arbitro/estado/calendario.json"),
+        ("resultados", "Resultados · Nasdaq", "fred-arbitro/estado/resultados.json"),
+        ("edgar", "SEC EDGAR · 33 emisores", "edgar-arbitro/estado/ultimo.json"),
         ("radar", "Mercado cripto", "cripto-radar/datos/AAAA-MM-DD.json"),
-        ("kf", "Ken French � factores", "ken-french-arbitro/estado/war_room.json"),
+        ("kf", "Ken French · factores", "ken-french-arbitro/estado/war_room.json"),
     ]:
         if k in data:
             fuente(k, nombre, "auto", archivo, data[k]["fresh"])
@@ -950,15 +950,15 @@ def main():
         data["informe"]["lectura_html"] = lec["html"]
         data["informe"]["lectura_publica"] = True
         fm = lec.get("fm") or {}
-        # sin informe del d�a, el sem�foro puede venir del encabezado de la lectura
-        # con lectura p�blica, el resumen y la postura salen SIEMPRE de ella (texto ya curado)
+        # sin informe del día, el semáforo puede venir del encabezado de la lectura
+        # con lectura pública, el resumen y la postura salen SIEMPRE de ella (texto ya curado)
         r = seccion(lec["md"], r"Resumen")
         if r:
             data["informe"]["resumen_html"] = md_html(r.strip())
         v = seccion(lec["md"], r"Postura")
         if v:
             data["informe"]["veredicto_html"] = md_html(re.sub(r"\*No es asesoramiento financiero\.\*", "", v).strip())
-        # sem�foro: el color manda el informe; etiqueta y vector, el encabezado de la lectura
+        # semáforo: el color manda el informe; etiqueta y vector, el encabezado de la lectura
         if fm.get("semaforo") in SEM_COLOR.values():
             sem = data["informe"].get("semaforo") or {}
             data["informe"]["semaforo"] = {"color": sem.get("color") or fm["semaforo"],
@@ -979,15 +979,15 @@ def main():
         f.write(js)
     plantilla = leer(os.path.join(ROOT, "site/terminal.html"))
     html = plantilla.replace("/*__DATA__*/null", js.replace("</", "<\\/"))
-    # versi�n para IA: texto oculto a la vista pero legible sin JavaScript
+    # versión para IA: texto oculto a la vista pero legible sin JavaScript
     ia = texto_ia(data, lectura_md, x_md)
     with open(os.path.join(a.out, "hoy.md"), "w", encoding="utf-8") as f:
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
-        f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en espa�ol. Se actualiza cada d�a h�bil.\n\n"
-                f"- [Corte del d�a en texto]({URL_SITIO}hoy.md): sem�foro, cotizaciones, series oficiales, cripto, agenda, contexto del mes, lectura y lista X curada.\n"
+        f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, series oficiales, cripto, agenda, contexto del mes, lectura y lista X curada.\n"
                 f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
-    bloque = ('<article id="ia-texto" aria-label="Versi�n en texto del corte" '
+    bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
               'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
               + md_html(ia) + '</article>')
     html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel="alternate" type="text/markdown" href="hoy.md">', 1)
@@ -1000,16 +1000,15 @@ def main():
     with open(os.path.join(a.out, "archivo", f"{corte.isoformat()}.html"), "w", encoding="utf-8") as f:
         f.write(html)
 
-    # l�mite del archivo hist�rico: �ltimas 30 p�ginas
+    # límite del archivo histórico: últimas 30 páginas
     viejos = sorted(glob.glob(os.path.join(a.out, "archivo", "20??-??-??.html")))[:-30]
     for v in viejos:
         os.remove(v)
 
-    print(f"corte {corte} � {len(js)/1024:.0f} KB")
+    print(f"corte {corte} · {len(js)/1024:.0f} KB")
     for s in data["fuentes"]:
         print(f'  {s["estado"]:9} {s["tipo"]:6} {s["id"]:11} obs={s["obs"]} {s["nota"]}')
 
 
 if __name__ == "__main__":
     main()
-
