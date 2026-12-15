@@ -367,6 +367,7 @@ def parse_fred(base, corte):
     consensos = jload(os.path.join(base, "hist/consensos_prepublicacion.json"))
     publicaciones = jload(os.path.join(base, "hist/publicaciones_observadas.json"))
     bls_historial = jload(os.path.join(base, "hist/bls_observaciones.json"))
+    eventos = jload(os.path.join(base, "estado/eventos.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
     sec_results = jload(os.path.join(base, "estado/earnings_sec.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
@@ -395,6 +396,18 @@ def parse_fred(base, corte):
             "publicaciones_observadas": (publicaciones or {}).get("capturas", []),
             "agenda": cal.get("agenda", []),
             "fresh": frescura(cal.get("fecha_ny"), corte),
+        }
+    if eventos:
+        out["eventos_verificados"] = {
+            "generado_utc": eventos.get("generado_utc"),
+            "dias_habiles": eventos.get("dias_habiles", []),
+            "agenda": eventos.get("agenda", []),
+            "cobertura_agenda": eventos.get("cobertura_agenda"),
+            "convencion_dias": eventos.get("convencion_dias"),
+            "eventos": eventos.get("eventos", []),
+            "minimo_z": eventos.get("minimo_z"),
+            "nota": eventos.get("nota"),
+            "fresh": frescura((eventos.get("generado_utc") or "")[:10] or None, corte),
         }
     if res:
         out["resultados"] = {
@@ -707,6 +720,30 @@ def texto_ia(data, lectura_md, x_md):
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
                      f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | "
                      f"{e.get('veredicto') or '—'}: {e.get('justificacion') or 'sin clasificación'} | {cotejo} |")
+        L.append("")
+    verified = data.get("eventos_verificados") or {}
+    if verified:
+        L += ["## Eventos vinculados y reacción observada", "",
+              "Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresas previas comparables. "
+              "Una reacción de precios no demuestra causalidad. Sin cotización intradía, la ventana queda pendiente.", "",
+              "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |",
+              "|---|---|---:|---:|---|---|"]
+        for e in verified.get("eventos", [])[-20:]:
+            k = e.get("clave") or []
+            btc = (e.get("reaccion_mercado") or {}).get("BTC") or {}
+            changes = [f"{btc[h]['cambio']:+.2f}%" if btc.get(h) else "pendiente" for h in ("15m", "1h", "24h")]
+            L.append(f"| {k[0] if k else '-'} | {k[2] if len(k)>2 else '-'} | "
+                     f"{fmt(e['sorpresa']) if e.get('sorpresa') is not None else '-'} {e.get('unidad') or ''} | "
+                     f"{fmt(e['z_sorpresa']) if e.get('z_sorpresa') is not None else '-'} "
+                     f"(n={e.get('n_historial_previo', 0)}) | {len(e.get('revisiones_oficiales') or [])} "
+                     f"({e.get('estado_revision') or 'pendiente'}) | {' / '.join(changes)} |")
+        L += ["", "### Agenda de cinco sesiones NYSE", "",
+              f"Cobertura por fecha: {verified.get('cobertura_agenda') or {}}. "
+              "Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.", "",
+              "| Fecha NY | Hora UTC | Evento | Consenso | Fuente |", "|---|---|---|---|---|"]
+        for e in verified.get("agenda", []):
+            L.append(f"| {e.get('fecha_ny') or '-'} | {e.get('momento_utc') or '-'} | "
+                     f"{e.get('evento') or '-'} | {e.get('consenso') or '-'} | {e.get('fuente') or 'ForexFactory (tercero)'} |")
         L.append("")
     historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
     if historial_pub:
