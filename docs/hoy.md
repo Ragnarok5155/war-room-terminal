@@ -40,11 +40,11 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 | Serie | Nivel | Fecha del dato |
 |---|---|---|
-| IG agregado OAS | 0.99% | 2026-12-11 |
-| BB OAS | 2.3% | 2026-12-11 |
-| B OAS | 4.21% | 2026-12-11 |
-| HY agregado OAS | 3.8% | 2026-12-11 |
-| CCC y peor OAS | 13.8% | 2026-12-11 |
+| IG agregado OAS | 1.01% | 2026-12-14 |
+| BB OAS | 2.36% | 2026-12-14 |
+| B OAS | 4.28% | 2026-12-14 |
+| HY agregado OAS | 3.85% | 2026-12-14 |
+| CCC y peor OAS | 13.74% | 2026-12-14 |
 | Treasury 2Y | 4.74% | 2026-12-11 |
 | Treasury 10Y | 4.88% | 2026-12-11 |
 | Treasury 30Y | 5.26% | 2026-12-11 |
@@ -74,35 +74,32 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | JGB 10Y (Ministerio de Finanzas) | 2.591% | 2026-12-14 |
 | JGB 30Y (Ministerio de Finanzas) | 3.883% | 2026-12-14 |
 | JGB 40Y (Ministerio de Finanzas) | 3.96% | 2026-12-14 |
-| Distancia CCC - BB | 1150.0 | 2026-12-11 |
+| Distancia CCC - BB | 1138.0 | 2026-12-14 |
 | Tasa real 10Y implicita (DGS10 - T10YIE) | 2.79% | 2026-12-11 |
 | Spread Brent - WTI spot (EIA) | 17.150000000000006 | 2026-12-08 |
 | Liquidez neta (Fed - TGA - RRP) | 5875.307 | 2026-12-09 |
 
 ## Publicaciones macroeconómicas recientes
 
-| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Verificación |
-|---|---|---|---|---|---|---|---|
-| 14/12 20:50 | Tankan All Big Industry CAPEX | 11.4% | — | — | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan All Small Industry CAPEX | -3.6% | — | — | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Big Manufacturing Outlook Index | 23 | 23 | +0  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Manufacturers Index | 27 | 26 | +1  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Non-Manufacturers Diffusion Index | 31 | 29 | +2  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Non-Manufacturers Index | 36 | 35 | +1  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Manufacturers Diffusion Index | 13 | 12 | +1  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Manufacturing Index | 18 | 15 | +3  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Non-Manufacturers Diffusion Index | 11 | 9 | +2  | - | - | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | - | - | Pendiente de fuente oficial |
-| 15/12 01:30 | Capacity Utilization | -0.2% | — | — | - | - | Pendiente de fuente oficial |
-| 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | - | - | Pendiente de fuente oficial |
-| 15/12 04:00 | German WPI (variante sin identificar) | -0.4% | 0.5% | — | - | - | Pendiente de fuente oficial |
-| 15/12 04:00 | German WPI (variante sin identificar) | 8.0% | — | — | - | - | Pendiente de fuente oficial |
-| 15/12 05:00 | Core CPI | 2.6% | 2.6% | +0 pp | - | - | Pendiente de fuente oficial |
-| 15/12 05:00 | Spanish CPI (variante sin identificar) | -0.6% | -0.6% | — | - | - | Pendiente de fuente oficial |
-| 15/12 05:00 | Spanish CPI (variante sin identificar) | 4.0% | 4.1% | — | - | - | Pendiente de fuente oficial |
-| 15/12 05:00 | Spanish HICP (variante sin identificar) | -0.8% | -0.7% | — | - | - | Pendiente de fuente oficial |
-| 15/12 05:00 | Spanish HICP (variante sin identificar) | 4.1% | 4.1% | — | - | - | Pendiente de fuente oficial |
-| 15/12 07:00 | German ZEW Current Conditions | -38.1 | -35.5 | -2.6  | - | - | Pendiente de fuente oficial |
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |
+|---|---|---|---|---|---|---|---|---|
+| 14/12 20:50 | Tankan All Big Industry CAPEX | 11.4% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan All Small Industry CAPEX | -3.6% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Big Manufacturing Outlook Index | 23 | 23 | +0  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Manufacturers Index | 27 | 26 | +1  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Diffusion Index | 31 | 29 | +2  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Index | 36 | 35 | +1  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturers Diffusion Index | 13 | 12 | +1  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturing Index | 18 | 15 | +3  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturers Diffusion Index | 11 | 9 | +2  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 01:30 | Capacity Utilization | -0.2% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 11:00 | French 12-Month BTF Auction | 3.256% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 11:00 | French 3-Month BTF Auction | 2.945% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 11:00 | French 6-Month BTF Auction | 3.088% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 13:30 | 3-Month Bill Auction | 4.280% | 4.211% | +0.069 pp | 4.211% | - | —: sin clasificación | Pendiente de fuente oficial |
+| 15/12 13:30 | 6-Month Bill Auction | 4.435% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
 
 ## Historial de publicaciones observadas
 
@@ -110,11 +107,6 @@ Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión
 
 | Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
 |---|---|---|---|---|---|
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | -0.6% | 0.6% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | 4.0% | 4.9% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish HICP | -0.8% | 0.5% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish HICP | 4.1% | 4.9% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German ZEW Current Conditions | -38.1 | -33.2 | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German ZEW Economic Sentiment | 24.0 | 35.6 | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | 0.2% | 0.3% | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | -0.2% | -1.5% | Primera observación |
@@ -130,6 +122,11 @@ Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión
 | 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 4.9% | 4.8% | Primera observación |
 | 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 0.4% | 0.4% | Primera observación |
 | 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Redbook | 9.8% | 9.6% | Primera observación |
+| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 12-Month BTF Auction | 3.256% | 3.270% | Primera observación |
+| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 3-Month BTF Auction | 2.945% | 2.930% | Primera observación |
+| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 6-Month BTF Auction | 3.088% | 3.088% | Primera observación |
+| 2026-12-15T17:11:40+00:00 | 2026-12-15 | EE. UU. · 3-Month Bill Auction | 4.280% | 4.255% | Primera observación |
+| 2026-12-15T17:11:40+00:00 | 2026-12-15 | EE. UU. · 6-Month Bill Auction | 4.435% | 4.390% | Primera observación |
 
 ## Versiones observadas de series oficiales BLS
 
@@ -148,18 +145,20 @@ Fuente primaria: BLS API v1. La primera captura es una línea base histórica, n
 
 ## Resultados empresariales recientes
 
-| Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |
-|---|---|---|---|---|---|
-| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | Pendiente de verificación SEC |
-| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | Pendiente de verificación SEC |
-| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | Pendiente de verificación SEC |
-| 2026-12-14 | GENC | 0.31 | — | — | Pendiente de verificación SEC |
-| 2026-12-14 | IMMR | 0.44 | — | — | Pendiente de verificación SEC |
-| 2026-12-15 | BHP | — | — | — | Pendiente de verificación SEC |
-| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | Pendiente de verificación SEC |
-| 2026-12-15 | NDSN | — | 3.46 | — | Pendiente de verificación SEC |
-| 2026-12-15 | WOR | — | 0.7 | — | Pendiente de verificación SEC |
-| 2026-12-15 | DRVN | — | 0.26 | — | Pendiente de verificación SEC |
+EPS y sorpresa: Nasdaq. EPS diluido e ingresos oficiales: SEC, cuando hay filing coincidente. Sin consenso comparable de ingresos ni guidance estructurado.
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|
+| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | — | — | Pendiente SEC |
+| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | — | — | Pendiente SEC |
+| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | -0.6 | 33841000 | https://www.sec.gov/Archives/edgar/data/1877184/000119312526496205/0001193125-26-496205-index.htm |
+| 2026-12-14 | GENC | 0.31 | — | — | — | — | Pendiente SEC |
+| 2026-12-14 | IMMR | 0.44 | — | — | 0.44 | 667785000 | https://www.sec.gov/Archives/edgar/data/1058811/000119312526495327/0001193125-26-495327-index.htm |
+| 2026-12-15 | BHP | — | — | — | — | — | Pendiente SEC |
+| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | — | — | Pendiente SEC |
+| 2026-12-15 | NDSN | — | 3.46 | — | — | — | Pendiente SEC |
+| 2026-12-15 | WOR | — | 0.7 | — | — | — | Pendiente SEC |
+| 2026-12-15 | DRVN | — | 0.26 | — | — | — | Pendiente SEC |
 
 ## Cripto
 
@@ -315,4 +314,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T17:04:40+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T17:21:54+00:00
