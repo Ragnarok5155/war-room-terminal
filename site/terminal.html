@@ -379,6 +379,24 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
         `<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">BLS · ${esc(r.periodo_observacion)}</a>`:
         `<span class="mute">${esc(r.requiere_desambiguacion?"Variante pendiente":"Fuente pendiente")}</span>`}],
       [...releases].reverse());
+  const verified=D.eventos_verificados;
+  if(verified){
+    const ev=verified.eventos||[],days=verified.dias_habiles||[];
+    h+=H("Eventos verificados y reacción fechada")+
+      `<div class="note">Ventanas desde el instante anunciado. Vacío indica falta de cotizaciones comparables; z requiere historial de consensos capturados antes del evento. Primera observación oficial significa inicio del archivo, no primera publicación.</div>`+
+      table([{h:"Fecha / evento",f:r=>`${esc(r.clave?.[0]||"-")}<div class="mute">${esc(r.clave?.[2]||"-")}</div>`},
+        {h:"Publicado",f:r=>esc(r.publicado||"-")},{h:"Consenso previo",f:r=>esc(r.consenso_previo||"-")},
+        {h:"Sorpresa / z",f:r=>`${r.sorpresa==null?"-":nf(r.sorpresa,2)} / ${r.z_sorpresa==null?"-":nf(r.z_sorpresa,2)}`},
+        {h:"Dato oficial",f:r=>r.primera_observacion_oficial?
+          `<a href="${esc(r.primera_observacion_oficial.fuente_url||"#")}" target="_blank" rel="noopener">${esc(r.primera_observacion_oficial.serie)} ${esc(r.primera_observacion_oficial.periodo)}: ${esc(r.primera_observacion_oficial.valor)}</a><div class="mute">${(r.revisiones_oficiales||[]).length} cambios observados</div>`:"-"},
+        {h:"Mercado 15m / 1h / 24h",f:r=>["SPY","QQQ","DXY","US10Y","BTC"].map(sym=>
+          `<div>${sym}: `+["15m","1h","24h"].map(w=>{const v=r.reaccion_mercado?.[sym]?.[w];return `${w} ${v?nf(v.cambio,2)+(v.unidad||"%"):"-"}`}).join(" / ")+"</div>").join("")}],ev.slice(-20).reverse());
+    h+=H(`Agenda: ${days.join(" · ")}`)+
+      `<div class="note">${esc(verified.cobertura_agenda?JSON.stringify(verified.cobertura_agenda):"Sin estado de cobertura")}. Sesiones NYSE, feriados excluidos. Las publicaciones en feriados bursátiles pueden existir fuera de esta ventana.</div>`+
+      table([{h:"Fecha NY",f:r=>esc(r.fecha_ny||"-")},{h:"Hora UTC",f:r=>esc(r.momento_utc||"-")},
+        {h:"Evento",f:r=>esc(r.evento||"-")},{h:"Consenso",f:r=>esc(r.consenso||"-")},
+        {h:"Fuente",f:r=>esc(r.fuente||"-")}],(verified.agenda||[]).slice(0,40));
+  }
   if(hist.length){
     h+=H(`Historial observado · ${hist.length}`)+
       `<div class="note">Capturas de Nasdaq (tercero). Una diferencia entre capturas no confirma una revisión oficial. <a href="hoy.json" target="_blank" rel="noopener">Historial completo en JSON</a>.</div>`+
