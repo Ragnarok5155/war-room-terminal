@@ -726,14 +726,15 @@ def texto_ia(data, lectura_md, x_md):
         L += ["## Eventos vinculados y reacción observada", "",
               "Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresas previas comparables. "
               "Una reacción de precios no demuestra causalidad. Sin cotización intradía, la ventana queda pendiente.", "",
-              "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones BLS | BTC 15m / 1h / 24h |",
+              "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |",
               "|---|---|---:|---:|---|---|"]
         for e in verified.get("eventos", [])[-20:]:
             k = e.get("clave") or []
             btc = (e.get("reaccion_mercado") or {}).get("BTC") or {}
             changes = [f"{btc[h]['cambio']:+.2f}%" if btc.get(h) else "pendiente" for h in ("15m", "1h", "24h")]
             L.append(f"| {k[0] if k else '-'} | {k[2] if len(k)>2 else '-'} | "
-                     f"{fmt(e.get('sorpresa'))} {e.get('unidad') or ''} | {fmt(e.get('z_sorpresa'))} "
+                     f"{fmt(e['sorpresa']) if e.get('sorpresa') is not None else '-'} {e.get('unidad') or ''} | "
+                     f"{fmt(e['z_sorpresa']) if e.get('z_sorpresa') is not None else '-'} "
                      f"(n={e.get('n_historial_previo', 0)}) | {len(e.get('revisiones_oficiales') or [])} "
                      f"({e.get('estado_revision') or 'pendiente'}) | {' / '.join(changes)} |")
         L += ["", "### Agenda de cinco sesiones NYSE", "",
