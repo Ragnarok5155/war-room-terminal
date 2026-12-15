@@ -40,41 +40,41 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 | Serie | Nivel | Fecha del dato |
 |---|---|---|
-| IG agregado OAS | 1.01% | 2026-12-14 |
-| BB OAS | 2.36% | 2026-12-14 |
-| B OAS | 4.28% | 2026-12-14 |
-| HY agregado OAS | 3.85% | 2026-12-14 |
-| CCC y peor OAS | 13.74% | 2026-12-14 |
+| IG agregado OAS | 0.99% | 2026-12-11 |
+| BB OAS | 2.3% | 2026-12-11 |
+| B OAS | 4.21% | 2026-12-11 |
+| HY agregado OAS | 3.8% | 2026-12-11 |
+| CCC y peor OAS | 13.8% | 2026-12-11 |
 | Treasury 2Y | 4.74% | 2026-12-11 |
 | Treasury 10Y | 4.88% | 2026-12-11 |
 | Treasury 30Y | 5.26% | 2026-12-11 |
 | Curva 10Y-2Y | 0.14% | 2026-12-14 |
 | Curva 10Y-3M | 0.47% | 2026-12-14 |
 | Breakeven 10Y | 2.08% | 2026-12-14 |
-| Prima por plazo 10Y (Kim-Wright) | 0.8474% | 2026-12-11 |
+| Prima por plazo 10Y (Kim-Wright) | 0.9048% | 2026-12-04 |
 | Fed funds efectiva | 4.14% | 2026-12-11 |
-| SOFR | 4.14% | 2026-12-14 |
-| EFFR | 4.14% | 2026-12-14 |
-| VIX | 24.61 | 2026-12-14 |
-| VXN (Nasdaq 100) | 31.72 | 2026-12-14 |
-| OVX (crudo) | 40.11 | 2026-12-14 |
+| SOFR | 4.13% | 2026-12-11 |
+| EFFR | 4.14% | 2026-12-11 |
+| VIX | 23.25 | 2026-12-11 |
+| VXN (Nasdaq 100) | 31.02 | 2026-12-11 |
+| OVX (crudo) | 40.02 | 2026-12-11 |
 | Balance de la Fed | 6743107.0 | 2026-12-09 |
 | Cuenta del Tesoro (TGA) | 867519.0 | 2026-12-09 |
-| Reverse repo overnight | 0.332 | 2026-12-15 |
+| Reverse repo overnight | 0.329 | 2026-12-14 |
 | Condiciones financieras (Chicago Fed) | -0.422 | 2026-12-04 |
 | Estres financiero (St. Louis Fed) | -0.4519 | 2026-12-04 |
 | Brent spot (EIA) | 101.36 | 2026-12-08 |
 | WTI spot Cushing (EIA) | 84.21 | 2026-12-08 |
 | Dolar amplio (Fed) | 125.1602 | 2026-12-11 |
 | Hipoteca 30Y | 7.23% | 2026-12-10 |
-| Nasdaq Composite | 23308.75 | 2026-12-14 |
-| BTC Coinbase | 45515.04 | 2026-12-14 |
-| SKEW (Cboe) | 143.61 | 2026-12-14 |
-| VVIX (Cboe) | 105.09 | 2026-12-14 |
-| JGB 10Y (Ministerio de Finanzas) | 2.591% | 2026-12-14 |
-| JGB 30Y (Ministerio de Finanzas) | 3.883% | 2026-12-14 |
-| JGB 40Y (Ministerio de Finanzas) | 3.96% | 2026-12-14 |
-| Distancia CCC - BB | 1138.0 | 2026-12-14 |
+| Nasdaq Composite | 23587.96 | 2026-12-11 |
+| BTC Coinbase | 47723.92 | 2026-12-13 |
+| SKEW (Cboe) | 140.92 | 2026-12-11 |
+| VVIX (Cboe) | 106.25 | 2026-12-11 |
+| JGB 10Y (Ministerio de Finanzas) | 2.586% | 2026-12-11 |
+| JGB 30Y (Ministerio de Finanzas) | 3.895% | 2026-12-11 |
+| JGB 40Y (Ministerio de Finanzas) | 3.969% | 2026-12-11 |
+| Distancia CCC - BB | 1150.0 | 2026-12-11 |
 | Tasa real 10Y implicita (DGS10 - T10YIE) | 2.79% | 2026-12-11 |
 | Spread Brent - WTI spot (EIA) | 17.150000000000006 | 2026-12-08 |
 | Liquidez neta (Fed - TGA - RRP) | 5875.307 | 2026-12-09 |
@@ -95,265 +95,21 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | - | - | —: sin clasificación | Pendiente de fuente oficial |
 | 15/12 01:30 | Capacity Utilization | -0.2% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
 | 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 15/12 11:00 | French 12-Month BTF Auction | 3.256% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 15/12 11:00 | French 3-Month BTF Auction | 2.945% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 15/12 11:00 | French 6-Month BTF Auction | 3.088% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 15/12 13:30 | 3-Month Bill Auction | 4.280% | 4.211% | +0.069 pp | 4.211% | - | —: sin clasificación | Pendiente de fuente oficial |
-| 15/12 13:30 | 6-Month Bill Auction | 4.435% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-
-## Eventos vinculados y reacción observada
-
-Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresas previas comparables. Una reacción de precios no demuestra causalidad. Sin cotización intradía, la ventana queda pendiente.
-
-| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
-|---|---|---:|---:|---|---|
-| 2026-12-15 | German ZEW Economic Sentiment | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.86% / pendiente |
-| 2026-12-15 | Industrial Production | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.86% / pendiente |
-| 2026-12-15 | Industrial Production | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.86% / pendiente |
-| 2026-12-15 | ZEW Economic Sentiment | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.86% / pendiente |
-| 2026-12-15 | Spanish Consumer Confidence | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.28% / +0.07% / pendiente |
-| 2026-12-15 | Reserve Assets Total | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.28% / +0.07% / pendiente |
-| 2026-12-15 | ADP Employment Change Weekly | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.06% / -1.26% / pendiente |
-| 2026-12-15 | Core PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | Core PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | NY Empire State Manufacturing Index | 5,5  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI | -  | - (n=0) | 0 (vinculada) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.11% / -1.24% / pendiente |
-| 2026-12-15 | Redbook | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.76% / -1.37% / pendiente |
-| 2026-12-15 | French 12-Month BTF Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -1.19% / -1.63% / pendiente |
-| 2026-12-15 | French 3-Month BTF Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -1.19% / -1.63% / pendiente |
-| 2026-12-15 | French 6-Month BTF Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -1.19% / -1.63% / pendiente |
-| 2026-12-15 | 3-Month Bill Auction | 0,1 % | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.09% / pendiente |
-| 2026-12-15 | 6-Month Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.24% / +0.09% / pendiente |
-
-### Agenda de cinco sesiones NYSE
-
-Cobertura por fecha: {'2026-12-16': 'consultado', '2026-12-17': 'consultado', '2026-12-18': 'consultado', '2026-12-21': 'consultado', '2026-12-22': 'consultado'}. Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.
-
-| Fecha NY | Hora UTC | Evento | Consenso | Fuente |
-|---|---|---|---|---|
-| 2026-12-16 | 2026-12-16T07:00:00+00:00 | German WPI | 0.5% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T08:00:00+00:00 | Core CPI | 2.6% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T08:00:00+00:00 | Spanish CPI | 4.1% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T08:00:00+00:00 | Spanish HICP | -0.7% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T08:15:00+00:00 | French Flash Manufacturing PMI | 47.9 | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T08:15:00+00:00 | French Flash Services PMI | 48.1 | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T08:30:00+00:00 | German Flash Manufacturing PMI | 54.8 | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T08:30:00+00:00 | German Flash Services PMI | 54.6 | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T10:00:00+00:00 | German ZEW Current Conditions | -35.5 | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T10:00:00+00:00 | German ZEW Economic Sentiment | 31.5 | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T10:00:00+00:00 | Industrial Production | -0.1% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T10:00:00+00:00 | ZEW Economic Sentiment | 23.3 | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T11:00:00+00:00 | German Buba Monthly Report | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T11:00:00+00:00 | Spanish Consumer Confidence | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T11:00:00+00:00 | Reserve Assets Total | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T12:00:00+00:00 | FOMC Member Bowman Speaks | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:15:00+00:00 | ADP Employment Change Weekly | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | Core Retail Sales m/m | -0.1% | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | Retail Sales m/m | 0.0% | ForexFactory (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | Core PPI | 0.2% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | NY Empire State Manufacturing Index | 10.40 | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | PPI | 5.9% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:30:00+00:00 | PPI ex. Food/Energy/Transport | 5.0% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T13:55:00+00:00 | Redbook | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T15:00:00+00:00 | FOMC Member Bowman Speaks | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T18:15:00+00:00 | FOMC Member Williams Speaks | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T21:00:00+00:00 | US Foreign Buying, T-bonds | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T21:00:00+00:00 | Overall Net Capital Flow | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T21:00:00+00:00 | TIC Net Long-Term Transactions | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T21:00:00+00:00 | TIC Net Long-Term Transactions including Swaps | 164.20B | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T21:30:00+00:00 | API Weekly Crude Oil Stock | 0.500M | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T23:50:00+00:00 | Adjusted Trade Balance | -0.78T | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T23:50:00+00:00 | Core Machinery Orders | 1.6% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T23:50:00+00:00 | Exports | 15.1% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T23:50:00+00:00 | Imports | 25.7% | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-16T23:50:00+00:00 | Trade Balance | -602.1B | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-17T00:30:00+00:00 | Manufacturing & Services PMI | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-17T00:30:00+00:00 | S&P Global Manufacturing PMI | 53.5 | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-17T00:30:00+00:00 | S&P Global Services PMI | - | Nasdaq (tercero) |
-| 2026-12-16 | 2026-12-17T04:30:00+00:00 | Tertiary Industry Activity Index | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:15:00+00:00 | HCOB France Manufacturing PMI | 47.9 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:15:00+00:00 | HCOB France Composite PMI | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:15:00+00:00 | HCOB France Services PMI | 48.1 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:30:00+00:00 | HCOB Germany Composite PMI | 55.3 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:30:00+00:00 | HCOB Germany Manufacturing PMI | 54.8 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T08:30:00+00:00 | HCOB Germany Services PMI | 54.6 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | Italian CPI | -0.3% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | Italian CPI Ex Tobacco | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | Italian HICP | -0.3% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | HCOB Eurozone Manufacturing PMI | 52.9 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | HCOB Eurozone Composite PMI | 52.0 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T09:00:00+00:00 | HCOB Eurozone Services PMI | 51.6 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T10:00:00+00:00 | Italian Trade Balance | 2.870B | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T10:00:00+00:00 | Italian Trade Balance EU | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T10:00:00+00:00 | EU Leaders Summit | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T10:00:00+00:00 | Trade Balance | -5.2B | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T11:00:00+00:00 | German Buba Monthly Report | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T11:15:00+00:00 | EU Economic Summit | - | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-17T12:00:00+00:00 | MBA 30-Year Mortgage Rate | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T12:00:00+00:00 | MBA Mortgage Applications | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T12:00:00+00:00 | MBA Purchase Index | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T12:00:00+00:00 | Mortgage Market Index | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T12:00:00+00:00 | Mortgage Refinance Index | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T13:15:00+00:00 | Main Refinancing Rate | 2.90% | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-17T13:15:00+00:00 | Monetary Policy Statement | - | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-17T13:30:00+00:00 | Philly Fed Manufacturing Index | 12.3 | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-17T13:30:00+00:00 | Core Retail Sales | -0.1% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T13:30:00+00:00 | Retail Control | 0.4% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T13:30:00+00:00 | Retail Sales | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T13:30:00+00:00 | Retail Sales Ex Gas/Autos | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T13:45:00+00:00 | ECB Press Conference | - | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-17T14:00:00+00:00 | FOMC Member Bowman Speaks | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:15:00+00:00 | Capacity Utilization Rate | 76.7% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:15:00+00:00 | Industrial Production | 0.1% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:15:00+00:00 | Manufacturing Production | 0.1% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:45:00+00:00 | S&P Global Manufacturing PMI | 54.0 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:45:00+00:00 | S&P Global Composite PMI | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T14:45:00+00:00 | S&P Global Services PMI | 54.4 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:00:00+00:00 | Business Inventories | 0.7% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:00:00+00:00 | NAHB Housing Market Index | 26 | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:00:00+00:00 | Retail Inventories Ex Auto | 0.6% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Crude Oil Inventories | -0.700M | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | EIA Refinery Crude Runs | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Crude Oil Imports | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Cushing Crude Oil Inventories | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Distillate Fuel Production | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | EIA Weekly Distillates Stocks | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Gasoline Production | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Heating Oil Stockpiles | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | EIA Weekly Refinery Utilization Rates | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T15:30:00+00:00 | Gasoline Inventories | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T16:30:00+00:00 | Atlanta Fed GDPNow | 1.5% | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T23:50:00+00:00 | Foreign Bonds Buying | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-17T23:50:00+00:00 | Foreign Investments in Japanese Stocks | - | Nasdaq (tercero) |
-| 2026-12-17 | 2026-12-18T03:30:00+00:00 | BOJ Policy Rate | <1.50% | ForexFactory (tercero) |
-| 2026-12-17 | 2026-12-18T03:30:00+00:00 | Monetary Policy Statement | - | ForexFactory (tercero) |
-| 2026-12-18 | 2026-12-18T06:30:00+00:00 | BOJ Press Conference | - | ForexFactory (tercero) |
-| 2026-12-18 | 2026-12-18T07:45:00+00:00 | French Business Survey | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:00:00+00:00 | German Business Expectations | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:00:00+00:00 | German Current Assessment | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:00:00+00:00 | German Ifo Business Climate Index | 90.7 | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:40:00+00:00 | Spanish 10-Year Obligacion Auction | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:40:00+00:00 | Spanish 3-Year Bonos Auction | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T09:40:00+00:00 | Spanish 5-Year Bonos Auction | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | Core CPI | 2.4% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | CPI | 3.7% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | CPI ex Tobacco | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | CPI, n.s.a | 104.15 | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | Euro Summit | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | Wages in euro zone | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | HICP ex Energy & Food | 2.1% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | HICP ex Energy and Food | -0.6% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T10:00:00+00:00 | Labor Cost Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T11:15:00+00:00 | EU Economic Summit | - | ForexFactory (tercero) |
-| 2026-12-18 | 2026-12-18T13:15:00+00:00 | Deposit Facility Rate | 2.75% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:15:00+00:00 | ECB Marginal Lending Facility | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:15:00+00:00 | ECB Monetary Policy Statement | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:15:00+00:00 | ECB Interest Rate Decision | 2.90% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Building Permits | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Continuing Jobless Claims | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Export Price Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Housing Starts | 1.260M | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Import Price Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Initial Jobless Claims | 195K | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Jobless Claims 4-Week Avg. | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philadelphia Fed Manufacturing Index | 11.8 | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philly Fed Business Conditions | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philly Fed CAPEX Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philly Fed Employment | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philly Fed New Orders | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:30:00+00:00 | Philly Fed Prices Paid | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T13:45:00+00:00 | ECB Press Conference | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T15:00:00+00:00 | Revised UoM Consumer Sentiment | 55.8 | ForexFactory (tercero) |
-| 2026-12-18 | 2026-12-18T15:00:00+00:00 | Revised UoM Inflation Expectations | - | ForexFactory (tercero) |
-| 2026-12-18 | 2026-12-18T15:00:00+00:00 | Atlanta Fed GDPNow | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T15:00:00+00:00 | Pending Home Sales | 1.0% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T15:00:00+00:00 | Pending Home Sales Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T15:30:00+00:00 | Natural Gas Storage | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T16:00:00+00:00 | KC Fed Composite Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T16:00:00+00:00 | KC Fed Manufacturing Index | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T16:30:00+00:00 | 4-Week Bill Auction | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T16:30:00+00:00 | 8-Week Bill Auction | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T21:30:00+00:00 | Fed's Balance Sheet | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T21:30:00+00:00 | Reserve Balances with Federal Reserve Banks | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T23:30:00+00:00 | CPI, n.s.a | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T23:30:00+00:00 | National Core CPI | 2.6% | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-18T23:30:00+00:00 | National CPI | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-19T03:00:00+00:00 | BoJ Monetary Policy Statement | - | Nasdaq (tercero) |
-| 2026-12-18 | 2026-12-19T03:00:00+00:00 | BoJ Interest Rate Decision | 1.50% | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T11:00:00+00:00 | German Buba Monthly Report | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T13:30:00+00:00 | Chicago Fed National Activity | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T14:00:00+00:00 | French 12-Month BTF Auction | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T14:00:00+00:00 | French 3-Month BTF Auction | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T14:00:00+00:00 | French 6-Month BTF Auction | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T15:00:00+00:00 | Consumer Confidence | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T16:30:00+00:00 | 3-Month Bill Auction | - | Nasdaq (tercero) |
-| 2026-12-22 | 2026-12-22T16:30:00+00:00 | 6-Month Bill Auction | - | Nasdaq (tercero) |
-
-## Historial de publicaciones observadas
-
-Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión oficial.
-
-| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
-|---|---|---|---|---|---|
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German ZEW Economic Sentiment | 24.0 | 35.6 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | 0.2% | 0.3% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | -0.2% | -1.5% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · ZEW Economic Sentiment | 21.6 | 26.5 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish Consumer Confidence | 78.0 | 65.5 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Reserve Assets Total | 1,706.01B | 1,762.49B | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · ADP Employment Change Weekly | 1.30K | 12.00K | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Core PPI | 0.4% | 0.0% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Core PPI | 4.9% | 4.7% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · NY Empire State Manufacturing Index | 15.90 | 7.80 | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI | -0.1% | 0.1% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI | 5.7% | 6.3% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 4.9% | 4.8% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 0.4% | 0.4% | Primera observación |
-| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Redbook | 9.8% | 9.6% | Primera observación |
-| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 12-Month BTF Auction | 3.256% | 3.270% | Primera observación |
-| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 3-Month BTF Auction | 2.945% | 2.930% | Primera observación |
-| 2026-12-15T17:11:40+00:00 | 2026-12-15 | Francia · French 6-Month BTF Auction | 3.088% | 3.088% | Primera observación |
-| 2026-12-15T17:11:40+00:00 | 2026-12-15 | EE. UU. · 3-Month Bill Auction | 4.280% | 4.255% | Primera observación |
-| 2026-12-15T17:11:40+00:00 | 2026-12-15 | EE. UU. · 6-Month Bill Auction | 4.435% | 4.390% | Primera observación |
-
-## Versiones observadas de series oficiales BLS
-
-Fuente primaria: BLS API v1. La primera captura es una línea base histórica, no la fecha de publicación. Los cambios indican detección, no su causa.
-
-Última consulta exitosa: 2026-12-15T19:36:55+00:00.
-
-| Serie | Período | Valor | Estado | Observado UTC |
-|---|---|---:|---|---|
-| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
-| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
-| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
-| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
-| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
 
 ## Resultados empresariales recientes
 
-EPS y sorpresa: Nasdaq. EPS diluido e ingresos oficiales: SEC, cuando hay filing coincidente. Sin consenso comparable de ingresos ni guidance estructurado.
-
 | Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |
 |---|---|---|---|---|---|---|---|
-| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | — | — | Pendiente SEC |
-| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | — | — | Pendiente SEC |
-| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | -0.6 | 33841000 | https://www.sec.gov/Archives/edgar/data/1877184/000119312526496205/0001193125-26-496205-index.htm |
-| 2026-12-14 | GENC | 0.31 | — | — | — | — | Pendiente SEC |
-| 2026-12-14 | IMMR | 0.44 | — | — | 0.44 | 667785000 | https://www.sec.gov/Archives/edgar/data/1058811/000119312526495327/0001193125-26-495327-index.htm |
-| 2026-12-15 | BHP | — | — | — | — | — | Pendiente SEC |
-| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | — | — | Pendiente SEC |
-| 2026-12-15 | NDSN | — | 3.46 | — | — | — | Pendiente SEC |
-| 2026-12-15 | WOR | — | 0.7 | — | — | — | Pendiente SEC |
-| 2026-12-15 | DRVN | — | 0.26 | — | — | — | Pendiente SEC |
+| 2026-12-11 | VZLA | 0.02 | — | — | — | — | Pendiente SEC |
+| 2026-12-11 | JOUT | -1.24 | -0.79 | -56.96% | — | — | Pendiente SEC |
+| 2026-12-11 | MSB | 0.21 | — | — | — | — | Pendiente SEC |
+| 2026-12-11 | USAU | -0.27 | -0.42 | 35.71% | — | — | Pendiente SEC |
+| 2026-12-11 | AXR | 0.25 | — | — | — | — | Pendiente SEC |
+| 2026-12-14 | ORCL | — | 1.56 | — | — | — | Pendiente SEC |
+| 2026-12-14 | ABVX | — | -1.27 | — | — | — | Pendiente SEC |
+| 2026-12-14 | KMTS | — | -0.61 | — | — | — | Pendiente SEC |
+| 2026-12-14 | HTT | — | — | — | — | — | Pendiente SEC |
+| 2026-12-14 | PLAY | — | -1.5 | — | — | — | Pendiente SEC |
 
 ## Cripto
 
@@ -368,6 +124,8 @@ EPS y sorpresa: Nasdaq. EPS diluido e ingresos oficiales: SEC, cuando hay filing
 
 ## Agenda de alto impacto (hora de Buenos Aires)
 
+- mar 15/12 10:30 · USD · Core PPI m/m (consenso 0.2%, anterior 0.3%)
+- mar 15/12 10:30 · USD · PPI m/m (consenso -0.1%, anterior 0.3%)
 - mié 16/12 10:30 · USD · Core Retail Sales m/m (consenso -0.1%, anterior 0.6%)
 - mié 16/12 10:30 · USD · Retail Sales m/m (consenso 0.0%, anterior 0.2%)
 - jue 17/12 10:15 · EUR · Main Refinancing Rate (consenso 2.90%, anterior 2.65%)
@@ -509,4 +267,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T20:08:56+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T20:36:43+00:00

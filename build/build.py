@@ -273,7 +273,7 @@ def regimen_kpi(t):
                     out["mri"][k] = mm.group(1).strip() if k != "health" else f"{mm.group(1)} {mm.group(2)}"
             vec = re.search(r"VECTOR RAW:?\**\s*\|?\s*([^\n|]+)", t)
             if vec:
-                out["mri"]["vector"] = vec.group(1).strip(" *")
+                out["mri"]["vector"] = re.sub(r"\s*(RAW|EMA)\s+", " ", vec.group(1).strip(" *`")).strip()
     m = re.search(r"FCI \*{0,2}(-?\d+\.\d+) ?([▲▼→])?\*{0,2} — percentil \*{0,2}(\d+)", t)
     if m:
         out["fci"] = {"nivel": float(m.group(1)), "dir": m.group(2) or "", "pct": int(m.group(3))}
@@ -724,8 +724,7 @@ def texto_ia(data, lectura_md, x_md):
     verified = data.get("eventos_verificados") or {}
     if verified:
         L += ["## Eventos vinculados y reacción observada", "",
-              "Las revisiones son cambios oficiales observados; el z-score requiere 20 sorpresas previas comparables. "
-              "Una reacción de precios no demuestra causalidad. Sin cotización intradía, la ventana queda pendiente.", "",
+              "Una reacción de precios no demuestra causalidad.", "",
               "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |",
               "|---|---|---:|---:|---|---|"]
         for e in verified.get("eventos", [])[-20:]:
@@ -748,7 +747,6 @@ def texto_ia(data, lectura_md, x_md):
     historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
     if historial_pub:
         L += ["## Historial de publicaciones observadas", "",
-              "Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión oficial.", "",
               "| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |",
               "|---|---|---|---|---|---|"]
         for h in historial_pub[-20:]:
@@ -780,7 +778,6 @@ def texto_ia(data, lectura_md, x_md):
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
         L += ["## Resultados empresariales recientes", "",
-              "EPS y sorpresa: Nasdaq. EPS diluido e ingresos oficiales: SEC, cuando hay filing coincidente. Sin consenso comparable de ingresos ni guidance estructurado.", "",
               "| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |",
               "|---|---|---|---|---|---|---|---|"]
         for e in earnings[:20]:

@@ -305,7 +305,7 @@ mod("SEM","Semáforo y régimen",["informe","regimen"],"Apertura","Veredicto del
   return h});
 
 /* BRF · resumen ejecutivo y veredicto operativo */
-mod("BRF","Resumen ejecutivo",["informe"],"Apertura","§0 y §11 del informe War Room",()=>{
+mod("BRF","Resumen ejecutivo",["informe"],"Apertura","Resumen y postura del día",()=>{
   if(!D.informe)return missing("informe");
   const ms=D.mes?.frases?.filter(f=>["Régimen","Acciones","Cripto"].includes(f.t))||[];
   const ctx=ms.length?H(`Contexto · ${D.mes.n} sesiones desde ${dd(D.mes.desde)}`)+`<ul class="ctx">${ms.map(f=>`<li><b>${esc(f.t)}.</b> ${esc(f.txt)}</li>`).join("")}</ul><p>${ev("MES","contexto del mes")}</p>`:"";
@@ -327,13 +327,13 @@ mod("CRX","Cripto · vistazo",["cg_mercado","cg_liq","radar"],"Apertura","BTC, m
   return h});
 
 /* MOV · movimientos significativos */
-mod("MOV","Movimientos |z| ≥ 1,5",["fred"],"Apertura","Series FRED con cambio fuera de ruido",()=>{
+mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día",()=>{
   const rows=FR.filter(s=>isN(s.z)&&Math.abs(s.z)>=1.5).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
   if(!FR.length)return missing("fred");if(!rows.length)return`<div class="empty">Sin movimientos fuera de ruido.</div>`;
   return table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
     {h:"Cambio",n:1,f:r=>sgn(r.cambio,1)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
       return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${z>=0?"var(--pos)":"var(--neg)"}"></i></div><b>${nf(r.z,1)}</b></div>`}},
-    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)+`<div class="note">z = cambio frente al desvío típico del último año. Fuente: FRED.</div>`});
+    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)});
 
 /* MES · contexto del mes (calculado) */
 const REGC={NEUTRAL:"var(--dim)",SLOWDOWN:"var(--warn)",CONTRACTION:"var(--neg)",CONTRACCIÓN:"var(--neg)",RECESSION:"var(--neg)",EXPANSION:"var(--pos)",EXPANSIÓN:"var(--pos)",RECOVERY:"var(--sig)"};
@@ -364,7 +364,6 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
     const escala={K:1000,M:1000000,B:1000000000}[u]||1;
     return `${r.sorpresa>0?"+":""}${nf(r.sorpresa/escala,Math.abs(r.sorpresa/escala)<10?2:1)}${u==="pp"?" pp":u||""}`};
   let h=H(`MACRO RELEASES · ${releases.length}`)+
-    `<div class="note">Sorpresa = publicado menos consenso, cuando las unidades son comparables. El signo no es un veredicto de mercado. Nasdaq y ForexFactory son terceros; BLS se identifica solo si el cotejo coincide.</div>`+
     table([{h:"Fecha / hora BA",f:r=>`${esc(r.fecha||"-")}<div class="mute">${esc(r.hora_ba||"-")}</div>`},
       {h:"Evento",f:r=>`${esc(r.evento)} ${esc(r.variante||"")}<div class="mute">${esc(r.pais)}</div>`},
       {h:"Publicado",n:1,f:r=>`<b>${esc(r.publicado||"-")}</b>`},
@@ -383,7 +382,6 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
   if(verified){
     const ev=verified.eventos||[],days=verified.dias_habiles||[];
     h+=H("Eventos verificados y reacción fechada")+
-      `<div class="note">Ventanas desde el instante anunciado. Vacío indica falta de cotizaciones comparables; z requiere historial de consensos capturados antes del evento. Primera observación oficial significa inicio del archivo, no primera publicación.</div>`+
       table([{h:"Fecha / evento",f:r=>`${esc(r.clave?.[0]||"-")}<div class="mute">${esc(r.clave?.[2]||"-")}</div>`},
         {h:"Publicado",f:r=>esc(r.publicado||"-")},{h:"Consenso previo",f:r=>esc(r.consenso_previo||"-")},
         {h:"Sorpresa / z",f:r=>`${r.sorpresa==null?"pendiente":nf(r.sorpresa,2)} / ${r.z_sorpresa==null?"pendiente":nf(r.z_sorpresa,2)}`},
@@ -392,14 +390,12 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
         {h:"Mercado 15m / 1h / 24h",f:r=>["SPY","QQQ","DXY","US10Y","BTC"].map(sym=>
           `<div>${sym}: `+["15m","1h","24h"].map(w=>{const v=r.reaccion_mercado?.[sym]?.[w];return `${w} ${v?nf(v.cambio,2)+(v.unidad||"%"):"pendiente"}`}).join(" / ")+"</div>").join("")}],ev.slice(-20).reverse());
     h+=H(`Agenda: ${days.join(" · ")}`)+
-      `<div class="note">${esc(verified.cobertura_agenda?JSON.stringify(verified.cobertura_agenda):"Sin estado de cobertura")}. <a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noopener">Calendario NYSE</a>: feriados excluidos. Las publicaciones en feriados bursátiles pueden existir fuera de esta ventana.</div>`+
       table([{h:"Fecha NY",f:r=>esc(r.fecha_ny||"-")},{h:"Hora UTC",f:r=>esc(r.momento_utc||"-")},
         {h:"Evento",f:r=>esc(r.evento||"-")},{h:"Consenso",f:r=>esc(r.consenso||"-")},
         {h:"Fuente",f:r=>esc(r.fuente||"-")}],(verified.agenda||[]).slice(0,40));
   }
   if(hist.length){
     h+=H(`Historial observado · ${hist.length}`)+
-      `<div class="note">Capturas de Nasdaq (tercero). Una diferencia entre capturas no confirma una revisión oficial. <a href="hoy.json" target="_blank" rel="noopener">Historial completo en JSON</a>.</div>`+
       table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Fecha NY",f:r=>esc(r.fecha_ny)},
         {h:"Evento",f:r=>`${esc(r.evento)}<div class="mute" style="font-size:11px">${esc(r.pais)} · ${esc(r.variante||r.ordinal)}</div>`},
         {h:"Dato",n:1,f:r=>esc(r.publicado||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
@@ -411,7 +407,6 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
     for(const r of bls){const p=recientes.get(r.serie);if(!p||r.periodo>=p.periodo)recientes.set(r.serie,r)}
     const cambios=bls.filter(r=>r.estado==="Cambio oficial observado");
     h+=H("Series oficiales BLS · última observación por serie")+
-      `<div class="note">Fuente primaria BLS API v1. Primera observación = línea base capturada, no publicación inicial. Cambio observado = valor diferente detectado para la misma serie y período; no establece fecha ni causa de la revisión. Última consulta exitosa: ${esc(mr.ultima_consulta_bls_utc)}. <a href="hoy.json" target="_blank" rel="noopener">Versiones completas en JSON</a>.</div>`+
       table([{h:"Serie",f:r=>`<a href="${esc(r.fuente_url)}" target="_blank" rel="noopener">${esc(r.serie)}</a>`},
         {h:"Período",f:r=>esc(r.periodo)},{h:"Valor",n:1,f:r=>esc(r.valor)},
         {h:"Estado",f:r=>esc(r.estado)}],Array.from(recientes.values()).sort((a,b)=>a.serie.localeCompare(b.serie)));
@@ -430,7 +425,7 @@ mod("MAC","Macro · FRED",["fred"],"Macro","38 series oficiales por bloque, con 
   return bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
     {h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>isN(r.z)?`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`:"—"},
     {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>`<span class="${r.frescura==="OK"?"":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
-  (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])} — ${esc(D.fred.correlacion.convencion)}</div>`:"")});
+  (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])}</div>`:"")});
 
 /* CRV · curvas */
 function curveSVG(pts,color){if(pts.length<2)return"";const W=360,Hh=120,p=26;
@@ -533,7 +528,7 @@ mod("ONC","On-chain BTC",["cg_onchain"],"Cripto","Direcciones, ballenas, oferta 
    <div class="note">Dato on-chain del ${dd(O.oc_fecha_dato)}</div>`});
 
 /* RDR · cripto radar */
-mod("RDR","Cripto radar · top 20",["radar"],"Cripto","CoinMarketCap, OKX, Hyperliquid, Deribit — sin API keys",()=>{
+mod("RDR","Cripto radar · top 20",["radar"],"Cripto","Top 20 por capitalización, derivados y volatilidad",()=>{
   const R=D.radar;if(!R)return missing("radar");const rsi=Object.fromEntries((R.rsi?.por_moneda||[]).map(r=>[r.simbolo,r.rsi_4h]));
   let h=`<div class="kpis">${kpi("Cap. total",usd(R.globales?.market_cap_total_usd))+kpi("Dom. BTC / ETH",nf(R.globales?.dominancia_btc_pct,1)+"% / "+nf(R.globales?.dominancia_eth_pct,1)+"%")+
     kpi("Miedo/codicia",`${R.miedo_codicia?.coinmarketcap?.valor??"—"} / ${R.miedo_codicia?.alternative_me?.valor??"—"}`,"CMC / alternative.me")+kpi("Alt season",R.altseason?.valor??"—",esc(R.altseason?.lectura||""))+
@@ -549,7 +544,7 @@ mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y
   const E=D.earnings_intelligence||{};
   const cols=[{h:"Ticker",f:r=>`<b>${esc(r.simbolos)}</b>`},{h:"Empresa",f:r=>`<span class="mute">${esc(r.empresa)}</span>`},{h:"Cap.",n:1,f:r=>usd(r.cap_usd,0)},
     {h:"EPS",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Sorpresa",n:1,f:r=>pct(r.sorpresa_pct,1)}];
-  let h=H("EARNINGS INTELLIGENCE")+`<div class="note">EPS y consenso de Nasdaq (tercero); EPS diluido GAAP e ingresos US-GAAP del filing SEC cuando el período coincide. La sorpresa EPS compara solo cifras Nasdaq. Sin consenso de ingresos comparable ni guidance estructurado. Consulta SEC: ${esc(E.sec_consulta_utc||"pendiente")}.</div>`+
+  let h=H("EARNINGS INTELLIGENCE")+
     table([{h:"Fecha",f:r=>esc(r.fecha||"-")},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b><div class="mute">${esc(r.empresa||"")}</div>`},
       {h:"EPS Nasdaq",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons. Nasdaq",n:1,f:r=>nf(r.eps_consenso)},
       {h:"Sorp. EPS",n:1,f:r=>pct(r.eps_sorpresa_pct,1)},
@@ -563,7 +558,7 @@ mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y
 mod("FIL","SEC EDGAR",["edgar"],"Macro","Filings de 33 emisores con prioridad",()=>{
   const E=D.edgar;if(!E)return missing("edgar");
   const all=[...(E.new||[]),...(E.recent||[])];
-  return`<div class="note" style="margin:0 0 8px">Emisores verificados ${esc(E.companies)} · chequeo ${esc((E.checked_at_utc||"").slice(0,16).replace("T"," "))} UTC · nuevos en la corrida: ${E.new?.length||0}</div>`+
+  return
    (all.length?table([{h:"Pri.",f:r=>`<span class="tag ${r.priority==="ALTA"?"neg":r.priority==="MEDIA"?"warn":""}">${esc(r.priority)}</span>`},{h:"Ticker",f:r=>`<b>${esc(r.ticker)}</b>`},
      {h:"Form",f:r=>esc(r.form)},{h:"Motivo",f:r=>`${esc(r.reason)}<div class="mute" style="font-size:11px">${esc(r.sector)}</div>`},{h:"Presentado",f:r=>dd(r.filed)},{h:"",f:r=>`<a target="_blank" rel="noopener" href="${esc(r.url)}">SEC ↗</a>`}],all):`<div class="empty">Sin presentaciones en la ventana.</div>`)});
 
