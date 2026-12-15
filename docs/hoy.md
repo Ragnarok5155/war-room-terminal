@@ -267,4 +267,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:01:40+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:17:29+00:00
