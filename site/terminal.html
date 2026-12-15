@@ -392,7 +392,7 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
         {h:"Mercado 15m / 1h / 24h",f:r=>["SPY","QQQ","DXY","US10Y","BTC"].map(sym=>
           `<div>${sym}: `+["15m","1h","24h"].map(w=>{const v=r.reaccion_mercado?.[sym]?.[w];return `${w} ${v?nf(v.cambio,2)+(v.unidad||"%"):"-"}`}).join(" / ")+"</div>").join("")}],ev.slice(-20).reverse());
     h+=H(`Agenda: ${days.join(" · ")}`)+
-      `<div class="note">${esc(verified.cobertura_agenda?JSON.stringify(verified.cobertura_agenda):"Sin estado de cobertura")}. Sesiones NYSE, feriados excluidos. Las publicaciones en feriados bursátiles pueden existir fuera de esta ventana.</div>`+
+      `<div class="note">${esc(verified.cobertura_agenda?JSON.stringify(verified.cobertura_agenda):"Sin estado de cobertura")}. <a href="https://www.nyse.com/trade/hours-calendars" target="_blank" rel="noopener">Calendario NYSE</a>: feriados excluidos. Las publicaciones en feriados bursátiles pueden existir fuera de esta ventana.</div>`+
       table([{h:"Fecha NY",f:r=>esc(r.fecha_ny||"-")},{h:"Hora UTC",f:r=>esc(r.momento_utc||"-")},
         {h:"Evento",f:r=>esc(r.evento||"-")},{h:"Consenso",f:r=>esc(r.consenso||"-")},
         {h:"Fuente",f:r=>esc(r.fuente||"-")}],(verified.agenda||[]).slice(0,40));
