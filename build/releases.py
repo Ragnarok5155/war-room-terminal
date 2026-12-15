@@ -3,11 +3,14 @@
 Los nulos son deliberados: un z-score de nivel FRED no mide sorpresa y un
 calendario de terceros no acredita por sí solo una cifra ante la fuente oficial.
 """
+import datetime as dt
 import re
 
 
 VALUE = re.compile(r"^\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:[.,]\d+)?)\s*(%|K|M|B)?\s*$", re.I)
 SCALE = {None: 1, "%": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
+BLS_CPI = {"CPI": {"m/m": "CUSR0000SA0", "a/a": "CUUR0000SA0"},
+           "Core CPI": {"m/m": "CUSR0000SA0L1E", "a/a": "CUUR0000SA0L1E"}}
 
 
 def measure(raw):
@@ -26,12 +29,48 @@ def measure(raw):
     return float(number) * SCALE[unit], unit
 
 
+def cotejo_cpi(row, arbitro):
+    """Vincula una fila CPI a un único cotejo BLS del mes recién publicado."""
+    event, variant = row.get("evento"), row.get("variante")
+    if row.get("pais") != "EE. UU." or variant not in BLS_CPI.get(event, {}):
+        return None
+    try:
+        release = dt.date.fromisoformat(row["fecha_ny"])
+        previous = release.replace(day=1) - dt.timedelta(days=1)
+        period = previous.strftime("%Y-%m")
+    except (KeyError, TypeError, ValueError):
+        return None
+    actual = measure(row.get("publicado"))
+    matches = []
+    for a in arbitro or []:
+        if (a.get("evento") != f"{event} ({variant})" or a.get("periodo_bls") != period
+                or a.get("veredicto") != "OK"):
+            continue
+        reported = measure(a.get("nasdaq"))
+        if actual is None or reported != actual or actual[1] != "%":
+            continue
+        try:
+            official = float(a["bls"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if abs(official - actual[0]) <= 0.05:
+            matches.append((a, official, period))
+    return matches[0][1:] if len(matches) == 1 else None
+
+
 def macro_releases(calendar):
     """Normaliza publicaciones sin atribuirles una verificación oficial inexistente."""
     out = []
-    for p in (calendar or {}).get("publicados", []):
+    published = (calendar or {}).get("publicados", [])
+    for p in published:
         actual, consensus = measure(p.get("publicado")), measure(p.get("consenso"))
         ambiguous = bool(p.get("repetido") and not p.get("variante"))
+        bls = cotejo_cpi(p, calendar.get("arbitro_bls")) if calendar else None
+        if bls and sum(q.get("evento") == p.get("evento") and
+                       q.get("variante") == p.get("variante") and
+                       q.get("fecha_ny") == p.get("fecha_ny") and
+                       measure(q.get("publicado")) == actual for q in published) != 1:
+            bls = None
         comparable = (not ambiguous and actual is not None and consensus is not None
                       and actual[1] == consensus[1])
         delta = actual[0] - consensus[0] if comparable else None
@@ -44,14 +83,18 @@ def macro_releases(calendar):
             "consenso": p.get("consenso") or None,
             "anterior": p.get("anterior") or None,
             "anterior_revisado": None,
+            "publicado_oficial": bls[0] if bls else None,
+            "periodo_observacion": bls[1] if bls else None,
             "sorpresa": round(delta, 6) if delta is not None else None,
             "unidad_sorpresa": "pp" if unit == "%" else unit,
             "sorpresa_pct": (round(delta / consensus[0] * 100, 2)
                               if comparable and consensus[0] > 0 else None),
             "z_sorpresa": None, "veredicto": None, "justificacion": None,
             "fuente_resultado": "Calendario económico (tercero)",
-            "fuente_primaria_url": None,
-            "verificacion": ("PENDIENTE_VARIANTE" if ambiguous else "PENDIENTE_FUENTE_PRIMARIA"),
+            "fuente_primaria_url": ("https://api.bls.gov/publicAPI/v1/timeseries/data/"
+                                    + BLS_CPI[p["evento"]][p["variante"]] if bls else None),
+            "verificacion": ("COTEJADO_BLS" if bls else
+                             "PENDIENTE_VARIANTE" if ambiguous else "PENDIENTE_FUENTE_PRIMARIA"),
             "generado_utc": calendar.get("generado_utc"),
             "ultima_consulta_exitosa_utc": None,
         })

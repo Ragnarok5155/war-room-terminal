@@ -690,9 +690,10 @@ def texto_ia(data, lectura_md, x_md):
                 nombre += f" ({e['variante']})"
             elif e.get('requiere_desambiguacion'):
                 nombre += " (variante sin identificar)"
-            L.append(f"| {e.get('hora_ba') or '—'} | {nombre} | "
+            cotejo = "Cotejado con BLS" if e.get("verificacion") == "COTEJADO_BLS" else "Pendiente de fuente oficial"
+            L.append(f"| {e.get('hora_ba') or '-'} | {nombre} | "
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
-                     f"{sorpresa} | Pendiente de fuente oficial |")
+                     f"{sorpresa} | {cotejo} |")
         L.append("")
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
