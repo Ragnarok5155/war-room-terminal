@@ -67,13 +67,13 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | WTI spot Cushing (EIA) | 84.21 | 2026-12-08 |
 | Dolar amplio (Fed) | 125.1602 | 2026-12-11 |
 | Hipoteca 30Y | 7.23% | 2026-12-10 |
-| Nasdaq Composite | 23587.96 | 2026-12-11 |
-| BTC Coinbase | 47723.92 | 2026-12-13 |
-| SKEW (Cboe) | 140.92 | 2026-12-11 |
-| VVIX (Cboe) | 106.25 | 2026-12-11 |
-| JGB 10Y (Ministerio de Finanzas) | 2.586% | 2026-12-11 |
-| JGB 30Y (Ministerio de Finanzas) | 3.895% | 2026-12-11 |
-| JGB 40Y (Ministerio de Finanzas) | 3.969% | 2026-12-11 |
+| Nasdaq Composite | 23308.75 | 2026-12-14 |
+| BTC Coinbase | 45515.04 | 2026-12-14 |
+| SKEW (Cboe) | 143.61 | 2026-12-14 |
+| VVIX (Cboe) | 105.09 | 2026-12-14 |
+| JGB 10Y (Ministerio de Finanzas) | 2.591% | 2026-12-14 |
+| JGB 30Y (Ministerio de Finanzas) | 3.883% | 2026-12-14 |
+| JGB 40Y (Ministerio de Finanzas) | 3.96% | 2026-12-14 |
 | Distancia CCC - BB | 1150.0 | 2026-12-11 |
 | Tasa real 10Y implicita (DGS10 - T10YIE) | 2.79% | 2026-12-11 |
 | Spread Brent - WTI spot (EIA) | 17.150000000000006 | 2026-12-08 |
@@ -100,16 +100,16 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 | Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |
 |---|---|---|---|---|---|
-| 2026-12-11 | VZLA | 0.02 | — | — | Pendiente de verificación SEC |
-| 2026-12-11 | JOUT | -1.24 | -0.79 | -56.96% | Pendiente de verificación SEC |
-| 2026-12-11 | MSB | 0.21 | — | — | Pendiente de verificación SEC |
-| 2026-12-11 | USAU | -0.27 | -0.42 | 35.71% | Pendiente de verificación SEC |
-| 2026-12-11 | AXR | 0.25 | — | — | Pendiente de verificación SEC |
-| 2026-12-14 | ORCL | — | 1.56 | — | Pendiente de verificación SEC |
-| 2026-12-14 | ABVX | — | -1.27 | — | Pendiente de verificación SEC |
-| 2026-12-14 | KMTS | — | -0.61 | — | Pendiente de verificación SEC |
-| 2026-12-14 | HTT | — | — | — | Pendiente de verificación SEC |
-| 2026-12-14 | PLAY | — | -1.5 | — | Pendiente de verificación SEC |
+| 2026-12-14 | ORCL | 1.95 | 1.56 | — | Pendiente de verificación SEC |
+| 2026-12-14 | ABVX | -2.45 | -1.27 | — | Pendiente de verificación SEC |
+| 2026-12-14 | KMTS | -0.62 | -0.61 | — | Pendiente de verificación SEC |
+| 2026-12-14 | HTT | 0.35 | — | — | Pendiente de verificación SEC |
+| 2026-12-14 | PLAY | -1.14 | -1.5 | — | Pendiente de verificación SEC |
+| 2026-12-15 | BHP | — | — | — | Pendiente de verificación SEC |
+| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | Pendiente de verificación SEC |
+| 2026-12-15 | NDSN | — | 3.46 | — | Pendiente de verificación SEC |
+| 2026-12-15 | WOR | — | 0.7 | — | Pendiente de verificación SEC |
+| 2026-12-15 | DRVN | — | 0.26 | — | Pendiente de verificación SEC |
 
 ## Cripto
 
@@ -267,4 +267,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T01:26:19+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:01:40+00:00
