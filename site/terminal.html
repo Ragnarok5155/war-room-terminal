@@ -558,8 +558,7 @@ mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y
 mod("FIL","SEC EDGAR",["edgar"],"Macro","Filings de 33 emisores con prioridad",()=>{
   const E=D.edgar;if(!E)return missing("edgar");
   const all=[...(E.new||[]),...(E.recent||[])];
-  return
-   (all.length?table([{h:"Pri.",f:r=>`<span class="tag ${r.priority==="ALTA"?"neg":r.priority==="MEDIA"?"warn":""}">${esc(r.priority)}</span>`},{h:"Ticker",f:r=>`<b>${esc(r.ticker)}</b>`},
+  return (all.length?table([{h:"Pri.",f:r=>`<span class="tag ${r.priority==="ALTA"?"neg":r.priority==="MEDIA"?"warn":""}">${esc(r.priority)}</span>`},{h:"Ticker",f:r=>`<b>${esc(r.ticker)}</b>`},
      {h:"Form",f:r=>esc(r.form)},{h:"Motivo",f:r=>`${esc(r.reason)}<div class="mute" style="font-size:11px">${esc(r.sector)}</div>`},{h:"Presentado",f:r=>dd(r.filed)},{h:"",f:r=>`<a target="_blank" rel="noopener" href="${esc(r.url)}">SEC ↗</a>`}],all):`<div class="empty">Sin presentaciones en la ventana.</div>`)});
 
 /* FAC · Ken French */
