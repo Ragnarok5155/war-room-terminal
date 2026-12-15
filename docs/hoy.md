@@ -53,11 +53,11 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | Breakeven 10Y | 2.08% | 2026-12-14 |
 | Prima por plazo 10Y (Kim-Wright) | 0.9048% | 2026-12-04 |
 | Fed funds efectiva | 4.14% | 2026-12-11 |
-| SOFR | 4.13% | 2026-12-11 |
-| EFFR | 4.14% | 2026-12-11 |
-| VIX | 23.25 | 2026-12-11 |
-| VXN (Nasdaq 100) | 31.02 | 2026-12-11 |
-| OVX (crudo) | 40.02 | 2026-12-11 |
+| SOFR | 4.14% | 2026-12-14 |
+| EFFR | 4.14% | 2026-12-14 |
+| VIX | 24.61 | 2026-12-14 |
+| VXN (Nasdaq 100) | 31.72 | 2026-12-14 |
+| OVX (crudo) | 40.11 | 2026-12-14 |
 | Balance de la Fed | 6743107.0 | 2026-12-09 |
 | Cuenta del Tesoro (TGA) | 867519.0 | 2026-12-09 |
 | Reverse repo overnight | 0.329 | 2026-12-14 |
@@ -110,15 +110,6 @@ Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión
 
 | Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
 |---|---|---|---|---|---|
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Manufacturers Diffusion Index | 13 | 12 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Manufacturing Index | 18 | 14 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Non-Manufacturers Diffusion Index | 11 | 10 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Non-Manufacturing Index | 17 | 15 | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Capacity Utilization | -0.2% | 1.6% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Industrial Production | -1.4% | 2.0% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German WPI | -0.4% | 0.4% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German WPI | 8.0% | 8.8% | Primera observación |
-| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Core CPI | 2.6% | 3.1% | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | -0.6% | 0.6% | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | 4.0% | 4.9% | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish HICP | -0.8% | 0.5% | Primera observación |
@@ -130,16 +121,40 @@ Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · ZEW Economic Sentiment | 21.6 | 26.5 | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish Consumer Confidence | 78.0 | 65.5 | Primera observación |
 | 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Reserve Assets Total | 1,706.01B | 1,762.49B | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · ADP Employment Change Weekly | 1.30K | 12.00K | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Core PPI | 0.4% | 0.0% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Core PPI | 4.9% | 4.7% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · NY Empire State Manufacturing Index | 15.90 | 7.80 | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI | -0.1% | 0.1% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI | 5.7% | 6.3% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 4.9% | 4.8% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · PPI ex. Food/Energy/Transport | 0.4% | 0.4% | Primera observación |
+| 2026-12-15T16:15:40+00:00 | 2026-12-15 | EE. UU. · Redbook | 9.8% | 9.6% | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS API v1. La primera captura es una línea base histórica, no la fecha de publicación. Los cambios indican detección, no su causa.
+
+Última consulta exitosa: 2026-12-15T11:45:40+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
 
 ## Resultados empresariales recientes
 
 | Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |
 |---|---|---|---|---|---|
-| 2026-12-14 | ORCL | 1.95 | 1.56 | — | Pendiente de verificación SEC |
-| 2026-12-14 | ABVX | -2.45 | -1.27 | — | Pendiente de verificación SEC |
-| 2026-12-14 | KMTS | -0.62 | -0.61 | — | Pendiente de verificación SEC |
-| 2026-12-14 | HTT | 0.35 | — | — | Pendiente de verificación SEC |
-| 2026-12-14 | PLAY | -1.14 | -1.5 | — | Pendiente de verificación SEC |
+| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | Pendiente de verificación SEC |
+| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | Pendiente de verificación SEC |
+| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | Pendiente de verificación SEC |
+| 2026-12-14 | GENC | 0.31 | — | — | Pendiente de verificación SEC |
+| 2026-12-14 | IMMR | 0.44 | — | — | Pendiente de verificación SEC |
 | 2026-12-15 | BHP | — | — | — | Pendiente de verificación SEC |
 | 2026-12-15 | HEI/HEI.A | — | 1.62 | — | Pendiente de verificación SEC |
 | 2026-12-15 | NDSN | — | 3.46 | — | Pendiente de verificación SEC |
@@ -159,8 +174,6 @@ Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión
 
 ## Agenda de alto impacto (hora de Buenos Aires)
 
-- mar 15/12 10:30 · USD · Core PPI m/m (consenso 0.2%, anterior 0.3%)
-- mar 15/12 10:30 · USD · PPI m/m (consenso -0.1%, anterior 0.3%)
 - mié 16/12 10:30 · USD · Core Retail Sales m/m (consenso -0.1%, anterior 0.6%)
 - mié 16/12 10:30 · USD · Retail Sales m/m (consenso 0.0%, anterior 0.2%)
 - jue 17/12 10:15 · EUR · Main Refinancing Rate (consenso 2.90%, anterior 2.65%)
@@ -302,4 +315,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:39:55+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T16:39:16+00:00
