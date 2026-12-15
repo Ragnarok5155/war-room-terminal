@@ -503,4 +503,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿las ventas minoristas confirman la debilidad del consumo? ¿La compresión del crédito de peor calidad se sostiene? ¿Aparece flujo spot comprador en BTC?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T22:59:32+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T23:02:54+00:00
