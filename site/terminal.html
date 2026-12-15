@@ -373,6 +373,8 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
       {h:"Cons. previo",n:1,f:r=>esc(r.consenso_prepublicacion||"-")},
       {h:"Sorp. previa",n:1,f:r=>r.sorpresa_prepublicacion==null?"-":
         esc(`${r.sorpresa_prepublicacion>0?"+":""}${nf(r.sorpresa_prepublicacion,2)} pp`)},
+       {h:"Veredicto",f:r=>r.veredicto?`<b>${esc(r.veredicto)}</b><div class="mute">${esc(r.justificacion||"")}</div>`:
+         `<span class="mute">Sin clasificación</span>`},
       {h:"Verificación",f:r=>r.verificacion==="COTEJADO_BLS"?
         `<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">BLS · ${esc(r.periodo_observacion)}</a>`:
         `<span class="mute">${esc(r.requiere_desambiguacion?"Variante pendiente":"Fuente pendiente")}</span>`}],
@@ -524,13 +526,20 @@ mod("RDR","Cripto radar · top 20",["radar"],"Cripto","CoinMarketCap, OKX, Hyper
   return h});
 
 /* ERN · resultados */
-mod("ERN","Resultados",["resultados"],"Macro","EPS publicado vs consenso (Nasdaq) y agenda",()=>{
+mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y EPS GAAP SEC, agenda",()=>{
   const R=D.resultados;if(!R)return missing("resultados");
+  const E=D.earnings_intelligence||{};
   const cols=[{h:"Ticker",f:r=>`<b>${esc(r.simbolos)}</b>`},{h:"Empresa",f:r=>`<span class="mute">${esc(r.empresa)}</span>`},{h:"Cap.",n:1,f:r=>usd(r.cap_usd,0)},
     {h:"EPS",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Sorpresa",n:1,f:r=>pct(r.sorpresa_pct,1)}];
-  let h=R.publicados.map(p=>H(`${esc(p.titulo)} · ${dd(p.fecha)} · ${p.total}`)+table(cols,p.filas)).join("");
+  let h=H("EARNINGS INTELLIGENCE")+`<div class="note">EPS y consenso de Nasdaq (tercero); EPS diluido GAAP e ingresos US-GAAP del filing SEC cuando el período coincide. La sorpresa EPS compara solo cifras Nasdaq. Sin consenso de ingresos comparable ni guidance estructurado. Consulta SEC: ${esc(E.sec_consulta_utc||"pendiente")}.</div>`+
+    table([{h:"Fecha",f:r=>esc(r.fecha||"-")},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b><div class="mute">${esc(r.empresa||"")}</div>`},
+      {h:"EPS Nasdaq",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons. Nasdaq",n:1,f:r=>nf(r.eps_consenso)},
+      {h:"Sorp. EPS",n:1,f:r=>pct(r.eps_sorpresa_pct,1)},
+      {h:"EPS GAAP SEC",n:1,f:r=>nf(r.eps_gaap_sec)},
+      {h:"Ingresos SEC",n:1,f:r=>r.ingresos_publicados==null?"—":usd(r.ingresos_publicados,2)},
+      {h:"Filing",f:r=>r.fuente_primaria_url?`<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">SEC ↗</a>`:`<span class="mute">Pendiente</span>`}], E.publicados||[]);
   h+=R.agenda.map(p=>H(`Agenda ${dd(p.fecha)} · ${p.total}`)+table([cols[0],cols[1],cols[2],{h:"Horario",f:r=>esc(r.horario)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Año ant.",n:1,f:r=>nf(r.eps_anio_anterior)}],p.filas)).join("");
-  return h+`<div class="note">Fuente Nasdaq. No verificado contra SEC: relacionar con FIL solo tras comprobar CIK, período y definición de EPS.</div>`});
+  return h});
 
 /* FIL · SEC EDGAR */
 mod("FIL","SEC EDGAR",["edgar"],"Macro","Filings de 33 emisores con prioridad",()=>{

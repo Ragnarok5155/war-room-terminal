@@ -368,6 +368,7 @@ def parse_fred(base, corte):
     publicaciones = jload(os.path.join(base, "hist/publicaciones_observadas.json"))
     bls_historial = jload(os.path.join(base, "hist/bls_observaciones.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
+    sec_results = jload(os.path.join(base, "estado/earnings_sec.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
     out = {}
     if est:
@@ -402,6 +403,8 @@ def parse_fred(base, corte):
             "agenda": res.get("agenda", []),
             "fresh": frescura(res.get("fecha_ny"), corte),
         }
+    if sec_results:
+        out["earnings_sec"] = sec_results
     if bls_historial:
         out["bls_historial"] = bls_historial
     if edg:
@@ -687,8 +690,8 @@ def texto_ia(data, lectura_md, x_md):
     macro = (data.get("macro_releases") or {}).get("eventos") or []
     if macro:
         L += ["## Publicaciones macroeconómicas recientes", "",
-              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Verificación |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for e in macro[:20]:
             val = e["sorpresa"]
             sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
@@ -702,7 +705,8 @@ def texto_ia(data, lectura_md, x_md):
             pretexto = f"{pre:+g} pp" if pre is not None else "-"
             L.append(f"| {e.get('hora_ba') or '-'} | {nombre} | "
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
-                     f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | {cotejo} |")
+                     f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | "
+                     f"{e.get('veredicto') or '—'}: {e.get('justificacion') or 'sin clasificación'} | {cotejo} |")
         L.append("")
     historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
     if historial_pub:
@@ -739,14 +743,17 @@ def texto_ia(data, lectura_md, x_md):
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
         L += ["## Resultados empresariales recientes", "",
-              "| Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |",
-              "|---|---|---|---|---|---|"]
+              "EPS y sorpresa: Nasdaq. EPS diluido e ingresos oficiales: SEC, cuando hay filing coincidente. Sin consenso comparable de ingresos ni guidance estructurado.", "",
+              "| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |",
+              "|---|---|---|---|---|---|---|---|"]
         for e in earnings[:20]:
             L.append(f"| {e.get('fecha') or '—'} | {e.get('ticker') or '—'} | "
                      f"{e['eps_publicado'] if e.get('eps_publicado') is not None else '—'} | "
                      f"{e['eps_consenso'] if e.get('eps_consenso') is not None else '—'} | "
                      f"{str(e['eps_sorpresa_pct']) + '%' if e.get('eps_sorpresa_pct') is not None else '—'} | "
-                     "Pendiente de verificación SEC |")
+                      f"{e['eps_gaap_sec'] if e.get('eps_gaap_sec') is not None else '—'} | "
+                      f"{e['ingresos_publicados'] if e.get('ingresos_publicados') is not None else '—'} | "
+                      f"{e.get('fuente_primaria_url') or 'Pendiente SEC'} |")
         L.append("")
     k = {}
     for cg in ("cg_mercado", "cg_liq", "cg_flow"):
@@ -884,7 +891,8 @@ def main():
 
     # Contrato de publicaciones: los campos sin respaldo permanecen nulos.
     data["macro_releases"] = {
-        "eventos": macro_releases(data.get("calendario")),
+        "eventos": macro_releases(data.get("calendario"),
+                                  ((data.get("regimen") or {}).get("mri") or {}).get("regimen")),
         "historial_observado": historial_observado(
             (data.get("calendario") or {}).get("publicaciones_observadas", [])),
         "bls_observaciones": (data.get("bls_historial") or {}).get("capturas", []),
@@ -893,10 +901,13 @@ def main():
     }
     data.pop("bls_historial", None)
     data["earnings_intelligence"] = {
-        "publicados": earnings_intelligence(data.get("resultados")),
+        "publicados": earnings_intelligence(data.get("resultados"), data.get("earnings_sec")),
         "agenda": (data.get("resultados") or {}).get("agenda", []),
         "fresh": (data.get("resultados") or {}).get("fresh", {"estado": "FALTA"}),
+        "sec_errores": (data.get("earnings_sec") or {}).get("errores", []),
+        "sec_consulta_utc": (data.get("earnings_sec") or {}).get("generado_utc"),
     }
+    data.pop("earnings_sec", None)
 
     lec = data.get("lectura") or {}
     if lec.get("html"):

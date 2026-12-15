@@ -137,11 +137,25 @@ def main():
                (x.get("verificacion") != "COTEJADO_BLS" or not x.get("consenso_prepublicacion") or
                 not x.get("capturado_prepublicacion_utc")) for x in macro):
             falla("publicaciones macro: sorpresa previa sin respaldo temporal y oficial")
+        if any(x.get("veredicto") is not None and
+               (x.get("tipo_veredicto") != "HEURISTICO_CONDICIONAL_V1" or
+                x.get("verificacion") != "COTEJADO_BLS" or
+                x.get("sorpresa_prepublicacion") is None or not x.get("justificacion"))
+               for x in macro):
+            falla("publicaciones macro: veredicto sin cotejo y consenso previo")
         if any(x.get("requiere_desambiguacion") and x.get("sorpresa") is not None for x in macro):
             falla("publicaciones macro: sorpresa calculada para variante ambigua")
-        if any(x.get("verificacion") != "PENDIENTE_SEC" or x.get("ingresos_publicados") is not None
+        if any((x.get("ingresos_publicados") is not None or x.get("eps_gaap_sec") is not None or
+                 x.get("fuente_primaria_url") is not None) and
+               (x.get("verificacion") != "SEC_XBRL_PERIODO_FILING_MATCH" or
+                not x.get("sec_accession") or not x.get("periodo_fin_sec") or
+                not str(x.get("fuente_primaria_url") or "").startswith("https://www.sec.gov/Archives/"))
                for x in earnings):
-            falla("resultados empresariales: dato oficial sin cotejo SEC")
+            falla("resultados empresariales: dato oficial sin filing SEC coincidente")
+        if any(x.get("verificacion") not in ("PENDIENTE_SEC", "SEC_XBRL_PERIODO_FILING_MATCH") or
+               x.get("ingresos_consenso") is not None or x.get("ingresos_sorpresa_pct") is not None
+               for x in earnings):
+            falla("resultados empresariales: procedencia o sorpresa de ingresos inválida")
         malas = [f["id"] for f in d.get("fuentes", []) if f["estado"] in ("ERROR",)]
         if malas:
             falla(f"fuentes con error de lectura: {malas}")

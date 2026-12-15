@@ -135,6 +135,45 @@ class ReleasesTest(unittest.TestCase):
                                                  "capturado_utc": "2026-12-15T13:00:00+00:00"})
         self.assertIsNone(macro_releases(cal)[0]["consenso_prepublicacion"])
 
+    def test_preconsenso_empleo_y_veredicto_condicional(self):
+        row = {"fecha_ny": "2026-12-15", "pais": "EE. UU.", "evento": "Nonfarm Payrolls",
+               "variante": "cambio (K)", "momento_utc": "2026-12-15T13:30:00Z",
+               "publicado": "185K", "consenso": "150K"}
+        arb = {"evento": "Nonfarm Payrolls (cambio (K))", "periodo_bls": "2026-11",
+               "nasdaq": "185K", "bls": 185, "veredicto": "OK"}
+        pre = {"fecha_ny": row["fecha_ny"], "pais": row["pais"], "evento": row["evento"],
+               "momento_utc": row["momento_utc"], "ordinal": 0,
+               "consenso": "150K", "capturado_utc": "2026-12-15T12:00:00Z",
+               "fuente": "Nasdaq (tercero)"}
+        cal = {"publicados": [row], "arbitro_bls": [arb], "consensos_prepublicacion": [pre]}
+        r = macro_releases(cal, "SLOWDOWN")[0]
+        self.assertEqual(r["consenso_prepublicacion"], "150K")
+        self.assertEqual(r["sorpresa_prepublicacion"], 35000)
+        self.assertEqual(r["veredicto"], "favorable")
+        self.assertEqual(r["tipo_veredicto"], "HEURISTICO_CONDICIONAL_V1")
+        self.assertIsNone(macro_releases(cal, "NEUTRAL")[0]["veredicto"])
+        cal["consensos_prepublicacion"] = [{**pre, "capturado_utc": "2026-12-15T13:31:00Z"}]
+        self.assertIsNone(macro_releases(cal, "SLOWDOWN")[0]["veredicto"])
+
+    def test_earnings_sec_separado_de_sorpresa_nasdaq(self):
+        result = {"generado_utc": "2026-12-15T17:00:00Z", "publicados": [{"fecha": "2026-12-14",
+                  "filas": [{"empresa": "Ejemplo", "simbolos": "TEST", "fecha": "2026-12-14",
+                             "trimestre": "Sep/2026", "eps_publicado": 1.5,
+                             "eps_consenso": 1.4, "sorpresa_pct": 7.14}]}]}
+        sec = {"generado_utc": "2026-12-15T18:00:00Z", "filas": [{"ticker": "TEST",
+               "fecha_resultado": "2026-12-14", "trimestre_nasdaq": "Sep/2026",
+               "eps_diluido_gaap": 1.1, "ingresos_usd_gaap": 120000000,
+               "accession": "0000000001-26-000001", "periodo_fin": "2026-09-30",
+               "filing_url": "https://www.sec.gov/Archives/edgar/data/1/1/1-index.htm"}]}
+        e = earnings_intelligence(result, sec)[0]
+        self.assertEqual(e["eps_sorpresa_pct"], 7.14)
+        self.assertEqual(e["eps_gaap_sec"], 1.1)
+        self.assertEqual(e["ingresos_publicados"], 120000000)
+        self.assertIsNone(e["ingresos_sorpresa_pct"])
+        self.assertEqual(e["verificacion"], "SEC_XBRL_PERIODO_FILING_MATCH")
+        sec["filas"][0]["trimestre_nasdaq"] = "Oct/2026"
+        self.assertIsNone(earnings_intelligence(result, sec)[0]["ingresos_publicados"])
+
 
 if __name__ == "__main__":
     unittest.main()
