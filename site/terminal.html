@@ -358,11 +358,25 @@ document.addEventListener("click",e=>{const c=e.target.closest("[data-sym]");if(
 /* CAL · calendario */
 mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato oficial BLS",()=>{
   const C=D.calendario;if(!C)return missing("calendario");
-  const beat=r=>{const a=parseFloat(String(r.publicado).replace(",",".")),b=parseFloat(String(r.consenso).replace(",","."));return isN(a)&&isN(b)?(a>b?"pos":a<b?"neg":""):""};
-  const pub=C.publicados.filter(r=>!r.fecha_ny||r.fecha_ny<=D.meta.corte);
-  let h=H(`Publicados · ${pub.length}`)+table([{h:"Hora BA",f:r=>`<span class="mute">${esc(r.hora_ba)}</span>`},{h:"Evento",f:r=>`${esc(r.evento)}<div class="mute" style="font-size:11px">${esc(r.pais)}</div>`},
-    {h:"Dato",n:1,f:r=>`<b class="${beat(r)}">${esc(r.publicado||"—")}</b>`},{h:"Cons.",n:1,f:r=>esc(r.consenso||"—")},{h:"Ant.",n:1,f:r=>`<span class="mute">${esc(r.anterior||"—")}</span>`}],[...pub].reverse());
   const mr=D.macro_releases||{},hist=mr.historial_observado||[];
+  const releases=(mr.eventos||[]).filter(r=>!r.fecha||r.fecha<=D.meta.corte);
+  const sorpresa=r=>{if(r.sorpresa==null)return "—";const u=r.unidad_sorpresa;
+    const escala={K:1000,M:1000000,B:1000000000}[u]||1;
+    return `${r.sorpresa>0?"+":""}${nf(r.sorpresa/escala,Math.abs(r.sorpresa/escala)<10?2:1)}${u==="pp"?" pp":u||""}`};
+  let h=H(`MACRO RELEASES · ${releases.length}`)+
+    `<div class="note">Sorpresa = publicado menos consenso, cuando las unidades son comparables. El signo no es un veredicto de mercado. Nasdaq y ForexFactory son terceros; BLS se identifica solo si el cotejo coincide.</div>`+
+    table([{h:"Fecha / hora BA",f:r=>`${esc(r.fecha||"-")}<div class="mute">${esc(r.hora_ba||"-")}</div>`},
+      {h:"Evento",f:r=>`${esc(r.evento)} ${esc(r.variante||"")}<div class="mute">${esc(r.pais)}</div>`},
+      {h:"Publicado",n:1,f:r=>`<b>${esc(r.publicado||"-")}</b>`},
+      {h:"Consenso",n:1,f:r=>esc(r.consenso||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
+      {h:"Sorpresa",n:1,f:r=>esc(sorpresa(r))},
+      {h:"Cons. previo",n:1,f:r=>esc(r.consenso_prepublicacion||"-")},
+      {h:"Sorp. previa",n:1,f:r=>r.sorpresa_prepublicacion==null?"-":
+        esc(`${r.sorpresa_prepublicacion>0?"+":""}${nf(r.sorpresa_prepublicacion,2)} pp`)},
+      {h:"Verificación",f:r=>r.verificacion==="COTEJADO_BLS"?
+        `<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">BLS · ${esc(r.periodo_observacion)}</a>`:
+        `<span class="mute">${esc(r.requiere_desambiguacion?"Variante pendiente":"Fuente pendiente")}</span>`}],
+      [...releases].reverse());
   if(hist.length){
     h+=H(`Historial observado · ${hist.length}`)+
       `<div class="note">Capturas de Nasdaq (tercero). Una diferencia entre capturas no confirma una revisión oficial. <a href="hoy.json" target="_blank" rel="noopener">Historial completo en JSON</a>.</div>`+
