@@ -17,6 +17,7 @@ import markdown
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from releases import macro_releases, earnings_intelligence
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -383,7 +384,7 @@ def parse_fred(base, corte):
     if cal:
         out["calendario"] = {
             "generado_utc": cal.get("generado_utc"),
-            "publicados": [p for p in cal.get("publicados", []) if not p.get("repetido")],
+            "publicados": cal.get("publicados", []),
             "discursos": cal.get("discursos", []),
             "arbitro_bls": cal.get("arbitro_bls", []),
             "agenda": cal.get("agenda", []),
@@ -676,6 +677,35 @@ def texto_ia(data, lectura_md, x_md):
         L += [f"| {x.get('desc')} | {x.get('nivel')}{'%' if x.get('unidad')=='pct' else ''} | {x.get('fecha_obs')} |"
               for x in series if x.get("nivel") is not None]
         L.append("")
+    macro = (data.get("macro_releases") or {}).get("eventos") or []
+    if macro:
+        L += ["## Publicaciones macroeconómicas recientes", "",
+              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Verificación |",
+              "|---|---|---|---|---|---|"]
+        for e in macro[:20]:
+            val = e["sorpresa"]
+            sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
+            nombre = e.get('evento') or '—'
+            if e.get('variante'):
+                nombre += f" ({e['variante']})"
+            elif e.get('requiere_desambiguacion'):
+                nombre += " (variante sin identificar)"
+            L.append(f"| {e.get('hora_ba') or '—'} | {nombre} | "
+                     f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
+                     f"{sorpresa} | Pendiente de fuente oficial |")
+        L.append("")
+    earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
+    if earnings:
+        L += ["## Resultados empresariales recientes", "",
+              "| Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |",
+              "|---|---|---|---|---|---|"]
+        for e in earnings[:20]:
+            L.append(f"| {e.get('fecha') or '—'} | {e.get('ticker') or '—'} | "
+                     f"{e['eps_publicado'] if e.get('eps_publicado') is not None else '—'} | "
+                     f"{e['eps_consenso'] if e.get('eps_consenso') is not None else '—'} | "
+                     f"{str(e['eps_sorpresa_pct']) + '%' if e.get('eps_sorpresa_pct') is not None else '—'} | "
+                     "Pendiente de verificación SEC |")
+        L.append("")
     k = {}
     for cg in ("cg_mercado", "cg_liq", "cg_flow"):
         k.update((data.get(cg) or {}).get("kpi") or {})
@@ -809,6 +839,17 @@ def main():
             fuente(k, nombre, "auto", archivo, data[k]["fresh"])
         else:
             fuente(k, nombre, "auto", archivo, {"estado": "FALTA", "obs": None, "rezago": None})
+
+    # Contrato de publicaciones: los campos sin respaldo permanecen nulos.
+    data["macro_releases"] = {
+        "eventos": macro_releases(data.get("calendario")),
+        "fresh": (data.get("calendario") or {}).get("fresh", {"estado": "FALTA"}),
+    }
+    data["earnings_intelligence"] = {
+        "publicados": earnings_intelligence(data.get("resultados")),
+        "agenda": (data.get("resultados") or {}).get("agenda", []),
+        "fresh": (data.get("resultados") or {}).get("fresh", {"estado": "FALTA"}),
+    }
 
     lec = data.get("lectura") or {}
     if lec.get("html"):
