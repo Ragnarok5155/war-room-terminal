@@ -95,6 +95,41 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | - | - | Pendiente de fuente oficial |
 | 15/12 01:30 | Capacity Utilization | -0.2% | — | — | - | - | Pendiente de fuente oficial |
 | 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | - | - | Pendiente de fuente oficial |
+| 15/12 04:00 | German WPI (variante sin identificar) | -0.4% | 0.5% | — | - | - | Pendiente de fuente oficial |
+| 15/12 04:00 | German WPI (variante sin identificar) | 8.0% | — | — | - | - | Pendiente de fuente oficial |
+| 15/12 05:00 | Core CPI | 2.6% | 2.6% | +0 pp | - | - | Pendiente de fuente oficial |
+| 15/12 05:00 | Spanish CPI (variante sin identificar) | -0.6% | -0.6% | — | - | - | Pendiente de fuente oficial |
+| 15/12 05:00 | Spanish CPI (variante sin identificar) | 4.0% | 4.1% | — | - | - | Pendiente de fuente oficial |
+| 15/12 05:00 | Spanish HICP (variante sin identificar) | -0.8% | -0.7% | — | - | - | Pendiente de fuente oficial |
+| 15/12 05:00 | Spanish HICP (variante sin identificar) | 4.1% | 4.1% | — | - | - | Pendiente de fuente oficial |
+| 15/12 07:00 | German ZEW Current Conditions | -38.1 | -35.5 | -2.6  | - | - | Pendiente de fuente oficial |
+
+## Historial de publicaciones observadas
+
+Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión oficial.
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Manufacturers Diffusion Index | 13 | 12 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Manufacturing Index | 18 | 14 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Non-Manufacturers Diffusion Index | 11 | 10 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Tankan Small Non-Manufacturing Index | 17 | 15 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Capacity Utilization | -0.2% | 1.6% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-14 | Japón · Industrial Production | -1.4% | 2.0% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German WPI | -0.4% | 0.4% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German WPI | 8.0% | 8.8% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Core CPI | 2.6% | 3.1% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | -0.6% | 0.6% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish CPI | 4.0% | 4.9% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish HICP | -0.8% | 0.5% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish HICP | 4.1% | 4.9% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German ZEW Current Conditions | -38.1 | -33.2 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Alemania · German ZEW Economic Sentiment | 24.0 | 35.6 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | 0.2% | 0.3% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Industrial Production | -0.2% | -1.5% | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · ZEW Economic Sentiment | 21.6 | 26.5 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | España · Spanish Consumer Confidence | 78.0 | 65.5 | Primera observación |
+| 2026-12-15T11:26:15+00:00 | 2026-12-15 | Eurozona · Reserve Assets Total | 1,706.01B | 1,762.49B | Primera observación |
 
 ## Resultados empresariales recientes
 
@@ -267,4 +302,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:22:11+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:37:44+00:00
