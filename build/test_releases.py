@@ -65,6 +65,14 @@ class ReleasesTest(unittest.TestCase):
         duplicate = macro_releases({"publicados": [base, dict(base)], "arbitro_bls": [arb]})
         self.assertTrue(all(x["verificacion"] == "PENDIENTE_FUENTE_PRIMARIA" for x in duplicate))
 
+    def test_no_publicar_actual_de_evento_futuro(self):
+        cal = {"generado_utc": "2026-12-15T11:00:00+00:00", "publicados": [
+            {"evento": "Subasta", "momento_utc": "2026-12-15T16:30:00+00:00",
+             "publicado": "4.2%", "consenso": "4.1%"},
+            {"evento": "Dato pasado", "momento_utc": "2026-12-15T10:30:00+00:00",
+             "publicado": "3.1%", "consenso": "3.0%"}]}
+        self.assertEqual([x["evento"] for x in macro_releases(cal)], ["Dato pasado"])
+
 
 if __name__ == "__main__":
     unittest.main()
