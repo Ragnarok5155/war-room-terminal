@@ -11,6 +11,8 @@ VALUE = re.compile(r"^\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:[.,]\d+)?)\s*(%|K|M|
 SCALE = {None: 1, "%": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
 BLS_CPI = {"CPI": {"m/m": "CUSR0000SA0", "a/a": "CUUR0000SA0"},
            "Core CPI": {"m/m": "CUSR0000SA0L1E", "a/a": "CUUR0000SA0L1E"}}
+BLS_EMPLEO = {"Nonfarm Payrolls": ("cambio (K)", "CES0000000001", "K", 1.5),
+              "Unemployment Rate": ("nivel", "LNS14000000", "%", 0.05)}
 
 
 def preconsenso_cpi(row, capturas):
@@ -57,10 +59,16 @@ def measure(raw):
     return float(number) * SCALE[unit], unit
 
 
-def cotejo_cpi(row, arbitro):
-    """Vincula una fila CPI a un único cotejo BLS del mes recién publicado."""
+def cotejo_bls(row, arbitro):
+    """Vincula una fila a un único cotejo oficial BLS del período publicado."""
     event, variant = row.get("evento"), row.get("variante")
-    if row.get("pais") != "EE. UU." or variant not in BLS_CPI.get(event, {}):
+    if row.get("pais") != "EE. UU.":
+        return None
+    if variant in BLS_CPI.get(event, {}):
+        serie, unidad, tolerancia = BLS_CPI[event][variant], "%", 0.05
+    elif event in BLS_EMPLEO and variant == BLS_EMPLEO[event][0]:
+        _, serie, unidad, tolerancia = BLS_EMPLEO[event]
+    else:
         return None
     try:
         release = dt.date.fromisoformat(row["fecha_ny"])
@@ -75,15 +83,15 @@ def cotejo_cpi(row, arbitro):
                 or a.get("veredicto") != "OK"):
             continue
         reported = measure(a.get("nasdaq"))
-        if actual is None or reported != actual or actual[1] != "%":
+        if actual is None or reported != actual or actual[1] != unidad:
             continue
         try:
             official = float(a["bls"])
         except (KeyError, TypeError, ValueError):
             continue
-        if abs(official - actual[0]) <= 0.05:
+        if abs(official - actual[0] / SCALE[unidad]) <= tolerancia:
             matches.append((a, official, period))
-    return matches[0][1:] if len(matches) == 1 else None
+    return (matches[0][1], matches[0][2], serie) if len(matches) == 1 else None
 
 
 def macro_releases(calendar):
@@ -104,7 +112,7 @@ def macro_releases(calendar):
                 continue
         actual, consensus = measure(p.get("publicado")), measure(p.get("consenso"))
         ambiguous = bool(p.get("repetido") and not p.get("variante"))
-        bls = cotejo_cpi(p, calendar.get("arbitro_bls")) if calendar else None
+        bls = cotejo_bls(p, calendar.get("arbitro_bls")) if calendar else None
         if bls and sum(q.get("evento") == p.get("evento") and
                        q.get("variante") == p.get("variante") and
                        q.get("fecha_ny") == p.get("fecha_ny") and
@@ -139,7 +147,7 @@ def macro_releases(calendar):
             "z_sorpresa": None, "veredicto": None, "justificacion": None,
             "fuente_resultado": "Calendario económico (tercero)",
             "fuente_primaria_url": ("https://api.bls.gov/publicAPI/v1/timeseries/data/"
-                                    + BLS_CPI[p["evento"]][p["variante"]] if bls else None),
+                                    + bls[2] if bls else None),
             "verificacion": ("COTEJADO_BLS" if bls else
                              "PENDIENTE_VARIANTE" if ambiguous else "PENDIENTE_FUENTE_PRIMARIA"),
             "generado_utc": calendar.get("generado_utc"),

@@ -84,6 +84,30 @@ class ReleasesTest(unittest.TestCase):
              "publicado": "3.1%", "consenso": "3.0%"}]}
         self.assertEqual([x["evento"] for x in macro_releases(cal)], ["Dato pasado"])
 
+    def test_bls_empleo_exige_variante_periodo_y_escala(self):
+        base = {"fecha_ny": "2026-12-15", "pais": "EE. UU.",
+                "evento": "Nonfarm Payrolls", "variante": "cambio (K)",
+                "publicado": "185K", "consenso": "150K"}
+        arb = {"evento": "Nonfarm Payrolls (cambio (K))", "periodo_bls": "2026-11",
+               "nasdaq": "185K", "bls": 185, "veredicto": "OK"}
+        r = macro_releases({"publicados": [base], "arbitro_bls": [arb]})[0]
+        self.assertEqual(r["verificacion"], "COTEJADO_BLS")
+        self.assertEqual(r["publicado_oficial"], 185)
+        self.assertEqual(r["fuente_primaria_url"],
+                         "https://api.bls.gov/publicAPI/v1/timeseries/data/CES0000000001")
+        for change in ({"variante": None}, {"publicado": "186K"}):
+            self.assertNotEqual(macro_releases({"publicados": [{**base, **change}],
+                                                 "arbitro_bls": [arb]})[0]["verificacion"], "COTEJADO_BLS")
+        unemployment = {"fecha_ny": "2026-12-15", "pais": "EE. UU.",
+                        "evento": "Unemployment Rate", "variante": "nivel",
+                        "publicado": "4.3%", "consenso": "4.2%"}
+        uarb = {"evento": "Unemployment Rate (nivel)", "periodo_bls": "2026-11",
+                "nasdaq": "4.3%", "bls": 4.3, "veredicto": "OK"}
+        u = macro_releases({"publicados": [unemployment], "arbitro_bls": [uarb]})[0]
+        self.assertEqual(u["verificacion"], "COTEJADO_BLS")
+        self.assertEqual(u["fuente_primaria_url"],
+                         "https://api.bls.gov/publicAPI/v1/timeseries/data/LNS14000000")
+
     def test_preconsenso_cpi_solo_hora_variante_y_fuente_exactas(self):
         row = {"evento": "CPI", "pais": "EE. UU.", "variante": "a/a",
                "fecha_ny": "2026-12-15", "momento_utc": "2026-12-15T13:30:00+00:00",
