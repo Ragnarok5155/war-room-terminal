@@ -364,6 +364,7 @@ def parse_docx(path):
 def parse_fred(base, corte):
     est = jload(os.path.join(base, "estado/estado.json"))
     cal = jload(os.path.join(base, "estado/calendario.json"))
+    consensos = jload(os.path.join(base, "hist/consensos_prepublicacion.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
     out = {}
@@ -387,6 +388,7 @@ def parse_fred(base, corte):
             "publicados": cal.get("publicados", []),
             "discursos": cal.get("discursos", []),
             "arbitro_bls": cal.get("arbitro_bls", []),
+            "consensos_prepublicacion": (consensos or {}).get("capturas", []),
             "agenda": cal.get("agenda", []),
             "fresh": frescura(cal.get("fecha_ny"), corte),
         }
@@ -680,8 +682,8 @@ def texto_ia(data, lectura_md, x_md):
     macro = (data.get("macro_releases") or {}).get("eventos") or []
     if macro:
         L += ["## Publicaciones macroeconómicas recientes", "",
-              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Verificación |",
-              "|---|---|---|---|---|---|"]
+              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Verificación |",
+              "|---|---|---|---|---|---|---|---|"]
         for e in macro[:20]:
             val = e["sorpresa"]
             sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
@@ -691,9 +693,11 @@ def texto_ia(data, lectura_md, x_md):
             elif e.get('requiere_desambiguacion'):
                 nombre += " (variante sin identificar)"
             cotejo = "Cotejado con BLS" if e.get("verificacion") == "COTEJADO_BLS" else "Pendiente de fuente oficial"
+            pre = e.get("sorpresa_prepublicacion")
+            pretexto = f"{pre:+g} pp" if pre is not None else "-"
             L.append(f"| {e.get('hora_ba') or '-'} | {nombre} | "
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
-                     f"{sorpresa} | {cotejo} |")
+                     f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | {cotejo} |")
         L.append("")
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:

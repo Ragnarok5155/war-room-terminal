@@ -73,6 +73,33 @@ class ReleasesTest(unittest.TestCase):
              "publicado": "3.1%", "consenso": "3.0%"}]}
         self.assertEqual([x["evento"] for x in macro_releases(cal)], ["Dato pasado"])
 
+    def test_preconsenso_cpi_solo_hora_variante_y_fuente_exactas(self):
+        row = {"evento": "CPI", "pais": "EE. UU.", "variante": "a/a",
+               "fecha_ny": "2026-12-15", "momento_utc": "2026-12-15T13:30:00+00:00",
+               "publicado": "3.1%", "consenso": "3.0%"}
+        capture = {"evento": "CPI y/y", "pais": "USD", "fecha_ny": "2026-12-15",
+                   "momento_utc": row["momento_utc"], "consenso": "2.8%",
+                   "capturado_utc": "2026-12-15T12:00:00+00:00",
+                   "fuente": "ForexFactory (tercero)"}
+        arb = {"evento": "CPI (a/a)", "nasdaq": "3.1%", "bls": 3.1,
+               "periodo_bls": "2026-11", "veredicto": "OK"}
+        cal = {"generado_utc": "2026-12-15T14:00:00+00:00", "publicados": [row],
+               "arbitro_bls": [arb], "consensos_prepublicacion": [capture]}
+        result = macro_releases(cal)[0]
+        self.assertEqual(result["consenso_prepublicacion"], "2.8%")
+        self.assertAlmostEqual(result["sorpresa_prepublicacion"], 0.3)
+        cal["consensos_prepublicacion"] += [{**capture, "evento": "CPI m/m"},
+                                             {**capture, "capturado_utc": "2026-12-15T14:01:00+00:00"}]
+        self.assertEqual(len(macro_releases(cal)[0]["historial_consensos_prepublicacion"]), 1)
+        cal["consensos_prepublicacion"] = [{**capture, "consenso": "2.9%",
+                                              "capturado_utc": "2026-12-15T13:00:00+00:00"}, capture]
+        result = macro_releases(cal)[0]
+        self.assertEqual(len(result["historial_consensos_prepublicacion"]), 2)
+        self.assertEqual(result["consenso_prepublicacion"], "2.9%")
+        cal["consensos_prepublicacion"].append({**capture, "consenso": "2.7%",
+                                                 "capturado_utc": "2026-12-15T13:00:00+00:00"})
+        self.assertIsNone(macro_releases(cal)[0]["consenso_prepublicacion"])
+
 
 if __name__ == "__main__":
     unittest.main()

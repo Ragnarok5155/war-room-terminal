@@ -13,6 +13,34 @@ BLS_CPI = {"CPI": {"m/m": "CUSR0000SA0", "a/a": "CUUR0000SA0"},
            "Core CPI": {"m/m": "CUSR0000SA0L1E", "a/a": "CUUR0000SA0L1E"}}
 
 
+def preconsenso_cpi(row, capturas):
+    """Devuelve versiones previas de la misma variante y horario, con su procedencia."""
+    if row.get("pais") != "EE. UU." or row.get("variante") not in BLS_CPI.get(row.get("evento"), {}):
+        return [], None
+    momento = row.get("momento_utc")
+    if not momento:
+        return [], None
+    titulo = f"{row['evento']} {'m/m' if row['variante'] == 'm/m' else 'y/y'}"
+    versiones = []
+    for c in capturas or []:
+        if (c.get("fuente") != "ForexFactory (tercero)" or c.get("pais") != "USD"
+                or c.get("evento") != titulo or c.get("momento_utc") != momento
+                or c.get("fecha_ny") != row.get("fecha_ny")):
+            continue
+        try:
+            capturado = dt.datetime.fromisoformat(c["capturado_utc"].replace("Z", "+00:00"))
+            publicado = dt.datetime.fromisoformat(momento.replace("Z", "+00:00"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if capturado < publicado:
+            versiones.append({"consenso": c.get("consenso"), "anterior": c.get("anterior"),
+                              "capturado_utc": c["capturado_utc"], "fuente": c["fuente"]})
+    versiones.sort(key=lambda x: x["capturado_utc"])
+    ultimas = [v for v in versiones if v["capturado_utc"] == versiones[-1]["capturado_utc"]] if versiones else []
+    elegido = ultimas[0] if len(ultimas) == 1 and measure(ultimas[0]["consenso"]) else None
+    return versiones, elegido
+
+
 def measure(raw):
     """Convierte un valor simple del calendario en (número, unidad); rechaza rangos."""
     if raw is None:
@@ -82,6 +110,9 @@ def macro_releases(calendar):
                        q.get("fecha_ny") == p.get("fecha_ny") and
                        measure(q.get("publicado")) == actual for q in published) != 1:
             bls = None
+        versiones, previo = preconsenso_cpi(p, (calendar or {}).get("consensos_prepublicacion"))
+        premedida = measure(previo["consenso"]) if previo else None
+        predelta = bls[0] - premedida[0] if bls and premedida and premedida[1] == "%" else None
         comparable = (not ambiguous and actual is not None and consensus is not None
                       and actual[1] == consensus[1])
         delta = actual[0] - consensus[0] if comparable else None
@@ -94,6 +125,11 @@ def macro_releases(calendar):
             "consenso": p.get("consenso") or None,
             "anterior": p.get("anterior") or None,
             "anterior_revisado": None,
+            "historial_consensos_prepublicacion": versiones,
+            "consenso_prepublicacion": previo["consenso"] if previo else None,
+            "capturado_prepublicacion_utc": previo["capturado_utc"] if previo else None,
+            "fuente_consenso_prepublicacion": previo["fuente"] if previo else None,
+            "sorpresa_prepublicacion": round(predelta, 6) if predelta is not None else None,
             "publicado_oficial": bls[0] if bls else None,
             "periodo_observacion": bls[1] if bls else None,
             "sorpresa": round(delta, 6) if delta is not None else None,

@@ -121,6 +121,10 @@ def main():
         if any(x.get("publicado_oficial") is not None or x.get("fuente_primaria_url") is not None
                for x in macro if x.get("verificacion") != "COTEJADO_BLS"):
             falla("publicaciones macro: dato BLS atribuido sin cotejo")
+        if any(x.get("sorpresa_prepublicacion") is not None and
+               (x.get("verificacion") != "COTEJADO_BLS" or not x.get("consenso_prepublicacion") or
+                not x.get("capturado_prepublicacion_utc")) for x in macro):
+            falla("publicaciones macro: sorpresa previa sin respaldo temporal y oficial")
         if any(x.get("requiere_desambiguacion") and x.get("sorpresa") is not None for x in macro):
             falla("publicaciones macro: sorpresa calculada para variante ambigua")
         if any(x.get("verificacion") != "PENDIENTE_SEC" or x.get("ingresos_publicados") is not None
