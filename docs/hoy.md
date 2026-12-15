@@ -338,18 +338,20 @@ Fuente primaria: BLS.
 
 ## Resultados empresariales recientes
 
-| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |
-|---|---|---|---|---|---|---|---|
-| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | — | — | Pendiente SEC |
-| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | — | — | Pendiente SEC |
-| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | -0.6 | 33841000 | https://www.sec.gov/Archives/edgar/data/1877184/000119312526496205/0001193125-26-496205-index.htm |
-| 2026-12-14 | GENC | 0.31 | — | — | — | — | Pendiente SEC |
-| 2026-12-14 | IMMR | 0.44 | — | — | 0.44 | 667785000 | https://www.sec.gov/Archives/edgar/data/1058811/000119312526495327/0001193125-26-495327-index.htm |
-| 2026-12-15 | BHP | — | — | — | — | — | Pendiente SEC |
-| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | — | — | Pendiente SEC |
-| 2026-12-15 | NDSN | — | 3.46 | — | — | — | Pendiente SEC |
-| 2026-12-15 | WOR | — | 0.7 | — | — | — | Pendiente SEC |
-| 2026-12-15 | DRVN | — | 0.26 | — | — | — | Pendiente SEC |
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | ORCL | 1.68 | 1.56 | 7.69% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-14 | ABVX | -0.93 | -1.27 | 26.77% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-14 | KMTS | -0.6 | -0.61 | 1.64% | -0.6 | SEC coincide | 33841000 | https://www.sec.gov/Archives/edgar/data/1877184/000119312526496205/0001193125-26-496205-index.htm |
+| 2026-12-14 | GENC | 0.31 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-14 | IMMR | 0.44 | — | — | 0.44 | SEC coincide | 667785000 | https://www.sec.gov/Archives/edgar/data/1058811/000119312526495327/0001193125-26-495327-index.htm |
+| 2026-12-15 | BHP | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-15 | HEI/HEI.A | — | 1.62 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-15 | NDSN | — | 3.46 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-15 | WOR | — | 0.7 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-15 | DRVN | — | 0.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
 
 ## Cripto
 
@@ -501,4 +503,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿las ventas minoristas confirman la debilidad del consumo? ¿La compresión del crédito de peor calidad se sostiene? ¿Aparece flujo spot comprador en BTC?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T22:55:12+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T22:59:32+00:00
