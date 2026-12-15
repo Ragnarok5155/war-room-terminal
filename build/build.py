@@ -367,6 +367,7 @@ def parse_fred(base, corte):
     consensos = jload(os.path.join(base, "hist/consensos_prepublicacion.json"))
     publicaciones = jload(os.path.join(base, "hist/publicaciones_observadas.json"))
     bls_historial = jload(os.path.join(base, "hist/bls_observaciones.json"))
+    eventos = jload(os.path.join(base, "estado/eventos.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
     sec_results = jload(os.path.join(base, "estado/earnings_sec.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
@@ -395,6 +396,17 @@ def parse_fred(base, corte):
             "publicaciones_observadas": (publicaciones or {}).get("capturas", []),
             "agenda": cal.get("agenda", []),
             "fresh": frescura(cal.get("fecha_ny"), corte),
+        }
+    if eventos:
+        out["eventos_verificados"] = {
+            "generado_utc": eventos.get("generado_utc"),
+            "dias_habiles": eventos.get("dias_habiles", []),
+            "agenda": eventos.get("agenda", []),
+            "cobertura_agenda": eventos.get("cobertura_agenda"),
+            "eventos": eventos.get("eventos", []),
+            "minimo_z": eventos.get("minimo_z"),
+            "nota": eventos.get("nota"),
+            "fresh": frescura((eventos.get("generado_utc") or "")[:10] or None, corte),
         }
     if res:
         out["resultados"] = {
