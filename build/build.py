@@ -91,6 +91,10 @@ def limpiar(texto):
     return NOTA_PRIVADA.sub("", TAG_INTERNO.sub("", LINK_PRIVADO.sub(r"\1", texto)))
 
 
+# Series oficiales cuyo nombre se publica distinto del que trae el recolector,
+# para que no se confundan con indicadores propios de nombre parecido.
+DESC_SERIE = {"NFCI": "NFCI · condiciones financieras (Chicago Fed)"}
+
 # Frases que delatan umbrales, contadores o reglas propias: no se publican.
 REGLA = re.compile(r"[<>≥≤]\s?\d|×\s?\d|\b\d/\d\b|umbral|criterio|regla|gatillo|contador|banda\b|\bpb de margen", re.I)
 REF_INTERNA = re.compile(r"`[^`]*\.(?:md|json|csv|py|yml)`|\b[\w/-]+\.(?:md|json|csv)\b|github\.com\S*|\bárbitro\b|\bradar\b|\bcommit\b|\bworkflow\b", re.I)
@@ -376,9 +380,14 @@ def parse_fred(base, corte):
     if est:
         series = []
         for s in est.get("series", []):
-            series.append({k: s.get(k) for k in (
+            d = {k: s.get(k) for k in (
                 "id", "bloque", "desc", "unidad", "fecha_obs", "nivel", "cambio", "z",
-                "percentil_1a", "frescura", "estado_fuente")})
+                "percentil_1a", "frescura", "estado_fuente")}
+            # El nombre que trae el recolector puede chocar con el de un indicador propio.
+            # Se renombra acá, una sola vez, y no hace falta tocarlo en cada corte.
+            if d.get("id") in DESC_SERIE:
+                d["desc"] = DESC_SERIE[d["id"]]
+            series.append(d)
         obs = max((s["fecha_obs"] for s in series if s.get("fecha_obs")), default=None)
         out["fred"] = {
             "generado_utc": est.get("generado_utc"),
@@ -688,7 +697,7 @@ def texto_ia(data, lectura_md, x_md):
     if mri:
         L.append(f"**Régimen macro:** {mri.get('regimen')} · score {fmt(mri.get('score'))}")
     if fci.get("nivel") is not None:
-        L.append(f"**Condiciones financieras:** {fmt(fci['nivel'], 2)} {fci.get('dir','')} (dato {fci.get('data_as_of','')})")
+        L.append(f"**Condiciones financieras (FCI):** {fmt(fci['nivel'], 2)} {fci.get('dir','')} (dato {fci.get('data_as_of','')})")
     L.append("")
     tape = (data.get("metricas") or {}).get("tape") or []
     if tape:

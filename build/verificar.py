@@ -180,6 +180,15 @@ def main():
         falla("falta docs/hoy.md (versión para IA)")
     else:
         txt = open(md, encoding="utf-8").read()
+        # La versión para IA tiene que ser la del día: si quedó vieja, el lector
+        # externo resume un corte que ya no corre.
+        mfe = re.search(r"corte (\d{2})/(\d{2})/(\d{4})", txt)
+        if not mfe:
+            falla("docs/hoy.md sin fecha de corte en el título")
+        elif f"{mfe.group(3)}-{mfe.group(2)}-{mfe.group(1)}" != fecha:
+            falla(f"versión IA desactualizada: dice {mfe.group(1)}/{mfe.group(2)}, el corte es {fecha}")
+        else:
+            ok(f"versión IA del día ({mfe.group(1)}/{mfe.group(2)})")
         hall = [p for p in PROHIBIDO_PAGINA if re.search(p, txt, re.I)]
         (falla(f"referencias prohibidas en la versión IA: {hall}") if hall else ok(f"versión IA sin referencias internas ({len(txt.split())} palabras)"))
 
