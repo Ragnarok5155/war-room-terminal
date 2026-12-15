@@ -366,6 +366,7 @@ def parse_fred(base, corte):
     cal = jload(os.path.join(base, "estado/calendario.json"))
     consensos = jload(os.path.join(base, "hist/consensos_prepublicacion.json"))
     publicaciones = jload(os.path.join(base, "hist/publicaciones_observadas.json"))
+    bls_historial = jload(os.path.join(base, "hist/bls_observaciones.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
     out = {}
@@ -401,6 +402,8 @@ def parse_fred(base, corte):
             "agenda": res.get("agenda", []),
             "fresh": frescura(res.get("fecha_ny"), corte),
         }
+    if bls_historial:
+        out["bls_historial"] = bls_historial
     if edg:
         out["edgar"] = {
             "checked_at_utc": edg.get("checked_at_utc"),
@@ -713,6 +716,26 @@ def texto_ia(data, lectura_md, x_md):
                      f"{h.get('publicado') or '-'} | {h.get('anterior') or '-'} | "
                      f"{h['estado_observacion']} |")
         L.append("")
+    bls = (data.get("macro_releases") or {}).get("bls_observaciones") or []
+    if bls:
+        L += ["## Versiones observadas de series oficiales BLS", "",
+              "Fuente primaria: BLS API v1. La primera captura es una línea base histórica, no la fecha de publicación. Los cambios indican detección, no su causa.", "",
+              f"Última consulta exitosa: {data['macro_releases'].get('ultima_consulta_bls_utc') or '-'}.", "",
+              "| Serie | Período | Valor | Estado | Observado UTC |",
+              "|---|---|---:|---|---|"]
+        ultimos = {}
+        for b in bls:
+            if b.get("periodo") >= ultimos.get(b.get("serie"), {}).get("periodo", ""):
+                ultimos[b.get("serie")] = b
+        for b in sorted(ultimos.values(), key=lambda x: x["serie"]):
+            L.append(f"| {b['serie']} | {b['periodo']} | {b['valor']} | {b['estado']} | {b['observado_utc']} |")
+        cambios = [b for b in bls if b.get("estado") == "Cambio oficial observado"]
+        if cambios:
+            L += ["", "### Cambios oficiales detectados", ""]
+            for b in cambios[-20:]:
+                L.append(f"- {b['serie']} {b['periodo']}: {b.get('valor_previo') or '—'} → {b['valor']} "
+                         f"(observado {b['observado_utc']}).")
+        L.append("")
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
         L += ["## Resultados empresariales recientes", "",
@@ -864,8 +887,11 @@ def main():
         "eventos": macro_releases(data.get("calendario")),
         "historial_observado": historial_observado(
             (data.get("calendario") or {}).get("publicaciones_observadas", [])),
+        "bls_observaciones": (data.get("bls_historial") or {}).get("capturas", []),
+        "ultima_consulta_bls_utc": (data.get("bls_historial") or {}).get("ultima_consulta_exitosa_utc"),
         "fresh": (data.get("calendario") or {}).get("fresh", {"estado": "FALTA"}),
     }
+    data.pop("bls_historial", None)
     data["earnings_intelligence"] = {
         "publicados": earnings_intelligence(data.get("resultados")),
         "agenda": (data.get("resultados") or {}).get("agenda", []),
