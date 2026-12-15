@@ -403,6 +403,7 @@ def parse_fred(base, corte):
             "dias_habiles": eventos.get("dias_habiles", []),
             "agenda": eventos.get("agenda", []),
             "cobertura_agenda": eventos.get("cobertura_agenda"),
+            "convencion_dias": eventos.get("convencion_dias"),
             "eventos": eventos.get("eventos", []),
             "minimo_z": eventos.get("minimo_z"),
             "nota": eventos.get("nota"),
