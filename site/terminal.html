@@ -548,6 +548,7 @@ mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y
       {h:"EPS Nasdaq",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons. Nasdaq",n:1,f:r=>nf(r.eps_consenso)},
       {h:"Sorp. EPS",n:1,f:r=>pct(r.eps_sorpresa_pct,1)},
       {h:"EPS GAAP SEC",n:1,f:r=>nf(r.eps_gaap_sec)},
+ {h:"Verificación",f:r=>r.eps_gaap_sec==null?'<span class="mute">sin confirmar (tercero)</span>':(r.eps_publicado!=null&&Math.round(r.eps_gaap_sec*100)!==Math.round(r.eps_publicado*100)?'<span class="neg">SEC difiere</span>':'<span class="pos">SEC coincide</span>')},
       {h:"Ingresos SEC",n:1,f:r=>r.ingresos_publicados==null?"—":usd(r.ingresos_publicados,2)},
       {h:"Filing",f:r=>r.fuente_primaria_url?`<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">SEC ↗</a>`:`<span class="mute">Pendiente</span>`}], E.publicados||[]);
   h+=R.agenda.map(p=>H(`Agenda ${dd(p.fecha)} · ${p.total}`)+table([cols[0],cols[1],cols[2],{h:"Horario",f:r=>esc(r.horario)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Año ant.",n:1,f:r=>nf(r.eps_anio_anterior)}],p.filas)).join("");

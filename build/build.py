@@ -682,6 +682,17 @@ def contexto_mes(H):
 URL_SITIO = "https://ragnarok5155.github.io/war-room-terminal/"
 
 
+def verif_eps(e):
+    """Estado de reconciliación del EPS de un tercero contra el filing de la SEC.
+    Vale para cualquier empresa: no hay casos escritos a mano."""
+    sec, pub = e.get("eps_gaap_sec"), e.get("eps_publicado")
+    if sec is None:
+        return "sin confirmar (tercero)"
+    if pub is not None and round(sec, 2) != round(pub, 2):
+        return f"SEC difiere ({sec})"
+    return "SEC coincide"
+
+
 def texto_ia(data, lectura_md, x_md):
     """Versión en texto plano del corte, para que una IA pueda leer el link."""
     m = data["meta"]; inf = data.get("informe") or {}; sem = inf.get("semaforo") or {}
@@ -788,17 +799,22 @@ def texto_ia(data, lectura_md, x_md):
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
         L += ["## Resultados empresariales recientes", "",
-              "| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Ingresos SEC USD | Filing |",
-              "|---|---|---|---|---|---|---|---|"]
+              "| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for e in earnings[:20]:
             L.append(f"| {e.get('fecha') or '—'} | {e.get('ticker') or '—'} | "
                      f"{e['eps_publicado'] if e.get('eps_publicado') is not None else '—'} | "
                      f"{e['eps_consenso'] if e.get('eps_consenso') is not None else '—'} | "
                      f"{str(e['eps_sorpresa_pct']) + '%' if e.get('eps_sorpresa_pct') is not None else '—'} | "
                       f"{e['eps_gaap_sec'] if e.get('eps_gaap_sec') is not None else '—'} | "
+                      f"{verif_eps(e)} | "
                       f"{e['ingresos_publicados'] if e.get('ingresos_publicados') is not None else '—'} | "
                       f"{e.get('fuente_primaria_url') or 'Pendiente SEC'} |")
-        L.append("")
+        L += ["",
+              "El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna "
+              "Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el "
+              "filing de la empresa y no sostienen por sí solas que haya superado lo esperado.",
+              ""]
     k = {}
     for cg in ("cg_mercado", "cg_liq", "cg_flow"):
         k.update((data.get(cg) or {}).get("kpi") or {})
