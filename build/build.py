@@ -266,11 +266,12 @@ def regimen_kpi(t):
         sc = re.search(r"Score[^\d\-−]{0,12}([-−]?\d+(?:\.\d+)?)", ventana)
         if r:
             out["mri"] = {"regimen": r.group(1), "score": float(sc.group(1).replace("−", "-")) if sc else None}
-            for k, rx in {"conf": r"CONF\W{0,6}([\d.]+)%", "health": r"HEALTH\W{0,6}([\d.]+)/100 (\w+)",
-                          "amplitud": r"AMPLITUD\W{0,6}(\d/5)", "desde": r"Desde ([^·|\n]+)"}.items():
+            # Sólo resultados: conf, health y amplitud son componentes internos del MRI
+            # y no se publican (ni en la página ni en el payload ni en el histórico).
+            for k, rx in {"desde": r"Desde ([^·|\n]+)"}.items():
                 mm = re.search(rx, t)
                 if mm:
-                    out["mri"][k] = mm.group(1).strip() if k != "health" else f"{mm.group(1)} {mm.group(2)}"
+                    out["mri"][k] = mm.group(1).strip()
             vec = re.search(r"VECTOR RAW:?\**\s*\|?\s*([^\n|]+)", t)
             if vec:
                 out["mri"]["vector"] = re.sub(r"\s*(RAW|EMA)\s+", " ", vec.group(1).strip(" *`")).strip()

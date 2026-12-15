@@ -296,11 +296,10 @@ mod("SEM","Semáforo y régimen",["informe","regimen"],"Apertura","Veredicto del
     <div><div class="lbl" style="color:${SEMC[s.color]}">${esc(s.etiqueta)}</div><div class="sub">Vector ${esc(s.vector||"—")} · corte ${dd(D.meta.corte)} · ${ev("LEC","lectura")}</div></div></div>`;
   else h+=missing("informe");
   h+=`<div class="kpis">`;
-  if(r){h+=kpi("MRI · régimen",esc(r.regimen),esc(r.desde||""),"neg")+kpi("MRI · score",sgn(r.score,1),"conf "+esc(r.conf)+"%")
-       +kpi("Salud",esc(r.health),"amplitud "+esc(r.amplitud))}
+  if(r){h+=kpi("MRI · régimen",esc(r.regimen),esc(r.desde||""),"neg")+kpi("MRI · score",sgn(r.score,1),"")}
   if(f){h+=kpi("FCI",sgn(f.nivel,2)+" "+esc(f.dir),"pct "+f.pct+" · "+esc(f.regimen))
        +kpi("FCI · dato",dd(f.data_as_of),f.data_as_of<D.meta.corte?'<span class="warn">no es del corte</span>':"al día")}
-  const hy=fs("BAMLH0A0HYM2");if(hy)h+=kpi("HY OAS",nf(hy.nivel)+"%",`obs ${dd(hy.fecha_obs)} · z ${nf(hy.z,1)}`,hy.nivel>3.5?"neg":"");
+  const hy=fs("BAMLH0A0HYM2");if(hy)h+=kpi("HY OAS",nf(hy.nivel)+"%",`obs ${dd(hy.fecha_obs)} · z ${nf(hy.z,1)}`,"");
   h+=`</div>`;
   return h});
 
@@ -450,7 +449,7 @@ mod("CRD","Crédito y fondeo",["fred","metricas"],"Riesgo","OAS por calidad, fon
     h+=H("OAS ICE BofA")+rows.map(r=>`<div style="display:grid;grid-template-columns:110px 1fr 64px 46px;gap:8px;align-items:center;margin:4px 0">
       <span>${esc(r.desc.replace(" OAS",""))}</span><div class="bar"><i style="left:0;width:${r.nivel/mx*100}%;background:${r.z>=1.5?"var(--neg)":"var(--line2)"}"></i></div>
       <span class="num"><b>${nf(r.nivel)}%</b></span><span class="num">${sgn(r.cambio,0)}</span></div>`).join("");
-    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">CCC − BB = <b class="${(c.nivel-b.nivel)*100>=1150?"neg":""}">${nf((c.nivel-b.nivel)*100,0)} pb</b> (obs ${dd(c.fecha_obs)})</div>`}
+    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">CCC − BB = <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b> (obs ${dd(c.fecha_obs)})</div>`}
   const fu=["SOFR","EFFR","DFF","RRPONTSYD","WALCL","WTREGEN","NFCI","STLFSI4"].map(fs).filter(Boolean);
   if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>esc(r.desc)},{h:"Nivel",n:1,f:r=>nf(r.nivel)},{h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>nf(r.z,1)},{h:"Obs",f:r=>dd(r.fecha_obs)}],fu);
   const etf=["HYG","LQD","TLT","IEF","SHY"].map(s=>SYM[s]).filter(Boolean);
