@@ -81,20 +81,20 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 ## Publicaciones macroeconómicas recientes
 
-| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Verificación |
-|---|---|---|---|---|---|
-| 14/12 20:50 | Tankan All Big Industry CAPEX | 11.4% | — | — | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan All Small Industry CAPEX | -3.6% | — | — | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Big Manufacturing Outlook Index | 23 | 23 | +0  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Manufacturers Index | 27 | 26 | +1  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Non-Manufacturers Diffusion Index | 31 | 29 | +2  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Large Non-Manufacturers Index | 36 | 35 | +1  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Manufacturers Diffusion Index | 13 | 12 | +1  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Manufacturing Index | 18 | 15 | +3  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Non-Manufacturers Diffusion Index | 11 | 9 | +2  | Pendiente de fuente oficial |
-| 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | Pendiente de fuente oficial |
-| 15/12 01:30 | Capacity Utilization | -0.2% | — | — | Pendiente de fuente oficial |
-| 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | Pendiente de fuente oficial |
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Verificación |
+|---|---|---|---|---|---|---|---|
+| 14/12 20:50 | Tankan All Big Industry CAPEX | 11.4% | — | — | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan All Small Industry CAPEX | -3.6% | — | — | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Big Manufacturing Outlook Index | 23 | 23 | +0  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Manufacturers Index | 27 | 26 | +1  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Diffusion Index | 31 | 29 | +2  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Index | 36 | 35 | +1  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturers Diffusion Index | 13 | 12 | +1  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturing Index | 18 | 15 | +3  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturers Diffusion Index | 11 | 9 | +2  | - | - | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | - | - | Pendiente de fuente oficial |
+| 15/12 01:30 | Capacity Utilization | -0.2% | — | — | - | - | Pendiente de fuente oficial |
+| 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | - | - | Pendiente de fuente oficial |
 
 ## Resultados empresariales recientes
 
@@ -267,4 +267,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:17:29+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T11:22:11+00:00
