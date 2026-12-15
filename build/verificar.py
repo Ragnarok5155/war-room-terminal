@@ -114,6 +114,13 @@ def main():
                x.get("estado_observacion") not in ("Primera observación", "Cambio observado")
                for x in historial):
             falla("historial de publicaciones: procedencia o estado incompleto")
+        bls = (d.get("macro_releases") or {}).get("bls_observaciones") or []
+        if bls and (not (d["macro_releases"].get("ultima_consulta_bls_utc")) or
+                    any(x.get("fuente") != "BLS API v1" or
+                        x.get("fuente_url") != "https://api.bls.gov/publicAPI/v1/timeseries/data/" + str(x.get("serie")) or
+                        x.get("estado") not in ("Primera observación", "Cambio oficial observado") or
+                        not x.get("observado_utc") for x in bls)):
+            falla("historial BLS: procedencia o consulta incompleta")
         earnings = (d.get("earnings_intelligence") or {}).get("publicados") or []
         if any(x.get("z_sorpresa") is not None or x.get("verificacion") not in
                ("PENDIENTE_FUENTE_PRIMARIA", "PENDIENTE_VARIANTE", "COTEJADO_BLS")

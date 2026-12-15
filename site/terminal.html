@@ -371,6 +371,21 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
         {h:"Dato",n:1,f:r=>esc(r.publicado||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
         {h:"Estado",f:r=>esc(r.estado_observacion)}],hist.slice(-20).reverse());
   }
+  const bls=mr.bls_observaciones||[];
+  if(bls.length){
+    const recientes=new Map();
+    for(const r of bls){const p=recientes.get(r.serie);if(!p||r.periodo>=p.periodo)recientes.set(r.serie,r)}
+    const cambios=bls.filter(r=>r.estado==="Cambio oficial observado");
+    h+=H("Series oficiales BLS · última observación por serie")+
+      `<div class="note">Fuente primaria BLS API v1. Primera observación = línea base capturada, no publicación inicial. Cambio observado = valor diferente detectado para la misma serie y período; no establece fecha ni causa de la revisión. Última consulta exitosa: ${esc(mr.ultima_consulta_bls_utc)}. <a href="hoy.json" target="_blank" rel="noopener">Versiones completas en JSON</a>.</div>`+
+      table([{h:"Serie",f:r=>`<a href="${esc(r.fuente_url)}" target="_blank" rel="noopener">${esc(r.serie)}</a>`},
+        {h:"Período",f:r=>esc(r.periodo)},{h:"Valor",n:1,f:r=>esc(r.valor)},
+        {h:"Estado",f:r=>esc(r.estado)}],Array.from(recientes.values()).sort((a,b)=>a.serie.localeCompare(b.serie)));
+    if(cambios.length)h+=H(`Cambios oficiales observados · ${cambios.length}`)+
+      table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Serie",f:r=>esc(r.serie)},
+        {h:"Período",f:r=>esc(r.periodo)},{h:"Antes",n:1,f:r=>esc(r.valor_previo||"-")},
+        {h:"Después",n:1,f:r=>esc(r.valor)}],cambios.slice(-20).reverse());
+  }
   if(C.arbitro_bls?.length)h+=H("Dato oficial BLS")+table([{h:"Evento",f:r=>esc(r.evento)},{h:"Nasdaq",n:1,f:r=>esc(r.nasdaq)},{h:"BLS",n:1,f:r=>esc(r.bls)},{h:"Período",f:r=>esc(r.periodo_bls)},{h:"",f:r=>`<span class="tag ${r.veredicto==="OK"?"pos":"neg"}">${esc(r.veredicto)}</span>`}],C.arbitro_bls);
   if(C.discursos?.length)h+=H("Discursos")+table([{h:"Hora BA",f:r=>`<span class="mute">${esc(r.hora_ba)}</span>`},{h:"País",f:r=>esc(r.pais)},{h:"Evento",f:r=>esc(r.evento)}],C.discursos);
   return h});
