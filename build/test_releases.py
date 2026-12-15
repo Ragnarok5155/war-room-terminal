@@ -1,10 +1,21 @@
 """Casos críticos del contrato de publicaciones."""
 import unittest
 
-from releases import earnings_intelligence, macro_releases
+from releases import earnings_intelligence, macro_releases, historial_observado
 
 
 class ReleasesTest(unittest.TestCase):
+    def test_historial_observado_etiqueta_cambios_sin_mutar_fuente(self):
+        primero = {"fecha_ny": "2026-12-15", "pais": "EE. UU.", "evento": "CPI",
+                   "momento_utc": "2026-12-15T13:30:00Z", "ordinal": 0,
+                   "publicado": "3.1%", "fuente": "Nasdaq (tercero)"}
+        otro = {**primero, "ordinal": 1, "publicado": "0.2%"}
+        capturas = [primero, otro, {**primero, "publicado": "3.2%"}]
+        result = historial_observado(capturas)
+        self.assertEqual([x["estado_observacion"] for x in result],
+                         ["Primera observación", "Primera observación", "Cambio observado"])
+        self.assertNotIn("estado_observacion", primero)
+
     def test_macro_comparable_and_unavailable(self):
         cal = {"generado_utc": "2026-12-14T22:00:00Z", "publicados": [
             {"evento": "CPI", "publicado": "3.1%", "consenso": "2.8%", "anterior": "2.7%"},

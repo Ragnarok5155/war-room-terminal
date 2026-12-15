@@ -148,6 +148,22 @@ def macro_releases(calendar):
     return out
 
 
+def historial_observado(capturas):
+    """Etiqueta versiones capturadas sin atribuir revisiones a una fuente oficial."""
+    vistos = set()
+    out = []
+    for captura in capturas or []:
+        clave = (captura.get("fecha_ny"), captura.get("pais"),
+                 captura.get("evento"), captura.get("momento_utc"),
+                 captura.get("ordinal"))
+        fila = dict(captura)
+        fila["estado_observacion"] = ("Cambio observado" if clave in vistos
+                                      else "Primera observación")
+        vistos.add(clave)
+        out.append(fila)
+    return out
+
+
 def earnings_intelligence(results):
     """Expone EPS de Nasdaq sin confundirlo con resultados oficiales SEC."""
     out = []

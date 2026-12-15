@@ -17,7 +17,7 @@ import markdown
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from releases import macro_releases, earnings_intelligence
+from releases import macro_releases, earnings_intelligence, historial_observado
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -365,6 +365,7 @@ def parse_fred(base, corte):
     est = jload(os.path.join(base, "estado/estado.json"))
     cal = jload(os.path.join(base, "estado/calendario.json"))
     consensos = jload(os.path.join(base, "hist/consensos_prepublicacion.json"))
+    publicaciones = jload(os.path.join(base, "hist/publicaciones_observadas.json"))
     res = jload(os.path.join(base, "estado/resultados.json"))
     edg = jload(os.path.join(base, "edgar-arbitro/estado/ultimo.json"))
     out = {}
@@ -389,6 +390,7 @@ def parse_fred(base, corte):
             "discursos": cal.get("discursos", []),
             "arbitro_bls": cal.get("arbitro_bls", []),
             "consensos_prepublicacion": (consensos or {}).get("capturas", []),
+            "publicaciones_observadas": (publicaciones or {}).get("capturas", []),
             "agenda": cal.get("agenda", []),
             "fresh": frescura(cal.get("fecha_ny"), corte),
         }
@@ -699,6 +701,18 @@ def texto_ia(data, lectura_md, x_md):
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
                      f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | {cotejo} |")
         L.append("")
+    historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
+    if historial_pub:
+        L += ["## Historial de publicaciones observadas", "",
+              "Capturas de Nasdaq (tercero). Un cambio entre capturas no acredita una revisión oficial.", "",
+              "| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |",
+              "|---|---|---|---|---|---|"]
+        for h in historial_pub[-20:]:
+            L.append(f"| {h.get('observado_utc') or '-'} | {h.get('fecha_ny') or '-'} | "
+                     f"{h.get('pais') or '-'} · {h.get('evento') or '-'} | "
+                     f"{h.get('publicado') or '-'} | {h.get('anterior') or '-'} | "
+                     f"{h['estado_observacion']} |")
+        L.append("")
     earnings = (data.get("earnings_intelligence") or {}).get("publicados") or []
     if earnings:
         L += ["## Resultados empresariales recientes", "",
@@ -848,6 +862,8 @@ def main():
     # Contrato de publicaciones: los campos sin respaldo permanecen nulos.
     data["macro_releases"] = {
         "eventos": macro_releases(data.get("calendario")),
+        "historial_observado": historial_observado(
+            (data.get("calendario") or {}).get("publicaciones_observadas", [])),
         "fresh": (data.get("calendario") or {}).get("fresh", {"estado": "FALTA"}),
     }
     data["earnings_intelligence"] = {
