@@ -96,6 +96,14 @@ def main():
     else:
         ok("plantilla intacta (candado coincide)")
 
+    # Un `return` solo al final de su línea devuelve undefined en JavaScript y deja
+    # la ventana muerta. El verificador no ejecuta la página, así que al menos se
+    # cubre esa forma del error, que ya dejó la ventana FIL en blanco una vez.
+    if os.path.exists(PLANTILLA):
+        huerfanos = len(re.findall(r"^[ \t]*return[ \t]*$", open(PLANTILLA, encoding="utf-8").read(), re.M))
+        (falla(f"{huerfanos} `return` sin expresión en la plantilla: la ventana renderiza undefined")
+         if huerfanos else ok("sin `return` huérfanos en la plantilla"))
+
     # 2 · build
     print("2 · Build")
     hoy = os.path.join(ROOT, "docs/hoy.json")

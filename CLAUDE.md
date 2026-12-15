@@ -27,7 +27,8 @@ Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el termi
 7. **Revisión.** Mostrá la salida cruda de ambos comandos. Después mostrá `git status` y `git diff --staged --stat`.
    El verificador no detecta componentes internos de los indicadores que lleguen por el payload (subscores, contadores tipo `n/5`, confianza) ni umbrales escritos dentro del código de la página. Si tocás algo que los pueda reintroducir, revisalo a ojo.
 8. **Publicación.** Agregá solo `entrada/AAAA-MM-DD/`, `memoria/` y `docs/`. Commit con el mensaje `terminal: corte DD/MM/AAAA` y push a `main`. El workflow de GitHub vuelve a construir, verifica, publica y avisa en Discord.
-9. **Cierre.** Respondé con un máximo de 8 líneas: semáforo, tres datos clave, qué falta y el enlace al commit.
+9. **Control visual.** Cuando el workflow termine, abrí la página publicada en el navegador y recorré las seis pantallas: Apertura, Macro, Cripto, Riesgo, Mercados y Documentos. En cada ventana confirmá que haya contenido real: que no diga `undefined`, que no esté vacía sin motivo y que no le falten datos que sí están en `docs/hoy.json`. Mirá también los errores de consola. El verificador no ejecuta la página, así que este paso es el único que detecta un fallo de render. Si una ventana falla, reportala con su nemónico y lo que muestra; no toques la plantilla dentro del corte.
+10. **Cierre.** Respondé con un máximo de 8 líneas: semáforo, tres datos clave, qué falta y el enlace al commit.
 
 ## Límites
 
@@ -48,3 +49,4 @@ Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el termi
 | Falta `analisis_macro` | Escribir la Lectura con los datos y la memoria; el semáforo se arrastra con su aclaración |
 | Falla un recolector de GitHub (dato viejo) | El build lo marca REZAGO o ATRASADO. Mencionarlo en el cierre; no reemplazar el dato |
 | La verificación falla dos veces seguidas | Detenerse, mostrar el error crudo y esperar a Elías |
+| Una ventana muestra `undefined` o queda vacía con datos presentes | Es fallo de render, no de datos. Reportarlo con el nemónico; se corrige fuera del corte |
