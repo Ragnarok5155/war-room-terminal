@@ -79,6 +79,38 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | Spread Brent - WTI spot (EIA) | 17.150000000000006 | 2026-12-08 |
 | Liquidez neta (Fed - TGA - RRP) | 5875.307 | 2026-12-09 |
 
+## Publicaciones macroeconómicas recientes
+
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Verificación |
+|---|---|---|---|---|---|
+| 14/12 20:50 | Tankan All Big Industry CAPEX | 11.4% | — | — | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan All Small Industry CAPEX | -3.6% | — | — | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Big Manufacturing Outlook Index | 23 | 23 | +0  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Manufacturers Index | 27 | 26 | +1  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Diffusion Index | 31 | 29 | +2  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Large Non-Manufacturers Index | 36 | 35 | +1  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturers Diffusion Index | 13 | 12 | +1  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Manufacturing Index | 18 | 15 | +3  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturers Diffusion Index | 11 | 9 | +2  | Pendiente de fuente oficial |
+| 14/12 20:50 | Tankan Small Non-Manufacturing Index | 17 | 14 | +3  | Pendiente de fuente oficial |
+| 15/12 01:30 | Capacity Utilization | -0.2% | — | — | Pendiente de fuente oficial |
+| 15/12 01:30 | Industrial Production | -1.4% | -1.6% | +0.2 pp | Pendiente de fuente oficial |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS publicado | Consenso EPS | Sorpresa EPS | Verificación |
+|---|---|---|---|---|---|
+| 2026-12-11 | VZLA | 0.02 | — | — | Pendiente de verificación SEC |
+| 2026-12-11 | JOUT | -1.24 | -0.79 | -56.96% | Pendiente de verificación SEC |
+| 2026-12-11 | MSB | 0.21 | — | — | Pendiente de verificación SEC |
+| 2026-12-11 | USAU | -0.27 | -0.42 | 35.71% | Pendiente de verificación SEC |
+| 2026-12-11 | AXR | 0.25 | — | — | Pendiente de verificación SEC |
+| 2026-12-14 | ORCL | — | 1.56 | — | Pendiente de verificación SEC |
+| 2026-12-14 | ABVX | — | -1.27 | — | Pendiente de verificación SEC |
+| 2026-12-14 | KMTS | — | -0.61 | — | Pendiente de verificación SEC |
+| 2026-12-14 | HTT | — | — | — | Pendiente de verificación SEC |
+| 2026-12-14 | PLAY | — | -1.5 | — | Pendiente de verificación SEC |
+
 ## Cripto
 
 - BTC (US$): 46.429
@@ -235,4 +267,4 @@ Fuentes: panorama y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas:
 **Para mañana:** ¿qué muestra el PPI?, ¿Oracle sostiene la suba en la rueda regular?, ¿el S&P defiende el mínimo del 20/11?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-14T23:52:42+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-15T01:26:19+00:00
