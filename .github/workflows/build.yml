@@ -4,7 +4,7 @@ name: Terminal
 # desde Actions → Terminal → Run workflow). Toma lo último de cada recolector.
 on:
   push:
-    paths: ["entrada/**", "site/**", "build/**"]
+    paths: ["entrada/**", "site/**", "build/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -53,6 +53,7 @@ jobs:
         run: python build/verificar.py
 
       - name: Publicar en docs/
+        if: github.ref == 'refs/heads/main'
         id: commit
         run: |
           git config user.name "war-room-bot"
@@ -70,7 +71,7 @@ jobs:
           fi
 
       - name: Avisar en Discord
-        if: steps.commit.outputs.changed == 'true'
+        if: github.ref == 'refs/heads/main' && steps.commit.outputs.changed == 'true'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           SITE_URL: https://ragnarok5155.github.io/war-room-terminal/
