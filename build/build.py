@@ -758,7 +758,7 @@ def texto_ia(data, lectura_md, x_md):
     bls = (data.get("macro_releases") or {}).get("bls_observaciones") or []
     if bls:
         L += ["## Versiones observadas de series oficiales BLS", "",
-              "Fuente primaria: BLS API v1. La primera captura es una línea base histórica, no la fecha de publicación. Los cambios indican detección, no su causa.", "",
+              "Fuente primaria: BLS.", "",
               f"Última consulta exitosa: {data['macro_releases'].get('ultima_consulta_bls_utc') or '-'}.", "",
               "| Serie | Período | Valor | Estado | Observado UTC |",
               "|---|---|---:|---|---|"]
