@@ -735,9 +735,9 @@ def texto_ia(data, lectura_md, x_md):
                      f"{fmt(e.get('sorpresa'))} {e.get('unidad') or ''} | {fmt(e.get('z_sorpresa'))} "
                      f"(n={e.get('n_historial_previo', 0)}) | {len(e.get('revisiones_oficiales') or [])} "
                      f"({e.get('estado_revision') or 'pendiente'}) | {' / '.join(changes)} |")
-        L += ["", "### Agenda de cinco jornadas (lunes a viernes)", "",
+        L += ["", "### Agenda de cinco sesiones NYSE", "",
               f"Cobertura por fecha: {verified.get('cobertura_agenda') or {}}. "
-              "Feriados no certificados; una fecha sin filas no garantiza ausencia de publicaciones.", "",
+              "Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.", "",
               "| Fecha NY | Hora UTC | Evento | Consenso | Fuente |", "|---|---|---|---|---|"]
         for e in verified.get("agenda", []):
             L.append(f"| {e.get('fecha_ny') or '-'} | {e.get('momento_utc') or '-'} | "
