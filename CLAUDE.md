@@ -17,19 +17,21 @@ Leé estos archivos antes de cada corte. Son obligatorios y mandan sobre cualqui
 
 Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el terminal"*. Seguí los pasos en orden y no saltees ninguno.
 
-1. **Inventario.** Identificá la carpeta `entrada/AAAA-MM-DD/` más reciente. Listá sus archivos contra el contrato y reportá en una tabla qué está, qué falta y qué tiene nombre irregular. Normalizá los nombres irregulares según el contrato; nunca edites el contenido de un insumo.
+1. **Inventario.** Identificá la carpeta `entrada/AAAA-MM-DD/`. Si todavía no existe, los insumos están en la computadora de Elías, en una carpeta con el nombre del día en formato `DD-MM-AA`: copialos primero a `entrada/AAAA-MM-DD/`. Listá sus archivos contra el contrato y reportá en una tabla qué está, qué falta y qué tiene nombre irregular. Normalizá los nombres irregulares según el contrato; nunca edites el contenido de un insumo. Un archivo con fecha distinta a la de la carpeta no se copia: se reporta.
 2. **Contexto.** Leé `memoria/memoria.md` y los insumos del día. Si existe `analisis_macro_*.md`, es la fuente de verdad del semáforo y del régimen.
 3. **Lista X curada.** Con el Análisis y el Recopilatorio de X, más `metricas` y `coinglass-mercado` para contrastar, escribí `x-curado_AAAA-MM-DD.md` siguiendo la plantilla y las reglas.
 4. **Lectura del día.** Escribí `lectura_AAAA-MM-DD.md` siguiendo la plantilla. Partí del informe si existe; si no, razoná con los datos del día y con la memoria. Usá la memoria para dar continuidad: retomá hilos y tesis, no los reinventes.
 5. **Memoria.** Actualizá `memoria/memoria.md` según sus límites (ver abajo).
 6. **Build y verificación.** Corré `python build/build.py` y después `python build/verificar.py`. Si la verificación falla, corregí **solo tus propios archivos** (lectura, x-curado, memoria) y repetí. Si la falla es de diseño o de código, detenete y avisale a Elías.
+   En un corte local los seis recolectores salen `FALTA` y el verificador avisa "fuentes no al día": es esperable, no tenés sus repos a mano. El workflow los descarga y reconstruye la página al recibir el push, así que **no lo reportes como dato faltante en el cierre**. Si querés confirmarlo, mirá la corrida después del push.
 7. **Revisión.** Mostrá la salida cruda de ambos comandos. Después mostrá `git status` y `git diff --staged --stat`.
+   El verificador no detecta componentes internos de los indicadores que lleguen por el payload (subscores, contadores tipo `n/5`, confianza) ni umbrales escritos dentro del código de la página. Si tocás algo que los pueda reintroducir, revisalo a ojo.
 8. **Publicación.** Agregá solo `entrada/AAAA-MM-DD/`, `memoria/` y `docs/`. Commit con el mensaje `terminal: corte DD/MM/AAAA` y push a `main`. El workflow de GitHub vuelve a construir, verifica, publica y avisa en Discord.
 9. **Cierre.** Respondé con un máximo de 8 líneas: semáforo, tres datos clave, qué falta y el enlace al commit.
 
 ## Límites
 
-- **Diseño congelado.** No toques `site/terminal.html`, `build/`, `.github/` ni `operacion/MANUAL_IDENTIDAD.md`. El verificador compara la plantilla con `operacion/candado.sha256` y bloquea el corte si cambió. Un cambio de diseño solo se hace cuando Elías lo pide expresamente, en una sesión aparte, y termina con `python build/verificar.py --sellar`.
+- **Diseño congelado.** No toques `site/terminal.html`, `build/`, `.github/` ni `operacion/MANUAL_IDENTIDAD.md`. El verificador compara la plantilla con `operacion/candado.sha256` y bloquea el corte si cambió. Un cambio de diseño solo se hace cuando Elías lo pide expresamente; nunca por iniciativa propia ni para destrabar un corte. Puede hacerse en la misma sesión que un corte si él lo pide ahí, pero va en un commit propio, separado del corte, y termina con `python build/verificar.py --sellar` y una verificación final en verde.
 - **Nunca inventes datos.** Cada cifra que escribas tiene que estar en un insumo del día, en `docs/hoy.json` o en la memoria. Si un dato no está, decilo o omitilo.
 - **Semáforo.** No lo decidas por tu cuenta. Sale del informe de Elías; si ese día no hay informe, repetí el de la memoria y aclaralo en la Lectura ("semáforo sin revisión del día").
 - **Memoria acotada.** `memoria/memoria.md` tiene como máximo 6.000 caracteres, 6 hilos, 5 tesis y 10 sesiones en la bitácora. Al agregar una sesión, borrá la más vieja. Un hilo cerrado se marca *cerrado* en el corte en que se cierra y se elimina en el siguiente. El verificador rechaza la memoria si pasa algún límite.
