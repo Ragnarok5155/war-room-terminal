@@ -6,7 +6,7 @@ calendario de terceros no acredita por sí solo una cifra ante la fuente oficial
 import re
 
 
-VALUE = re.compile(r"^\s*([+-]?\d+(?:[.,]\d+)?)\s*(%|K|M|B)?\s*$", re.I)
+VALUE = re.compile(r"^\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:[.,]\d+)?)\s*(%|K|M|B)?\s*$", re.I)
 SCALE = {None: 1, "%": 1, "K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
 
 
@@ -18,21 +18,27 @@ def measure(raw):
     if not m:
         return None
     unit = (m.group(2) or "").upper() or None
-    return float(m.group(1).replace(",", ".")) * SCALE[unit], unit
+    number = m.group(1)
+    if re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?", number):
+        number = number.replace(",", "")
+    else:
+        number = number.replace(",", ".")
+    return float(number) * SCALE[unit], unit
 
 
 def macro_releases(calendar):
     """Normaliza publicaciones sin atribuirles una verificación oficial inexistente."""
     out = []
     for p in (calendar or {}).get("publicados", []):
-        if p.get("repetido"):
-            continue
         actual, consensus = measure(p.get("publicado")), measure(p.get("consenso"))
-        comparable = actual is not None and consensus is not None and actual[1] == consensus[1]
+        ambiguous = bool(p.get("repetido") and not p.get("variante"))
+        comparable = (not ambiguous and actual is not None and consensus is not None
+                      and actual[1] == consensus[1])
         delta = actual[0] - consensus[0] if comparable else None
         unit = actual[1] if comparable else None
         out.append({
-            "evento": p.get("evento"), "pais": p.get("pais"),
+            "evento": p.get("evento"), "variante": p.get("variante"),
+            "requiere_desambiguacion": ambiguous, "pais": p.get("pais"),
             "fecha": p.get("fecha_ny"), "hora_ba": p.get("hora_ba"),
             "publicado": p.get("publicado") or None,
             "consenso": p.get("consenso") or None,
@@ -45,7 +51,7 @@ def macro_releases(calendar):
             "z_sorpresa": None, "veredicto": None, "justificacion": None,
             "fuente_resultado": "Calendario económico (tercero)",
             "fuente_primaria_url": None,
-            "verificacion": "PENDIENTE_FUENTE_PRIMARIA",
+            "verificacion": ("PENDIENTE_VARIANTE" if ambiguous else "PENDIENTE_FUENTE_PRIMARIA"),
             "generado_utc": calendar.get("generado_utc"),
             "ultima_consulta_exitosa_utc": None,
         })

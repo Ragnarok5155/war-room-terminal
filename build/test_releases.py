@@ -13,9 +13,12 @@ class ReleasesTest(unittest.TestCase):
             {"evento": "Unicode minus", "publicado": "\u22120.4%", "consenso": "0.2%"},
             {"evento": "Rate", "publicado": "<1.50%", "consenso": "1.50%"},
             {"evento": "Sin consenso", "publicado": "2%", "consenso": ""},
-            {"evento": "Repetido", "repetido": True},
+            {"evento": "NFP", "publicado": "185,000", "consenso": "150,000"},
+            {"evento": "CPI", "repetido": True, "publicado": "3.1%", "consenso": "2.8%"},
+            {"evento": "CPI", "repetido": True, "variante": "m/m",
+             "publicado": "0.3%", "consenso": "0.2%"},
         ]}
-        a, b, c, u, d, e = macro_releases(cal)
+        a, b, c, u, d, e, n, ambiguous, identified = macro_releases(cal)
         self.assertAlmostEqual(a["sorpresa"], 0.3)
         self.assertEqual(a["unidad_sorpresa"], "pp")
         self.assertEqual(a["sorpresa_pct"], 10.71)
@@ -24,7 +27,11 @@ class ReleasesTest(unittest.TestCase):
         self.assertAlmostEqual(u["sorpresa"], -0.6)
         self.assertIsNone(d["sorpresa"])
         self.assertIsNone(e["sorpresa"])
-        self.assertTrue(all(x["z_sorpresa"] is None for x in (a, b, c, d, e)))
+        self.assertEqual(n["sorpresa"], 35000)
+        self.assertIsNone(ambiguous["sorpresa"])
+        self.assertEqual(ambiguous["verificacion"], "PENDIENTE_VARIANTE")
+        self.assertAlmostEqual(identified["sorpresa"], 0.1)
+        self.assertTrue(all(x["z_sorpresa"] is None for x in (a, b, c, d, e, n, ambiguous, identified)))
 
     def test_earnings_provenance_remains_pending(self):
         res = {"generado_utc": "2026-12-14T22:00:00Z", "publicados": [

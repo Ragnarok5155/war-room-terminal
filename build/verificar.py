@@ -45,7 +45,11 @@ def aviso(msg):
 
 
 def sha(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+    data = open(path, "rb").read()
+    # Git normaliza CRLF a LF: el sello debe coincidir en Windows y Linux.
+    if path == PLANTILLA:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def palabras(t):
@@ -106,9 +110,12 @@ def main():
         (falla(f"bloques ausentes en hoy.json: {faltan}") if faltan else ok("bloques del contrato presentes"))
         macro = (d.get("macro_releases") or {}).get("eventos") or []
         earnings = (d.get("earnings_intelligence") or {}).get("publicados") or []
-        if any(x.get("z_sorpresa") is not None or x.get("verificacion") != "PENDIENTE_FUENTE_PRIMARIA"
+        if any(x.get("z_sorpresa") is not None or x.get("verificacion") not in
+               ("PENDIENTE_FUENTE_PRIMARIA", "PENDIENTE_VARIANTE")
                for x in macro):
             falla("publicaciones macro: z-score o verificación sin fuente primaria")
+        if any(x.get("requiere_desambiguacion") and x.get("sorpresa") is not None for x in macro):
+            falla("publicaciones macro: sorpresa calculada para variante ambigua")
         if any(x.get("verificacion") != "PENDIENTE_SEC" or x.get("ingresos_publicados") is not None
                for x in earnings):
             falla("resultados empresariales: dato oficial sin cotejo SEC")

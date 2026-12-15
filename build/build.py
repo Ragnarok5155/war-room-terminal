@@ -384,7 +384,7 @@ def parse_fred(base, corte):
     if cal:
         out["calendario"] = {
             "generado_utc": cal.get("generado_utc"),
-            "publicados": [p for p in cal.get("publicados", []) if not p.get("repetido")],
+            "publicados": cal.get("publicados", []),
             "discursos": cal.get("discursos", []),
             "arbitro_bls": cal.get("arbitro_bls", []),
             "agenda": cal.get("agenda", []),
@@ -685,7 +685,12 @@ def texto_ia(data, lectura_md, x_md):
         for e in macro[:20]:
             val = e["sorpresa"]
             sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
-            L.append(f"| {e.get('hora_ba') or '—'} | {e.get('evento') or '—'} | "
+            nombre = e.get('evento') or '—'
+            if e.get('variante'):
+                nombre += f" ({e['variante']})"
+            elif e.get('requiere_desambiguacion'):
+                nombre += " (variante sin identificar)"
+            L.append(f"| {e.get('hora_ba') or '—'} | {nombre} | "
                      f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
                      f"{sorpresa} | Pendiente de fuente oficial |")
         L.append("")
