@@ -63,6 +63,17 @@ def macro_releases(calendar):
     out = []
     published = (calendar or {}).get("publicados", [])
     for p in published:
+        # El feed puede arrastrar un "actual" anterior para eventos aún futuros.
+        instante = p.get("momento_utc")
+        captura = (calendar or {}).get("generado_utc")
+        if instante and captura:
+            try:
+                evento_utc = dt.datetime.fromisoformat(instante.replace("Z", "+00:00"))
+                captura_utc = dt.datetime.fromisoformat(captura.replace("Z", "+00:00"))
+                if evento_utc > captura_utc:
+                    continue
+            except (TypeError, ValueError):
+                continue
         actual, consensus = measure(p.get("publicado")), measure(p.get("consenso"))
         ambiguous = bool(p.get("repetido") and not p.get("variante"))
         bls = cotejo_cpi(p, calendar.get("arbitro_bls")) if calendar else None
