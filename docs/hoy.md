@@ -420,7 +420,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 ### Fed y tasas
 
 - **◆ Goldman recortó el crecimiento de EE. UU. de 2027 a 2% desde 2,3%** y elevó al 20% la probabilidad de recesión a doce meses (@spectatorindex).
-- **▲ La lista da por hecha una Fed en 4,00–4,25% con hasta dos subas más en 2027** (@BeInCrypto).
+- **▲ La lista da por hecha una Fed en 4,00–4,25% con dos subas más en 2027** (@BeInCrypto).
 - **▼ El diferencial entre crecimiento nominal y tasa de referencia no sugiere condiciones restrictivas** (@KevRGordon).
 
 > Contraste: el VIX cedió a 23,82 (−6,18%) y la volatilidad de bonos quedó en 86,57. Las tasas a 2 y 10 años bajaron hasta 4,67% y 4,84% (15/12).
@@ -434,11 +434,11 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 ### Commodities
 
-- **◆ Brent cerró en US$86,18 y WTI en US$78,34** (@staunovo).
-- **◆ La reserva estratégica de EE. UU. quedó en 263,1 millones de barriles**, drenando 4 millones por semana (@FinanceLancelot).
-- **◆ Japón pagó un récord de ¥125.120 por kilolitro de crudo importado en noviembre**, +82,1% interanual (@FinanceLancelot).
+- **◆ Brent cerró en US$86,18** (@staunovo).
+- **◆ La reserva estratégica de EE. UU. quedó en 263,1 millones de barriles** (@FinanceLancelot).
+- **◆ Japón pagó un récord por el crudo importado en noviembre**, +82,1% interanual (@FinanceLancelot).
 
-> Contraste: el crudo subió 3,51% en la rueda, con WTI en US$79,275, mientras el oro cedió 1,30%.
+> Contraste: el crudo subió 3,51% en la rueda y el oro cedió 1,30%.
 
 ### Geopolítica
 
@@ -459,6 +459,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 - **◇ Goldman y Apollo evalúan deuda de chips por US$17.000 millones para Anthropic** (@DeItaone).
 - **◇ SpaceX desarrollaría un chip de inteligencia artificial propio con Broadcom** para fabricar en TSMC (@financialjuice).
+- **◇ Operadores difunden que el gobierno de EE. UU. podría anunciar pronto una participación de 9,9% en NVIDIA** (@matthew_sigel). Ninguna fuente primaria confirma tamaño ni fecha; 9,9% es el antecedente de Intel.
 
 ### Contradicciones abiertas
 
@@ -469,4 +470,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el BCE y el cierre semanal del dólar confirman el régimen de dólar fuerte? ¿El avance-declive positivo aguanta una segunda rueda? ¿Vuelve a restar el flujo de ETF de BTC?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-16T22:41:00+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-16T22:53:03+00:00
