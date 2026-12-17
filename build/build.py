@@ -499,6 +499,118 @@ def parse_kf(base, corte):
 
 
 # ------------------------------------------------------------ contexto mensual
+def _n(v, d=0, suf=""):
+    return (fmt(v, d) + suf) if isinstance(v, (int, float)) else None
+
+
+def _usd(v, d=1):
+    if not isinstance(v, (int, float)):
+        return None
+    a = abs(v)
+    for div, u in ((1e12, " T"), (1e9, " B"), (1e6, " M")):
+        if a >= div:
+            return ("−" if v < 0 else "") + "US$" + fmt(a / div, d) + u
+    return ("−" if v < 0 else "") + "US$" + fmt(a, 0)
+
+
+def _sg(v, d=0, suf=""):
+    if not isinstance(v, (int, float)):
+        return None
+    return ("+" if v > 0 else "") + fmt(v, d) + suf
+
+
+def _lineas(filas):
+    return [f"- {n}: {v}" for n, v in filas if v not in (None, "")]
+
+
+def _cripto_extra(data):
+    """Derivados, libro y on-chain para la versión texto."""
+    m = (data.get("cg_mercado") or {}).get("kpi") or {}
+    f = (data.get("cg_flow") or {}).get("kpi") or {}
+    o = (data.get("cg_onchain") or {}).get("kpi") or {}
+    ls = m.get("long_short_global")
+    if isinstance(ls, (int, float)):
+        ls = fmt(ls, 2) + "% largos"
+    elif isinstance(ls, str) and re.fullmatch(r"\s*[\d.]+\s*/\s*[\d.]+\s*", ls):
+        a_, b_ = (float(x) for x in ls.split("/"))
+        ls = f"{fmt(a_, 2)}% largos / {fmt(b_, 2)}% cortos"
+    else:
+        ls = None
+    L = _lineas([
+        ("Interés abierto total", _usd(m.get("oi_total")) and f"{_usd(m.get('oi_total'))} ({_sg(m.get('oi_total_24h_pct'), 2, '%') or '—'} 24 h)"),
+        ("Interés abierto BTC", _usd(m.get("oi_btc_total")) and f"{_usd(m.get('oi_btc_total'))} ({_sg(m.get('oi_btc_24h_pct'), 2, '%') or '—'} 24 h)"),
+        ("Largos/cortos global", ls),
+        ("Prima Coinbase", _sg(m.get("coinbase_premium_pct"), 2, "%")),
+        ("ETF spot, última fila publicada", _sg(m.get("etf_flujo_ultimo_dia_btc"), 0, " BTC") and
+         f"{_sg(m.get('etf_flujo_ultimo_dia_btc'), 0, ' BTC')} ({ddmm(str(m['etf_ultimo_dia'])) if m.get('etf_ultimo_dia') else '—'})"),
+    ])
+    for w in ("15m", "1h", "4h"):
+        v, ven = f.get(f"cvd_{w}_spot"), f.get(f"cvd_{w}_ventana")
+        if isinstance(v, (int, float)):
+            rango = ""
+            if isinstance(ven, str) and "/" in ven:
+                d0, d1 = ven.split("/")
+                rango = f", del {ddmm(d0[:10])} {d0[11:16]} al {ddmm(d1[:10])} {d1[11:16]} UTC"
+            L.append(f"- CVD spot (barras de {w.replace('m', ' min').replace('h', ' h')}{rango}): {_usd(v)}")
+    if isinstance(f.get("muro_cercano_bid_precio"), (int, float)) or isinstance(f.get("muro_cercano_ask_precio"), (int, float)):
+        L.append(f"- Muro más cercano: compra {_n(f.get('muro_cercano_bid_precio')) or '—'} ({_usd(f.get('muro_cercano_bid_usd')) or '—'}) · "
+                 f"venta {_n(f.get('muro_cercano_ask_precio')) or '—'} ({_usd(f.get('muro_cercano_ask_usd')) or '—'})")
+    if o:
+        L += ["", f"On-chain BTC (dato del {ddmm(str(o['oc_fecha_dato'])) if o.get('oc_fecha_dato') else '—'}):", ""]
+        L += _lineas([
+            ("Direcciones activas", _n(o.get("oc_active_addresses"))),
+            ("Direcciones en ganancia", _n(o.get("oc_addresses_in_profit_pct"), 1, "%")),
+            ("Direcciones en pérdida", _n(o.get("oc_addresses_in_loss"))),
+            ("Ballenas (≥1.000 BTC)", _n(o.get("oc_whales"))),
+            ("Oferta sin mover hace 1 año o más", _n(o.get("oc_supply_1y_plus"), 2, "%")),
+        ])
+    return L
+
+
+def _cripto_institucional(data):
+    """ETF, CME, reservas y opciones (CoinGlass institucional) para la versión texto."""
+    i = (data.get("cg_inst") or {}).get("kpi") or {}
+    if not i:
+        return []
+    m = (data.get("cg_mercado") or {}).get("kpi") or {}
+    L = ["## Cripto institucional", "", f"ETF spot de BTC (última fila publicada: {ddmm(str(m['etf_ultimo_dia'])) if m.get('etf_ultimo_dia') else '—'}):", ""]
+    L += _lineas([
+        ("Flujo diario", _sg(i.get("etf_flujo_diario_btc"), 0, " BTC") and
+         f"{_sg(i.get('etf_flujo_diario_btc'), 0, ' BTC')} ({_usd(i.get('etf_flujo_diario_usd'), 2) or '—'})"),
+        ("Activos netos", _usd(i.get("etf_net_assets_usd"), 2)),
+        ("Flujo neto acumulado", _usd(i.get("etf_total_net_inflow_usd"), 2)),
+        ("Volumen diario", _usd(i.get("etf_volumen_diario_usd"), 2)),
+    ])
+    au = sorted(((k, v) for k, v in (i.get("etf_aum_por_fondo") or {}).items() if isinstance(v, (int, float))), key=lambda e: -e[1])
+    tot = sum(v for _, v in au)
+    if au and tot:
+        L += ["", "| Fondo | AUM | Participación |", "|---|---:|---:|"]
+        L += [f"| {k} | {_usd(v, 2)} | {fmt(v / tot * 100, 1)}% |" for k, v in au[:5]]
+    if i.get("cot_fecha_dato"):
+        L += ["", f"CME, posiciones COT de la CFTC (reporte semanal, dato del {ddmm(str(i['cot_fecha_dato']))}; en contratos, largos − cortos):", ""]
+        L += _lineas([
+            ("Fondos apalancados, neto", _sg(i.get("cot_levfunds_neto"))),
+            ("Gestores de activos, neto", _sg(i.get("cot_assetmgr_neto"))),
+            ("Interés abierto", _n(i.get("cot_oi_contratos")) and f"{_n(i.get('cot_oi_contratos'))} ({_sg(i.get('cot_oi_cambio')) or '—'} en la semana)"),
+        ])
+    filas = [(n, k) for n, k in (("Coinbase", "coinbase"), ("Binance", "binance")) if isinstance(i.get(f"bal_{k}_btc"), (int, float))]
+    if filas:
+        L += ["", "Reservas de BTC en exchanges" + (f" (total {_n(i.get('bal_total_btc'))} BTC)" if isinstance(i.get("bal_total_btc"), (int, float)) else "") + ":",
+              "", "| Exchange | Saldo BTC | 24 h | 7 d | 30 d |", "|---|---:|---:|---:|---:|"]
+        L += [f"| {n} | {_n(i.get(f'bal_{k}_btc'))} | {_sg(i.get(f'bal_{k}_24h')) or '—'} | {_sg(i.get(f'bal_{k}_7d')) or '—'} | {_sg(i.get(f'bal_{k}_30d')) or '—'} |"
+              for n, k in filas]
+    if isinstance(i.get("opt_oi_call_pct"), (int, float)):
+        L += ["", "Opciones BTC:", ""]
+        L += _lineas([
+            ("Interés abierto calls / puts", f"{fmt(i['opt_oi_call_pct'], 2)}% / {_n(i.get('opt_oi_put_pct'), 2, '%') or '—'}"),
+            ("Volumen 24 h en calls", _n(i.get("opt_vol24h_call_pct"), 2, "%")),
+            ("Contrato con mayor interés abierto", i.get("opt_strike_mayor_oi") and f"{i['opt_strike_mayor_oi']} ({_n(i.get('opt_strike_mayor_oi_btc')) or '—'} BTC)"),
+            ("Contrato con mayor volumen", i.get("opt_strike_mayor_vol") and f"{i['opt_strike_mayor_vol']} ({_n(i.get('opt_strike_mayor_vol_btc')) or '—'} BTC)"),
+        ])
+    L.append("")
+    return L
+
+
 def fmt(v, d=1):
     """Número en formato es-AR."""
     s = f"{abs(v):,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -824,14 +936,16 @@ def texto_ia(data, lectura_md, x_md):
                  ("Dominancia BTC %", k.get("btc_dominance_pct")), ("Miedo/codicia", k.get("fear_greed")),
                  ("Funding BTC %", k.get("btc_funding_pct")), ("Liquidaciones 24 h (US$)", k.get("liq_24h_total")),
                  ("Liquidaciones 24 h, % largos", k.get("liq_24h_long_pct")),
-                 ("CVD spot 15 m (US$)", k.get("cvd_15m_spot"))]
+                 ]
         dec = {"BTC (US$)": 0, "Miedo/codicia": 0, "Funding BTC %": 4}
         def num_es(n, v):
             if isinstance(v, (int, float)) and abs(v) >= 1e6:
                 return ("−" if v < 0 else "") + "US$" + fmt(abs(v) / 1e6, 1) + " M"
             return fmt(v, dec.get(n, 2)) if isinstance(v, (int, float)) else str(v)
         L += [f"- {n}: {num_es(n, v)}" for n, v in filas if v is not None]
+        L += _cripto_extra(data)
         L.append("")
+    L += _cripto_institucional(data)
     agenda = [e for e in ((data.get("calendario") or {}).get("agenda") or []) if e.get("importancia") == "High"][:10]
     if agenda:
         L += ["## Agenda de alto impacto (hora de Buenos Aires)", ""]
@@ -1011,7 +1125,7 @@ def main():
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
-                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, series oficiales, cripto, agenda, contexto del mes, lectura y lista X curada.\n"
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, series oficiales, cripto, cripto institucional (ETF, CME, reservas, opciones), agenda, contexto del mes, lectura y lista X curada.\n"
                 f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
     bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
               'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
