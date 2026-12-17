@@ -170,7 +170,60 @@ Fuente primaria: BLS.
 - Funding BTC %: 0,0056
 - Liquidaciones 24 h (US$): US$477,7 M
 - Liquidaciones 24 h, % largos: 18,70
-- CVD spot 15 m (US$): US$171,1 M
+- Interés abierto total: US$96,0 B (+4,66% 24 h)
+- Interés abierto BTC: US$36,1 B (−2,78% 24 h)
+- Largos/cortos global: 50,36% largos / 49,64% cortos
+- Prima Coinbase: −0,14%
+- ETF spot, última fila publicada: −6.360 BTC (16/12)
+- CVD spot (barras de 15 min, del 16/12 00:45 al 17/12 22:00 UTC): US$171,1 M
+- CVD spot (barras de 1 h, del 10/12 09:00 al 17/12 22:00 UTC): −US$441,3 M
+- CVD spot (barras de 4 h, del 17/11 16:00 al 17/12 20:00 UTC): −US$1,6 B
+- Muro más cercano: compra 45.860 (US$1,1 M) · venta 45.866 (US$1,1 M)
+
+On-chain BTC (dato del 16/12):
+
+- Direcciones activas: 682.051
+- Direcciones en ganancia: 53,0%
+- Direcciones en pérdida: 26.862.554
+- Ballenas (≥1.000 BTC): 1.387
+- Oferta sin mover hace 1 año o más: 63,69%
+
+## Cripto institucional
+
+ETF spot de BTC (última fila publicada: 16/12):
+
+- Flujo diario: −6.360 BTC (−US$281,60 M)
+- Activos netos: US$66,21 B
+- Flujo neto acumulado: US$49,61 B
+- Volumen diario: US$2,41 B
+
+| Fondo | AUM | Participación |
+|---|---:|---:|
+| IBIT | US$33,17 B | 50,1% |
+| FBTC | US$14,92 B | 22,5% |
+| BTC | US$5,42 B | 8,2% |
+| GBTC | US$5,16 B | 7,8% |
+| BITB | US$2,53 B | 3,8% |
+
+CME, posiciones COT de la CFTC (reporte semanal, dato del 14/12; en contratos, largos − cortos):
+
+- Fondos apalancados, neto: −2.689
+- Gestores de activos, neto: +2.224
+- Interés abierto: 18.931 (−42 en la semana)
+
+Reservas de BTC en exchanges (total 2.590.000 BTC):
+
+| Exchange | Saldo BTC | 24 h | 7 d | 30 d |
+|---|---:|---:|---:|---:|
+| Coinbase | 759.510 | +146 | −37.803 | −106.231 |
+| Binance | 703.482 | +8.952 | — | +31.731 |
+
+Opciones BTC:
+
+- Interés abierto calls / puts: 55,16% / 44,84%
+- Volumen 24 h en calls: 57,42%
+- Contrato con mayor interés abierto: Deribit BTC-25DEC26-40000-P (8.443 BTC)
+- Contrato con mayor volumen: OKX BTC-USD-261219-47000-C (1.897 BTC)
 
 ## Agenda de alto impacto (hora de Buenos Aires)
 
@@ -310,4 +363,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿qué decide el Banco de Japón? ¿Los semis sostienen la apertura tras el después de hora? ¿La fila ETF del 17/12 confirma o corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-17T23:07:43+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-17T23:14:35+00:00
