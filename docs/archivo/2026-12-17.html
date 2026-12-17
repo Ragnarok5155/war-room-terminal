@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="alternate" type="text/markdown" href="hoy.md">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F1215">
+<title>WAR ROOM TERMINAL</title>
+<meta name="claude:search" content="Terminal diario de mercados financieros con anatomía de terminal de funciones: línea de comando, cinta de cotizaciones, ventanas con nemónicos y pantallas de Apertura, Macro, Cripto, Riesgo, Mercados y Documentos. Muestra semáforo de régimen, series FRED, derivados y liquidaciones cripto, watchlist cross-asset y los informes del día. Tema oscuro tipo Bloomberg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── WAR ROOM TERMINAL · skin WR ─────────────────────────────────────────
+   Anatomía: bandas 40 / 22 / 30 / 25 px (medidas en la auditoría Roxom V2).
+   Color = señal: verde/rojo para dirección, cian para foco e interacción,
+   violeta SOLO para el canal de rumores (X). */
+:root{
+  --bg:#07090B; --surf:#0F1215; --surf2:#141820; --line:#1E242C; --line2:#2A323C;
+  --tx:#E6E8EC; --tx2:#B4BAC4; --mute:#7D838E; --dim:#4A515C;
+  --pos:#3CCF6E; --neg:#FF6B64; --warn:#F2B33D; --sig:#3FD9E0; --rumor:#8B5CF6;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --disp:"Archivo Black",var(--mono);
+  --top:40px; --tape:22px; --tabs:30px; --foot:25px; --sigbg:rgba(63,217,224,.07); --shade:rgba(7,9,11,.92); --w4:400; --w5:500; --w6:600;
+}
+/* Skin DÍA: papel blanco, tinta casi negra, señal petróleo. Mismo sistema, contraste invertido. */
+html[data-skin="dia"]{
+  --bg:#E9ECEF; --surf:#FFFFFF; --surf2:#F2F4F7; --line:#DCE0E5; --line2:#C3C9D1;
+  --tx:#0D1117; --tx2:#2D3440; --mute:#5A6270; --dim:#99A0AA;
+  --pos:#0B8A3C; --neg:#CC2F27; --warn:#A86A0C; --sig:#00758A; --rumor:#6A3BD4;
+  --sigbg:rgba(0,117,138,.08); --shade:rgba(233,236,239,.94); --w4:500; --w5:600; --w6:700;
+}
+html[data-skin="dia"] .lamp{box-shadow:0 0 0 4px var(--surf),0 0 0 5px var(--line2)}
+html[data-skin="dia"] ::selection{color:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:13px/18px var(--mono);font-weight:var(--w4);-webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+a{color:var(--sig);text-decoration:none;white-space:nowrap}svg text{font-family:var(--mono)!important}a:hover{text-decoration:underline}
+b,strong{font-weight:var(--w6)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--sig);color:#000}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line2)}::-webkit-scrollbar-track{background:transparent}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.mute{color:var(--mute)}.warn{color:var(--warn)}.sig{color:var(--sig)}
+.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+/* ── franja superior ── */
+#top{height:var(--top);display:flex;align-items:center;gap:14px;padding:0 12px;background:var(--surf);border-bottom:1px solid var(--line)}
+#brand{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+#brand b{font:15px/1 var(--disp);letter-spacing:.02em}
+#brand span{font-size:11px;letter-spacing:.32em;color:var(--sig)}
+#cmd{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;height:26px;padding:0 9px;border:1px solid var(--line2);background:var(--bg);color:var(--mute);cursor:text}
+#cmd kbd,.kbd{font:11px var(--mono);padding:0 4px;border:1px solid var(--line2);color:var(--mute)}
+#cmd:hover{border-color:var(--sig)}
+#sem-mini{display:flex;align-items:center;gap:7px;white-space:nowrap;font-weight:var(--w6)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+#skin{height:26px;padding:0 9px;border:1px solid var(--line2);color:var(--tx2);white-space:nowrap;font-size:12px}#skin:hover{border-color:var(--sig);color:var(--sig)}
+#clock{margin-left:auto;white-space:nowrap;color:var(--tx2)}#clock i{font-style:normal;color:var(--mute)}
+
+/* ── cinta ── */
+#tape{height:var(--tape);overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg);position:relative}
+#tape-in{display:flex;width:max-content;animation:tape 90s linear infinite}
+#tape:hover #tape-in{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tk{height:21px;display:flex;align-items:center;gap:7px;padding:0 12px;border-right:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.tk:hover{background:var(--surf2)}.tk b{font-weight:var(--w5)}
+
+/* ── pestañas de ventana ── */
+#wtabs{height:var(--tabs);display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--surf);overflow-x:auto;scrollbar-width:none}
+#wtabs::-webkit-scrollbar{display:none}
+.wt{display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.wt b{color:var(--tx);font-weight:var(--w6)}.wt:hover,.wt.on{background:var(--bg);color:var(--tx2)}.wt.on{box-shadow:inset 0 -2px 0 var(--sig)}
+#wtabs .sp{flex:1}
+#wtabs .act{padding:0 12px;color:var(--mute);border-left:1px solid var(--line)}#wtabs .act:hover{color:var(--sig)}
+
+/* ── escritorio ── */
+#desk{height:calc(100vh - var(--top) - var(--tape) - var(--tabs) - var(--foot));overflow:auto;padding:6px;display:grid;gap:6px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.win{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--surf);border:1px solid var(--line);outline:0}
+.win.flash{border-color:var(--sig)}
+.wh{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding:0 6px 0 10px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.wh .code{font-weight:var(--w6);color:var(--sig);letter-spacing:.04em}
+.wh .ttl{font-weight:var(--w5);overflow:hidden;text-overflow:ellipsis}
+.wh .src{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--mute);font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.wh .wb{width:22px;height:22px;display:grid;place-items:center;color:var(--mute);flex:none}.wh .wb:hover{color:var(--sig);background:var(--bg)}
+.wbd{flex:1;min-height:0;overflow:auto;padding:10px}
+.win.rumor .code{color:var(--rumor)}.win.rumor{border-top:2px solid var(--rumor)}
+
+/* ── ventana maximizada ── */
+#max{position:fixed;left:0;right:0;top:calc(var(--top) + var(--tape) + var(--tabs));bottom:var(--foot);padding:6px;background:var(--shade);display:none;z-index:20}
+#max.on{display:flex}#max .win{flex:1}
+
+/* ── pie ── */
+#foot{height:var(--foot);display:flex;align-items:stretch;background:var(--surf);border-top:1px solid var(--line);font-size:12px}
+.sc{display:flex;align-items:center;gap:6px;padding:0 12px;border-right:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.sc:hover{color:var(--tx)}.sc.on{color:var(--tx);background:var(--bg);box-shadow:inset 0 2px 0 var(--sig)}
+.sc i{font-style:normal;font-size:10px;color:var(--dim)}
+#foot .sp{flex:1}
+#foot .meta{display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--mute);white-space:nowrap;border-left:1px solid var(--line)}
+
+/* ── componentes ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--surf);border:1px solid var(--line)}
+.kpi{outline:1px solid var(--line)}
+.kpi{background:var(--surf);padding:8px 10px;min-width:0}
+.kpi .k{color:var(--mute);font-size:11px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:17px;line-height:24px;font-weight:var(--w5);font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi .s{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:14px 0 6px;display:flex;align-items:center;gap:8px}
+.h:first-child{margin-top:0}.h::after{content:"";flex:1;height:1px;background:var(--line)}
+table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.t th{position:sticky;top:-10px;background:var(--surf);color:var(--mute);font-weight:var(--w4);text-align:left;padding:2px 8px 4px 0;border-bottom:1px solid var(--line2);white-space:nowrap;z-index:1}
+.t td{padding:2px 8px 2px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr.click{cursor:pointer}.t tr.click:hover td{background:var(--surf2)}
+.t tr.sel td{background:var(--sigbg)}
+.t th.num,.t td.num{text-align:right}
+.tag{display:inline-block;padding:0 5px;border:1px solid var(--line2);font-size:11px;line-height:16px;color:var(--tx2);white-space:nowrap}
+.tag.pos{border-color:rgba(60,207,110,.4)}.tag.neg{border-color:rgba(255,107,100,.4)}.tag.warn{border-color:rgba(242,179,61,.45)}.tag.sig{border-color:rgba(63,217,224,.45)}
+.bar{height:6px;background:var(--line);position:relative}.bar>i{position:absolute;top:0;bottom:0;display:block}
+.zbar{position:relative;height:10px;width:64px;background:linear-gradient(90deg,transparent calc(50% - .5px),var(--line2) calc(50% - .5px),var(--line2) calc(50% + .5px),transparent calc(50% + .5px))}
+.zbar i{position:absolute;top:2px;bottom:2px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.chip{padding:1px 7px;border:1px solid var(--line2);color:var(--mute);font-size:12px}.chip:hover{color:var(--tx)}.chip.on{color:#000;background:var(--sig);border-color:var(--sig)}
+.note{color:var(--mute);font-size:11px;line-height:15px;margin-top:8px}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.ev{font-size:11px;color:var(--sig);cursor:pointer;white-space:nowrap}.ev:hover{text-decoration:underline}
+
+/* series */
+.spk{display:block}.spk polyline{fill:none;stroke-width:1.4}
+.ctx li{margin:0 0 7px}.ctx b{color:var(--tx)}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;background:var(--surf);border:1px solid var(--line)}
+.mini>div{outline:1px solid var(--line)}
+.mini>div{background:var(--surf);padding:7px 9px}.mini .k{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}.mini .k b{color:var(--tx);font-weight:var(--w6)}
+.strip{display:grid;gap:2px;margin:4px 0}.strip i{height:14px;display:block}
+.strip-l{display:flex;justify-content:space-between;font-size:10px;color:var(--mute)}
+.badge{font-size:10px;padding:0 5px;border:1px solid currentColor;margin-left:6px;letter-spacing:.04em}
+/* veredicto */
+.verd{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding:4px 0 12px}
+.lamp{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:28px/1 var(--disp);color:#000;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line2),0 0 32px -4px currentColor}
+.verd .lbl{font:26px/1.05 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.verd .sub{color:var(--mute);margin-top:6px}
+
+/* documentos */
+.doc{max-width:980px;color:var(--tx2);line-height:20px}
+.doc h1{font:20px/1.2 var(--disp);color:var(--tx);margin:0 0 12px}
+.doc h2{font-size:14px;font-weight:var(--w6);color:var(--tx);margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line2)}
+.doc h3{font-size:13px;font-weight:var(--w6);color:var(--sig);margin:16px 0 6px}
+.doc h4{font-size:12px;color:var(--tx);margin:12px 0 4px}
+.doc p,.doc ul,.doc ol,.doc blockquote{margin:0 0 9px}.doc ul,.doc ol{padding-left:18px}
+.doc strong{color:var(--tx);font-weight:var(--w6)}
+.doc blockquote{border-left:2px solid var(--line2);padding-left:10px;color:var(--mute)}
+.doc code{font:12px var(--mono);color:var(--tx);background:var(--bg);padding:0 3px}
+.doc table{border-collapse:collapse;margin:6px 0 12px;font-size:12px;display:block;overflow-x:auto;max-width:100%}
+.doc th{color:var(--mute);font-weight:var(--w4);text-align:left;border-bottom:1px solid var(--line2);padding:3px 10px 3px 0;white-space:nowrap}
+.doc td{border-bottom:1px solid var(--line);padding:3px 10px 3px 0;vertical-align:top}
+.doc hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.doc-toc{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px;position:sticky;top:-10px;background:var(--surf);padding:4px 0 6px;z-index:2;border-bottom:1px solid var(--line)}
+.rumor .doc h3{color:var(--rumor)}.rumor .chip.on{background:var(--rumor);border-color:var(--rumor);color:#fff}
+
+/* paleta de comandos */
+#pal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50;justify-content:center;align-items:flex-start;padding-top:70px}
+#pal.on{display:flex}
+#pal .box{width:min(680px,94vw);max-height:70vh;display:flex;flex-direction:column;background:var(--surf);border:1px solid var(--line2);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#pal input{font:21.67px/35px var(--mono);background:var(--bg);color:var(--tx);border:0;border-bottom:1px solid var(--line2);padding:6px 14px;outline:0}
+#pal .res{overflow:auto;padding:4px 0}
+.pg{padding:8px 14px 3px;font-size:11px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.pi{display:grid;grid-template-columns:64px 74px 1fr;gap:10px;padding:4px 14px;cursor:pointer;align-items:baseline}
+.pi b{color:var(--sig);font-weight:var(--w6)}.pi .ty{font-size:11px;color:var(--mute)}.pi .ds{color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi .ds i{font-style:normal;color:var(--mute)}
+.pi.on{background:var(--surf2);box-shadow:inset 2px 0 0 var(--sig)}
+
+/* ── MODO CELULAR (≤ 900 px) ─────────────────────────────────────────────
+   Una ventana por vez, como Roxom en ancho estrecho. Navegación con el pulgar:
+   pestañas deslizables arriba, pantallas fijas abajo, gesto lateral entre ventanas.
+   Objetivos táctiles de 40–56 px. */
+#cmd-m,.sc .lbl-s,#pal-x{display:none}
+@media (max-width:900px){
+  :root{--top:48px;--tabs:40px;--foot:56px}
+  html,body{height:100dvh}
+  #top{gap:8px;padding:0 6px 0 12px}
+  #brand b{font-size:16px}#brand span,#clock,#cmd{display:none}
+  #sem-mini{flex:1;min-width:0;font-size:12px;overflow:hidden}
+  #sem-mini span:last-child{overflow:hidden;text-overflow:ellipsis}
+  #cmd-m{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line2);color:var(--tx2);font-size:18px;flex:none}
+  #skin{width:40px;height:40px;padding:0;font-size:0;flex:none}#skin::before{content:"◐";font-size:18px}
+  #wtabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .wt{padding:0 14px;font-size:13px}#wtabs .act{display:none}
+  #desk{display:block;padding:4px;height:calc(100dvh - var(--top) - var(--tape) - var(--tabs) - var(--foot) - env(safe-area-inset-bottom))}
+  #desk .win{height:100%;display:none}#desk .win.act{display:flex}
+  .wh .wb{display:none}.wh{padding-right:10px}
+  .wbd{padding:12px;-webkit-overflow-scrolling:touch}
+  #foot{height:calc(var(--foot) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,1fr)}
+  #foot .sp,#foot .meta{display:none}
+  .sc{flex-direction:column;justify-content:center;gap:2px;padding:0;border-right:0;font-size:11px}
+  .sc i{font-size:10px}.sc .lbl{display:none}.sc .lbl-s{display:inline}
+  .sc.on{box-shadow:inset 0 3px 0 var(--sig)}
+  #max{top:calc(var(--top) + var(--tape));bottom:calc(var(--foot) + env(safe-area-inset-bottom));padding:4px}
+  /* filtros y botones de sección: una fila deslizable en lugar de un bloque */
+  .chips,.doc-toc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .chips::-webkit-scrollbar,.doc-toc::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:6px 10px;font-size:12px}
+  /* tablas: deslizan de costado, nunca rompen la fila */
+  .t td.num{white-space:nowrap}
+  .win[data-code="MET"] .t td,.win[data-code="RDR"] .t td{white-space:nowrap}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi .v{font-size:16px}
+  .doc{font-size:14px;line-height:22px}
+  .verd .lbl{font-size:22px}.lamp{width:54px;height:54px;font-size:24px}
+  .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* paleta: hoja completa, texto de 16 px para que iOS no haga zoom */
+  #pal{padding-top:0;align-items:stretch}
+  #pal .box{width:100%;max-height:none;height:100dvh;border:0}
+  #pal input{font-size:16px;line-height:48px;padding:0 14px}
+  .pi{grid-template-columns:72px 1fr;padding:10px 14px}.pi .ty{display:none}
+  .swipe-hint{display:block}
+  #pal-x{display:grid;place-items:center;width:52px;font-size:18px;color:var(--tx2);border-bottom:1px solid var(--line2);background:var(--bg)}
+}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.swipe-hint{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:var(--dim);pointer-events:none}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="brand"><b>WAR ROOM</b><span>TERMINAL</span></div>
+  <button id="cmd" title="Abrir comandos (` o Ctrl+K)"><span>›</span><span class="hint" style="flex:1;text-align:left">Comando, ticker o documento…</span><kbd>`</kbd><kbd>Ctrl K</kbd></button>
+  <div id="sem-mini"></div>
+  <button id="cmd-m" aria-label="Buscar">⌕</button>
+  <div id="clock"></div>
+  <button id="skin" title="Cambiar tema (Alt T)">◐ DÍA</button>
+</header>
+<div id="tape"><div id="tape-in"></div></div>
+<nav id="wtabs"></nav>
+<main id="desk"></main>
+<div id="max"></div>
+<footer id="foot"></footer>
+<div id="pal"><div class="box"><div style="display:flex"><input id="pal-in" style="flex:1;min-width:0" placeholder="BTC, LIQ, MACRO, informe…" autocomplete="off" spellcheck="false"><button id="pal-x" aria-label="Cerrar">✕</button></div><div class="res" id="pal-res"></div></div></div>
+
+<script>
+const D={"meta":{"producto":"WAR ROOM TERMINAL","version":"0.2.0","corte":"2026-12-17","generado_utc":"2026-12-17T23:07:15+00:00"},"fuentes":[{"id":"metricas","nombre":"TradingView · watchlist","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"mercado","nombre":"Paneles · mercado","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"regimen","nombre":"Paneles · régimen","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"riesgo","nombre":"Paneles · riesgo","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"cg_mercado","nombre":"CoinGlass · mercado","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"cg_liq","nombre":"CoinGlass · liquidaciones","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"cg_flow","nombre":"CoinGlass · order flow","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"cg_onchain","nombre":"CoinGlass · on-chain","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"cg_inst","nombre":"CoinGlass · institucional","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"informe","nombre":"War Room · informe","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"lectura","nombre":"War Room · lectura pública","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"x","nombre":"Lista X · curada","tipo":"manual","nota":"","estado":"OK","obs":"2026-12-17","rezago":0},{"id":"fred","nombre":"FRED · 38 series","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null},{"id":"calendario","nombre":"Calendario económico","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null},{"id":"resultados","nombre":"Resultados · Nasdaq","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null},{"id":"edgar","nombre":"SEC EDGAR · 33 emisores","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null},{"id":"radar","nombre":"Mercado cripto","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null},{"id":"kf","nombre":"Ken French · factores","tipo":"auto","nota":"","estado":"FALTA","obs":null,"rezago":null}],"metricas":{"captura":null,"grupos":["Volatilidad y stress","Crédito y bonos","Sentimiento de opciones","Energía","Metales y agro","Liquidez","Curva EE.UU.","Cripto","Equities cripto","Índices EE.UU.","Factores","Volatilidad por índice","Divisas","Sectores EE.UU.","Curva Japón","Ratios","Emergentes","Tech temático","Asia desarrollada","Momentum"],"simbolos":[{"sym":"DXY","grupo":"Volatilidad y stress","pv":{"Último":"106.044 USD","Chg%":"−0.51%","Volumen":"—","Vol prom (10)":"0","Vol/Prom":"—"},"perf":{"1S":"1.28%","1M":"2.36%","3M":"5.79%","YTD":"7.95%","1A":"7.98%"},"tec":{"Tech":"Buy","MA":"Strong buy","Osc":"Neutral","RSI (14)":"66.95","Mom (10)":"0.99","AO":"2.03","CCI (20)":"145.98"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.55%","Volat 1S":"0.59%","Volat 1M":"0.55%"},"last":"106.044 USD","chg":-0.51,"volr":null},{"sym":"VIX","grupo":"Volatilidad y stress","pv":{"Último":"20.31 USD","Chg%":"−14.52%","Volumen":"—","Vol prom (10)":"0","Vol/Prom":"—"},"perf":{"1S":"−6.68%","1M":"−12.38%","3M":"34.37%","YTD":"36.36%","1A":"23.10%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Sell","RSI (14)":"46.26","Mom (10)":"1.80","AO":"0.79","CCI (20)":"−75.12"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"18.50%","Volat 1S":"14.63%","Volat 1M":"24.03%"},"last":"20.31 USD","chg":-14.52,"volr":null},{"sym":"VVIX","grupo":"Volatilidad y stress","pv":{"Último":"92.43 POINT","Chg%":"−7.47%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"92.43 POINT","chg":-7.47,"volr":null},{"sym":"MOVE","grupo":"Volatilidad y stress","pv":{"Último":"86.68 USD","Chg%":"0.13%","Volumen":"—","Vol prom (10)":"0","Vol/Prom":"—"},"perf":{"1S":"−0.99%","1M":"−14.48%","3M":"13.73%","YTD":"35.52%","1A":"29.10%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"42.04","Mom (10)":"−6.05","AO":"−5.56","CCI (20)":"−110.42"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.30%","Volat 1S":"1.67%","Volat 1M":"3.29%"},"last":"86.68 USD","chg":0.13,"volr":null},{"sym":"HYG","grupo":"Crédito y bonos","pv":{"Último":"76.25 USD","Chg%":"0.22%","Volumen":"36.6 M","Vol prom (10)":"36 M","Vol/Prom":"1.02×"},"perf":{"1S":"−0.04%","1M":"−0.64%","3M":"−3.03%","YTD":"−5.56%","1A":"−5.48%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"43.29","Mom (10)":"−0.10","AO":"−0.55","CCI (20)":"−46.61"},"risk":{"Beta 1A":"0.13","Beta 3A":"0.23","Beta 5A":"0.42","Volat 1D":"0.25%","Volat 1S":"0.24%","Volat 1M":"0.29%"},"last":"76.25 USD","chg":0.22,"volr":1.02},{"sym":"SHY","grupo":"Crédito y bonos","pv":{"Último":"81.34 USD","Chg%":"−0.20%","Volumen":"5.11 M","Vol prom (10)":"5.3 M","Vol/Prom":"0.96×"},"perf":{"1S":"0.14%","1M":"0.14%","3M":"0.09%","YTD":"−1.83%","1A":"−1.92%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"48.84","Mom (10)":"0.26","AO":"0.05","CCI (20)":"−7.46"},"risk":{"Beta 1A":"−0.01","Beta 3A":"0.02","Beta 5A":"0.05","Volat 1D":"0.18%","Volat 1S":"0.11%","Volat 1M":"0.11%"},"last":"81.34 USD","chg":-0.2,"volr":0.96},{"sym":"TLT","grupo":"Crédito y bonos","pv":{"Último":"80.57 USD","Chg%":"−1.31%","Volumen":"40.07 M","Vol prom (10)":"35.95 M","Vol/Prom":"1.11×"},"perf":{"1S":"−0.62%","1M":"1.68%","3M":"−1.02%","YTD":"−7.74%","1A":"−7.98%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"46.85","Mom (10)":"0.77","AO":"0.69","CCI (20)":"−37.48"},"risk":{"Beta 1A":"−0.11","Beta 3A":"0.33","Beta 5A":"0.51","Volat 1D":"1.27%","Volat 1S":"0.63%","Volat 1M":"0.75%"},"last":"80.57 USD","chg":-1.31,"volr":1.11},{"sym":"IEF","grupo":"Crédito y bonos","pv":{"Último":"91.15 USD","Chg%":"−0.70%","Volumen":"10.28 M","Vol prom (10)":"10.16 M","Vol/Prom":"1.01×"},"perf":{"1S":"0.01%","1M":"1.16%","3M":"0.28%","YTD":"−5.29%","1A":"−5.42%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"49.22","Mom (10)":"0.80","AO":"0.55","CCI (20)":"−11.04"},"risk":{"Beta 1A":"−0.05","Beta 3A":"0.13","Beta 5A":"0.26","Volat 1D":"0.65%","Volat 1S":"0.37%","Volat 1M":"0.41%"},"last":"91.15 USD","chg":-0.7,"volr":1.01},{"sym":"CPC","grupo":"Sentimiento de opciones","pv":{"Último":"1.04 POINT","Chg%":"13.04%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"1.04 POINT","chg":13.04,"volr":null},{"sym":"SKEW","grupo":"Sentimiento de opciones","pv":{"Último":"139.52 POINT","Chg%":"2.87%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"139.52 POINT","chg":2.87,"volr":null},{"sym":"WTI","grupo":"Energía","pv":{"Último":"81.586 USD","Chg%":"3.07%","Volumen":"79.3 K","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"81.586 USD","chg":3.07,"volr":null},{"sym":"USO","grupo":"Energía","pv":{"Último":"136.01 USD","Chg%":"2.77%","Volumen":"1.7 M","Vol prom (10)":"2.32 M","Vol/Prom":"0.73×"},"perf":{"1S":"−1.60%","1M":"−4.65%","3M":"−13.32%","YTD":"98.67%","1A":"102.25%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Neutral","RSI (14)":"46.68","Mom (10)":"−4.23","AO":"−10.23","CCI (20)":"−6.66"},"risk":{"Beta 1A":"−0.61","Beta 3A":"−0.40","Beta 5A":"0.00","Volat 1D":"3.74%","Volat 1S":"1.70%","Volat 1M":"2.21%"},"last":"136.01 USD","chg":2.77,"volr":0.73},{"sym":"CL1!","grupo":"Energía","pv":{"Último":"80.57 USD / BLL","Chg%":"2.85%","Volumen":"195.15 K","Vol prom (10)":"204.13 K","Vol/Prom":"0.96×"},"perf":{"1S":"−2.09%","1M":"−5.31%","3M":"−16.42%","YTD":"40.46%","1A":"46.41%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"43.86","Mom (10)":"−3.72","AO":"−7.33","CCI (20)":"−58.06"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"4.21%","Volat 1S":"4.27%","Volat 1M":"3.87%"},"last":"80.57 USD / BLL","chg":2.85,"volr":0.96},{"sym":"BRN1!","grupo":"Energía","pv":{"Último":"89.66 USD / BLL","Chg%":"4.04%","Volumen":"258.27 K","Vol prom (10)":"275.49 K","Vol/Prom":"0.94×"},"perf":{"1S":"−0.26%","1M":"−2.38%","3M":"−13.79%","YTD":"47.32%","1A":"51.20%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"46.67","Mom (10)":"−3.28","AO":"−6.68","CCI (20)":"−36.36"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"4.12%","Volat 1S":"4.06%","Volat 1M":"3.56%"},"last":"89.66 USD / BLL","chg":4.04,"volr":0.94},{"sym":"OVX","grupo":"Energía","pv":{"Último":"40.30 POINT","Chg%":"3.57%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"40.30 POINT","chg":3.57,"volr":null},{"sym":"NGAS","grupo":"Energía","pv":{"Último":"3.6324 USD","Chg%":"−7.32%","Volumen":"44.37 K","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"3.6324 USD","chg":-7.32,"volr":null},{"sym":"GC1!","grupo":"Metales y agro","pv":{"Último":"3,725.0 USD / APZ","Chg%":"2.37%","Volumen":"107.44 K","Vol prom (10)":"132.93 K","Vol/Prom":"0.81×"},"perf":{"1S":"−3.43%","1M":"−3.48%","3M":"−14.98%","YTD":"−14.17%","1A":"−14.04%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Neutral","RSI (14)":"46.21","Mom (10)":"−45.70","AO":"−101.47","CCI (20)":"21.16"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"2.73%","Volat 1S":"2.36%","Volat 1M":"3.18%"},"last":"3,725.0 USD / APZ","chg":2.37,"volr":0.81},{"sym":"XAUUSD","grupo":"Metales y agro","pv":{"Último":"3,700.650 USD","Chg%":"1.17%","Volumen":"411.13 K","Vol prom (10)":"628.96 K","Vol/Prom":"0.65×"},"perf":{"1S":"−3.18%","1M":"−3.94%","3M":"−14.76%","YTD":"−14.43%","1A":"−13.98%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"46.28","Mom (10)":"−31.35","AO":"−98.76","CCI (20)":"22.00"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"1.81%","Volat 1S":"2.32%","Volat 1M":"3.13%"},"last":"3,700.650 USD","chg":1.17,"volr":0.65},{"sym":"GVZ","grupo":"Metales y agro","pv":{"Último":"27.67 POINT","Chg%":"−5.69%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"27.67 POINT","chg":-5.69,"volr":null},{"sym":"HG1!","grupo":"Metales y agro","pv":{"Último":"5.4925 USD / LBR","Chg%":"3.77%","Volumen":"36.75 K","Vol prom (10)":"41.56 K","Vol/Prom":"0.88×"},"perf":{"1S":"−3.46%","1M":"−8.25%","3M":"−17.04%","YTD":"−3.62%","1A":"2.41%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"41.92","Mom (10)":"−0.21","AO":"−0.44","CCI (20)":"−59.08"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"3.82%","Volat 1S":"3.07%","Volat 1M":"3.63%"},"last":"5.4925 USD / LBR","chg":3.77,"volr":0.88},{"sym":"SI1!","grupo":"Metales y agro","pv":{"Último":"43.765 USD / APZ","Chg%":"4.78%","Volumen":"40.25 K","Vol prom (10)":"51.51 K","Vol/Prom":"0.78×"},"perf":{"1S":"−7.01%","1M":"−6.77%","3M":"−33.47%","YTD":"−38.80%","1A":"−31.41%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Buy","RSI (14)":"44.05","Mom (10)":"−2.63","AO":"−3.43","CCI (20)":"−12.26"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"5.34%","Volat 1S":"4.43%","Volat 1M":"6.13%"},"last":"43.765 USD / APZ","chg":4.78,"volr":0.78},{"sym":"ZW1!","grupo":"Metales y agro","pv":{"Último":"552'4 USX / BUA","Chg%":"1.14%","Volumen":"71.16 K","Vol prom (10)":"73.56 K","Vol/Prom":"0.97×"},"perf":{"1S":"−2.69%","1M":"−8.15%","3M":"−23.79%","YTD":"9.08%","1A":"8.17%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"31.69","Mom (10)":"−37.00","AO":"−31.86","CCI (20)":"−148.84"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"2.27%","Volat 1S":"2.33%","Volat 1M":"2.35%"},"last":"552'4 USX / BUA","chg":1.14,"volr":0.97},{"sym":"SOYBEAN","grupo":"Metales y agro","pv":{"Último":"1,262.1 USD","Chg%":"1.32%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"1,262.1 USD","chg":1.32,"volr":null},{"sym":"M2SL","grupo":"Liquidez","pv":{"Último":"23.53 T USD","Chg%":"0.51%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"23.53 T USD","chg":0.51,"volr":null},{"sym":"US03MY","grupo":"Curva EE.UU.","pv":{"Último":"4.394%","Chg%":"0.16%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.41%","1M":"3.15%","3M":"7.85%","YTD":"20.35%","1A":"20.12%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.55%","Volat 1S":"0.59%","Volat 1M":"0.75%"},"last":"4.394%","chg":0.16,"volr":null},{"sym":"US06MY","grupo":"Curva EE.UU.","pv":{"Último":"4.615%","Chg%":"0.57%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"1.16%","1M":"3.31%","3M":"8.64%","YTD":"27.63%","1A":"27.73%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.57%","Volat 1S":"0.56%","Volat 1M":"0.79%"},"last":"4.615%","chg":0.57,"volr":null},{"sym":"US02Y","grupo":"Curva EE.UU.","pv":{"Último":"4.819%","Chg%":"2.29%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.29%","1M":"−0.12%","3M":"3.04%","YTD":"38.00%","1A":"37.88%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"2.40%","Volat 1S":"1.70%","Volat 1M":"1.82%"},"last":"4.819%","chg":2.29,"volr":null},{"sym":"US10Y","grupo":"Curva EE.UU.","pv":{"Último":"4.993%","Chg%":"1.84%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.56%","1M":"−2.54%","3M":"1.13%","YTD":"19.18%","1A":"20.33%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"1.88%","Volat 1S":"1.55%","Volat 1M":"1.72%"},"last":"4.993%","chg":1.84,"volr":null},{"sym":"US30Y","grupo":"Curva EE.UU.","pv":{"Último":"5.379%","Chg%":"1.43%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.84%","1M":"−1.65%","3M":"1.76%","YTD":"10.31%","1A":"11.64%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"1.49%","Volat 1S":"1.28%","Volat 1M":"1.39%"},"last":"5.379%","chg":1.43,"volr":null},{"sym":"BTCUSDT","grupo":"Cripto","pv":{"Último":"46,102.34 USDT","Chg%":"4.69%","Volumen":"25.68 K","Vol prom (10)":"28.65 K","Vol/Prom":"0.90×"},"perf":{"1S":"−8.37%","1M":"−28.78%","3M":"−39.53%","YTD":"−47.28%","1A":"−47.41%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"34.42","Mom (10)":"−1.22 K","AO":"−9.34 K","CCI (20)":"−59.85"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"5.98%","Volat 1S":"4.90%","Volat 1M":"6.91%"},"last":"46,102.34 USDT","chg":4.69,"volr":0.9},{"sym":"ETHUSDT","grupo":"Cripto","pv":{"Último":"1,491.35 USDT","Chg%":"9.62%","Volumen":"415.45 K","Vol prom (10)":"333.66 K","Vol/Prom":"1.25×"},"perf":{"1S":"−1.05%","1M":"−17.93%","3M":"−38.94%","YTD":"−49.72%","1A":"−49.56%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Buy","RSI (14)":"44.09","Mom (10)":"51.29","AO":"−177.51","CCI (20)":"−31.24"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"11.27%","Volat 1S":"6.12%","Volat 1M":"7.35%"},"last":"1,491.35 USDT","chg":9.62,"volr":1.25},{"sym":"SOLUSDT","grupo":"Cripto","pv":{"Último":"58.02 USDT","Chg%":"7.03%","Volumen":"2.42 M","Vol prom (10)":"3.17 M","Vol/Prom":"0.76×"},"perf":{"1S":"−6.83%","1M":"−18.82%","3M":"−42.82%","YTD":"−53.38%","1A":"−55.01%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"38.16","Mom (10)":"−1.04","AO":"−9.72","CCI (20)":"−61.36"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"8.59%","Volat 1S":"5.11%","Volat 1M":"7.37%"},"last":"58.02 USDT","chg":7.03,"volr":0.76},{"sym":"MSTR","grupo":"Equities cripto","pv":{"Último":"58.79 USD","Chg%":"9.61%","Volumen":"29.92 M","Vol prom (10)":"37.58 M","Vol/Prom":"0.80×"},"perf":{"1S":"−13.27%","1M":"−42.87%","3M":"−57.01%","YTD":"−62.02%","1A":"−65.00%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"30.74","Mom (10)":"−12.24","AO":"−33.80","CCI (20)":"−93.15"},"risk":{"Beta 1A":"2.39","Beta 3A":"4.45","Beta 5A":"3.71","Volat 1D":"10.27%","Volat 1S":"5.91%","Volat 1M":"7.54%"},"last":"58.79 USD","chg":9.61,"volr":0.8},{"sym":"COIN","grupo":"Equities cripto","pv":{"Último":"92.89 USD","Chg%":"7.30%","Volumen":"7.14 M","Vol prom (10)":"10.57 M","Vol/Prom":"0.68×"},"perf":{"1S":"−11.50%","1M":"−21.61%","3M":"−47.97%","YTD":"−59.80%","1A":"−63.62%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"37.45","Mom (10)":"−4.69","AO":"−21.46","CCI (20)":"−105.16"},"risk":{"Beta 1A":"1.63","Beta 3A":"4.35","Beta 5A":"3.41","Volat 1D":"7.44%","Volat 1S":"5.20%","Volat 1M":"6.17%"},"last":"92.89 USD","chg":7.3,"volr":0.68},{"sym":"CRCL","grupo":"Equities cripto","pv":{"Último":"44.85 USD","Chg%":"10.17%","Volumen":"9.12 M","Vol prom (10)":"10.43 M","Vol/Prom":"0.87×"},"perf":{"1S":"−6.85%","1M":"−21.75%","3M":"−48.72%","YTD":"−44.56%","1A":"−45.92%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"37.91","Mom (10)":"−0.79","AO":"−12.13","CCI (20)":"−76.96"},"risk":{"Beta 1A":"1.51","Beta 3A":"1.43","Beta 5A":"1.43","Volat 1D":"10.06%","Volat 1S":"5.92%","Volat 1M":"7.02%"},"last":"44.85 USD","chg":10.17,"volr":0.87},{"sym":"SPY","grupo":"Índices EE.UU.","pv":{"Último":"719.12 USD","Chg%":"3.30%","Volumen":"58.77 M","Vol prom (10)":"53.48 M","Vol/Prom":"1.10×"},"perf":{"1S":"−0.20%","1M":"−2.96%","3M":"−5.88%","YTD":"4.49%","1A":"5.39%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Neutral","RSI (14)":"46.86","Mom (10)":"−22.67","AO":"−29.16","CCI (20)":"−26.69"},"risk":{"Beta 1A":"1.01","Beta 3A":"1.01","Beta 5A":"1.01","Volat 1D":"3.18%","Volat 1S":"1.78%","Volat 1M":"1.78%"},"last":"719.12 USD","chg":3.3,"volr":1.1},{"sym":"QQQ","grupo":"Índices EE.UU.","pv":{"Último":"667.57 USD","Chg%":"4.48%","Volumen":"44.39 M","Vol prom (10)":"45.84 M","Vol/Prom":"0.97×"},"perf":{"1S":"2.70%","1M":"0.17%","3M":"−7.60%","YTD":"7.12%","1A":"8.34%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Buy","RSI (14)":"52.42","Mom (10)":"−7.98","AO":"−18.20","CCI (20)":"79.12"},"risk":{"Beta 1A":"1.35","Beta 3A":"1.33","Beta 5A":"1.25","Volat 1D":"4.25%","Volat 1S":"2.38%","Volat 1M":"2.49%"},"last":"667.57 USD","chg":4.48,"volr":0.97},{"sym":"DIA","grupo":"Índices EE.UU.","pv":{"Último":"490.25 USD","Chg%":"2.26%","Volumen":"2.79 M","Vol prom (10)":"2.85 M","Vol/Prom":"0.98×"},"perf":{"1S":"−2.52%","1M":"−4.29%","3M":"−5.31%","YTD":"1.50%","1A":"1.30%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"41.06","Mom (10)":"−22.64","AO":"−21.42","CCI (20)":"−84.95"},"risk":{"Beta 1A":"0.81","Beta 3A":"0.81","Beta 5A":"0.86","Volat 1D":"2.19%","Volat 1S":"1.47%","Volat 1M":"1.55%"},"last":"490.25 USD","chg":2.26,"volr":0.98},{"sym":"IWM","grupo":"Índices EE.UU.","pv":{"Último":"264.92 USD","Chg%":"2.47%","Volumen":"23.87 M","Vol prom (10)":"25.73 M","Vol/Prom":"0.93×"},"perf":{"1S":"−2.18%","1M":"−3.01%","3M":"−7.40%","YTD":"6.55%","1A":"5.38%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"43.44","Mom (10)":"−12.87","AO":"−10.76","CCI (20)":"−63.99"},"risk":{"Beta 1A":"0.94","Beta 3A":"1.23","Beta 5A":"1.14","Volat 1D":"2.43%","Volat 1S":"1.77%","Volat 1M":"1.80%"},"last":"264.92 USD","chg":2.47,"volr":0.93},{"sym":"RSP","grupo":"Índices EE.UU.","pv":{"Último":"212.59 USD","Chg%":"1.74%","Volumen":"8.67 M","Vol prom (10)":"10.06 M","Vol/Prom":"0.86×"},"perf":{"1S":"−2.03%","1M":"−2.78%","3M":"−0.40%","YTD":"10.29%","1A":"10.15%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"44.16","Mom (10)":"−7.95","AO":"−6.12","CCI (20)":"−66.59"},"risk":{"Beta 1A":"0.70","Beta 3A":"0.74","Beta 5A":"0.91","Volat 1D":"1.70%","Volat 1S":"1.51%","Volat 1M":"1.47%"},"last":"212.59 USD","chg":1.74,"volr":0.86},{"sym":"IJH","grupo":"Índices EE.UU.","pv":{"Último":"70.59 USD","Chg%":"1.73%","Volumen":"7.66 M","Vol prom (10)":"7.57 M","Vol/Prom":"1.01×"},"perf":{"1S":"−2.74%","1M":"−2.95%","3M":"−4.17%","YTD":"6.10%","1A":"5.95%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"42.92","Mom (10)":"−3.73","AO":"−2.23","CCI (20)":"−69.99"},"risk":{"Beta 1A":"0.81","Beta 3A":"0.94","Beta 5A":"1.01","Volat 1D":"1.66%","Volat 1S":"1.62%","Volat 1M":"1.63%"},"last":"70.59 USD","chg":1.73,"volr":1.01},{"sym":"IWC","grupo":"Índices EE.UU.","pv":{"Último":"164.82 USD","Chg%":"3.56%","Volumen":"65.42 K","Vol prom (10)":"64.77 K","Vol/Prom":"1.01×"},"perf":{"1S":"−1.18%","1M":"−2.74%","3M":"−13.37%","YTD":"3.01%","1A":"1.75%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"44.64","Mom (10)":"−7.55","AO":"−8.09","CCI (20)":"−43.37"},"risk":{"Beta 1A":"1.13","Beta 3A":"1.40","Beta 5A":"1.15","Volat 1D":"3.54%","Volat 1S":"1.73%","Volat 1M":"1.90%"},"last":"164.82 USD","chg":3.56,"volr":1.01},{"sym":"USMV","grupo":"Factores","pv":{"Último":"100.10 USD","Chg%":"1.74%","Volumen":"1.27 M","Vol prom (10)":"1.76 M","Vol/Prom":"0.72×"},"perf":{"1S":"−2.07%","1M":"−2.92%","3M":"1.27%","YTD":"5.93%","1A":"6.50%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"43.95","Mom (10)":"−3.32","AO":"−2.54","CCI (20)":"−76.93"},"risk":{"Beta 1A":"0.57","Beta 3A":"0.42","Beta 5A":"0.63","Volat 1D":"1.71%","Volat 1S":"1.31%","Volat 1M":"1.29%"},"last":"100.10 USD","chg":1.74,"volr":0.72},{"sym":"VUG","grupo":"Factores","pv":{"Último":"80.88 USD","Chg%":"4.43%","Volumen":"8.78 M","Vol prom (10)":"9.52 M","Vol/Prom":"0.92×"},"perf":{"1S":"1.67%","1M":"−1.86%","3M":"−9.23%","YTD":"−1.71%","1A":"−0.24%"},"tec":{"Tech":"Neutral","MA":"Sell","Osc":"Buy","RSI (14)":"49.54","Mom (10)":"−2.03","AO":"−3.44","CCI (20)":"17.13"},"risk":{"Beta 1A":"1.31","Beta 3A":"1.30","Beta 5A":"1.24","Volat 1D":"4.37%","Volat 1S":"2.29%","Volat 1M":"2.34%"},"last":"80.88 USD","chg":4.43,"volr":0.92},{"sym":"VTV","grupo":"Factores","pv":{"Último":"217.83 USD","Chg%":"1.87%","Volumen":"3.02 M","Vol prom (10)":"3.15 M","Vol/Prom":"0.96×"},"perf":{"1S":"−2.32%","1M":"−3.85%","3M":"−1.76%","YTD":"13.42%","1A":"13.36%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"42.58","Mom (10)":"−8.24","AO":"−7.49","CCI (20)":"−78.20"},"risk":{"Beta 1A":"0.62","Beta 3A":"0.65","Beta 5A":"0.75","Volat 1D":"1.79%","Volat 1S":"1.42%","Volat 1M":"1.38%"},"last":"217.83 USD","chg":1.87,"volr":0.96},{"sym":"IWF","grupo":"Factores","pv":{"Último":"111.08 USD","Chg%":"4.58%","Volumen":"10.35 M","Vol prom (10)":"13.52 M","Vol/Prom":"0.77×"},"perf":{"1S":"2.37%","1M":"−0.88%","3M":"−10.04%","YTD":"−7.12%","1A":"−5.85%"},"tec":{"Tech":"Neutral","MA":"Neutral","Osc":"Buy","RSI (14)":"50.75","Mom (10)":"−2.52","AO":"−4.35","CCI (20)":"45.79"},"risk":{"Beta 1A":"1.35","Beta 3A":"1.27","Beta 5A":"1.18","Volat 1D":"4.51%","Volat 1S":"2.40%","Volat 1M":"2.49%"},"last":"111.08 USD","chg":4.58,"volr":0.77},{"sym":"IWD","grupo":"Factores","pv":{"Último":"247.02 USD","Chg%":"1.89%","Volumen":"2.67 M","Vol prom (10)":"3.15 M","Vol/Prom":"0.85×"},"perf":{"1S":"−3.15%","1M":"−4.95%","3M":"−2.32%","YTD":"16.82%","1A":"17.58%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"38.94","Mom (10)":"−11.28","AO":"−10.42","CCI (20)":"−113.25"},"risk":{"Beta 1A":"0.66","Beta 3A":"0.73","Beta 5A":"0.84","Volat 1D":"1.86%","Volat 1S":"1.41%","Volat 1M":"1.38%"},"last":"247.02 USD","chg":1.89,"volr":0.85},{"sym":"IWP","grupo":"Factores","pv":{"Último":"130.47 USD","Chg%":"3.16%","Volumen":"930.84 K","Vol prom (10)":"1.6 M","Vol/Prom":"0.58×"},"perf":{"1S":"0.03%","1M":"3.25%","3M":"−5.44%","YTD":"−5.70%","1A":"−5.87%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Buy","RSI (14)":"53.44","Mom (10)":"−2.14","AO":"−0.68","CCI (20)":"64.98"},"risk":{"Beta 1A":"1.16","Beta 3A":"1.14","Beta 5A":"1.13","Volat 1D":"3.13%","Volat 1S":"1.87%","Volat 1M":"2.16%"},"last":"130.47 USD","chg":3.16,"volr":0.58},{"sym":"IWS","grupo":"Factores","pv":{"Último":"162.60 USD","Chg%":"1.37%","Volumen":"655.5 K","Vol prom (10)":"495.21 K","Vol/Prom":"1.32×"},"perf":{"1S":"−3.53%","1M":"−4.48%","3M":"−1.78%","YTD":"14.57%","1A":"14.69%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"39.04","Mom (10)":"−8.82","AO":"−6.23","CCI (20)":"−102.53"},"risk":{"Beta 1A":"0.69","Beta 3A":"0.79","Beta 5A":"0.95","Volat 1D":"1.33%","Volat 1S":"1.46%","Volat 1M":"1.44%"},"last":"162.60 USD","chg":1.37,"volr":1.32},{"sym":"IWO","grupo":"Factores","pv":{"Último":"345.59 USD","Chg%":"2.72%","Volumen":"405.79 K","Vol prom (10)":"560.89 K","Vol/Prom":"0.72×"},"perf":{"1S":"−0.45%","1M":"0.38%","3M":"−5.25%","YTD":"5.70%","1A":"5.03%"},"tec":{"Tech":"Neutral","MA":"Neutral","Osc":"Neutral","RSI (14)":"50.19","Mom (10)":"−11.46","AO":"−7.21","CCI (20)":"9.14"},"risk":{"Beta 1A":"1.16","Beta 3A":"1.44","Beta 5A":"1.21","Volat 1D":"2.74%","Volat 1S":"1.85%","Volat 1M":"2.00%"},"last":"345.59 USD","chg":2.72,"volr":0.72},{"sym":"IWN","grupo":"Factores","pv":{"Último":"196.11 USD","Chg%":"2.13%","Volumen":"1.07 M","Vol prom (10)":"1.24 M","Vol/Prom":"0.86×"},"perf":{"1S":"−4.11%","1M":"−6.55%","3M":"−9.44%","YTD":"7.10%","1A":"5.72%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"35.31","Mom (10)":"−12.56","AO":"−12.10","CCI (20)":"−124.44"},"risk":{"Beta 1A":"0.73","Beta 3A":"1.02","Beta 5A":"1.05","Volat 1D":"2.12%","Volat 1S":"1.72%","Volat 1M":"1.62%"},"last":"196.11 USD","chg":2.13,"volr":0.86},{"sym":"VXN","grupo":"Volatilidad por índice","pv":{"Último":"27.42 POINT","Chg%":"−10.10%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"−6.74%","1M":"−16.13%","3M":"39.00%","YTD":"44.04%","1A":"36.78%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Sell","RSI (14)":"44.94","Mom (10)":"0.95","AO":"−0.99","CCI (20)":"−97.34"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"14.23%","Volat 1S":"10.48%","Volat 1M":"15.63%"},"last":"27.42 POINT","chg":-10.1,"volr":null},{"sym":"RVX","grupo":"Volatilidad por índice","pv":{"Último":"21.49 POINT","Chg%":"−11.31%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"21.49 POINT","chg":-11.31,"volr":null},{"sym":"VXD","grupo":"Volatilidad por índice","pv":{"Último":"17.32 POINT","Chg%":"−14.26%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"17.32 POINT","chg":-14.26,"volr":null},{"sym":"EURUSD","grupo":"Divisas","pv":{"Último":"1.07274 USD","Chg%":"0.56%","Volumen":"106.71 K","Vol prom (10)":"110.07 K","Vol/Prom":"0.97×"},"perf":{"1S":"−1.47%","1M":"−2.45%","3M":"−6.54%","YTD":"−8.70%","1A":"−8.68%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"34.24","Mom (10)":"−0.01","AO":"−0.02","CCI (20)":"−143.15"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.60%","Volat 1S":"0.70%","Volat 1M":"0.64%"},"last":"1.07274 USD","chg":0.56,"volr":0.97},{"sym":"USDJPY","grupo":"Divisas","pv":{"Último":"161.541 JPY","Chg%":"−0.42%","Volumen":"223.4 K","Vol prom (10)":"242.34 K","Vol/Prom":"0.92×"},"perf":{"1S":"0.30%","1M":"1.30%","3M":"3.57%","YTD":"3.07%","1A":"4.41%"},"tec":{"Tech":"Buy","MA":"Strong buy","Osc":"Neutral","RSI (14)":"61.96","Mom (10)":"0.66","AO":"1.93","CCI (20)":"85.42"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.75%","Volat 1S":"0.45%","Volat 1M":"0.51%"},"last":"161.541 JPY","chg":-0.42,"volr":0.92},{"sym":"USDBRL","grupo":"Divisas","pv":{"Último":"5.6643 BRL","Chg%":"−1.70%","Volumen":"0","Vol prom (10)":"0","Vol/Prom":"—"},"perf":{"1S":"−0.23%","1M":"−2.04%","3M":"10.55%","YTD":"3.44%","1A":"2.84%"},"tec":{"Tech":"Neutral","MA":"Neutral","Osc":"Sell","RSI (14)":"49.76","Mom (10)":"0.01","AO":"0.08","CCI (20)":"−23.51"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"1.76%","Volat 1S":"1.05%","Volat 1M":"1.55%"},"last":"5.6643 BRL","chg":-1.7,"volr":null},{"sym":"GBPUSD","grupo":"Divisas","pv":{"Último":"1.27928 USD","Chg%":"0.28%","Volumen":"198.15 K","Vol prom (10)":"199.38 K","Vol/Prom":"0.99×"},"perf":{"1S":"−1.94%","1M":"−2.98%","3M":"−4.21%","YTD":"−5.01%","1A":"−4.68%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"28.24","Mom (10)":"−0.02","AO":"−0.03","CCI (20)":"−178.94"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.68%","Volat 1S":"0.66%","Volat 1M":"0.61%"},"last":"1.27928 USD","chg":0.28,"volr":0.99},{"sym":"USDMXN","grupo":"Divisas","pv":{"Último":"19.91010 MXN","Chg%":"−0.37%","Volumen":"0","Vol prom (10)":"0","Vol/Prom":"—"},"perf":{"1S":"0.81%","1M":"7.57%","3M":"16.07%","YTD":"10.65%","1A":"10.84%"},"tec":{"Tech":"Buy","MA":"Strong buy","Osc":"Neutral","RSI (14)":"65.73","Mom (10)":"0.23","AO":"0.64","CCI (20)":"85.30"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"0.86%","Volat 1S":"1.00%","Volat 1M":"1.24%"},"last":"19.91010 MXN","chg":-0.37,"volr":null},{"sym":"XLU","grupo":"Sectores EE.UU.","pv":{"Último":"42.71 USD","Chg%":"1.79%","Volumen":"20.54 M","Vol prom (10)":"21.93 M","Vol/Prom":"0.94×"},"perf":{"1S":"−1.81%","1M":"−2.53%","3M":"3.00%","YTD":"−0.64%","1A":"−1.03%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"45.15","Mom (10)":"−2.03","AO":"−1.20","CCI (20)":"−88.78"},"risk":{"Beta 1A":"0.15","Beta 3A":"0.25","Beta 5A":"0.54","Volat 1D":"1.74%","Volat 1S":"1.86%","Volat 1M":"1.43%"},"last":"42.71 USD","chg":1.79,"volr":0.94},{"sym":"XLC","grupo":"Sectores EE.UU.","pv":{"Último":"111.15 USD","Chg%":"2.16%","Volumen":"6.55 M","Vol prom (10)":"6.89 M","Vol/Prom":"0.95×"},"perf":{"1S":"−0.05%","1M":"4.16%","3M":"−1.28%","YTD":"−6.12%","1A":"−4.89%"},"tec":{"Tech":"Buy","MA":"Strong buy","Osc":"Buy","RSI (14)":"56.74","Mom (10)":"2.30","AO":"2.64","CCI (20)":"65.59"},"risk":{"Beta 1A":"0.86","Beta 3A":"0.81","Beta 5A":"0.96","Volat 1D":"2.33%","Volat 1S":"2.03%","Volat 1M":"2.18%"},"last":"111.15 USD","chg":2.16,"volr":0.95},{"sym":"XLK","grupo":"Sectores EE.UU.","pv":{"Último":"165.52 USD","Chg%":"5.73%","Volumen":"11.34 M","Vol prom (10)":"12.62 M","Vol/Prom":"0.90×"},"perf":{"1S":"3.56%","1M":"−0.54%","3M":"−13.09%","YTD":"12.93%","1A":"15.23%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Buy","RSI (14)":"51.72","Mom (10)":"−2.63","AO":"−7.30","CCI (20)":"80.96"},"risk":{"Beta 1A":"1.63","Beta 3A":"1.66","Beta 5A":"1.39","Volat 1D":"5.46%","Volat 1S":"2.90%","Volat 1M":"3.02%"},"last":"165.52 USD","chg":5.73,"volr":0.9},{"sym":"XLI","grupo":"Sectores EE.UU.","pv":{"Último":"163.61 USD","Chg%":"2.18%","Volumen":"7.39 M","Vol prom (10)":"9.17 M","Vol/Prom":"0.81×"},"perf":{"1S":"−1.98%","1M":"−1.40%","3M":"−3.47%","YTD":"4.83%","1A":"4.72%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"46.28","Mom (10)":"−9.17","AO":"−4.00","CCI (20)":"−41.16"},"risk":{"Beta 1A":"0.82","Beta 3A":"0.86","Beta 5A":"0.97","Volat 1D":"2.22%","Volat 1S":"1.65%","Volat 1M":"1.85%"},"last":"163.61 USD","chg":2.18,"volr":0.81},{"sym":"XLF","grupo":"Sectores EE.UU.","pv":{"Último":"54.24 USD","Chg%":"2.01%","Volumen":"33.54 M","Vol prom (10)":"44.85 M","Vol/Prom":"0.75×"},"perf":{"1S":"−2.93%","1M":"−6.33%","3M":"−2.81%","YTD":"−1.34%","1A":"−1.29%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"40.02","Mom (10)":"−2.51","AO":"−2.82","CCI (20)":"−106.99"},"risk":{"Beta 1A":"0.70","Beta 3A":"0.64","Beta 5A":"0.84","Volat 1D":"2.08%","Volat 1S":"1.59%","Volat 1M":"1.58%"},"last":"54.24 USD","chg":2.01,"volr":0.75},{"sym":"XLB","grupo":"Sectores EE.UU.","pv":{"Último":"48.48 USD","Chg%":"1.13%","Volumen":"8.88 M","Vol prom (10)":"12.97 M","Vol/Prom":"0.68×"},"perf":{"1S":"−5.50%","1M":"−5.85%","3M":"−4.17%","YTD":"6.15%","1A":"7.35%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"36.76","Mom (10)":"−3.88","AO":"−2.44","CCI (20)":"−120.20"},"risk":{"Beta 1A":"0.72","Beta 3A":"0.57","Beta 5A":"0.90","Volat 1D":"1.18%","Volat 1S":"1.92%","Volat 1M":"1.94%"},"last":"48.48 USD","chg":1.13,"volr":0.68},{"sym":"XLV","grupo":"Sectores EE.UU.","pv":{"Último":"177.84 USD","Chg%":"0.85%","Volumen":"9.71 M","Vol prom (10)":"11.26 M","Vol/Prom":"0.86×"},"perf":{"1S":"−2.46%","1M":"−4.26%","3M":"5.66%","YTD":"14.81%","1A":"15.28%"},"tec":{"Tech":"Neutral","MA":"Sell","Osc":"Buy","RSI (14)":"42.45","Mom (10)":"−4.72","AO":"−5.72","CCI (20)":"−102.28"},"risk":{"Beta 1A":"0.41","Beta 3A":"0.33","Beta 5A":"0.53","Volat 1D":"1.12%","Volat 1S":"1.54%","Volat 1M":"1.70%"},"last":"177.84 USD","chg":0.85,"volr":0.86},{"sym":"XLP","grupo":"Sectores EE.UU.","pv":{"Último":"88.01 USD","Chg%":"0.32%","Volumen":"11.12 M","Vol prom (10)":"15.13 M","Vol/Prom":"0.73×"},"perf":{"1S":"−2.80%","1M":"−4.16%","3M":"5.88%","YTD":"13.27%","1A":"10.88%"},"tec":{"Tech":"Neutral","MA":"Sell","Osc":"Buy","RSI (14)":"39.13","Mom (10)":"−3.67","AO":"−2.23","CCI (20)":"−155.61"},"risk":{"Beta 1A":"0.19","Beta 3A":"0.24","Beta 5A":"0.45","Volat 1D":"1.22%","Volat 1S":"1.50%","Volat 1M":"1.42%"},"last":"88.01 USD","chg":0.32,"volr":0.73},{"sym":"XLE","grupo":"Sectores EE.UU.","pv":{"Último":"58.70 USD","Chg%":"2.64%","Volumen":"22.81 M","Vol prom (10)":"30.04 M","Vol/Prom":"0.76×"},"perf":{"1S":"−6.55%","1M":"−8.61%","3M":"−8.76%","YTD":"30.98%","1A":"32.73%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"37.12","Mom (10)":"−4.25","AO":"−4.19","CCI (20)":"−105.21"},"risk":{"Beta 1A":"0.00","Beta 3A":"0.04","Beta 5A":"0.48","Volat 1D":"2.77%","Volat 1S":"1.87%","Volat 1M":"1.73%"},"last":"58.70 USD","chg":2.64,"volr":0.76},{"sym":"XLRE","grupo":"Sectores EE.UU.","pv":{"Último":"44.22 USD","Chg%":"1.05%","Volumen":"6 M","Vol prom (10)":"6.91 M","Vol/Prom":"0.87×"},"perf":{"1S":"0.06%","1M":"0.08%","3M":"3.39%","YTD":"9.16%","1A":"8.58%"},"tec":{"Tech":"Strong buy","MA":"Strong buy","Osc":"Neutral","RSI (14)":"54.84","Mom (10)":"0.14","AO":"−0.12","CCI (20)":"52.97"},"risk":{"Beta 1A":"0.37","Beta 3A":"0.69","Beta 5A":"0.94","Volat 1D":"1.67%","Volat 1S":"1.50%","Volat 1M":"1.39%"},"last":"44.22 USD","chg":1.05,"volr":0.87},{"sym":"XLY","grupo":"Sectores EE.UU.","pv":{"Último":"115.38 USD","Chg%":"1.81%","Volumen":"5.84 M","Vol prom (10)":"7.26 M","Vol/Prom":"0.80×"},"perf":{"1S":"−0.56%","1M":"−2.10%","3M":"3.32%","YTD":"−4.09%","1A":"−5.63%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"45.21","Mom (10)":"−5.60","AO":"−3.07","CCI (20)":"−83.18"},"risk":{"Beta 1A":"0.99","Beta 3A":"1.01","Beta 5A":"1.18","Volat 1D":"1.80%","Volat 1S":"1.71%","Volat 1M":"1.90%"},"last":"115.38 USD","chg":1.81,"volr":0.8},{"sym":"JP03MY","grupo":"Curva Japón","pv":{"Último":"1.399%","Chg%":"−3.12%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.58%","1M":"10.59%","3M":"14.39%","YTD":"142.04%","1A":"123.13%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"8.64%","Volat 1S":"5.95%","Volat 1M":"5.49%"},"last":"1.399%","chg":-3.12,"volr":null},{"sym":"JP10Y","grupo":"Curva Japón","pv":{"Último":"2.667%","Chg%":"3.73%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"0.30%","1M":"−7.01%","3M":"−10.50%","YTD":"28.72%","1A":"36.56%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"5.12%","Volat 1S":"2.99%","Volat 1M":"2.19%"},"last":"2.667%","chg":3.73,"volr":null},{"sym":"JP30Y","grupo":"Curva Japón","pv":{"Último":"3.891%","Chg%":"2.37%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"−0.54%","1M":"−3.50%","3M":"−3.95%","YTD":"14.27%","1A":"16.29%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"3.43%","Volat 1S":"2.09%","Volat 1M":"1.64%"},"last":"3.891%","chg":2.37,"volr":null},{"sym":"JP40Y","grupo":"Curva Japón","pv":{"Último":"4.038%","Chg%":"1.56%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"−0.88%","1M":"−3.42%","3M":"−1.37%","YTD":"11.95%","1A":"10.18%"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"2.66%","Volat 1S":"1.75%","Volat 1M":"1.51%"},"last":"4.038%","chg":1.56,"volr":null},{"sym":"EEM/DXY","grupo":"Ratios","pv":{"Último":"0.54","Chg%":"3.57%","Volumen":"—","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"0.54","chg":3.57,"volr":null},{"sym":"GOLD/SILVER","grupo":"Ratios","pv":{"Último":"85.109","Chg%":"−1.38%","Volumen":"0","Vol prom (10)":"—","Vol/Prom":"—"},"perf":{"1S":"—","1M":"—","3M":"—","YTD":"—","1A":"—"},"tec":{"Tech":"—","MA":"—","Osc":"—","RSI (14)":"—","Mom (10)":"—","AO":"—","CCI (20)":"—"},"risk":{"Beta 1A":"—","Beta 3A":"—","Beta 5A":"—","Volat 1D":"—","Volat 1S":"—","Volat 1M":"—"},"last":"85.109","chg":-1.38,"volr":null},{"sym":"FXI","grupo":"Emergentes","pv":{"Último":"30.43 USD","Chg%":"0.66%","Volumen":"16.26 M","Vol prom (10)":"21.2 M","Vol/Prom":"0.77×"},"perf":{"1S":"−2.65%","1M":"−7.70%","3M":"−10.96%","YTD":"−22.81%","1A":"−20.54%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"34.99","Mom (10)":"−0.78","AO":"−1.54","CCI (20)":"−148.55"},"risk":{"Beta 1A":"0.43","Beta 3A":"0.23","Beta 5A":"0.30","Volat 1D":"1.15%","Volat 1S":"0.96%","Volat 1M":"1.01%"},"last":"30.43 USD","chg":0.66,"volr":0.77},{"sym":"KWEB","grupo":"Emergentes","pv":{"Último":"21.78 USD","Chg%":"0.60%","Volumen":"13.64 M","Vol prom (10)":"20.84 M","Vol/Prom":"0.65×"},"perf":{"1S":"−0.80%","1M":"−2.25%","3M":"−12.06%","YTD":"−38.34%","1A":"−40.30%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"45.78","Mom (10)":"0.39","AO":"−0.39","CCI (20)":"32.73"},"risk":{"Beta 1A":"0.66","Beta 3A":"0.42","Beta 5A":"0.33","Volat 1D":"1.06%","Volat 1S":"1.59%","Volat 1M":"1.70%"},"last":"21.78 USD","chg":0.6,"volr":0.65},{"sym":"EEM","grupo":"Emergentes","pv":{"Último":"57.55 USD","Chg%":"3.04%","Volumen":"26.42 M","Vol prom (10)":"28.66 M","Vol/Prom":"0.92×"},"perf":{"1S":"−1.54%","1M":"−1.99%","3M":"−14.15%","YTD":"2.66%","1A":"7.74%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Neutral","RSI (14)":"46.24","Mom (10)":"−3.17","AO":"−2.45","CCI (20)":"−29.37"},"risk":{"Beta 1A":"1.33","Beta 3A":"0.83","Beta 5A":"0.77","Volat 1D":"2.91%","Volat 1S":"1.62%","Volat 1M":"1.81%"},"last":"57.55 USD","chg":3.04,"volr":0.92},{"sym":"EWZ","grupo":"Emergentes","pv":{"Último":"29.60 USD","Chg%":"2.85%","Volumen":"23.04 M","Vol prom (10)":"26.74 M","Vol/Prom":"0.86×"},"perf":{"1S":"−3.64%","1M":"−5.58%","3M":"−21.17%","YTD":"−8.61%","1A":"−5.10%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"39.32","Mom (10)":"−1.84","AO":"−1.72","CCI (20)":"−67.90"},"risk":{"Beta 1A":"1.13","Beta 3A":"0.07","Beta 5A":"0.67","Volat 1D":"2.97%","Volat 1S":"1.55%","Volat 1M":"2.32%"},"last":"29.60 USD","chg":2.85,"volr":0.86},{"sym":"EWW","grupo":"Emergentes","pv":{"Último":"68.18 USD","Chg%":"1.69%","Volumen":"1.14 M","Vol prom (10)":"1.23 M","Vol/Prom":"0.93×"},"perf":{"1S":"−6.18%","1M":"−11.11%","3M":"−8.05%","YTD":"−2.57%","1A":"−0.37%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"32.47","Mom (10)":"−4.92","AO":"−4.93","CCI (20)":"−163.30"},"risk":{"Beta 1A":"0.60","Beta 3A":"0.29","Beta 5A":"0.79","Volat 1D":"1.84%","Volat 1S":"1.42%","Volat 1M":"2.03%"},"last":"68.18 USD","chg":1.69,"volr":0.93},{"sym":"INDY","grupo":"Emergentes","pv":{"Último":"44.80 USD","Chg%":"0.52%","Volumen":"246.37 K","Vol prom (10)":"141.23 K","Vol/Prom":"1.74×"},"perf":{"1S":"−5.31%","1M":"−3.26%","3M":"6.37%","YTD":"−9.61%","1A":"−7.21%"},"tec":{"Tech":"Neutral","MA":"Sell","Osc":"Neutral","RSI (14)":"39.96","Mom (10)":"−2.23","AO":"−0.16","CCI (20)":"−201.57"},"risk":{"Beta 1A":"0.06","Beta 3A":"0.17","Beta 5A":"0.40","Volat 1D":"0.67%","Volat 1S":"0.54%","Volat 1M":"0.69%"},"last":"44.80 USD","chg":0.52,"volr":1.74},{"sym":"KSA","grupo":"Emergentes","pv":{"Último":"33.92 USD","Chg%":"1.31%","Volumen":"705.75 K","Vol prom (10)":"763.12 K","Vol/Prom":"0.92×"},"perf":{"1S":"−3.90%","1M":"−5.32%","3M":"−9.54%","YTD":"−7.51%","1A":"−5.97%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"34.11","Mom (10)":"−1.87","AO":"−0.94","CCI (20)":"−150.38"},"risk":{"Beta 1A":"0.30","Beta 3A":"0.08","Beta 5A":"0.29","Volat 1D":"1.51%","Volat 1S":"0.79%","Volat 1M":"0.73%"},"last":"33.92 USD","chg":1.31,"volr":0.92},{"sym":"ARGT","grupo":"Emergentes","pv":{"Último":"71.55 USD","Chg%":"2.93%","Volumen":"64.81 K","Vol prom (10)":"110.59 K","Vol/Prom":"0.59×"},"perf":{"1S":"4.21%","1M":"1.15%","3M":"−23.85%","YTD":"−22.59%","1A":"−19.74%"},"tec":{"Tech":"Neutral","MA":"Neutral","Osc":"Buy","RSI (14)":"51.05","Mom (10)":"2.43","AO":"−1.54","CCI (20)":"127.35"},"risk":{"Beta 1A":"1.10","Beta 3A":"0.37","Beta 5A":"1.01","Volat 1D":"3.98%","Volat 1S":"2.20%","Volat 1M":"2.57%"},"last":"71.55 USD","chg":2.93,"volr":0.59},{"sym":"EMB","grupo":"Emergentes","pv":{"Último":"90.00 USD","Chg%":"−0.07%","Volumen":"7.4 M","Vol prom (10)":"5.98 M","Vol/Prom":"1.24×"},"perf":{"1S":"−0.40%","1M":"−0.73%","3M":"−3.80%","YTD":"−6.76%","1A":"−6.80%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"41.63","Mom (10)":"0.26","AO":"−0.77","CCI (20)":"−61.74"},"risk":{"Beta 1A":"0.21","Beta 3A":"0.36","Beta 5A":"0.52","Volat 1D":"0.20%","Volat 1S":"0.24%","Volat 1M":"0.35%"},"last":"90.00 USD","chg":-0.07,"volr":1.24},{"sym":"IGV","grupo":"Tech temático","pv":{"Último":"101.17 USD","Chg%":"3.34%","Volumen":"7.35 M","Vol prom (10)":"8.78 M","Vol/Prom":"0.84×"},"perf":{"1S":"0.94%","1M":"2.45%","3M":"−5.06%","YTD":"−5.14%","1A":"−5.01%"},"tec":{"Tech":"Buy","MA":"Strong buy","Osc":"Buy","RSI (14)":"53.26","Mom (10)":"−1.23","AO":"−1.45","CCI (20)":"69.64"},"risk":{"Beta 1A":"1.34","Beta 3A":"1.32","Beta 5A":"1.19","Volat 1D":"3.48%","Volat 1S":"2.72%","Volat 1M":"3.10%"},"last":"101.17 USD","chg":3.34,"volr":0.84},{"sym":"DRAM","grupo":"Tech temático","pv":{"Último":"44.26 USD","Chg%":"6.91%","Volumen":"34.6 M","Vol prom (10)":"37.45 M","Vol/Prom":"0.92×"},"perf":{"1S":"6.09%","1M":"10.72%","3M":"−24.77%","YTD":"49.09%","1A":"49.09%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Neutral","RSI (14)":"53.82","Mom (10)":"−0.91","AO":"−0.35","CCI (20)":"114.42"},"risk":{"Beta 1A":"3.01","Beta 3A":"8.65","Beta 5A":"8.65","Volat 1D":"6.23%","Volat 1S":"4.71%","Volat 1M":"5.57%"},"last":"44.26 USD","chg":6.91,"volr":0.92},{"sym":"NCLD","grupo":"Tech temático","pv":{"Último":"12.22 USD","Chg%":"8.39%","Volumen":"2.26 M","Vol prom (10)":"1.61 M","Vol/Prom":"1.40×"},"perf":{"1S":"3.60%","1M":"−5.03%","3M":"−47.89%","YTD":"−47.82%","1A":"−47.82%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Buy","RSI (14)":"48.37","Mom (10)":"−1.50","AO":"−1.54","CCI (20)":"53.01"},"risk":{"Beta 1A":"2.89","Beta 3A":"5.39","Beta 5A":"5.39","Volat 1D":"10.15%","Volat 1S":"8.08%","Volat 1M":"8.80%"},"last":"12.22 USD","chg":8.39,"volr":1.4},{"sym":"EWJ","grupo":"Asia desarrollada","pv":{"Último":"88.40 USD","Chg%":"3.49%","Volumen":"4.06 M","Vol prom (10)":"3.69 M","Vol/Prom":"1.10×"},"perf":{"1S":"−1.17%","1M":"−1.15%","3M":"−8.78%","YTD":"8.21%","1A":"9.66%"},"tec":{"Tech":"Sell","MA":"Sell","Osc":"Neutral","RSI (14)":"47.24","Mom (10)":"−3.67","AO":"−2.94","CCI (20)":"−12.93"},"risk":{"Beta 1A":"1.12","Beta 3A":"0.65","Beta 5A":"0.76","Volat 1D":"3.35%","Volat 1S":"1.26%","Volat 1M":"1.44%"},"last":"88.40 USD","chg":3.49,"volr":1.1},{"sym":"EWY","grupo":"Asia desarrollada","pv":{"Último":"128.73 USD","Chg%":"4.21%","Volumen":"15.26 M","Vol prom (10)":"15.06 M","Vol/Prom":"1.01×"},"perf":{"1S":"−13.63%","1M":"−6.04%","3M":"−29.03%","YTD":"26.65%","1A":"41.25%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"41.22","Mom (10)":"−27.27","AO":"−10.51","CCI (20)":"−92.20"},"risk":{"Beta 1A":"2.20","Beta 3A":"2.07","Beta 5A":"1.60","Volat 1D":"3.82%","Volat 1S":"3.12%","Volat 1M":"3.41%"},"last":"128.73 USD","chg":4.21,"volr":1.01},{"sym":"EWT","grupo":"Asia desarrollada","pv":{"Último":"80.33 USD","Chg%":"6.62%","Volumen":"8.18 M","Vol prom (10)":"9.19 M","Vol/Prom":"0.89×"},"perf":{"1S":"−6.48%","1M":"−10.53%","3M":"−27.89%","YTD":"24.34%","1A":"30.61%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Neutral","RSI (14)":"42.87","Mom (10)":"−13.75","AO":"−11.15","CCI (20)":"−76.82"},"risk":{"Beta 1A":"2.35","Beta 3A":"1.52","Beta 5A":"1.24","Volat 1D":"6.47%","Volat 1S":"2.96%","Volat 1M":"3.41%"},"last":"80.33 USD","chg":6.62,"volr":0.89},{"sym":"EWH","grupo":"Asia desarrollada","pv":{"Último":"21.33 USD","Chg%":"0.90%","Volumen":"5.07 M","Vol prom (10)":"4.12 M","Vol/Prom":"1.23×"},"perf":{"1S":"−4.63%","1M":"−6.76%","3M":"−4.97%","YTD":"−1.82%","1A":"0.45%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"33.84","Mom (10)":"−1.21","AO":"−1.03","CCI (20)":"−156.77"},"risk":{"Beta 1A":"0.36","Beta 3A":"0.31","Beta 5A":"0.36","Volat 1D":"1.11%","Volat 1S":"0.93%","Volat 1M":"0.89%"},"last":"21.33 USD","chg":0.9,"volr":1.23},{"sym":"EWS","grupo":"Asia desarrollada","pv":{"Último":"26.56 USD","Chg%":"0.32%","Volumen":"2.69 M","Vol prom (10)":"2.12 M","Vol/Prom":"1.27×"},"perf":{"1S":"−5.38%","1M":"−9.36%","3M":"−18.81%","YTD":"−4.19%","1A":"−1.96%"},"tec":{"Tech":"Sell","MA":"Strong sell","Osc":"Buy","RSI (14)":"24.18","Mom (10)":"−1.95","AO":"−1.95","CCI (20)":"−177.37"},"risk":{"Beta 1A":"0.73","Beta 3A":"0.44","Beta 5A":"0.57","Volat 1D":"1.63%","Volat 1S":"1.17%","Volat 1M":"1.08%"},"last":"26.56 USD","chg":0.32,"volr":1.27},{"sym":"MTUM","grupo":"Momentum","pv":{"Último":"66.78 USD","Chg%":"3.87%","Volumen":"3.86 M","Vol prom (10)":"4.02 M","Vol/Prom":"0.96×"},"perf":{"1S":"1.00%","1M":"0.73%","3M":"−13.61%","YTD":"5.14%","1A":"6.95%"},"tec":{"Tech":"Buy","MA":"Buy","Osc":"Buy","RSI (14)":"51.40","Mom (10)":"−1.48","AO":"−1.51","CCI (20)":"68.44"},"risk":{"Beta 1A":"1.42","Beta 3A":"1.46","Beta 5A":"1.10","Volat 1D":"3.73%","Volat 1S":"2.06%","Volat 1M":"2.50%"},"last":"66.78 USD","chg":3.87,"volr":0.96}],"tape":[{"sym":"SPY","last":"719.12","chg":3.3},{"sym":"QQQ","last":"667.57","chg":4.48},{"sym":"IWM","last":"264.92","chg":2.47},{"sym":"DIA","last":"490.25","chg":2.26},{"sym":"VIX","last":"20.31","chg":-14.52},{"sym":"MOVE","last":"86.68","chg":0.13},{"sym":"DXY","last":"106.044","chg":-0.51},{"sym":"US02Y","last":"4.819%","chg":2.29},{"sym":"US10Y","last":"4.993%","chg":1.84},{"sym":"US30Y","last":"5.379%","chg":1.43},{"sym":"XAUUSD","last":"3,700.650","chg":1.17},{"sym":"SI1!","last":"43.765","chg":4.78},{"sym":"CL1!","last":"80.57","chg":2.85},{"sym":"BRN1!","last":"89.66","chg":4.04},{"sym":"HG1!","last":"5.4925","chg":3.77},{"sym":"USDJPY","last":"161.541","chg":-0.42},{"sym":"EURUSD","last":"1.07274","chg":0.56},{"sym":"HYG","last":"76.25","chg":0.22},{"sym":"TLT","last":"80.57","chg":-1.31},{"sym":"BTCUSDT","last":"46,102.34","chg":4.69},{"sym":"ETHUSDT","last":"1,491.35","chg":9.62},{"sym":"SOLUSDT","last":"58.02","chg":7.03},{"sym":"MSTR","last":"58.79","chg":9.61},{"sym":"COIN","last":"92.89","chg":7.3}]},"mercado":{},"regimen":{"mri":{"regimen":"SLOWDOWN","score":-39.7,"desde":"NEUTRAL → SLOWDOWN hace 3W","vector":"↓↑ FRENANDO · FRENANDO"},"fci":{"nivel":-1.45,"dir":"▼","pct":11,"data_as_of":"2026-12-09"}},"riesgo":{},"cg_mercado":{"kpi":{"fecha":"2026-12-17","captura_utc_inicio":"2026-12-17T22:10:44","captura_utc_fin":"2026-12-17T22:12:37","btc_precio":45810.6,"btc_24h_pct":4.1,"btc_funding_pct":0.0056,"btc_dominance_pct":54.38,"fear_greed":9,"avg_rsi":58.43,"altcoin_season_index":72,"vol_futuros_24h":190600000000,"vol_spot_24h":17080000000,"vol_btc_futuros_24h":68780000000,"vol_btc_spot_24h":5560000000,"oi_total":96026929737,"oi_total_24h_pct":4.66,"oi_btc_total":36120000000,"oi_btc_24h_pct":-2.78,"oi_venue_anomalo":null,"oi_venue_anomalo_pct":null,"options_oi":37790000000,"options_oi_24h_pct":null,"long_short_global":"50.36/49.64","coinbase_premium_pct":-0.14,"coinbase_premium_30d_pct":-0.12,"coinbase_premium_zscore":-1.4,"coinbase_premium_percentil_1y":7.95,"coinbase_racha_negativa_dias":85,"etf_ultimo_dia":"2026-12-16","etf_flujo_ultimo_dia_btc":-6360,"etf_fondo_mayor_salida":"FBTC","etf_fondo_mayor_salida_btc":-3110,"etf_dias_negativos_ultimos_10":6,"etf_fila_hoy_publicada":false}},"cg_liq":{"kpi":{"fecha":"2026-12-17","captura_utc_inicio":"2026-12-17T22:16:55","captura_utc_fin":"2026-12-17T22:18:00","btc_precio":45879.7,"liq_1h_total":4370000,"liq_4h_total":34810000,"liq_4h_long":15120000,"liq_4h_short":19680000,"liq_12h_total":311880000,"liq_24h_total":477700000,"liq_24h_long":89270000,"liq_24h_short":388430000,"liq_24h_long_pct":18.7,"liq_1h_share_24h":0.91,"liq_btc_24h":193490000,"liq_eth_24h":143800000,"liq_acciones_tokenizadas_24h":37800000,"liq_metales_24h":4633000,"liq_traders_24h":86832,"liq_orden_mayor_usd":8610000,"liq_orden_mayor_venue":"Hyperliquid","liq_orden_mayor_lado":"Short","liq_orden_mayor_precio":45070.0,"liq_exchange_mayor_cuota":33.6,"liq_top50_piso":1140000000,"liq_24h_entra_top50":false,"liqmap_modelo":"Model 1","liqmap_total_abierto":417900000,"liqmap_longs_abajo":294300000,"liqmap_longs_pct":70,"liqmap_shorts_arriba":123600000,"liqmap_shorts_pct":30,"liqmap_nivel_mayor_usd":41300000,"liqmap_nivel_mayor_precio":null,"liqmap_liquidado_24h":42300000,"liqmap_liquidado_24h_longs":10500000,"liqmap_liquidado_24h_shorts":31800000,"liqmap_primer_arriba_dist_pct":1.71,"liqmap_primer_abajo_dist_pct":-2.23,"liqmap_ratio_cercania":1.3,"liqlevels_vista":"3D · 1m","liqlevels_iman_short_rango":"46559.5-46728.8","liqlevels_iman_short_dist_pct":1.58,"liqlevels_iman_short_fuerza":361,"liqlevels_iman_long_rango":"44471.7-44669.2","liqlevels_iman_long_dist_pct":-2.94,"liqlevels_iman_long_fuerza":286,"liqlevels_campo_cercano_longs_pct":50,"liqlevels_campo_cercano_short_cambio_24h_pts":-26,"liqlevels_fuerza_shorts_total":924,"liqlevels_fuerza_longs_total":2385,"liqlevels_fuerza_shorts_total_tier":924,"liqlevels_fuerza_longs_total_tier":2419,"liqlevels_clld":-98,"liqlevels_clld_ultimo_giro":"2026-12-16T22:33"}},"cg_flow":{"kpi":{"fecha":"2026-12-17","captura_utc_inicio":"2026-12-17T22:12:58","captura_utc_fin":"2026-12-17T22:16:30","btc_precio":45830.4,"cvd_15m_ventana":"2026-12-16T00:45/2026-12-17T22:00","cvd_15m_futuros":565300000,"cvd_15m_spot":171100000,"cvd_15m_taker_buy_pct":50.5,"cvd_15m_lectura":"Both buying","cvd_15m_coinbase_spot_delta":-33690000,"cvd_1h_ventana":"2026-12-10T09:00/2026-12-17T22:00","cvd_1h_futuros":-61210000,"cvd_1h_spot":-441300000,"cvd_1h_taker_buy_pct":49.9,"cvd_1h_lectura":"Both selling","cvd_1h_coinbase_spot_delta":-442300000,"cvd_4h_ventana":"2026-11-17T16:00/2026-12-17T20:00","cvd_4h_futuros":-10450000000,"cvd_4h_spot":-1550000000,"cvd_4h_taker_buy_pct":49.6,"cvd_4h_lectura":"Both selling","cvd_4h_coinbase_spot_delta":-1260000000,"cvd_mercados_seleccionados":"8/21","footprint_15m_delta_barra":-273,"footprint_15m_poc":45800,"footprint_4h_delta_in_view":4600,"footprint_4h_ventana":"2026-12-16T16:00/2026-12-17T20:00","footprint_senal":"Bull div","libro_futagg_bid_depth_1pct":475900000,"libro_futagg_ask_depth_1pct":378200000,"libro_futagg_imbalance_1pct":11.4,"libro_futagg_imbalance_5min_antes":11.6,"libro_futagg_muro_bid_precio":45700,"libro_futagg_muro_bid_usd":24500000,"libro_futagg_muro_ask_precio":46500,"libro_futagg_muro_ask_usd":27230000,"libro_futagg_mercados":"5/5","libro_spotagg_bid_depth_1pct":69070000,"libro_spotagg_ask_depth_1pct":70540000,"libro_spotagg_imbalance_1pct":-1.1,"libro_spotagg_imbalance_5min_antes":-8.9,"libro_spotagg_muro_bid_precio":44780,"libro_spotagg_muro_bid_usd":4590000,"libro_spotagg_muro_ask_precio":45870,"libro_spotagg_muro_ask_usd":6120000,"libro_spotagg_mercados":"7/7","libro_coinbase_bid_depth_1pct":11650000,"libro_coinbase_ask_depth_1pct":11690000,"libro_coinbase_imbalance_1pct":-0.2,"libro_coinbase_imbalance_5min_antes":2.0,"libro_coinbase_muro_bid_precio":45360,"libro_coinbase_muro_bid_usd":4710000,"libro_coinbase_muro_ask_precio":46190,"libro_coinbase_muro_ask_usd":4660000,"libro_binance_bid_depth_1pct":108600000,"libro_binance_ask_depth_1pct":104200000,"libro_binance_imbalance_1pct":2.1,"libro_binance_imbalance_5min_antes":18.6,"libro_binance_muro_bid_precio":45260,"libro_binance_muro_bid_usd":11580000,"libro_binance_muro_ask_precio":46500,"libro_binance_muro_ask_usd":12880000,"libro_agregado_mercados":"6/27","libro_agregado_bids_05pct":210330000,"libro_agregado_asks_05pct":196420000,"libro_agregado_imbalance_05pct":3.4,"muro_bid_mayor_precio":null,"muro_bid_mayor_usd":null,"muro_ask_mayor_precio":null,"muro_ask_mayor_usd":44600000,"muro_mayor_edad":"2d 2h","muro_cercano_bid_precio":45860.0,"muro_cercano_bid_usd":1080000,"muro_cercano_bid_dist_pct":-0.01,"muro_cercano_ask_precio":45866.3,"muro_cercano_ask_usd":1100000,"muro_cercano_ask_dist_pct":0.0,"muros_bid_ask_ratio":"49:51","muros_abiertos":859,"muros_colocados_1h":400,"muros_cancelados_1h":2,"muros_exchanges_seleccionados":"5/14","muros_neto_por_venue":{"Binance Perp":178000000,"Binance Spot":-28800000,"OKX Perp":-6600000,"OKX Spot":5410000,"Bybit Perp":53200000,"Bybit Spot":15800000,"Coinbase Spot":-368000000,"Hyperliquid Perp":83300000}}},"cg_onchain":{"kpi":{"fecha":"2026-12-17","captura_utc_inicio":"2026-12-17T22:18:18","captura_utc_fin":"2026-12-17T22:21:03","btc_precio":45864.7,"oc_fecha_dato":"2026-12-16","oc_active_addresses":682051,"oc_active_addresses_1d_pct":-2.21,"oc_new_addresses":330527,"oc_new_addresses_1d_pct":-1.43,"oc_addresses_in_profit_pct":53.04,"oc_addresses_in_profit_percentil_4y":1,"oc_accumulation_balance":2105969.3347,"oc_whales":1387,"oc_exchange_deposit_addresses":51191,"oc_exchange_withdrawal_addresses":46715,"oc_supply_1y_plus":63.69,"oc_highly_liquid_supply":4305281.0649,"oc_highly_liquid_percentil_4y":99,"oc_addresses_in_loss":26862554,"oc_addresses_in_loss_1d_pct":0.12,"oc_addresses_in_loss_percentil_4y":100}},"cg_inst":{"kpi":{"fecha":"2026-12-17","captura_utc_inicio":"2026-12-17T22:21:29","captura_utc_fin":"2026-12-17T22:23:03","btc_precio":45864.7,"etf_total_net_inflow_usd":49610000000,"etf_total_net_inflow_btc":593860,"etf_flujo_diario_usd":-281600000,"etf_flujo_diario_btc":-6360,"etf_volumen_diario_usd":2410000000,"etf_net_assets_usd":66210000000,"etf_last_update_utc":"2026-12-17T16:35","etf_aum_total":66186500000,"etf_precio_implicito":44276.7,"etf_aum_por_fondo":{"IBIT":33170000000,"FBTC":14920000000,"BTC":5420000000,"GBTC":5160000000,"BITB":2530000000,"BITO":1620000000,"ARKB":1260000000,"HODL":613680000,"BRRR":472120000,"BTCO":421780000,"EZBC":366140000,"BTCW":167760000,"BITS":22840000,"BETH":16350000,"BTF":16240000,"DEFI":5000000,"BITC":4550000,"BETE":null,"BITW":null,"MSBT":null},"etf_ibit_precio":26.05,"etf_ibit_24h_pct":5.21,"etf_ibit_aum":33170000000,"etf_ibit_shares_outstanding":1260000000,"etf_ibit_turnover_pct":5.09,"etf_fbtc_aum":14920000000,"etf_gbtc_aum":5160000000,"etf_gbtc_expense_ratio":1.5,"cot_fecha_dato":"2026-12-14","cot_unidad":"contratos (5 BTC en la tabla disaggregated, rotulado 'Unit 5BTC')","cot_oi_contratos":18931,"cot_oi_cambio":-42,"cot_traders_total":120,"cot_noncomm_long":13266,"cot_noncomm_short":13030,"cot_noncomm_spreads":3814,"cot_comm_long":1045,"cot_comm_short":986,"cot_nonreportable_long":806,"cot_nonreportable_short":1101,"cot_dealer_long":4438,"cot_dealer_short":2089,"cot_assetmgr_long":3943,"cot_assetmgr_short":1719,"cot_levfunds_long":5583,"cot_levfunds_short":8272,"cot_otherrep_long":160,"cot_otherrep_short":1749,"cot_levfunds_neto":-2689,"cot_assetmgr_neto":2224,"bal_total_btc":2590000,"bal_coinbase_btc":759509.76,"bal_coinbase_24h":145.95,"bal_coinbase_7d":-37802.61,"bal_coinbase_30d":-106230.83,"bal_binance_btc":703481.57,"bal_binance_24h":8951.56,"bal_binance_30d":31731.08,"bal_por_exchange":{"Coinbase Pro":759509.76,"Binance":703481.57,"Bitfinex":438395.63,"Kraken":225063.03,"OKX":189610.64,"Gemini":78163.65,"Bybit":78079.17,"Bitget":34343.04,"bitFlyer":32874.85,"Gate":28163.25},"opt_oi_calls_btc":378610.96,"opt_oi_puts_btc":307835.73,"opt_oi_call_pct":55.16,"opt_oi_put_pct":44.84,"opt_vol24h_calls_btc":54202.91,"opt_vol24h_puts_btc":40191.77,"opt_vol24h_call_pct":57.42,"opt_strike_mayor_oi":"Deribit BTC-25DEC26-40000-P","opt_strike_mayor_oi_btc":8443.1,"opt_strike_mayor_vol":"OKX BTC-USD-261219-47000-C","opt_strike_mayor_vol_btc":1896.75,"eq_spy_precio":717.11,"eq_spy_pct":3.3,"eq_qqq_precio":663.6,"eq_qqq_pct":4.46,"eq_dia_precio":490.3,"eq_dia_pct":2.25,"eq_iwm_precio":264.55,"eq_iwm_pct":2.47,"eq_market_sentiment":"High","eq_breadth_up":9018,"eq_breadth_down":2742,"eq_breadth_ratio":3.29,"eq_total_cap":94750000000000,"eq_total_volume":862160000000,"eq_nvda_pct":11.85,"eq_nvda_afterhours_pct":-1.89,"eq_mu_pct":7.56,"eq_sndk_pct":null,"eq_googl_pct":5.2}},"informe":{"semaforo":{"color":"rojo","etiqueta":"Evitar riesgo nuevo","vector":"↓"},"resumen_html":"<p><strong>Rojo, evitar riesgo nuevo, vector a la baja.<\/strong> El semáforo cambió de etiqueta y no de color. SPY subió 3,30% y QQQ 4,48% en la segunda rueda de rebote, con tecnología al frente y el VIX de pantalla en 20,31. El crédito apenas se movió: HY, high yield, 3,89% (−2 pb) e IG, grado de inversión, 1,03% (16/12). El BCE subió 25 pb y los inicios de vivienda cayeron 7,1%. BTC rebotó hasta US$45.811 con una purga de cortos, mientras el flujo de ETF siguió negativo.<\/p>","veredicto_html":"<p>Defensiva, sin cambios. Dos ruedas de rebote mejoran la cinta, pero el crédito y la volatilidad oficiales no repararon y la amplitud no se pudo medir completa. No se persigue el alza de semis ni el rebote de BTC por la purga de cortos. Se vigila que el HY comprima junto con el IG, que la amplitud confirme con medición completa y que el flujo spot de BTC persista con ETF no adverso. El plan agresivo sigue apagado.<\/p>","lectura_html":"<h2>Resumen<\/h2>\n<p><strong>Rojo, evitar riesgo nuevo, vector a la baja.<\/strong> El semáforo cambió de etiqueta y no de color. SPY subió 3,30% y QQQ 4,48% en la segunda rueda de rebote, con tecnología al frente y el VIX de pantalla en 20,31. El crédito apenas se movió: HY, high yield, 3,89% (−2 pb) e IG, grado de inversión, 1,03% (16/12). El BCE subió 25 pb y los inicios de vivienda cayeron 7,1%. BTC rebotó hasta US$45.811 con una purga de cortos, mientras el flujo de ETF siguió negativo.<\/p>\n<h2>Cuadrante macro<\/h2>\n<p><strong>Desaceleración con condiciones restrictivas y bancos centrales todavía duros.<\/strong> El BCE llevó su tasa de depósito a 2,75% y el Banco de Japón decide en la madrugada del 18/12.<\/p>\n<ul>\n<li><strong>Crédito:<\/strong> HY 3,89% e IG 1,03% al 16/12, ambos en el extremo caro de su año. La cola CCC−BB subió 2 pb a 1.131 pb.<\/li>\n<li><strong>Tasas:<\/strong> 10 años 4,84% (15/12) y pendiente 10–2 años en 0,19%. El fondeo a un día cedió 2 pb a 4,18%.<\/li>\n<li><strong>Volatilidad:<\/strong> VIX oficial 23,77 al 16/12; en la rueda, 20,31 (−14,52%). MOVE, volatilidad de bonos, 86,68, en calma.<\/li>\n<li><strong>Dólar:<\/strong> DXY, índice dólar, 106,044 (−0,51%), con el oro +1,17%.<\/li>\n<\/ul>\n<h2>Acciones y amplitud<\/h2>\n<p>El alza fue más amplia que la del 16/12 y siguió liderada por tecnología: XLK +5,73% contra consumo básico XLP +0,32%, con el equiponderado RSP en +1,74%. Los nuevos mínimos en NYSE bajaron a 146 desde 455 y el volumen comprador llegó a 82,96%, pero la medición de participación quedó incompleta. Micron publicó ingresos récord por US$63.613 M y guía de US$68.000 M ±1.500 M tras el cierre; MU cedió 5,96% después de hora y NVDA 1,89%.<\/p>\n<h2>Cripto<\/h2>\n<ul>\n<li><strong>BTC:<\/strong> US$45.811 (+4,10% en 24 h); miedo/codicia en 9.<\/li>\n<li><strong>Derivados:<\/strong> funding +0,0056%, interés abierto total US$96.027 M (+4,66%) y DVOL, volatilidad implícita, 73,98 (16/12).<\/li>\n<li><strong>Liquidaciones:<\/strong> US$477,70 M en 24 h, 81,3% cortos. La última hora sumó solo US$4,37 M.<\/li>\n<li><strong>ETF:<\/strong> −6.360 BTC el 16/12, con FBTC como mayor salida. Los fondos apalancados están netos cortos 2.689 contratos en CME y los gestores de activos netos largos 2.224 (14/12).<\/li>\n<li><strong>Flujo spot:<\/strong> positivo en las últimas ~45 horas (+US$171,1 M) y todavía vendedor en 7,5 días (−US$441,3 M). Las reservas de Coinbase restan 106.231 BTC en 30 días.<\/li>\n<\/ul>\n<h2>Qué cambió hoy<\/h2>\n<ul>\n<li><strong>Crédito:<\/strong> HY cedió 2 pb e IG quedó plano. <strong>Mejora parcial<\/strong>, el agregado sigue caro.<\/li>\n<li><strong>Amplitud:<\/strong> mínimos de 455 a 146. <strong>Mejoró<\/strong>, sin medición completa que lo confirme.<\/li>\n<li><strong>Demanda spot BTC:<\/strong> el flujo de corto plazo <strong>giró a positivo<\/strong>; el ETF y la ventana larga siguen restando.<\/li>\n<li><strong>T3 · purga de largos:<\/strong> el día liquidó cortos. <strong>Debilitada<\/strong>, no refutada.<\/li>\n<li><strong>Dólar fuerte:<\/strong> cedió 0,51% con el oro arriba. <strong>Girado<\/strong> otra vez, tras una rueda.<\/li>\n<li><strong>Dispersión tecnología vs consumo básico:<\/strong> XLK +5,73% contra XLP +0,32%, <strong>a favor<\/strong>.<\/li>\n<\/ul>\n<h2>Escenarios<\/h2>\n<table>\n<thead>\n<tr>\n<th>Escenario<\/th>\n<th>Peso<\/th>\n<th>Qué lo confirmaría<\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr>\n<td>Rebotes potentes dentro de un régimen frágil<\/td>\n<td>50%<\/td>\n<td>Crédito y volatilidad oficiales en zona roja, tecnología liderando y amplitud sin confirmar<\/td>\n<\/tr>\n<tr>\n<td>Rango con alivio crediticio gradual<\/td>\n<td>35%<\/td>\n<td>HY empieza a ceder, bonos en calma y mejora del flujo spot y de ETF en BTC<\/td>\n<\/tr>\n<tr>\n<td>Reparación ordenada<\/td>\n<td>15%<\/td>\n<td>Compresión conjunta del crédito, amplitud amplia y volatilidad normalizada<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p>Los pesos son juicio de mesa, no probabilidades estadísticas. Cinco puntos pasan del escenario frágil a la reparación por la fuerza del precio; el escenario base sigue siendo frágil.<\/p>\n<p><strong>Próximos catalizadores:<\/strong> Banco de Japón el 18/12 en la madrugada, apertura de semiconductores tras Micron, fila ETF del 17/12 y la próxima observación oficial del crédito.<\/p>\n<h2>Postura<\/h2>\n<p>Defensiva, sin cambios. Dos ruedas de rebote mejoran la cinta, pero el crédito y la volatilidad oficiales no repararon y la amplitud no se pudo medir completa. No se persigue el alza de semis ni el rebote de BTC por la purga de cortos. Se vigila que el HY comprima junto con el IG, que la amplitud confirme con medición completa y que el flujo spot de BTC persista con ETF no adverso. El plan agresivo sigue apagado.<\/p>\n<p><em>No es asesoramiento financiero.<\/em><\/p>","lectura_publica":true},"x":{"html":"<h1>Lista X · lectura curada — 17/12/2026<\/h1>\n<p>Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas: <strong>◆ dato<\/strong> publicado como hecho · <strong>▲ consenso<\/strong> de la lista · <strong>▼ contraria<\/strong> · <strong>◇ rumor<\/strong> sin confirmar. Cada bloque cierra con el contraste contra los datos del terminal.<\/p>\n<h2>Lo que movió el día<\/h2>\n<ul>\n<li><strong>◆ Micron reportó ingresos récord de US$63.610 M<\/strong> y guía de US$66.500–69.500 M para el próximo trimestre, con recompra ampliada (@financialjuice, @FirstSquawk).<\/li>\n<li><strong>◆ El S&amp;P 500 subió 3,07% hasta 7.187,97<\/strong> en cierre no oficial y acumuló +4,4% en dos ruedas, la mayor alza desde noviembre de 2022 (@FirstSquawk, Zerohedge).<\/li>\n<li><strong>◆ Nvidia ganó entre 10% y 12% en la rueda<\/strong> con el alivio en el frente Lutnick y Jensen Huang; el Nasdaq llegó a +4% (@DeItaone).<\/li>\n<\/ul>\n<blockquote>\n<p>Contraste: SPY +3,30%, QQQ +4,48% y tecnología XLK +5,73%, con el equiponderado RSP en +1,74%. CoinGlass registra NVDA +11,85% al cierre, pero −1,89% después de hora, y MU −5,96% después de hora: Micron publicó tras el cierre y la primera reacción fue de venta.<\/p>\n<\/blockquote>\n<h2>Fed y tasas<\/h2>\n<ul>\n<li><strong>◆ Hammack (Fed de Cleveland): la Fed necesitará subir la tasa unas veces más el año próximo<\/strong> (@KevRGordon).<\/li>\n<li><strong>◆ Trump volvió a pedir tasas más bajas<\/strong> (@FirstSquawk).<\/li>\n<li><strong>▼ Goldman no ve un \"Fed put\" antes de la primavera de 2027<\/strong> (Zerohedge).<\/li>\n<li><strong>◆ Datos del día:<\/strong> pedidos iniciales de desempleo 181 mil, inicios de vivienda −7,1%, ventas pendientes −0,6% en mínimo récord y GDPNow del cuarto trimestre en +1,5% (@LizAnnSonders).<\/li>\n<\/ul>\n<blockquote>\n<p>Contraste: la duración perdió con el rally, TLT −1,31% e IEF −0,70%. El rendimiento a 2 años en pantalla quedó en 4,819%.<\/p>\n<\/blockquote>\n<h2>Dólar y posicionamiento<\/h2>\n<ul>\n<li><strong>▼ McElligott: el \"pain trade\" de fin de año es al alza y el 85% del S&amp;P está posicionado en contra<\/strong> (Zerohedge).<\/li>\n<li><strong>◆ El peso mexicano acumula más de 13% de depreciación en tres meses<\/strong> (@cacus).<\/li>\n<\/ul>\n<blockquote>\n<p>Contraste: DXY, índice dólar, 106,044 (−0,51%) y yen en 161,541 (−0,42%). El dólar cedió en la rueda del rally.<\/p>\n<\/blockquote>\n<h2>Commodities<\/h2>\n<ul>\n<li><strong>◆ Brent cerró en US$89,66 y WTI en US$81,51<\/strong> (@staunovo).<\/li>\n<li><strong>◆ Chris Wright: no hay ventas significativas de crudo venezolano a China<\/strong> (@staunovo).<\/li>\n<\/ul>\n<blockquote>\n<p>Contraste: WTI 81,586 (+3,07%), energía XLE +2,64% y oro +1,17% hasta 3.700,65.<\/p>\n<\/blockquote>\n<h2>Geopolítica<\/h2>\n<ul>\n<li><strong>◆ Nuevos lanzamientos de misiles iraníes desde Qeshm, Jask y Bandar Abbas<\/strong>, y Trump afirmó que EE. UU. controla el estrecho de Ormuz (@WW3_Monitor).<\/li>\n<li><strong>◆ El canciller iraní dijo que no hay negociación seria con EE. UU.<\/strong> (@DeItaone).<\/li>\n<\/ul>\n<blockquote>\n<p>Canal a precios: el crudo subió por segunda rueda.<\/p>\n<\/blockquote>\n<h2>Cripto<\/h2>\n<ul>\n<li><strong>◆ CryptoQuant: BTC cae 65,5% desde su máximo mientras la oferta de USDT bajó solo 1,3%<\/strong>; Binance concentra el 63% de las stablecoins en exchanges.<\/li>\n<li><strong>▼ La relación BTC/oro quedó negativa por primera vez en su historia<\/strong> (@FinanceLancelot).<\/li>\n<li><strong>◆ CZ: BNB es su mayor tenencia y compró BTC spot a diario durante una caída de 37%<\/strong> (@beincrypto).<\/li>\n<\/ul>\n<blockquote>\n<p>Contraste: BTC US$45.811 (+4,10% en 24 h) con miedo/codicia en 9. Liquidaciones por US$477,70 M, 81,3% de cortos. El ETF restó 6.360 BTC el 16/12 y las reservas de Binance suman 31.731 BTC en 30 días mientras las de Coinbase restan 106.231.<\/p>\n<\/blockquote>\n<h2>Rumores<\/h2>\n<ul>\n<li><strong>◇ Alice Huang y Kang Wei serían acusados \"muy, muy pronto\" por desviar chips de Nvidia a China<\/strong> (@sentdefender).<\/li>\n<li><strong>◇ Irán reportó una mina naval en Ormuz<\/strong> (@WW3_Monitor).<\/li>\n<li><strong>◇ Alibaba, Tencent y ByteDance buscarían achicar sus contratos de memoria con SK Hynix y Samsung<\/strong> (@negligible_cap).<\/li>\n<\/ul>\n<h2>Contradicciones abiertas<\/h2>\n<ol>\n<li>La lista celebra la \"revolución de la IA\", pero Micron y los semis devolvieron parte del alza después de hora.<\/li>\n<li>El precio de BTC sube y el dinero estadounidense no acompaña: ETF negativo, Coinbase drenando y fondos apalancados netos cortos en CME.<\/li>\n<li>Trump pide bajar tasas, Hammack anticipa más subas y Goldman descarta un rescate de la Fed hasta 2027.<\/li>\n<\/ol>\n<p><strong>Para mañana:<\/strong> ¿qué decide el Banco de Japón? ¿Los semis sostienen la apertura tras el después de hora? ¿La fila ETF del 17/12 confirma o corta el drenaje?<\/p>","curado":true},"macro_releases":{"eventos":[],"historial_observado":[],"bls_observaciones":[],"ultima_consulta_bls_utc":null,"fresh":{"estado":"FALTA"}},"earnings_intelligence":{"publicados":[],"agenda":[],"fresh":{"estado":"FALTA"},"sec_errores":[],"sec_consulta_utc":null},"hist":{"fechas":["2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17"],"sym":{"DXY":[103.396,103.613,103.512,103.785,103.904,103.896,104.312,103.829,103.699,104.042,104.443,104.756,104.842,105.066,104.92,104.663,104.734,104.601,105.752,105.503,null,105.928,105.763,106.586,106.044],"VIX":[19.4,23.12,25.52,24.53,28.96,37.13,26.53,26.37,27.84,23.81,21.91,19.14,18.41,18.43,21.85,23.34,21.74,20.72,26.3,23.58,null,24.92,25.25,23.82,20.31],"VVIX":[100.29,118.4,124.75,117.03,126.6,144.18,null,113.92,115.54,107.84,100.62,90.15,87.15,89.43,100.58,107.05,100.53,98.49,115.07,106.94,null,104.38,104.06,99.72,92.43],"MOVE":[98.81,101.32,101.94,98.16,96.01,106.26,100.93,98.92,97.53,95.29,94.48,90.59,89.46,92.7563,90.44,94.38,93.5527,88.8392,86.0745,87.5857,null,92.35,92.6412,86.5693,86.68],"HYG":[76.94,76.75,76.64,76.66,76.57,76.37,76.52,76.43,76.53,76.72,76.62,76.25,76.31,76.34,76.35,76.16,76.2,76.34,75.96,76.12,null,76.08,76.07,76.09,76.25],"SHY":[81.18,81.25,81.33,81.33,81.4,81.61,81.57,81.56,81.63,81.63,81.53,81.13,81.11,81.11,81.24,81.26,81.24,81.28,81.33,81.39,null,81.46,81.51,81.49,81.34],"TLT":[79.38,79.38,79.56,80.22,80.35,81.43,81.74,81.47,82.24,81.21,81.49,79.88,79.81,79.87,80.51,80.63,80.39,81.07,81.56,81.77,null,82.34,82.34,81.64,80.57],"IEF":[90.05,90.23,90.42,90.67,90.84,91.62,91.63,91.64,92.05,91.66,91.63,90.52,90.4,90.37,90.87,90.98,90.87,91.26,91.52,91.73,null,92.03,92.17,91.81,91.15],"CPC":[0.89,0.81,0.92,0.94,1.05,1.01,null,0.94,0.95,0.98,0.83,0.89,0.88,0.81,0.8,0.82,0.8,0.92,0.99,0.83,null,0.85,1.01,0.92,1.04],"SKEW":[150.16,147.14,146.33,145.11,142.84,140.86,null,140.37,139.16,145.9,145.9,148.46,152.58,152.8,155.07,152.23,146.93,145.27,137.02,140.11,null,140.92,143.61,135.63,139.52],"WTI":[89.287,85.657,85.773,83.44,84.349,85.095,null,82.544,85.169,84.317,83.543,87.119,88.223,85.011,83.765,81.876,82.707,82.798,81.817,77.465,null,77.732,76.376,79.275,81.586],"USO":[145.6,140.06,140.24,136.11,138.1,139.66,133.36,135.43,139.93,137.77,137.44,143.57,145.48,140.24,138.6,135.43,137.18,137.22,136.36,128.86,null,129.56,127.4,132.37,136.01],"CL1!":[88.92,85.55,85.72,81.89,83.12,83.87,80.12,81.46,84.0,83.08,82.71,86.23,87.39,84.2,83.25,81.29,82.24,82.19,81.52,77.1,null,77.53,75.89,78.86,80.57],"BRN1!":[95.84,92.44,93.14,91.95,91.98,92.57,89.37,88.78,90.64,90.84,90.44,94.79,95.33,92.94,91.63,89.89,90.75,89.7,90.18,84.77,null,84.78,83.17,86.18,89.66],"OVX":[50.45,49.62,49.92,49.7,50.67,54.05,null,49.36,48.07,45.86,43.34,43.63,42.88,41.77,41.52,40.87,38.81,37.04,36.94,39.95,null,40.28,40.42,38.87,40.3],"NGAS":[3.2335,3.1286,3.1909,3.4016,3.2326,3.4381,null,3.6775,3.6754,3.4799,3.3844,3.5134,3.5144,3.6834,3.5505,3.493,3.5935,3.7009,4.0236,4.0085,null,3.9069,3.8524,3.9134,3.6324],"GC1!":[3880.1,3854.7,3849.8,3728.5,3660.9,3518.2,3635.7,3551.1,3574.1,3668.5,3654.3,3637.4,3689.7,3766.7,3811.2,3802.5,3790.3,3864.1,3717.9,3742.6,null,3687.0,3729.6,3675.6,3725.0],"XAUUSD":[3870.92,3849.575,3849.03,3726.525,3659.55,3523.285,3636.065,3550.035,3570.28,3652.325,3626.725,3611.815,3660.395,3741.255,3783.035,3779.225,3759.645,3829.665,3696.21,3721.45,null,3659.915,3706.15,3655.485,3700.65],"GVZ":[25.37,26.42,26.42,28.0,28.69,34.64,null,33.68,35.77,31.78,30.44,29.32,28.35,29.14,30.28,30.3,29.68,29.93,30.92,29.52,null,30.54,29.17,29.4,27.67],"HG1!":[6.0725,5.989,5.972,5.669,5.6075,5.4495,5.617,5.403,5.402,5.6005,5.559,5.5875,5.667,5.6865,5.6535,5.576,5.585,5.6875,5.525,5.472,null,5.3075,5.316,5.3375,5.4925],"SI1!":[48.795,46.93,47.165,44.935,43.825,40.685,42.97,40.59,40.87,43.7,43.26,43.455,44.85,46.195,46.35,45.41,45.34,47.205,43.75,43.675,null,42.07,43.08,42.515,43.765],"ZW1!":[593.0,601.0,610.0,586.0,595.0,592.0,595.5,589.0,587.0,591.0,589.0,591.0,593.0,589.0,584.0,579.0,579.0,565.0,566.0,560.0,null,556.0,562.0,546.0,552.0],"SOYBEAN":[1234.3,1232.0,1228.6,1220.3,1211.2,1224.5,null,1237.3,1248.6,1268.5,1265.4,1276.2,1278.1,1266.6,1262.8,1259.6,1268.7,1273.6,1275.6,1268.0,null,1257.8,1244.7,1245.7,1262.1],"M2SL":[23.41,23.41,23.41,23.41,23.41,23.41,null,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,23.53,null,23.53,23.53,23.53,23.53],"US03MY":[4.235,4.237,4.25,4.257,4.257,4.237,4.252,4.278,4.262,4.263,4.258,4.32,4.325,4.327,4.33,4.34,4.361,4.366,4.355,4.367,null,4.374,4.389,4.389,4.394],"US06MY":[4.462,4.443,4.451,4.47,4.464,4.417,4.47,4.496,4.477,4.494,4.512,4.539,4.536,4.538,4.518,4.531,4.552,4.557,4.551,4.56,null,4.581,4.589,4.589,4.615],"US02Y":[4.865,4.831,4.791,4.802,4.762,4.636,4.683,4.691,4.65,4.71,4.76,4.845,4.87,4.875,4.804,4.8,4.83,4.801,4.778,4.765,null,4.721,4.683,4.711,4.819],"US10Y":[5.145,5.133,5.101,5.064,5.046,4.934,4.932,4.932,4.864,4.936,4.956,5.06,5.082,5.089,5.016,5.004,5.026,4.967,4.927,4.895,null,4.851,4.835,4.899,4.993],"US30Y":[5.474,5.476,5.455,5.409,5.399,5.317,5.303,5.319,5.253,5.327,5.335,5.417,5.428,5.426,5.371,5.362,5.39,5.336,5.296,5.279,null,5.233,5.24,5.3,5.379],"BTCUSDT":[68670.19,64996.01,64027.58,62530.0,62011.65,58405.5,61384.34,59777.96,60446.14,59809.32,58796.98,60449.39,59442.06,52352.84,48476.01,47678.26,47434.18,50296.16,47353.57,46508.65,null,46263.11,45390.34,43838.16,46102.34],"ETHUSDT":[1939.61,1820.78,1800.24,1755.75,1757.86,1605.36,1727.79,1675.14,1692.24,1667.26,1642.77,1683.2,1667.92,1615.65,1529.31,1455.79,1432.71,1512.47,1464.41,1436.69,null,1419.09,1403.95,1354.11,1491.35],"SOLUSDT":[79.63,71.41,73.2,73.08,72.97,67.41,72.97,69.28,70.68,72.04,71.25,73.46,72.27,68.23,62.11,59.68,59.95,62.03,58.86,56.09,null,56.2,55.86,54.0,58.02],"MSTR":[111.58,103.01,96.36,90.32,86.12,77.88,84.4,77.55,80.06,81.82,79.64,85.45,83.96,70.96,64.38,65.05,64.39,70.09,64.23,60.17,null,59.02,56.72,53.68,58.79],"COIN":[127.65,119.81,115.06,110.51,108.94,101.98,108.78,102.35,103.72,107.53,103.96,109.61,108.04,97.43,91.32,98.51,98.61,107.45,100.53,97.51,null,94.68,90.23,86.58,92.89],"CRCL":[62.2,57.67,54.63,53.31,51.9,47.55,51.34,47.72,48.27,49.41,48.33,49.52,50.37,45.59,44.67,45.57,46.4,48.78,45.89,44.08,null,43.35,40.77,40.68,44.85],"SPY":[754.26,740.05,732.4,730.2,715.82,690.86,722.51,718.78,716.76,731.01,732.15,739.25,738.85,738.99,728.19,721.06,724.36,724.75,703.46,705.34,null,697.37,688.53,696.1,719.12],"QQQ":[679.94,661.84,657.03,659.51,645.09,609.78,651.03,638.1,633.95,650.51,657.97,670.03,666.23,672.07,654.57,644.06,649.67,653.69,632.37,640.45,null,631.8,626.39,638.85,667.57],"DIA":[523.22,515.76,507.27,501.73,490.77,481.26,495.8,499.74,501.26,507.6,507.34,509.25,512.58,511.62,507.73,504.44,507.42,507.6,491.68,490.14,null,485.35,477.55,479.49,490.25],"IWM":[277.54,273.01,269.02,270.12,264.21,257.05,265.74,267.14,268.84,274.81,273.55,275.56,276.94,276.65,275.84,271.45,270.47,272.48,264.17,263.2,null,260.91,256.59,258.53,264.92],"RSP":[221.19,218.98,215.8,215.43,211.71,207.57,212.82,213.96,215.65,218.38,217.65,218.62,219.58,219.94,219.82,217.77,217.76,218.26,212.27,211.88,null,210.18,207.41,208.94,212.59],"IJH":[73.77,72.69,71.73,71.94,70.49,68.64,70.98,70.85,71.65,72.65,72.48,73.28,73.47,74.06,73.74,72.61,72.58,73.0,70.71,70.75,null,70.15,68.8,69.39,70.59],"IWC":[173.18,168.98,166.97,166.99,163.29,157.87,163.34,164.58,165.02,168.11,169.4,171.23,172.8,171.77,171.31,166.78,165.7,167.94,163.08,162.78,null,160.69,159.1,159.07,164.82],"USMV":[104.06,103.29,101.8,101.26,99.78,98.24,100.33,101.02,101.51,102.54,102.21,102.31,102.96,103.29,103.45,102.65,103.13,102.76,100.63,100.16,null,99.64,97.96,98.45,100.1],"VUG":[84.22,82.12,81.42,81.75,79.94,75.82,80.85,79.77,79.12,80.73,81.77,83.03,82.61,82.64,80.45,79.55,80.21,80.09,77.51,78.17,null,77.14,76.32,77.47,80.88],"VTV":[229.5,227.1,223.86,221.25,217.78,214.26,218.87,220.06,221.1,224.01,223.19,223.82,225.11,225.48,225.47,223.48,223.54,224.2,218.58,217.5,null,215.56,212.44,213.83,217.83],"IWF":[114.92,111.61,110.65,110.86,108.25,101.9,109.83,107.93,107.05,109.31,111.21,113.35,112.65,113.22,110.06,108.09,108.65,109.13,105.48,106.76,null,105.37,104.25,106.16,111.08],"IWD":[263.28,260.58,257.06,255.86,251.54,247.44,252.37,253.96,254.83,257.96,256.71,257.15,258.45,257.86,257.28,256.15,257.15,256.64,249.9,248.49,null,246.35,241.64,242.46,247.02],"IWP":[129.21,125.64,123.88,124.54,122.17,116.93,123.28,122.3,122.9,125.67,127.84,130.31,130.61,132.04,130.72,128.4,129.74,131.0,126.22,126.35,null,125.35,124.22,126.41,130.47],"IWS":[171.92,170.35,167.53,167.39,164.42,161.27,165.25,166.18,167.87,169.87,169.15,169.84,170.6,170.91,171.13,169.36,169.14,169.39,164.59,163.8,null,162.44,159.38,160.41,162.6],"IWO":[350.18,343.12,338.49,340.54,332.42,320.86,334.74,336.4,338.51,346.09,347.97,351.82,355.15,356.01,354.18,347.3,346.46,349.47,337.85,338.37,null,336.11,332.48,336.32,345.59],"IWN":[212.75,210.1,206.76,207.22,202.99,199.01,203.81,205.25,206.55,209.35,208.19,208.69,208.72,207.88,207.76,205.1,204.2,205.42,199.7,198.1,null,195.86,191.44,191.94,196.11],"VXN":[28.6,33.37,36.08,33.29,36.06,47.04,36.7,36.44,39.19,33.34,30.81,28.19,26.3,27.14,30.56,32.37,30.6,28.85,33.44,31.2,null,31.5,31.86,30.62,27.42],"RVX":[20.88,25.14,28.25,26.48,29.19,37.38,null,null,27.62,25.36,23.12,21.36,20.17,21.05,22.36,24.08,23.49,22.11,25.46,23.85,null,24.42,25.36,24.26,21.49],"VXD":[16.29,19.01,21.1,20.83,23.49,30.08,null,null,22.61,19.87,18.28,16.62,15.75,16.14,17.02,18.68,17.29,16.43,21.01,19.76,null,20.08,20.92,19.85,17.32],"EURUSD":[1.10249,1.09948,1.10056,1.09752,1.0973,1.0962,1.09045,1.09656,1.09766,1.09344,1.08839,1.08566,1.08376,1.0815,1.083,1.08699,1.08648,1.08909,1.07565,1.07831,null,1.07422,1.07692,1.06679,1.07274],"USDJPY":[159.746,159.488,159.358,159.324,159.671,158.549,158.934,159.236,159.216,159.564,159.605,160.886,160.832,160.868,160.661,160.392,160.785,161.12,161.724,161.378,null,161.776,161.781,162.204,161.541],"USDBRL":[5.6683,5.7898,5.7789,5.7778,5.9346,5.9488,5.9318,5.9035,5.8187,5.5481,5.5681,5.5863,5.5927,5.6713,5.705,5.6873,5.7174,5.6778,5.7746,5.7543,null,5.7758,5.7777,5.7673,5.6643],"GBPUSD":[1.3216,1.31784,1.32089,1.31484,1.30968,1.30778,1.30352,1.31138,1.31199,1.30942,1.3038,1.30126,1.30132,1.29674,1.2989,1.29959,1.3015,1.30517,1.29044,1.29129,null,1.28434,1.28474,1.27582,1.27928],"USDMXN":[18.52996,18.51908,18.42701,18.906,19.08375,19.17886,19.1702,19.4178,19.5859,19.66267,19.6761,19.6545,19.53037,19.697,19.8017,19.824,19.8547,19.7648,20.018,19.8418,null,19.8285,19.9174,19.98495,19.9101],"XLU":[44.05,44.14,43.43,43.55,43.02,42.72,43.32,43.4,43.6,43.8,43.55,43.89,44.52,44.63,44.4,44.17,43.7,43.72,42.89,41.8,null,42.15,41.9,41.96,42.71],"XLC":[108.69,106.83,105.29,105.59,102.73,100.06,103.6,104.45,105.33,107.48,109.24,110.9,110.53,108.62,108.03,109.92,111.75,111.34,109.52,111.02,null,108.86,107.98,108.77,111.15],"XLK":[170.28,164.68,163.29,163.81,160.7,148.97,162.38,157.09,155.81,160.15,161.78,165.56,164.01,167.09,160.76,157.24,159.55,160.87,154.25,156.04,null,153.14,152.0,156.5,165.52],"XLI":[168.73,165.7,164.77,164.66,161.33,156.43,162.47,161.61,162.92,165.56,166.91,170.02,170.87,172.3,170.67,166.94,166.76,168.58,162.45,163.53,null,162.09,159.21,160.11,163.61],"XLF":[58.67,58.18,57.08,56.42,55.59,54.62,55.65,56.11,56.49,57.32,56.84,56.83,57.22,56.59,56.44,56.27,56.36,56.2,54.69,54.3,null,53.67,52.82,53.16,54.24],"XLB":[52.21,51.49,50.84,50.44,49.44,48.35,49.9,50.17,51.19,52.15,51.82,51.69,51.54,52.19,52.57,51.71,51.12,51.78,49.76,49.85,null,49.08,48.02,47.94,48.48],"XLV":[188.89,187.91,185.29,181.17,177.45,177.34,179.42,184.72,183.6,184.2,183.3,180.8,183.8,182.5,185.37,185.34,185.08,183.81,179.62,179.41,null,178.36,175.9,176.33,177.84],"XLP":[92.32,92.63,91.47,91.18,89.9,90.5,90.38,91.88,92.29,92.68,91.19,90.53,91.65,91.68,92.63,92.43,92.01,91.39,89.94,89.29,null,89.05,87.94,87.69,88.01],"XLE":[64.96,63.71,63.36,61.29,60.9,60.58,59.87,60.45,60.88,61.67,62.2,63.11,63.63,62.82,62.9,62.5,62.66,62.82,61.78,58.82,null,58.29,56.95,57.2,58.7],"XLRE":[44.37,44.26,43.59,43.62,42.88,42.49,42.9,43.46,43.86,44.35,43.68,43.59,43.81,43.91,44.36,44.2,44.08,44.2,43.38,43.54,null,43.54,43.52,43.74,44.22],"XLY":[119.98,118.15,117.15,119.2,115.85,112.52,116.93,117.72,117.48,119.97,120.24,121.42,121.31,120.75,119.94,117.32,117.21,116.71,114.34,115.24,null,115.41,113.64,113.33,115.38],"JP03MY":[1.286,1.264,1.294,1.271,1.268,1.268,1.261,1.309,1.256,1.271,1.267,1.298,1.317,1.315,1.374,1.376,1.398,1.357,1.398,1.409,null,1.407,1.455,1.44,1.399],"JP10Y":[2.859,2.888,2.864,2.864,2.843,2.784,2.785,2.722,2.63,2.637,2.644,2.672,2.719,2.735,2.746,2.735,2.686,2.664,2.638,2.541,null,2.538,2.567,2.571,2.667],"JP30Y":[4.003,4.038,4.03,4.05,4.001,3.967,3.972,3.946,3.923,3.859,3.884,3.887,3.951,3.997,4.008,3.977,3.916,3.907,3.91,3.847,null,3.813,3.801,3.801,3.891],"JP40Y":[4.169,4.188,4.184,4.218,4.19,4.151,4.155,4.134,4.155,4.08,4.129,4.123,4.162,4.189,4.195,4.162,4.084,4.074,4.105,4.036,null,4.014,3.995,3.976,4.038],"EEM/DXY":[0.59,0.57,0.56,0.56,0.55,0.52,null,null,0.54,0.56,0.57,0.58,0.57,0.5762,0.56,0.55,0.5577,0.56,0.5393,0.543,null,0.53,0.5181,0.5241,0.54],"GOLD/SILVER":[79.525,82.036,81.416,82.686,83.351,86.099,null,null,86.943,83.536,84.364,83.509,82.222,81.221,81.998,83.419,83.398,81.657,84.742,85.261,null,87.531,86.5,86.466,85.109],"FXI":[33.49,33.33,32.9,32.4,31.81,31.23,31.63,31.43,31.3,32.11,31.77,31.76,31.75,31.22,31.07,31.31,31.36,31.3,30.92,31.46,null,31.06,30.27,30.24,30.43],"KWEB":[22.94,22.56,22.08,21.71,21.33,20.71,21.41,21.15,21.2,22.11,21.79,21.72,21.76,21.37,21.04,21.52,21.85,21.82,21.68,22.38,null,22.0,21.73,21.63,21.78],"EEM":[60.92,58.9,58.29,57.88,56.75,53.86,57.8,56.69,56.37,58.37,59.74,60.43,59.97,60.53,59.13,58.05,58.42,59.0,57.03,57.29,null,56.44,54.8,55.86,57.55],"EWZ":[32.24,30.94,31.03,30.07,29.51,28.55,29.24,29.3,30.17,33.12,33.28,32.61,32.21,31.36,31.16,31.02,30.7,31.18,30.15,30.24,null,29.85,28.71,28.79,29.6],"EWW":[77.12,76.43,76.85,73.64,72.5,72.12,72.74,71.89,73.38,73.76,73.48,73.24,74.21,73.01,72.64,72.07,71.98,72.74,70.03,70.23,null,69.64,67.9,67.08,68.18],"INDY":[45.88,46.06,46.33,46.09,46.58,47.44,46.63,47.25,47.81,47.41,48.02,47.47,47.3,47.02,47.21,47.57,47.79,47.62,47.06,47.92,null,48.0,45.04,44.6,44.8],"KSA":[36.03,35.83,35.92,35.61,35.15,34.95,34.95,34.82,34.94,34.9,35.46,35.53,35.73,35.8,35.66,35.56,35.51,35.36,35.12,35.16,null,34.66,33.56,33.49,33.92],"ARGT":[73.74,70.55,70.77,69.16,66.56,64.88,67.36,66.31,67.52,69.83,71.06,70.75,70.26,69.11,69.25,68.4,68.59,69.66,68.42,68.98,null,68.8,69.92,69.51,71.55],"EMB":[91.15,90.74,90.74,90.78,90.26,89.92,90.7,90.39,90.74,91.14,90.91,89.9,89.88,89.72,89.95,89.95,90.13,90.44,90.2,90.08,null,90.1,90.01,90.05,90.0],"IGV":[101.17,99.06,95.77,96.94,96.09,91.54,95.26,95.35,95.04,97.53,98.89,99.87,100.48,102.31,100.89,98.82,102.65,101.23,97.79,97.04,null,95.98,96.67,97.9,101.17],"DRAM":[42.4,39.29,38.93,39.15,38.42,33.6,39.57,35.92,34.83,37.52,40.88,42.85,42.0,44.44,42.26,39.58,39.82,42.08,39.67,40.34,null,39.36,38.5,41.4,44.26],"NCLD":[13.61,12.68,12.6,12.61,11.84,10.12,11.88,10.7,10.6,11.11,11.96,12.88,13.07,13.58,12.1,11.37,11.28,12.06,11.17,10.39,null,10.15,10.38,11.27,12.22],"EWJ":[91.77,89.87,88.7,88.06,87.01,83.5,86.9,86.64,87.26,89.53,89.92,90.91,91.22,91.84,90.77,89.53,89.62,90.12,87.14,87.23,null,86.36,85.0,85.44,88.4],"EWY":[142.73,136.56,135.37,136.73,134.58,123.37,135.72,130.7,129.15,135.86,144.53,149.04,148.28,155.17,148.1,144.19,146.53,150.86,143.03,142.4,null,139.48,119.23,123.46,128.73],"EWT":[97.36,90.82,88.66,88.72,83.98,74.77,88.21,84.55,83.51,86.69,90.88,94.05,91.22,93.68,89.92,84.91,86.03,87.87,83.22,82.35,null,80.58,70.93,75.32,80.33],"EWH":[23.05,22.94,22.82,22.69,22.48,22.07,22.26,22.35,22.17,22.42,22.36,22.51,22.66,22.55,22.6,22.56,22.67,22.74,22.0,22.04,null,21.66,21.18,21.15,21.33],"EWS":[30.14,29.6,29.15,28.8,28.55,27.8,28.44,28.14,28.11,28.53,28.34,28.48,28.45,28.49,28.34,27.97,28.01,28.2,27.6,27.33,null,27.34,26.39,26.47,26.56],"MTUM":[67.99,65.73,65.3,65.2,63.92,60.39,63.94,61.89,61.47,63.71,65.05,66.31,66.37,67.93,67.15,65.58,65.9,66.42,64.08,63.91,null,63.29,62.59,64.29,66.78]},"cg":{"btc_precio":[null,65180.6,64506.2,62456.4,61575.6,58814.4,61419,59910.6,60331.1,59795.2,58833.6,60260.3,59162.4,53970,48013.5,47599,47412,50179.2,47524,46748.7,47700.1,46407.1,45342.6,43966.1,45810.6],"btc_24h_pct":[null,0.37,-1.02,-3.17,-1.42,-4.45,0.74,-2.45,0.69,-1.9,-1.1,2.43,-1.9,-8.89,-10.86,1.9,-0.44,5.85,-5.09,-1.62,-0.6,-3.15,-2.33,-2.96,4.1],"fear_greed":[null,11,13,10,11,11,10,10,14,11,20,11,11,12,7,7,6,6,4,6,6,7,4,7,9],"btc_funding_pct":[null,0.0071,0.0052,0.0077,0.005,0.0017,0.0077,0.0061,0.0107,0.0064,0.0049,0.0043,0.0078,0.0075,0.0096,0.0033,0.0023,0.0022,0.0067,0.002,0.0025,0.0059,0.0096,0.0083,0.0056],"oi_btc_total":[null,42040000000,41510000000,41890000000,41330000000,40020000000,39280000000,39260000000,39850000000,40570000000,43020000000,43370000000,42730000000,42120000000,39140000000,37200000000,35750000000,38300000000,35800000000,35010000000,35420000000,34940000000,34860000000,35630000000,36120000000],"coinbase_premium_pct":[null,-0.08,-0.1,-0.15,-0.12,-0.2,-0.12,-0.13,-0.11,-0.12,-0.16,-0.11,-0.14,-0.2,-0.25,-0.05,-0.09,-0.02,-0.06,-0.09,-0.08,-0.1,-0.13,-0.15,-0.14],"etf_ultimo_dia":[null,"2026-11-13","2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20","2026-11-23","2026-11-24","2026-11-25","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-11","2026-12-14","2026-12-15","2026-12-16"],"etf_flujo_ultimo_dia_btc":[null,-2600,120.96,-3700,-4720,-9240,-10800,-9300,-3780,-7580,-6430,-7060,-5280,3190,-12150,-10140,4610,8820,3740,-809.47,-4200,-4200,-6070,-5490,-6360],"liq_24h_total":[null,291160000,362210000,404360000,531450000,1895868433,769850000,388280000,638320000,485550000,331490000,331960000,240440000,2800000000,1260000000,546150000,263400000,593260000,360410000,373490000,155650000,320740000,720660000,513820000,477700000],"liq_24h_long_pct":[null,52.3,71.2,73.6,78.8,91.6,32.5,79.3,63.6,59.3,53.9,27.6,59.5,79.3,80.2,54.7,57.6,37.8,72.25,70.7,39.6,79.9,73.2,73.5,18.7]},"mri":[{"regimen":"NEUTRAL","score":-26.3,"desde":"RECOVERY → NEUTRAL hace 6W","vector":"↓↑ FRENANDO · FRENANDO"},{"regimen":"NEUTRAL","score":-25.7,"desde":"RECOVERY  →  NEUTRAL  hace 7W","vector":"↓↑ FRENANDO · FRENANDO · ~5W \\"},{"regimen":"NEUTRAL","score":-25.9,"desde":"RECOVERY → NEUTRAL hace 7W","vector":"↓↑ FRENANDO · FRENANDO"},{"regimen":"NEUTRAL","score":-26.9,"desde":"RECOVERY → NEUTRAL hace 7W","vector":"↓↑ FRENANDO · FRENANDO"},{"regimen":"NEUTRAL","score":-27.1,"desde":"RECOVERY → NEUTRAL hace 7W","vector":"↓↑ FRENANDO · FRENANDO — ~2W"},{"regimen":"NEUTRAL","score":-29.0,"desde":"RECOVERY → NEUTRAL hace 7W","vector":"↓↑ FRENANDO · FRENANDO · ~7W · break SLOWDOWN FLOOR → CONTRACTION · rate -2.73/W · -3.26/W"},{"regimen":"SLOWDOWN","score":-33.8,"desde":"NEUTRAL  →  SLOWDOWN  hace 1W","vector":"— ↓↓ DETERIORANDO · FRENANDO · ~3W"},{"regimen":"SLOWDOWN","score":-37.6,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↓ DETERIORANDO · DETERIORANDO"},{"regimen":"SLOWDOWN","score":-38.6,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↓ DETERIORANDO · DETERIORANDO — <1W — break SLOWDOWN FLOOR → CONTRACTION — rate -7.03/W · -5.14/W"},{"regimen":"SLOWDOWN","score":-37.8,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"· ↓↓ DETERIORANDO · DETERIORANDO · <1W \\"},{"regimen":"SLOWDOWN","score":-40.3,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↑ FRENANDO · DETERIORANDO"},{"regimen":"SLOWDOWN","score":-38.9,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↑ FRENANDO · FRENANDO"},{"regimen":"SLOWDOWN","score":-38.8,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↑ FRENANDO · FRENANDO — ~4W — break SLOWDOWN FLOOR → CONTRACTION — rate -3.28/W · -4.09/W"},{"regimen":"SLOWDOWN","score":-39.0,"desde":"NEUTRAL → SLOWDOWN hace 1W","vector":"↓↑ FRENANDO · FRENANDO"},{"regimen":"SLOWDOWN","score":-39.7,"desde":"NEUTRAL  →  SLOWDOWN  hace 1W","vector":"↓↑ FRENANDO · FRENANDO` · `~3W \\"},{"regimen":"SLOWDOWN","score":-41.9,"desde":"NEUTRAL → SLOWDOWN hace 2W","vector":"↓↓ DETERIORANDO · DETERIORANDO"},{"regimen":"SLOWDOWN","score":-41.8,"desde":"NEUTRAL → SLOWDOWN hace 2W","vector":"↓↓ DETERIORANDO · DETERIORANDO"},{"regimen":"SLOWDOWN","score":-42.3,"desde":"NEUTRAL → SLOWDOWN hace 2W","vector":"↓↓ DETERIORANDO · DETERIORANDO · ~2W · break SLOWDOWN FLOOR → CONTRACTION · rate -3.68/W · -3.99/W"},{"regimen":"SLOWDOWN","score":-40.2,"desde":"NEUTRAL  →  SLOWDOWN  hace 2W","vector":"↓↓ DETERIORANDO · FRENANDO` / `~3W \\"},{"regimen":"SLOWDOWN","score":-39.9,"desde":"NEUTRAL → SLOWDOWN hace 2W","vector":"↓↑ FRENANDO · FRENANDO — ~3W"},null,{"regimen":"SLOWDOWN","score":-41.9,"desde":"NEUTRAL  →  SLOWDOWN  hace 3W","vector":"↓↓ DETERIORANDO · FRENANDO"},{"regimen":"SLOWDOWN","score":-42.0,"desde":"NEUTRAL → SLOWDOWN hace 3W","vector":"↓↓ DETERIORANDO · FRENANDO · ~2W"},{"regimen":"SLOWDOWN","score":-40.7,"desde":"NEUTRAL → SLOWDOWN hace 3W","vector":"↓↑ FRENANDO · FRENANDO — ~4W \\"},{"regimen":"SLOWDOWN","score":-39.7,"desde":"NEUTRAL → SLOWDOWN hace 3W","vector":"↓↑ FRENANDO · FRENANDO"}],"fci":[-0.71,-0.71,-0.71,-0.71,-0.71,-0.91,-0.91,-0.91,-0.91,-1.14,-1.14,-1.14,-1.14,-1.14,-1.26,-1.26,-1.26,-1.26,-1.26,-1.45,null,-1.45,-1.45,-1.45,-1.45],"sem":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,{"color":"rojo","etiqueta":"Rojo profundo","vector":"→"},{"color":"rojo","etiqueta":"Rojo profundo","vector":"↓"},{"color":"rojo","etiqueta":"Rojo profundo","vector":"↓"},{"color":"rojo","etiqueta":"Rojo profundo","vector":"↓"},{"color":"rojo","etiqueta":"Rojo profundo","vector":"↓"},{"color":"rojo","etiqueta":"Rojo profundo","vector":"↓"},null,{"color":"rojo","etiqueta":"ROJO PROFUNDO ↓ · TABLERO INCOMPLETO","vector":null},{"color":"rojo","etiqueta":"ROJO PROFUNDO ↓ · TABLERO INCOMPLETO","vector":null},{"color":"rojo","etiqueta":"ROJO PROFUNDO ↓ · TABLERO INCOMPLETO","vector":null},{"color":"rojo","etiqueta":"EVITAR RIESGO NUEVO ↓ · TABLERO INCOMPLETO","vector":null}]},"mes":{"desde":"2026-11-13","hasta":"2026-12-17","n":25,"frases":[{"t":"Régimen","txt":"El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 18 sesiones así. El score fue de −26,3 a −39,7."},{"t":"Condiciones","txt":"El FCI fue de −0,71 a −1,45: condiciones financieras más tensas."},{"t":"Semáforo","txt":"El semáforo del informe estuvo en rojo en 10 de 10 lecturas disponibles desde el 04/12."},{"t":"Acciones","txt":"En la ventana: SPY −4,7%, QQQ −1,8%, IWM −4,5%. SPY está −4,7% bajo su máximo del período (13/11)."},{"t":"Tasas y dólar","txt":"Rendimientos: el 2 años −5 pb hasta 4,82%; el 10 años −15 pb hasta 4,99%; DXY +2,6%; USDJPY +1,1%."},{"t":"Materias primas","txt":"Oro −4,4%, WTI −9,4%, cobre −9,6%."},{"t":"Volatilidad","txt":"El VIX se movió entre 18,41 (02/12) y 37,13 (20/11); cierra en 20,31."},{"t":"Cripto","txt":"BTC −29,7% en la ventana: de US$65.181 a US$45.811, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4."},{"t":"Flujos ETF","txt":"ETF de BTC: −95.229 BTC netos en 23 días publicados; 18 con salidas."},{"t":"Liquidaciones","txt":"Liquidaciones capturadas: US$15,06 B en 24 sesiones, 62% de largos en promedio."}],"peores":[["MSTR",-47.31],["BTCUSDT",-32.86],["CRCL",-27.89],["COIN",-27.23],["SOLUSDT",-27.14]],"mejores":[["NGAS",12.34],["GVZ",9.07],["USDMXN",7.45],["VXD",6.32],["VIX",4.69]]}};
+/* ───────────────────────── utilidades ───────────────────────── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const isN=v=>typeof v==="number"&&isFinite(v);
+const nf=(v,d=2)=>isN(v)?v.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+const sgn=(v,d=2,suf="")=>isN(v)?`<span class="${v>0?"pos":v<0?"neg":"mute"}">${v>0?"+":""}${nf(v,d)}${suf}</span>`:'<span class="mute">—</span>';
+const pct=(v,d=2)=>sgn(v,d,"%");
+function usd(v,d=1){if(!isN(v))return"—";const a=Math.abs(v),s=v<0?"−":"";
+  if(a>=1e12)return s+"$"+nf(a/1e12,d)+" T";if(a>=1e9)return s+"$"+nf(a/1e9,d)+" B";
+  if(a>=1e6)return s+"$"+nf(a/1e6,d)+" M";if(a>=1e3)return s+"$"+nf(a/1e3,d)+" K";return s+"$"+nf(a,0)}
+const unit=s=>String(s||"—").replace(/\s+[A-Z]+(\s*\/\s*[A-Z]+)?$/,"");
+const dd=s=>s?s.slice(8,10)+"/"+s.slice(5,7):"—";
+const FRESH={OK:["var(--pos)","al día"],REZAGO:["var(--warn)","rezago"],ATRASADO:["var(--neg)","atrasado"],FALTA:["var(--dim)","falta"],ERROR:["var(--neg)","error"]};
+const SEMC={rojo:"var(--neg)",naranja:"#FF8C42",amarillo:"var(--warn)",verde:"var(--pos)"};
+const src=id=>(D.fuentes||[]).find(f=>f.id===id);
+function kpi(k,v,s="",cls=""){return`<div class="kpi"><div class="k" title="${esc(k)}">${k}</div><div class="v ${cls}">${v}</div>${s?`<div class="s" title="${esc(String(s).replace(/<[^>]+>/g,""))}">${s}</div>`:""}</div>`}
+function table(cols,rows,opt={}){
+  return`<div class="tw"><table class="t"><thead><tr>${cols.map(c=>`<th class="${c.n?"num":""}">${c.h}</th>`).join("")}</tr></thead><tbody>${
+  rows.map((r,i)=>`<tr ${opt.click?`class="click" data-i="${i}"`:""}>${cols.map(c=>`<td class="${c.n?"num":""}">${c.f(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+const H=t=>`<div class="h">${t}</div>`;
+/* scroll dentro del contenedor (scrollIntoView falla en algunos visores con iframe) */
+function goTo(box,el,pad=8){if(!box||!el)return;const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-pad}
+const HI=D.hist||{fechas:[],sym:{},cg:{},mri:[],fci:[],sem:[]};
+function serie(vs){return(vs||[]).map((v,i)=>[i,v]).filter(p=>isN(p[1]))}
+function spark(vs,w=90,h=22){const p=serie(vs);if(p.length<2)return'<span class="mute">—</span>';
+  const ys=p.map(q=>q[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1,n=(vs.length-1)||1;
+  const X=i=>2+i/n*(w-6),Y=v=>h-3-(v-mn)/rg*(h-6),up=ys[ys.length-1]>=ys[0],c=up?"var(--pos)":"var(--neg)",l=p[p.length-1];
+  return`<svg class="spk" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><polyline style="stroke:${c}" points="${p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/><circle cx="${X(l[0])}" cy="${Y(l[1])}" r="2" style="fill:${c}"/></svg>`}
+function chgP(vs){const p=serie(vs);return p.length>1&&p[0][1]?(p[p.length-1][1]/p[0][1]-1)*100:null}
+function lineChart(vs,fs,h=150){const p=serie(vs);if(p.length<2)return`<div class="empty">Sin historial suficiente.</div>`;
+  const W=600,P=30,ys=p.map(q=>q[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1,n=(vs.length-1)||1;
+  const X=i=>P+i/n*(W-2*P),Y=v=>h-18-(v-mn)/rg*(h-34),up=ys[ys.length-1]>=ys[0],c=up?"var(--pos)":"var(--neg)";
+  const iMx=p.find(q=>q[1]===mx),iMn=p.find(q=>q[1]===mn),l=p[p.length-1],d=nf(Math.abs(mx)<10?2:Math.abs(mx)<1000?2:0);
+  const fv=v=>nf(v,Math.abs(v)<10?3:Math.abs(v)<1000?2:0);
+  return`<svg viewBox="0 0 ${W} ${h}" width="100%" style="display:block;max-width:760px">
+   <line x1="${P}" x2="${W-P}" y1="${Y(mx)}" y2="${Y(mx)}" style="stroke:var(--line)" stroke-dasharray="2 3"/><line x1="${P}" x2="${W-P}" y1="${Y(mn)}" y2="${Y(mn)}" style="stroke:var(--line)" stroke-dasharray="2 3"/>
+   <polyline fill="none" stroke-width="1.6" style="stroke:${c}" points="${p.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/>
+   <circle cx="${X(l[0])}" cy="${Y(l[1])}" r="3" style="fill:${c}"/>
+   <text x="${X(iMx[0])}" y="${Y(mx)-5}" font-size="10" text-anchor="middle" style="fill:var(--tx2)">máx ${fv(mx)} · ${dd(fs[iMx[0]])}</text>
+   <text x="${X(iMn[0])}" y="${Y(mn)+13}" font-size="10" text-anchor="middle" style="fill:var(--tx2)">mín ${fv(mn)} · ${dd(fs[iMn[0]])}</text>
+   <text x="${P}" y="${h-3}" font-size="10" style="fill:var(--mute)">${dd(fs[0])}</text><text x="${W-P}" y="${h-3}" font-size="10" text-anchor="end" style="fill:var(--mute)">${dd(fs[fs.length-1])}</text></svg>`}
+const ev=(code,txt="evidencia")=>`<span class="ev" data-open="${code}">→ ${txt}</span>`;
+const missing=id=>{const s=src(id);return`<div class="empty">Insumo no disponible${s?` · <b>${esc(s.nombre)}</b> · ${FRESH[s.estado][1]}`:""}</div>`};
+
+/* ───────────────────────── datos derivados ───────────────────────── */
+const MET=D.metricas||{simbolos:[],grupos:[],tape:[]};
+const SYM=Object.fromEntries(MET.simbolos.map(s=>[s.sym,s]));
+const CGm=D.cg_mercado?.kpi||{},CGl=D.cg_liq?.kpi||{},CGf=D.cg_flow?.kpi||{},CGo=D.cg_onchain?.kpi||{},CGi=D.cg_inst?.kpi||{};
+const FR=D.fred?.series||[];
+const fs=id=>FR.find(s=>s.id===id);
+let LINK={sym:"SPY"}; // grupo de enlace (como el "link group" rojo de Roxom)
+
+/* ───────────────────────── módulos ─────────────────────────
+   code · nombre · fuente(s) · categoría · descripción · render */
+const M={};
+function mod(code,name,srcs,cat,desc,render,extra={}){M[code]={code,name,srcs,cat,desc,render,...extra}}
+
+/* SEM · veredicto del día */
+mod("SEM","Semáforo y régimen",["informe","regimen"],"Apertura","Veredicto del informe + MRI + FCI",()=>{
+  const s=D.informe?.semaforo,r=D.regimen?.mri,f=D.regimen?.fci;let h="";
+  if(s)h+=`<div class="verd"><div class="lamp" style="background:${SEMC[s.color]};color:${SEMC[s.color]}"><span style="color:#000">${esc(s.vector||"")}</span></div>
+    <div><div class="lbl" style="color:${SEMC[s.color]}">${esc(s.etiqueta)}</div><div class="sub">Vector ${esc(s.vector||"—")} · corte ${dd(D.meta.corte)} · ${ev("LEC","lectura")}</div></div></div>`;
+  else h+=missing("informe");
+  h+=`<div class="kpis">`;
+  if(r){h+=kpi("MRI · régimen",esc(r.regimen),esc(r.desde||""),"neg")+kpi("MRI · score",sgn(r.score,1),"")}
+  if(f){h+=kpi("FCI",sgn(f.nivel,2)+" "+esc(f.dir),"pct "+f.pct+" · "+esc(f.regimen))
+       +kpi("FCI · dato",dd(f.data_as_of),f.data_as_of<D.meta.corte?'<span class="warn">no es del corte</span>':"al día")}
+  const hy=fs("BAMLH0A0HYM2");if(hy)h+=kpi("HY OAS",nf(hy.nivel)+"%",`obs ${dd(hy.fecha_obs)} · z ${nf(hy.z,1)}`,"");
+  h+=`</div>`;
+  return h});
+
+/* BRF · resumen ejecutivo y veredicto operativo */
+mod("BRF","Resumen ejecutivo",["informe"],"Apertura","Resumen y postura del día",()=>{
+  if(!D.informe)return missing("informe");
+  const ms=D.mes?.frases?.filter(f=>["Régimen","Acciones","Cripto"].includes(f.t))||[];
+  const ctx=ms.length?H(`Contexto · ${D.mes.n} sesiones desde ${dd(D.mes.desde)}`)+`<ul class="ctx">${ms.map(f=>`<li><b>${esc(f.t)}.</b> ${esc(f.txt)}</li>`).join("")}</ul><p>${ev("MES","contexto del mes")}</p>`:"";
+  return`<div class="doc">${H("§0 · Resumen ejecutivo")}${D.informe.resumen_html||""}${ctx}${H("§11 · Veredicto operativo")}${D.informe.veredicto_html||""}<p>${ev("LEC","lectura completa")}</p></div>`});
+
+/* CRX · cripto en un vistazo */
+mod("CRX","Cripto · vistazo",["cg_mercado","cg_liq","radar"],"Apertura","BTC, miedo/codicia, funding, OI, liquidaciones, ETF",()=>{
+  const R=D.radar||{};const fg=CGm.fear_greed??R.miedo_codicia?.coinmarketcap?.valor;
+  let h=`<div class="kpis">`;
+  h+=kpi("BTC",(isN(CGm.btc_precio)?"$"+nf(CGm.btc_precio,0):"—")+" "+spark(HI.cg.btc_precio,56,16).replace('class="spk"','class="spk" style="display:inline;vertical-align:middle"'),pct(CGm.btc_24h_pct)+" 24h · "+pct(chgP(HI.cg.btc_precio),1)+" ventana");
+  h+=kpi("Miedo / codicia",isN(fg)?fg:"—",fg<=25?'<span class="neg">miedo extremo</span>':"",fg<=25?"neg":"");
+  h+=kpi("Funding BTC",isN(CGm.btc_funding_pct)?nf(CGm.btc_funding_pct,4)+"%":"—","CoinGlass");
+  h+=kpi("OI BTC",usd(CGm.oi_btc_total),pct(CGm.oi_btc_24h_pct)+" 24h");
+  h+=kpi("Liq. 24h",usd(CGl.liq_24h_total),isN(CGl.liq_24h_long_pct)?`${nf(CGl.liq_24h_long_pct,1)}% longs`:"");
+  h+=kpi("ETF último día",isN(CGm.etf_flujo_ultimo_dia_btc)?sgn(CGm.etf_flujo_ultimo_dia_btc,0," BTC"):"—",CGm.etf_ultimo_dia?dd(CGm.etf_ultimo_dia)+(CGm.etf_fila_hoy_publicada===false?' · <span class="warn">hoy sin publicar</span>':""):"");
+  h+=kpi("DVOL BTC",nf(R.dvol?.BTC?.valor,1),"Deribit");
+  h+=kpi("Dominancia BTC",isN(CGm.btc_dominance_pct)?nf(CGm.btc_dominance_pct,1)+"%":"—","alt season "+(CGm.altcoin_season_index??"—"));
+  h+=`</div><div class="note">${ev("DER","derivados")} &nbsp; ${ev("LIQ","liquidaciones")} &nbsp; ${ev("FLW","order flow")}</div>`;
+  return h});
+
+/* MOV · movimientos significativos */
+mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día",()=>{
+  const rows=FR.filter(s=>isN(s.z)&&Math.abs(s.z)>=1.5).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
+  if(!FR.length)return missing("fred");if(!rows.length)return`<div class="empty">Sin movimientos fuera de ruido.</div>`;
+  return table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
+    {h:"Cambio",n:1,f:r=>sgn(r.cambio,1)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
+      return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${z>=0?"var(--pos)":"var(--neg)"}"></i></div><b>${nf(r.z,1)}</b></div>`}},
+    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)});
+
+/* MES · contexto del mes (calculado) */
+const REGC={NEUTRAL:"var(--dim)",SLOWDOWN:"var(--warn)",CONTRACTION:"var(--neg)",CONTRACCIÓN:"var(--neg)",RECESSION:"var(--neg)",EXPANSION:"var(--pos)",EXPANSIÓN:"var(--pos)",RECOVERY:"var(--sig)"};
+mod("MES","Contexto del mes",["metricas","cg_mercado","regimen"],"Apertura","Narrativa de las últimas sesiones, series y régimen",()=>{
+  const M_=D.mes;if(!M_)return`<div class="empty">Se necesitan al menos 3 sesiones en entrada/ para el contexto.</div>`;
+  const fs=HI.fechas,n=fs.length;
+  let h=`<div class="note" style="margin:0 0 8px">${M_.n} sesiones · ${dd(M_.desde)} → ${dd(M_.hasta)} · calculado con los datos de cada sesión</div>`;
+  h+=`<ul class="ctx doc" style="padding-left:16px">${M_.frases.map(f=>`<li><b>${esc(f.t)}.</b> ${esc(f.txt)}</li>`).join("")}</ul>`;
+  h+=H("Régimen MRI y semáforo por sesión")+`<div class="strip" style="grid-template-columns:repeat(${n},1fr)">${HI.mri.map((m,i)=>`<i title="${dd(fs[i])} · ${m?esc(m.regimen)+" "+nf(m.score,1):"sin lectura"}" style="background:${m?REGC[m.regimen]||"var(--line2)":"transparent"};${m?"":"border:1px dashed var(--line2)"}"></i>`).join("")}</div>
+    <div class="strip" style="grid-template-columns:repeat(${n},1fr)">${HI.sem.map((x,i)=>`<i title="${dd(fs[i])} · ${x?esc(x.etiqueta):"sin informe"}" style="height:6px;background:${x?SEMC[x.color]:"transparent"}"></i>`).join("")}</div>
+    <div class="strip-l"><span>${dd(fs[0])}</span><span><span style="color:var(--dim)">■</span> neutral &nbsp;<span class="warn">■</span> slowdown &nbsp;<span class="neg">■</span> contracción · franja fina: semáforo</span><span>${dd(fs[n-1])}</span></div>`;
+  const cards=[["BTC",HI.cg.btc_precio,"CoinGlass"],["SPY",HI.sym.SPY],["QQQ",HI.sym.QQQ],["IWM",HI.sym.IWM],["US10Y",HI.sym.US10Y],["DXY",HI.sym.DXY],["XAUUSD",HI.sym.XAUUSD],["CL1!",HI.sym["CL1!"]],["VIX",HI.sym.VIX],["HYG",HI.sym.HYG],["Miedo/codicia",HI.cg.fear_greed],["FCI",HI.fci]].filter(c=>serie(c[1]).length>1);
+  h+=H("Series de la ventana")+`<div class="mini">${cards.map(([k,vs])=>{const c=chgP(vs),l=serie(vs).pop()[1];return`<div class="click" data-sym="${esc(k)}" style="cursor:pointer"><div class="k"><b>${esc(k)}</b><span>${k==="FCI"||k==="Miedo/codicia"||k==="US10Y"?nf(l,2):pct(c,1)}</span></div>${spark(vs,150,30).replace('width="150"','width="100%"')}</div>`}).join("")}</div>`;
+  const etf={};HI.cg.etf_ultimo_dia.forEach((d,i)=>{const v=HI.cg.etf_flujo_ultimo_dia_btc[i];if(d&&isN(v))etf[String(d).slice(0,10)]=v});
+  const ek=Object.keys(etf).sort();if(ek.length>2){const mx=Math.max(...ek.map(k=>Math.abs(etf[k])));
+    h+=H("Flujo neto ETF BTC por día publicado")+`<div style="display:flex;align-items:center;gap:2px;height:80px">${ek.map(k=>{const v=etf[k],hh=Math.abs(v)/mx*38;return`<div title="${dd(k)} · ${nf(v,0)} BTC" style="flex:1;height:80px;position:relative"><i style="position:absolute;left:0;right:0;${v>=0?`bottom:40px`:`top:40px`};height:${hh}px;background:${v>=0?"var(--pos)":"var(--neg)"}"></i></div>`}).join("")}</div><div class="strip-l"><span>${dd(ek[0])}</span><span>${dd(ek[ek.length-1])}</span></div>`}
+  if(M_.peores?.length)h+=H("Extremos de la watchlist en la ventana")+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">`+
+    [["Peores",M_.peores],["Mejores",M_.mejores]].map(([t,a])=>`<div><div class="mute" style="font-size:11px;margin-bottom:4px">${t}</div>${a.map(([s_,c])=>`<div class="click" data-sym="${esc(s_)}" style="display:flex;justify-content:space-between;cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0"><b>${esc(s_)}</b>${pct(c,1)}</div>`).join("")}</div>`).join("")+`</div>`;
+  return h});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-sym]");if(c&&SYM[c.dataset.sym]){LINK.sym=c.dataset.sym;open("DES");refresh("DES");refresh("MET")}});
+
+/* CAL · calendario */
+mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato oficial BLS",()=>{
+  const C=D.calendario;if(!C)return missing("calendario");
+  const mr=D.macro_releases||{},hist=mr.historial_observado||[];
+  const releases=(mr.eventos||[]).filter(r=>!r.fecha||r.fecha<=D.meta.corte);
+  const sorpresa=r=>{if(r.sorpresa==null)return "—";const u=r.unidad_sorpresa;
+    const escala={K:1000,M:1000000,B:1000000000}[u]||1;
+    return `${r.sorpresa>0?"+":""}${nf(r.sorpresa/escala,Math.abs(r.sorpresa/escala)<10?2:1)}${u==="pp"?" pp":u||""}`};
+  let h=H(`MACRO RELEASES · ${releases.length}`)+
+    table([{h:"Fecha / hora BA",f:r=>`${esc(r.fecha||"-")}<div class="mute">${esc(r.hora_ba||"-")}</div>`},
+      {h:"Evento",f:r=>`${esc(r.evento)} ${esc(r.variante||"")}<div class="mute">${esc(r.pais)}</div>`},
+      {h:"Publicado",n:1,f:r=>`<b>${esc(r.publicado||"-")}</b>`},
+      {h:"Consenso",n:1,f:r=>esc(r.consenso||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
+      {h:"Sorpresa",n:1,f:r=>esc(sorpresa(r))},
+      {h:"Cons. previo",n:1,f:r=>esc(r.consenso_prepublicacion||"-")},
+      {h:"Sorp. previa",n:1,f:r=>r.sorpresa_prepublicacion==null?"-":
+        esc(`${r.sorpresa_prepublicacion>0?"+":""}${nf(r.sorpresa_prepublicacion,2)} pp`)},
+       {h:"Veredicto",f:r=>r.veredicto?`<b>${esc(r.veredicto)}</b><div class="mute">${esc(r.justificacion||"")}</div>`:
+         `<span class="mute">Sin clasificación</span>`},
+      {h:"Verificación",f:r=>r.verificacion==="COTEJADO_BLS"?
+        `<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">BLS · ${esc(r.periodo_observacion)}</a>`:
+        `<span class="mute">${esc(r.requiere_desambiguacion?"Variante pendiente":"Fuente pendiente")}</span>`}],
+      [...releases].reverse());
+  const verified=D.eventos_verificados;
+  if(verified){
+    const ev=verified.eventos||[],days=verified.dias_habiles||[];
+    h+=H("Eventos verificados y reacción fechada")+
+      table([{h:"Fecha / evento",f:r=>`${esc(r.clave?.[0]||"-")}<div class="mute">${esc(r.clave?.[2]||"-")}</div>`},
+        {h:"Publicado",f:r=>esc(r.publicado||"-")},{h:"Consenso previo",f:r=>esc(r.consenso_previo||"-")},
+        {h:"Sorpresa / z",f:r=>`${r.sorpresa==null?"pendiente":nf(r.sorpresa,2)} / ${r.z_sorpresa==null?"pendiente":nf(r.z_sorpresa,2)}`},
+        {h:"Dato oficial",f:r=>r.primera_observacion_oficial?
+          `<a href="${esc(r.primera_observacion_oficial.fuente_url||"#")}" target="_blank" rel="noopener">${esc(r.primera_observacion_oficial.serie)} ${esc(r.primera_observacion_oficial.periodo)}: ${esc(r.primera_observacion_oficial.valor)}</a><div class="mute">${(r.revisiones_oficiales||[]).length} cambios observados</div>`:"-"},
+        {h:"Mercado 15m / 1h / 24h",f:r=>["SPY","QQQ","DXY","US10Y","BTC"].map(sym=>
+          `<div>${sym}: `+["15m","1h","24h"].map(w=>{const v=r.reaccion_mercado?.[sym]?.[w];return `${w} ${v?nf(v.cambio,2)+(v.unidad||"%"):"pendiente"}`}).join(" / ")+"</div>").join("")}],ev.slice(-20).reverse());
+    h+=H(`Agenda: ${days.join(" · ")}`)+
+      table([{h:"Fecha NY",f:r=>esc(r.fecha_ny||"-")},{h:"Hora UTC",f:r=>esc(r.momento_utc||"-")},
+        {h:"Evento",f:r=>esc(r.evento||"-")},{h:"Consenso",f:r=>esc(r.consenso||"-")},
+        {h:"Fuente",f:r=>esc(r.fuente||"-")}],(verified.agenda||[]).slice(0,40));
+  }
+  if(hist.length){
+    h+=H(`Historial observado · ${hist.length}`)+
+      table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Fecha NY",f:r=>esc(r.fecha_ny)},
+        {h:"Evento",f:r=>`${esc(r.evento)}<div class="mute" style="font-size:11px">${esc(r.pais)} · ${esc(r.variante||r.ordinal)}</div>`},
+        {h:"Dato",n:1,f:r=>esc(r.publicado||"-")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"-")},
+        {h:"Estado",f:r=>esc(r.estado_observacion)}],hist.slice(-20).reverse());
+  }
+  const bls=mr.bls_observaciones||[];
+  if(bls.length){
+    const recientes=new Map();
+    for(const r of bls){const p=recientes.get(r.serie);if(!p||r.periodo>=p.periodo)recientes.set(r.serie,r)}
+    const cambios=bls.filter(r=>r.estado==="Cambio oficial observado");
+    h+=H("Series oficiales BLS · última observación por serie")+
+      table([{h:"Serie",f:r=>`<a href="${esc(r.fuente_url)}" target="_blank" rel="noopener">${esc(r.serie)}</a>`},
+        {h:"Período",f:r=>esc(r.periodo)},{h:"Valor",n:1,f:r=>esc(r.valor)},
+        {h:"Estado",f:r=>esc(r.estado)}],Array.from(recientes.values()).sort((a,b)=>a.serie.localeCompare(b.serie)));
+    if(cambios.length)h+=H(`Cambios oficiales observados · ${cambios.length}`)+
+      table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Serie",f:r=>esc(r.serie)},
+        {h:"Período",f:r=>esc(r.periodo)},{h:"Antes",n:1,f:r=>esc(r.valor_previo||"-")},
+        {h:"Después",n:1,f:r=>esc(r.valor)}],cambios.slice(-20).reverse());
+  }
+  if(C.arbitro_bls?.length)h+=H("Dato oficial BLS")+table([{h:"Evento",f:r=>esc(r.evento)},{h:"Nasdaq",n:1,f:r=>esc(r.nasdaq)},{h:"BLS",n:1,f:r=>esc(r.bls)},{h:"Período",f:r=>esc(r.periodo_bls)},{h:"",f:r=>`<span class="tag ${r.veredicto==="OK"?"pos":"neg"}">${esc(r.veredicto)}</span>`}],C.arbitro_bls);
+  if(C.discursos?.length)h+=H("Discursos")+table([{h:"Hora BA",f:r=>`<span class="mute">${esc(r.hora_ba)}</span>`},{h:"País",f:r=>esc(r.pais)},{h:"Evento",f:r=>esc(r.evento)}],C.discursos);
+  return h});
+
+/* MAC · tablero FRED completo */
+mod("MAC","Macro · FRED",["fred"],"Macro","38 series oficiales por bloque, con z y percentil",()=>{
+  if(!FR.length)return missing("fred");const bl=[...new Set(FR.map(s=>s.bloque))];
+  return bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
+    {h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>isN(r.z)?`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`:"—"},
+    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>`<span class="${r.frescura==="OK"?"":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
+  (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])}</div>`:"")});
+
+/* CRV · curvas */
+function curveSVG(pts,color){if(pts.length<2)return"";const W=360,Hh=120,p=26;
+  const ys=pts.map(p=>p.y),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1;
+  const X=i=>p+i*(W-2*p)/(pts.length-1),Y=v=>Hh-p+4-(v-mn)/rg*(Hh-2*p);
+  return`<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="max-width:520px;display:block">
+   <polyline fill="none" stroke="${color}" stroke-width="1.6" points="${pts.map((q,i)=>X(i)+","+Y(q.y)).join(" ")}"/>
+   ${pts.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q.y)}" r="2.6" fill="${color}"/><text x="${X(i)}" y="${Y(q.y)-8}" style="fill:var(--tx)" font-size="10" text-anchor="middle" >${nf(q.y,2)}</text><text x="${X(i)}" y="${Hh-4}" style="fill:var(--mute)" font-size="10" text-anchor="middle" >${q.x}</text>`).join("")}</svg>`}
+mod("CRV","Curvas EE.UU. y Japón",["metricas"],"Macro","Rendimientos de la watchlist Metricas",()=>{
+  const g=(syms,lbl)=>syms.map((s,i)=>({x:lbl[i],y:parseFloat(SYM[s]?.last),c:SYM[s]?.chg})).filter(p=>isN(p.y));
+  const us=g(["US03MY","US06MY","US02Y","US10Y","US30Y"],["3M","6M","2Y","10Y","30Y"]),jp=g(["JP03MY","JP10Y","JP30Y","JP40Y"],["3Y","10Y","30Y","40Y"]);
+  if(!us.length&&!jp.length)return missing("metricas");
+  const row=a=>`<div class="kpis" style="margin-top:6px">${a.map(p=>kpi(p.x,nf(p.y,3)+"%",pct(p.c))).join("")}</div>`;
+  const s210=fs("T10Y2Y"),s103=fs("T10Y3M");
+  return H("EE.UU.")+curveSVG(us,"var(--sig)")+row(us)+(s210?`<div class="note">FRED: 10Y−2Y ${nf(s210.nivel)} · 10Y−3M ${nf(s103?.nivel)} (obs ${dd(s210.fecha_obs)})</div>`:"")+H("Japón")+curveSVG(jp,"var(--tx2)")+row(jp)});
+
+/* CRD · crédito y fondeo */
+mod("CRD","Crédito y fondeo",["fred","metricas"],"Riesgo","OAS por calidad, fondeo y ETFs de crédito",()=>{
+  const ids=["BAMLC0A0CM","BAMLH0A1HYBB","BAMLH0A2HYB","BAMLH0A0HYM2","BAMLH0A3HYC"];
+  const rows=ids.map(fs).filter(Boolean);let h="";
+  if(rows.length){const mx=Math.max(...rows.map(r=>r.nivel));
+    h+=H("OAS ICE BofA")+rows.map(r=>`<div style="display:grid;grid-template-columns:110px 1fr 64px 46px;gap:8px;align-items:center;margin:4px 0">
+      <span>${esc(r.desc.replace(" OAS",""))}</span><div class="bar"><i style="left:0;width:${r.nivel/mx*100}%;background:${r.z>=1.5?"var(--neg)":"var(--line2)"}"></i></div>
+      <span class="num"><b>${nf(r.nivel)}%</b></span><span class="num">${sgn(r.cambio,0)}</span></div>`).join("");
+    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">CCC − BB = <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b> (obs ${dd(c.fecha_obs)})</div>`}
+  const fu=["SOFR","EFFR","DFF","RRPONTSYD","WALCL","WTREGEN","NFCI","STLFSI4"].map(fs).filter(Boolean);
+  if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>esc(r.desc)},{h:"Nivel",n:1,f:r=>nf(r.nivel)},{h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>nf(r.z,1)},{h:"Obs",f:r=>dd(r.fecha_obs)}],fu);
+  const etf=["HYG","LQD","TLT","IEF","SHY"].map(s=>SYM[s]).filter(Boolean);
+  if(etf.length)h+=H("ETFs · TradingView")+table([{h:"",f:r=>`<b>${r.sym}</b>`},{h:"Último",n:1,f:r=>esc(r.last)},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"1M",n:1,f:r=>esc(r.perf?.["1M"]||"—")},{h:"Vol/Prom",n:1,f:r=>isN(r.volr)?nf(r.volr,2)+"×":"—"}],etf);
+  return h||missing("fred")});
+
+/* VOL · volatilidad */
+mod("VOL","Volatilidad y opciones",["metricas","radar"],"Riesgo","VIX, MOVE, VVIX, SKEW, OVX, GVZ, DVOL",()=>{
+  const grp=["Volatilidad y stress","Volatilidad por índice","Sentimiento de opciones"];
+  const rows=MET.simbolos.filter(s=>grp.includes(s.grupo));
+  if(!rows.length)return missing("metricas");
+  let h=`<div class="kpis">${rows.map(s=>kpi(s.sym,esc(unit(s.last)),pct(s.chg)+(s.perf?.["1M"]?` · 1M ${esc(s.perf["1M"])}`:""))).join("")}`;
+  const dv=D.radar?.dvol;if(dv)h+=kpi("DVOL BTC",nf(dv.BTC?.valor,1),"cierre prev. "+nf(dv.BTC?.ultimo_cierre,1))+kpi("DVOL ETH",nf(dv.ETH?.valor,1),"cierre prev. "+nf(dv.ETH?.ultimo_cierre,1));
+  const v=fs("VIXCLS");h+=`</div>`;if(v)h+=`<div class="note">VIXCLS oficial (FRED) ${nf(v.nivel)} · obs ${dd(v.fecha_obs)} · pct 1a ${nf(v.percentil_1a,0)}. El valor de TradingView es de cierre de sesión.</div>`;
+  return h});
+
+/* DER · derivados */
+mod("DER","Derivados cripto",["cg_mercado","radar"],"Cripto","OI, funding, long/short, premium Coinbase, ETF, volúmenes",()=>{
+  if(!D.cg_mercado&&!D.radar)return missing("cg_mercado");const R=D.radar||{};
+  let h=H("CoinGlass · captura "+(CGm.captura_utc_inicio||"").slice(11,16)+" UTC")+`<div class="kpis">`+
+   kpi("OI total",usd(CGm.oi_total),pct(CGm.oi_total_24h_pct)+" 24h")+kpi("OI BTC",usd(CGm.oi_btc_total),pct(CGm.oi_btc_24h_pct)+" 24h")+
+   kpi("Long/short global",(v=>isN(v)?nf(v,2)+"% L":"—")(isN(CGm.long_short_global)?CGm.long_short_global:parseFloat(String(CGm.long_short_global??"").split("/")[0])))+
+   kpi("Coinbase premium",isN(CGm.coinbase_premium_pct)?sgn(CGm.coinbase_premium_pct,2,"%"):"—",`racha neg. ${CGm.coinbase_racha_negativa_dias??"—"} d · pct1a ${nf(CGm.coinbase_premium_percentil_1y,0)}`)+
+   kpi("Vol. futuros 24h",usd(CGm.vol_futuros_24h),"spot "+usd(CGm.vol_spot_24h))+kpi("RSI promedio",nf(CGm.avg_rsi,1))+
+   kpi("ETF días neg. (10)",CGm.etf_dias_negativos_ultimos_10??"—",esc(CGm.etf_fondo_mayor_salida||""))+kpi("Options OI",CGm.options_oi==null?'<span class="mute">no citable</span>':usd(CGm.options_oi))+`</div>`;
+  if(R.okx?.length)h+=H("OKX")+table([{h:"",f:r=>`<b>${esc(r.simbolo)}</b>`},{h:"OI",n:1,f:r=>usd(r.interes_abierto_usd)},{h:"Funding anual.",n:1,f:r=>pct(r.funding_anualizado_pct)}],R.okx);
+  if(R.oi)h+=H("Interés abierto por venue")+`<div class="kpis">${kpi("CoinGecko perps",usd(R.oi.coingecko))+kpi("Hyperliquid",usd(R.oi.hyperliquid))+kpi("Deribit BTC",usd(R.oi.deribit_btc))}${R.largo_corto?.BTC?kpi("L/S OKX BTC",nf(R.largo_corto.BTC.ratio),sgn(R.largo_corto.BTC.variacion_24h)+" 24h"):""}</div>`;
+  return h});
+
+/* LIQ · liquidaciones con escalera de precio */
+function ladder(){const p=CGl.btc_precio;if(!isN(p))return"";
+  const lv=[{n:"Imán shorts",d:CGl.liqlevels_iman_short_dist_pct,r:CGl.liqlevels_iman_short_rango,c:"var(--neg)",f:CGl.liqlevels_iman_short_fuerza},
+    {n:"1er nivel arriba",d:CGl.liqmap_primer_arriba_dist_pct,c:"var(--neg)"},{n:"1er nivel abajo",d:CGl.liqmap_primer_abajo_dist_pct,c:"var(--pos)"},
+    {n:"Imán longs",d:CGl.liqlevels_iman_long_dist_pct,r:CGl.liqlevels_iman_long_rango,c:"var(--pos)",f:CGl.liqlevels_iman_long_fuerza}].filter(l=>isN(l.d));
+  const W=420,Hh=170,mx=Math.max(3,...lv.map(l=>Math.abs(l.d)))*1.15,Y=d=>Hh/2-d/mx*(Hh/2-12);
+  return`<svg viewBox="0 0 ${W} ${Hh}" width="100%" style="max-width:560px;display:block;margin:4px 0 8px">
+   <line x1="70" x2="70" y1="6" y2="${Hh-6}" style="stroke:var(--line2)"/>
+   <rect x="0" y="${Hh/2-10}" width="${W}" height="20" style="fill:var(--sigbg)"/>
+   <text x="62" y="${Hh/2+4}" style="fill:var(--sig)" font-size="11" text-anchor="end" >$${nf(p,0)}</text>
+   <text x="80" y="${Hh/2+4}" style="fill:var(--sig)" font-size="11" >precio de captura</text>
+   ${lv.map(l=>`<line x1="66" x2="${W-6}" y1="${Y(l.d)}" y2="${Y(l.d)}" stroke="${l.c}" stroke-dasharray="${l.r?"0":"3 3"}" opacity="${l.r?1:.6}"/>
+     ${l.r?`<text x="62" y="${Y(l.d)+4}" fill="${l.c}" font-size="10" text-anchor="end">${l.d>0?"+":""}${nf(l.d,2)}%</text>`:""}
+     <text x="${l.r?80:W-8}" y="${Y(l.d)-4}" style="fill:var(--tx2)" font-size="10" text-anchor="${l.r?"start":"end"}">${l.n}${l.r?"":" "+(l.d>0?"+":"")+nf(l.d,2)+"%"}${l.r?" · "+l.r:""}${l.f?" · fuerza "+l.f:""}</text>`).join("")}</svg>`}
+mod("LIQ","Liquidaciones",["cg_liq"],"Cripto","Totales por ventana, mapa e imanes de liquidez",()=>{
+  if(!D.cg_liq)return missing("cg_liq");const L=CGl;
+  const tot=[["1h",L.liq_1h_total],["4h",L.liq_4h_total],["12h",L.liq_12h_total],["24h",L.liq_24h_total]];const mx=Math.max(...tot.map(t=>t[1]||0));
+  let h=H("Totales")+tot.map(t=>`<div style="display:grid;grid-template-columns:38px 1fr 80px;gap:8px;align-items:center;margin:3px 0"><span class="mute">${t[0]}</span><div class="bar"><i style="left:0;width:${(t[1]||0)/mx*100}%;background:var(--tx2)"></i></div><span class="num">${usd(t[1])}</span></div>`).join("");
+  if(isN(L.liq_24h_long_pct))h+=`<div style="margin:8px 0 2px;display:flex;justify-content:space-between;font-size:11px"><span class="neg">longs ${usd(L.liq_24h_long)} · ${nf(L.liq_24h_long_pct,1)}%</span><span class="pos">shorts ${usd(L.liq_24h_short)}</span></div><div class="bar" style="height:8px"><i style="left:0;width:${L.liq_24h_long_pct}%;background:var(--neg)"></i><i style="right:0;width:${100-L.liq_24h_long_pct}%;background:var(--pos)"></i></div>`;
+  h+=H("Escalera de liquidez · "+esc(L.liqlevels_vista||""))+ladder();
+  h+=`<div class="kpis">${kpi("Abierto en mapa",usd(L.liqmap_total_abierto),`${L.liqmap_shorts_pct??"—"}% shorts arriba`)+kpi("Ratio cercanía",nf(L.liqmap_ratio_cercania,2),"arriba/abajo")+
+    kpi("Orden mayor",usd(L.liq_orden_mayor_usd),`${esc(L.liq_orden_mayor_lado||"")} · ${esc(L.liq_orden_mayor_venue||"")}`)+kpi("Traders 24h",nf(L.liq_traders_24h,0))}</div>`;
+  return h});
+
+/* FLW · order flow */
+mod("FLW","Order flow",["cg_flow"],"Cripto","CVD, footprint, libro agregado y muros",()=>{
+  if(!D.cg_flow)return missing("cg_flow");const F=CGf;
+  const cvd=["15m","1h","4h"].map(w=>({w,fut:F[`cvd_${w}_futuros`],spot:F[`cvd_${w}_spot`],tb:F[`cvd_${w}_taker_buy_pct`],lec:F[`cvd_${w}_lectura`]}));
+  let h=H("CVD · "+esc(F.cvd_mercados_seleccionados||"")+" mercados")+table([{h:"Ventana",f:r=>r.w},{h:"Futuros",n:1,f:r=>isN(r.fut)?sgn(r.fut/1e6,2," M"):"—"},{h:"Spot",n:1,f:r=>isN(r.spot)?sgn(r.spot/1e6,2," M"):"—"},
+    {h:"Taker buy",n:1,f:r=>isN(r.tb)?nf(r.tb,1)+"%":"—"},{h:"Lectura",f:r=>r.lec?esc(r.lec):'<span class="mute">sin ventana válida</span>'}],cvd);
+  const bk=[["Futuros agg.","futagg"],["Spot agg.","spotagg"],["Coinbase spot","coinbase"],["Binance perp","binance"]].filter(b=>isN(F[`libro_${b[1]}_bid_depth_1pct`]));
+  if(bk.length)h+=H("Libro ±1%")+table([{h:"Libro",f:r=>r[0]},{h:"Bid",n:1,f:r=>usd(F[`libro_${r[1]}_bid_depth_1pct`])},{h:"Ask",n:1,f:r=>usd(F[`libro_${r[1]}_ask_depth_1pct`])},
+    {h:"Desbalance",n:1,f:r=>sgn(F[`libro_${r[1]}_imbalance_1pct`],1,"%")},{h:"Muro bid",n:1,f:r=>isN(F[`libro_${r[1]}_muro_bid_precio`])?`${nf(F[`libro_${r[1]}_muro_bid_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_bid_usd`])}</span>`:"—"},
+    {h:"Muro ask",n:1,f:r=>isN(F[`libro_${r[1]}_muro_ask_precio`])?`${nf(F[`libro_${r[1]}_muro_ask_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_ask_usd`])}</span>`:"—"}],bk);
+  if(isN(F.muro_cercano_bid_precio)||isN(F.muro_cercano_ask_precio))h+=`<div class="note">Muro más cercano: bid <b style="color:var(--tx)">${nf(F.muro_cercano_bid_precio,0)}</b> ${usd(F.muro_cercano_bid_usd)} (${sgn(F.muro_cercano_bid_dist_pct,2,"%")}) · ask <b style="color:var(--tx)">${nf(F.muro_cercano_ask_precio,0)}</b> ${usd(F.muro_cercano_ask_usd)} (${sgn(F.muro_cercano_ask_dist_pct,2,"%")})${F.muros_bid_ask_ratio?" · bid:ask "+esc(F.muros_bid_ask_ratio):""}</div>`;
+  if(F.footprint_senal)h+=`<div class="note">Footprint: <b style="color:var(--tx)">${esc(F.footprint_senal)}</b> · POC 15m ${nf(F.footprint_15m_poc,0)} · delta barra ${nf(F.footprint_15m_delta_barra,1)}</div>`;
+  return h});
+
+/* ONC · on-chain */
+mod("ONC","On-chain BTC",["cg_onchain"],"Cripto","Direcciones, ballenas, oferta y percentiles 4 años",()=>{
+  if(!D.cg_onchain)return missing("cg_onchain");const O=CGo;
+  return`<div class="kpis">${kpi("Direcciones activas",nf(O.oc_active_addresses,0),pct(O.oc_active_addresses_1d_pct)+" 1d")+kpi("Nuevas",nf(O.oc_new_addresses,0),pct(O.oc_new_addresses_1d_pct)+" 1d")+
+   kpi("En ganancia",nf(O.oc_addresses_in_profit_pct,1)+"%","pct 4a "+(O.oc_addresses_in_profit_percentil_4y??"—"),O.oc_addresses_in_profit_percentil_4y<=10?"neg":"")+
+   kpi("En pérdida",nf(O.oc_addresses_in_loss,0),pct(O.oc_addresses_in_loss_1d_pct)+" · pct 4a "+(O.oc_addresses_in_loss_percentil_4y??"—"),O.oc_addresses_in_loss_percentil_4y>=90?"neg":"")+
+   kpi("Ballenas ≥1k",nf(O.oc_whales,0))+kpi("Oferta 1a+",nf(O.oc_supply_1y_plus,2)+"%")+kpi("Oferta muy líquida",nf(O.oc_highly_liquid_supply,0)+" BTC","pct 4a "+(O.oc_highly_liquid_percentil_4y??"—"))+
+   kpi("Depósito / retiro exch.",nf(O.oc_exchange_deposit_addresses,0),"retiro "+nf(O.oc_exchange_withdrawal_addresses,0))}</div>
+   <div class="note">Dato on-chain del ${dd(O.oc_fecha_dato)}</div>`});
+
+/* INS · dinero institucional */
+mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (COT), reservas en exchanges y opciones",()=>{
+  if(!D.cg_inst)return missing("cg_inst");const I=CGi,fl=I.etf_flujo_diario_btc;
+  let h=H("ETF spot · última fila publicada "+dd(CGm.etf_ultimo_dia))+`<div class="kpis">`+
+   kpi("Flujo diario",isN(fl)?sgn(fl,0," BTC"):"—",usd(I.etf_flujo_diario_usd))+
+   kpi("Activos netos",usd(I.etf_net_assets_usd,2),"neto acumulado "+usd(I.etf_total_net_inflow_usd,2))+
+   kpi("Volumen diario",usd(I.etf_volumen_diario_usd,2))+
+   kpi("IBIT",isN(I.etf_ibit_precio)?"$"+nf(I.etf_ibit_precio,2):"—",pct(I.etf_ibit_24h_pct)+" · rotación "+nf(I.etf_ibit_turnover_pct,2)+"%")+`</div>`;
+  const au=Object.entries(I.etf_aum_por_fondo||{}).filter(e=>isN(e[1])).sort((a,b)=>b[1]-a[1]),ta=au.reduce((t,e)=>t+e[1],0);
+  if(au.length&&ta)h+=au.slice(0,5).map(e=>`<div style="display:grid;grid-template-columns:44px 1fr 124px;gap:8px;align-items:center;margin:3px 0"><b>${esc(e[0])}</b><div class="bar"><i style="left:0;width:${e[1]/ta*100}%;background:var(--tx2)"></i></div><span class="num">${usd(e[1],2)} <span class="mute">${nf(e[1]/ta*100,1)}%</span></span></div>`).join("")+
+   `<div class="note">Participación sobre ${usd(ta,2)} de AUM en ${au.length} fondos.</div>`;
+  h+=H("CME · COT CFTC · dato del "+dd(I.cot_fecha_dato))+`<div class="kpis">`+
+   kpi("Leveraged funds",isN(I.cot_levfunds_neto)?sgn(I.cot_levfunds_neto,0):"—",`L ${nf(I.cot_levfunds_long,0)} · S ${nf(I.cot_levfunds_short,0)}`)+
+   kpi("Asset managers",isN(I.cot_assetmgr_neto)?sgn(I.cot_assetmgr_neto,0):"—",`L ${nf(I.cot_assetmgr_long,0)} · S ${nf(I.cot_assetmgr_short,0)}`)+
+   kpi("Interés abierto",nf(I.cot_oi_contratos,0),sgn(I.cot_oi_cambio,0)+" sem. · "+nf(I.cot_traders_total,0)+" traders")+`</div><div class="note">Netos en contratos (largos − cortos). Reporte semanal.</div>`;
+  const bx=[["Coinbase","coinbase"],["Binance","binance"]].filter(b=>isN(I[`bal_${b[1]}_btc`]));
+  h+=H("Reservas BTC en exchanges"+(isN(I.bal_total_btc)?" · total "+nf(I.bal_total_btc/1e6,2)+" M":""));
+  if(bx.length)h+=table([{h:"Exchange",f:r=>r[0]},{h:"Saldo",n:1,f:r=>nf(I[`bal_${r[1]}_btc`],0)},{h:"24h",n:1,f:r=>sgn(I[`bal_${r[1]}_24h`],0)},{h:"7d",n:1,f:r=>sgn(I[`bal_${r[1]}_7d`],0)},{h:"30d",n:1,f:r=>sgn(I[`bal_${r[1]}_30d`],0)}],bx);
+  h+=H("Opciones BTC")+`<div class="kpis">`+
+   kpi("OI calls / puts",isN(I.opt_oi_call_pct)?nf(I.opt_oi_call_pct,1)+"% / "+nf(I.opt_oi_put_pct,1)+"%":"—",nf(I.opt_oi_calls_btc,0)+" / "+nf(I.opt_oi_puts_btc,0)+" BTC")+
+   kpi("Vol. 24h calls",isN(I.opt_vol24h_call_pct)?nf(I.opt_vol24h_call_pct,1)+"%":"—",nf(I.opt_vol24h_calls_btc,0)+" BTC")+
+   kpi("Mayor OI",esc(String(I.opt_strike_mayor_oi||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_oi||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_oi_btc,0)+" BTC")+
+   kpi("Mayor volumen",esc(String(I.opt_strike_mayor_vol||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_vol||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_vol_btc,0)+" BTC")+`</div>`;
+  return h});
+
+/* RDR · cripto radar */
+mod("RDR","Cripto radar · top 20",["radar"],"Cripto","Top 20 por capitalización, derivados y volatilidad",()=>{
+  const R=D.radar;if(!R)return missing("radar");const rsi=Object.fromEntries((R.rsi?.por_moneda||[]).map(r=>[r.simbolo,r.rsi_4h]));
+  let h=`<div class="kpis">${kpi("Cap. total",usd(R.globales?.market_cap_total_usd))+kpi("Dom. BTC / ETH",nf(R.globales?.dominancia_btc_pct,1)+"% / "+nf(R.globales?.dominancia_eth_pct,1)+"%")+
+    kpi("Miedo/codicia",`${R.miedo_codicia?.coinmarketcap?.valor??"—"} / ${R.miedo_codicia?.alternative_me?.valor??"—"}`,"CMC / alternative.me")+kpi("Alt season",R.altseason?.valor??"—",esc(R.altseason?.lectura||""))+
+    kpi("RSI 4h prom.",nf(R.rsi?.promedio,1),esc(R.rsi?.lectura_promedio||""))}</div>`;
+  h+=H("Top 20 · datos del "+dd(R.fecha))+table([{h:"#",f:r=>`<span class="mute">${r.puesto}</span>`},{h:"",f:r=>`<b>${esc(r.simbolo)}</b> <span class="mute">${esc(r.nombre)}</span>`},
+    {h:"Precio",n:1,f:r=>"$"+nf(r.precio_usd,r.precio_usd<10?4:2)},{h:"24h",n:1,f:r=>pct(r.cambio_24h_pct)},{h:"7d",n:1,f:r=>pct(r.cambio_7d_pct)},{h:"30d",n:1,f:r=>pct(r.cambio_30d_pct)},
+    {h:"RSI 4h",n:1,f:r=>isN(rsi[r.simbolo])?nf(rsi[r.simbolo],1):"—"},{h:"Cap.",n:1,f:r=>usd(r.market_cap_usd)}],R.top||[]);
+  return h});
+
+/* ERN · resultados */
+mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y EPS GAAP SEC, agenda",()=>{
+  const R=D.resultados;if(!R)return missing("resultados");
+  const E=D.earnings_intelligence||{};
+  const cols=[{h:"Ticker",f:r=>`<b>${esc(r.simbolos)}</b>`},{h:"Empresa",f:r=>`<span class="mute">${esc(r.empresa)}</span>`},{h:"Cap.",n:1,f:r=>usd(r.cap_usd,0)},
+    {h:"EPS",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Sorpresa",n:1,f:r=>pct(r.sorpresa_pct,1)}];
+  let h=H("EARNINGS INTELLIGENCE")+
+    table([{h:"Fecha",f:r=>esc(r.fecha||"-")},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b><div class="mute">${esc(r.empresa||"")}</div>`},
+      {h:"EPS Nasdaq",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons. Nasdaq",n:1,f:r=>nf(r.eps_consenso)},
+      {h:"Sorp. EPS",n:1,f:r=>pct(r.eps_sorpresa_pct,1)},
+      {h:"EPS GAAP SEC",n:1,f:r=>nf(r.eps_gaap_sec)},
+ {h:"Verificación",f:r=>r.eps_gaap_sec==null?'<span class="mute">sin confirmar (tercero)</span>':(r.eps_publicado!=null&&Math.round(r.eps_gaap_sec*100)!==Math.round(r.eps_publicado*100)?'<span class="neg">SEC difiere</span>':'<span class="pos">SEC coincide</span>')},
+      {h:"Ingresos SEC",n:1,f:r=>r.ingresos_publicados==null?"—":usd(r.ingresos_publicados,2)},
+      {h:"Filing",f:r=>r.fuente_primaria_url?`<a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">SEC ↗</a>`:`<span class="mute">Pendiente</span>`}], E.publicados||[]);
+  h+=R.agenda.map(p=>H(`Agenda ${dd(p.fecha)} · ${p.total}`)+table([cols[0],cols[1],cols[2],{h:"Horario",f:r=>esc(r.horario)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Año ant.",n:1,f:r=>nf(r.eps_anio_anterior)}],p.filas)).join("");
+  return h});
+
+/* FIL · SEC EDGAR */
+mod("FIL","SEC EDGAR",["edgar"],"Macro","Filings de 33 emisores con prioridad",()=>{
+  const E=D.edgar;if(!E)return missing("edgar");
+  const all=[...(E.new||[]),...(E.recent||[])];
+  return (all.length?table([{h:"Pri.",f:r=>`<span class="tag ${r.priority==="ALTA"?"neg":r.priority==="MEDIA"?"warn":""}">${esc(r.priority)}</span>`},{h:"Ticker",f:r=>`<b>${esc(r.ticker)}</b>`},
+     {h:"Form",f:r=>esc(r.form)},{h:"Motivo",f:r=>`${esc(r.reason)}<div class="mute" style="font-size:11px">${esc(r.sector)}</div>`},{h:"Presentado",f:r=>dd(r.filed)},{h:"",f:r=>`<a target="_blank" rel="noopener" href="${esc(r.url)}">SEC ↗</a>`}],all):`<div class="empty">Sin presentaciones en la ventana.</div>`)});
+
+/* FAC · Ken French */
+mod("FAC","Factores · Ken French",["kf"],"Macro","FF3, FF5 y momentum mensual",()=>{
+  const K=D.kf;if(!K)return missing("kf");
+  return`<div class="kpis">${kpi("Último mes",esc(K.latest_month?.ff5||"—"),"retornos mensuales en %")+kpi("Integridad",esc(K.integrity),"",K.integrity==="COMPLETA"?"pos":"neg")}</div><div class="doc" style="margin-top:10px">${K.html||""}</div><div class="note">Fuente: biblioteca de Kenneth French (Dartmouth).</div>`});
+
+/* MET · watchlist completa (grupo de enlace con DES) */
+let METG="Todos";
+mod("MET","Metricas · watchlist",["metricas"],"Mercados","94 símbolos cross-asset de TradingView",(el)=>{
+  if(!MET.simbolos.length)return missing("metricas");
+  const rows=MET.simbolos.filter(s=>METG==="Todos"||s.grupo===METG);
+  setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;refresh("MET")});
+    el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{LINK.sym=rows[+tr.dataset.i].sym;refresh("MET");refresh("DES");if(window.innerWidth<=900)setActive("DES");else if(!winVisible("DES"))open("DES")})});
+  return`<div class="chips">${["Todos",...MET.grupos].map(g=>`<button class="chip ${g===METG?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`+
+   table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"Ventana",f:r=>spark(HI.sym[r.sym],64,16)},
+     ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`:'<span class="mute">—</span>'}})),
+     {h:"Vol/Prom",n:1,f:r=>isN(r.volr)?`<span class="${r.volr>=1.4?"sig":""}">${nf(r.volr,2)}×</span>`:'<span class="mute">—</span>'},
+     {h:"Téc.",f:r=>{const t=r.tec?.Tech||"—";return`<span class="${/buy/i.test(t)?"pos":/sell/i.test(t)?"neg":"mute"}">${esc(t)}</span>`}},
+     {h:"RSI",n:1,f:r=>esc(r.tec?.["RSI (14)"]||"—")}],rows,{click:1}).replace(new RegExp(`(<tr class="click" data-i="${rows.findIndex(r=>r.sym===LINK.sym)}")`),'<tr class="click sel" data-i="'+rows.findIndex(r=>r.sym===LINK.sym)+'"')+
+   `<div class="note">Captura ${esc(MET.captura||"")} (UTC−3). Clic en una fila → ficha DES enlazada.</div>`});
+
+/* DES · ficha de símbolo */
+mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, técnicos y riesgo de un símbolo",()=>{
+  const s=SYM[LINK.sym];if(!s)return`<div class="empty">Elegí un símbolo en MET o escribilo en la línea de comando.</div>`;
+  const blk=(t,o,col=true)=>o?H(t)+`<div class="kpis">${Object.entries(o).map(([k,v])=>{const n=parseFloat(String(v).replace("−","-").replace(/,/g,""));const c=!col?"":/%/.test(v)&&isN(n)?(n>0?"pos":n<0?"neg":""):/buy/i.test(v)?"pos":/sell/i.test(v)?"neg":"";return kpi(esc(k),`<span class="${c}">${esc(v)}</span>`)}).join("")}</div>`:"";
+  return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${pct(s.chg)}</div>`+
+   (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
+
+/* documentos */
+function docMod(code,name,id,cat,desc,get,cls=""){
+  mod(code,name,[id],cat,desc,(el)=>{const html=get();if(!html)return missing(id);
+    setTimeout(()=>{const hs=[...el.querySelectorAll(".doc h2")];const toc=el.querySelector(".doc-toc");
+      if(toc&&hs.length>1){toc.innerHTML=hs.map((h,i)=>`<button class="chip" data-h="${i}">${esc(h.textContent.slice(0,34))}</button>`).join("");
+        toc.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{toc.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));goTo(el,hs[+b.dataset.h],toc.offsetHeight+6)})}else if(toc)toc.remove()});
+    return`<div class="doc-toc"></div><div class="doc">${html}</div>`},{cls})}
+docMod("LEC","Lectura del día","informe","Documentos","Resumen, cuadrante, acciones, cripto, escenarios y postura",()=>D.informe?.lectura_html?`<h1>Lectura del día · ${dd(D.meta.corte)}</h1>`+(D.informe.lectura_publica?"":`<p class="warn" style="font-size:12px">Versión breve: falta la lectura pública del día.</p>`)+D.informe.lectura_html:null);
+docMod("X","Lista X · canal de rumores","x","Documentos","Lectura curada de la lista X WAR ROOM (24 h)",()=>D.x?.html?(D.x.curado?"":`<p class="warn" style="font-size:12px">Sin curar: falta x-curado del día; se muestra el análisis original.</p>`)+D.x.html:null,"rumor");
+/* SRC · fuentes y frescura */
+mod("SRC","Fuentes y frescura",[],"Sistema","Estado de cada insumo frente al corte",()=>
+  table([{h:"",f:r=>`<span class="dot" style="background:${FRESH[r.estado][0]}"></span>`},{h:"Fuente",f:r=>`<b>${esc(r.nombre)}</b>`},{h:"Tipo",f:r=>r.tipo==="auto"?'<span class="tag sig">auto</span>':'<span class="tag">manual</span>'},
+    {h:"Estado",f:r=>FRESH[r.estado][1]+(r.rezago>0?` · ${r.rezago} d háb.`:"")},{h:"Obs.",f:r=>dd(r.obs)},{h:"",f:r=>r.nota?`<span class="warn" style="font-size:11px">${esc(r.nota)}</span>`:""}],D.fuentes)+
+  `<div class="note">Corte ${esc(D.meta.corte)} · build ${esc(D.meta.generado_utc)} · v${esc(D.meta.version)}. “Al día” = observación dentro del rezago normal de la fuente.</div>`);
+
+/* HLP · ayuda */
+mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class="doc">
+  <h3>Navegación</h3><table><tr><td><span class="kbd">\`</span> / <span class="kbd">Ctrl K</span></td><td>Línea de comando: funciones, símbolos y documentos</td></tr>
+  <tr><td><span class="kbd">Alt 1–6</span></td><td>Cambiar de pantalla</td></tr><tr><td><span class="kbd">Ctrl Alt [ ]</span></td><td>Pantalla anterior / siguiente</td></tr>
+  <tr><td><span class="kbd">Doble clic</span> en encabezado</td><td>Maximizar / restaurar ventana</td></tr><tr><td><span class="kbd">Esc</span></td><td>Cerrar ventana maximizada o comando</td></tr><tr><td><span class="kbd">Alt T</span></td><td>Tema día / noche</td></tr><tr><td><span class="kbd">F1</span></td><td>Esta ayuda</td></tr></table>
+  <h3>Cómo leer</h3><p>Cada ventana muestra su fuente y un punto de frescura: <span class="pos">●</span> al día · <span class="warn">●</span> rezago · <span class="neg">●</span> atrasado · <span class="mute">●</span> falta.
+  Los resúmenes llevan a su <span class="sig">→ evidencia</span>: el documento o la captura de donde sale el dato.</p>
+  <p>El <span style="color:var(--rumor)">violeta</span> se usa solo para el canal de rumores (lista X). El cian marca foco e interacción. Verde y rojo, solo dirección.</p>
+  <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla o una ventana concreta.</p>
+  <p class="mute">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
+
+/* ───────────────────────── pantallas ───────────────────────── */
+const SCREENS=[
+  {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF CRX CRX CRX CRX"','"CAL CAL CAL CAL MES MES MES MES MES MOV MOV MOV"'],rows:"1fr 1fr"},
+  {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
+  {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
+  {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"'],rows:"1fr"},
+  {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET MET DES DES DES DES"'],rows:"1fr"},
+  {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"'],rows:"1fr"},
+];
+const modsOf=sc=>[...new Set(sc.areas.join(" ").replace(/"/g,"").split(/\s+/))];
+let CUR=0,ACT=null,MAXC=null;
+
+function winHTML(code,maxed=false){const m=M[code];const ss=m.srcs.map(src).filter(Boolean);
+  const worst=ss.reduce((a,s)=>["FALTA","ERROR","ATRASADO","REZAGO","OK"].indexOf(s.estado)<["FALTA","ERROR","ATRASADO","REZAGO","OK"].indexOf(a)?s.estado:a,"OK");
+  const lbl=ss.map(s=>s.nombre.split(" · ")[0]).filter((v,i,a)=>a.indexOf(v)===i).join(" + ");
+  return`<section class="win ${m.cls||""}" data-code="${code}" tabindex="-1" ${maxed?"":`style="grid-area:${code}"`}>
+    <div class="wh" title="Doble clic: maximizar"><span class="code">${code}</span><span class="ttl">${esc(m.name)}${code==="DES"?" · "+esc(LINK.sym):""}</span>
+    <span class="src">${ss.length?`<span class="dot" style="background:${FRESH[worst][0]}" title="${FRESH[worst][1]}"></span>${esc(lbl)}`:""}</span>
+    <button class="wb" data-act="link" title="Copiar enlace">⧉</button><button class="wb" data-act="max" title="${maxed?"Restaurar":"Maximizar"}">${maxed?"✕":"⤢"}</button></div>
+    <div class="wbd"></div></section>`}
+function fill(el){const code=el.dataset.code;const body=el.querySelector(".wbd");
+  try{body.innerHTML=M[code].render(body)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
+  el.querySelector(".wh").ondblclick=()=>MAXC===code?closeMax():maximize(code);
+  el.querySelector('[data-act="max"]').onclick=()=>MAXC===code?closeMax():maximize(code);
+  el.querySelector('[data-act="link"]').onclick=()=>{const u=location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
+function refresh(code){document.querySelectorAll(`.win[data-code="${code}"]`).forEach(el=>{const n=document.createElement("div");n.innerHTML=winHTML(code,el.parentElement.id==="max");const nw=n.firstElementChild;
+  if(el.classList.contains("act"))nw.classList.add("act"); /* conserva la ventana visible en celular */
+  el.replaceWith(nw);fill(nw)})}
+const winVisible=c=>!!document.querySelector(`#desk .win[data-code="${c}"]`);
+function flash(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),700)}
+
+function renderScreen(i,push=true){CUR=i;const sc=SCREENS[i];const desk=$("#desk");closeMax(false);
+  desk.style.gridTemplateAreas=sc.areas.join(" ");desk.style.gridTemplateRows=sc.rows;
+  desk.innerHTML=modsOf(sc).map(c=>winHTML(c)).join("");desk.querySelectorAll(".win").forEach(fill);
+  ACT=modsOf(sc)[0];setActive(ACT);renderTabs();renderFoot();if(push)history.replaceState(null,"","#"+sc.id)}
+function setActive(code){ACT=code;document.querySelectorAll("#desk .win").forEach(w=>w.classList.toggle("act",w.dataset.code===code));
+  document.querySelectorAll(".wt[data-c]").forEach(t=>t.classList.toggle("on",t.dataset.c===code));
+  const t=document.querySelector(`.wt[data-c="${code}"]`),bar=$("#wtabs");
+  if(t&&bar){const l=t.offsetLeft,r=l+t.offsetWidth;if(l<bar.scrollLeft||r>bar.scrollLeft+bar.clientWidth)bar.scrollLeft=l-24}}
+function renderTabs(){const sc=SCREENS[CUR];
+  $("#wtabs").innerHTML=modsOf(sc).map(c=>`<button class="wt" data-c="${c}"><b>${c}</b>${esc(M[c].name)}</button>`).join("")+
+   `<span class="sp"></span><button class="act" data-a="src" title="Fuentes y frescura">SRC</button><button class="act" data-a="help" title="Ayuda (F1)">F1 ?</button>`;
+  document.querySelectorAll(".wt[data-c]").forEach(b=>b.onclick=()=>{setActive(b.dataset.c);const w=document.querySelector(`#desk .win[data-code="${b.dataset.c}"]`);if(w&&window.innerWidth>900)goTo($("#desk"),w,6);w&&flash(w)});
+  $('[data-a="src"]').onclick=()=>maximize("SRC");$('[data-a="help"]').onclick=()=>maximize("HLP");setActive(ACT)}
+function renderFoot(){const bad=D.fuentes.filter(f=>f.estado!=="OK").length;
+  $("#foot").innerHTML=SCREENS.map((s,i)=>`<button class="sc ${i===CUR?"on":""}" data-i="${i}"><i>${i+1}</i><span class="lbl">${s.name}</span><span class="lbl-s">${s.short||s.name}</span></button>`).join("")+
+   `<span class="sp"></span><span class="meta"><span class="dot" style="background:${bad?"var(--warn)":"var(--pos)"}"></span><button data-a="src2">${D.fuentes.length-bad}/${D.fuentes.length} fuentes al día</button></span><span class="meta">corte ${dd(D.meta.corte)}/${D.meta.corte.slice(0,4)} · v${esc(D.meta.version)}</span>`;
+  document.querySelectorAll(".sc").forEach(b=>b.onclick=()=>renderScreen(+b.dataset.i));$('[data-a="src2"]').onclick=()=>maximize("SRC")}
+function maximize(code){MAXC=code;const mx=$("#max");mx.innerHTML=winHTML(code,true);fill(mx.firstElementChild);mx.classList.add("on");history.replaceState(null,"","#w-"+code)}
+function closeMax(push=true){MAXC=null;$("#max").classList.remove("on");$("#max").innerHTML="";if(push)history.replaceState(null,"","#"+SCREENS[CUR].id)}
+function open(code){const i=SCREENS.findIndex(s=>modsOf(s).includes(code));
+  if(i>=0&&window.innerWidth<=900){if(i!==CUR)renderScreen(i);setActive(code);return}
+  if(i>=0&&window.innerWidth>900){if(i!==CUR)renderScreen(i);setActive(code);const w=document.querySelector(`#desk .win[data-code="${code}"]`);flash(w)}else maximize(code)}
+document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){e.preventDefault();open(o.dataset.open)}
+  const tk=e.target.closest(".tk");if(tk){LINK.sym=tk.dataset.s;open("DES");refresh("DES");refresh("MET")}});
+
+/* ───────────────────────── franja superior ───────────────────────── */
+function renderTop(){const s=D.informe?.semaforo;
+  $("#sem-mini").innerHTML=s?`<span class="dot" style="background:${SEMC[s.color]};box-shadow:0 0 8px ${SEMC[s.color]}"></span><span style="color:${SEMC[s.color]}">${esc(s.etiqueta.toUpperCase())} ${esc(s.vector||"")}</span>`:"";
+  $("#sem-mini").onclick=()=>open("SEM");$("#sem-mini").style.cursor="pointer";
+  const tk=MET.tape.map(t=>`<div class="tk" data-s="${esc(t.sym)}"><b>${esc(t.sym)}</b><span>${esc(t.last)}</span>${pct(t.chg)}</div>`).join("");
+  $("#tape-in").innerHTML=tk+tk}
+function tick(){const n=new Date();const f=(tz)=>n.toLocaleTimeString("es-AR",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false});
+  $("#clock").innerHTML=`${f("America/Argentina/Buenos_Aires")} <i>BA</i> · ${f("America/New_York")} <i>NY</i> · ${f("UTC")} <i>UTC</i>`}
+
+/* ───────────────────────── línea de comando ───────────────────────── */
+let PI=[],PSEL=0;
+function palItems(q){q=q.trim().toLowerCase();const out=[];
+  SCREENS.forEach((s,i)=>out.push({t:"Pantalla",c:"#"+(i+1),d:s.name,x:modsOf(s).join(" "),go:()=>renderScreen(i)}));
+  Object.values(M).forEach(m=>out.push({t:m.cat,c:m.code,d:m.name,x:m.desc,go:()=>open(m.code)}));
+  out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
+  MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{LINK.sym=s.sym;open("DES");refresh("DES");refresh("MET")}}));
+  if(!q)return out.filter(o=>o.t!=="Símbolo");
+  return out.map(o=>{const c=o.c.toLowerCase(),d=(o.d+" "+o.x).toLowerCase();
+    const sc=c===q?0:c.startsWith(q)?1:d.includes(q)?2:-1;return{...o,sc}}).filter(o=>o.sc>=0).sort((a,b)=>a.sc-b.sc).slice(0,40)}
+function palRender(){const q=$("#pal-in").value;PI=palItems(q);PSEL=Math.min(PSEL,PI.length-1);let last="";
+  $("#pal-res").innerHTML=PI.map((o,i)=>{const g=q?"":(o.t!==last?`<div class="pg">${last=o.t}</div>`:"");
+    return g+`<div class="pi ${i===PSEL?"on":""}" data-i="${i}"><b>${esc(o.c)}</b><span class="ty">${esc(o.t)}</span><span class="ds">${esc(o.d)} <i>${esc(o.x)}</i></span></div>`}).join("")||`<div class="empty">Sin resultados</div>`;
+  document.querySelectorAll(".pi").forEach(el=>{el.onclick=()=>{palClose();PI[+el.dataset.i].go()};el.onmousemove=()=>{if(PSEL!==+el.dataset.i){PSEL=+el.dataset.i;document.querySelectorAll(".pi").forEach(x=>x.classList.toggle("on",+x.dataset.i===PSEL))}}});
+  const on=document.querySelector(".pi.on");if(on){const box=$("#pal-res");if(on.offsetTop<box.scrollTop||on.offsetTop>box.scrollTop+box.clientHeight-30)box.scrollTop=on.offsetTop-box.clientHeight/2}}
+function palOpen(){$("#pal").classList.add("on");$("#pal-in").value="";PSEL=0;palRender();$("#pal-in").focus()}
+function palClose(){$("#pal").classList.remove("on")}
+$("#cmd").onclick=palOpen;$("#cmd-m").onclick=palOpen;$("#pal-x").onclick=palClose;
+/* gesto lateral entre ventanas (celular). Ignora tablas y filas deslizables. */
+(()=>{let x0=null,y0=0;const d=$("#desk");
+  d.addEventListener("touchstart",e=>{if(e.target.closest(".tw,.chips,.doc-toc,svg")){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  d.addEventListener("touchend",e=>{if(x0===null||window.innerWidth>900)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.7)return;const ms=modsOf(SCREENS[CUR]),i=ms.indexOf(ACT);
+    const j=i+(dx<0?1:-1);if(j>=0&&j<ms.length)setActive(ms[j]);else{const k=CUR+(dx<0?1:-1);if(k>=0&&k<SCREENS.length){renderScreen(k);if(dx>0)setActive(modsOf(SCREENS[k]).slice(-1)[0])}}},{passive:true})})();$("#pal").onclick=e=>{if(e.target.id==="pal")palClose()};
+$("#pal-in").oninput=()=>{PSEL=0;palRender()};
+$("#pal-in").onkeydown=e=>{if(e.key==="ArrowDown"){PSEL=Math.min(PSEL+1,PI.length-1);palRender();e.preventDefault()}
+  else if(e.key==="ArrowUp"){PSEL=Math.max(PSEL-1,0);palRender();e.preventDefault()}
+  else if(e.key==="Enter"&&PI[PSEL]){palClose();PI[PSEL].go()}else if(e.key==="Escape")palClose()};
+document.addEventListener("keydown",e=>{const inInput=e.target.tagName==="INPUT";
+  if((e.key==="`"||(e.ctrlKey&&e.key.toLowerCase()==="k"))&&!inInput){e.preventDefault();palOpen()}
+  else if(e.key==="Escape"){if($("#pal").classList.contains("on"))palClose();else if(MAXC)closeMax()}
+  else if(e.key==="F1"){e.preventDefault();maximize("HLP")}
+  else if(e.altKey&&!e.ctrlKey&&/^[1-6]$/.test(e.key)){e.preventDefault();renderScreen(+e.key-1)}
+  else if(e.ctrlKey&&e.altKey&&(e.key==="["||e.key==="]")){e.preventDefault();renderScreen((CUR+(e.key==="]"?1:SCREENS.length-1))%SCREENS.length)}});
+
+/* ───────────────────────── arranque ───────────────────────── */
+function route(){const h=location.hash.slice(1);const m=h.match(/^(w|des)-(.+)$/);const t=m?m[1]:"s",v=m?decodeURIComponent(m[2]):h;
+  if(t==="w"&&M[v]){if(!$("#desk").children.length)renderScreen(0,false);maximize(v)}
+  else if(t==="des"&&SYM[v]){LINK.sym=v;renderScreen(4,false);setActive("DES")}
+  else{const i=SCREENS.findIndex(s=>s.id===v);renderScreen(i>=0?i:0,false)}}
+document.title=`WAR ROOM TERMINAL · ${dd(D.meta.corte)}`+(D.informe?.semaforo?` · ${D.informe.semaforo.etiqueta} ${D.informe.semaforo.vector||""}`:"");
+function setSkin(k){document.documentElement.dataset.skin=k;$("#skin").textContent=k==="dia"?"◐ NOCHE":"◐ DÍA";try{localStorage.setItem("wrt-skin",k)}catch(e){}}
+let SK="noche";try{SK=localStorage.getItem("wrt-skin")||"noche"}catch(e){}
+setSkin(SK);$("#skin").onclick=()=>setSkin(document.documentElement.dataset.skin==="dia"?"noche":"dia");
+document.addEventListener("keydown",e=>{if(e.altKey&&e.key.toLowerCase()==="t"){e.preventDefault();$("#skin").click()}});
+renderTop();tick();setInterval(tick,15000);route();window.addEventListener("hashchange",route);
+</script>
+<article id="ia-texto" aria-label="Versión en texto del corte" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0"><h1>WAR ROOM TERMINAL · corte 17/12/2026</h1>
+<p>Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.</p>
+<p><strong>Semáforo de régimen:</strong> Evitar riesgo nuevo ↓</p>
+<p><strong>Régimen macro:</strong> SLOWDOWN · score −39,7
+<strong>Condiciones financieras (FCI):</strong> −1,45 ▼ (dato 2026-12-09)</p>
+<h2>Cotizaciones del cierre</h2>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Último</th>
+<th>Var. %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SPY</td>
+<td>719.12</td>
+<td>+3,30%</td>
+</tr>
+<tr>
+<td>QQQ</td>
+<td>667.57</td>
+<td>+4,48%</td>
+</tr>
+<tr>
+<td>IWM</td>
+<td>264.92</td>
+<td>+2,47%</td>
+</tr>
+<tr>
+<td>DIA</td>
+<td>490.25</td>
+<td>+2,26%</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>20.31</td>
+<td>−14,52%</td>
+</tr>
+<tr>
+<td>MOVE</td>
+<td>86.68</td>
+<td>+0,13%</td>
+</tr>
+<tr>
+<td>DXY</td>
+<td>106.044</td>
+<td>−0,51%</td>
+</tr>
+<tr>
+<td>US02Y</td>
+<td>4.819%</td>
+<td>+2,29%</td>
+</tr>
+<tr>
+<td>US10Y</td>
+<td>4.993%</td>
+<td>+1,84%</td>
+</tr>
+<tr>
+<td>US30Y</td>
+<td>5.379%</td>
+<td>+1,43%</td>
+</tr>
+<tr>
+<td>XAUUSD</td>
+<td>3,700.650</td>
+<td>+1,17%</td>
+</tr>
+<tr>
+<td>SI1!</td>
+<td>43.765</td>
+<td>+4,78%</td>
+</tr>
+<tr>
+<td>CL1!</td>
+<td>80.57</td>
+<td>+2,85%</td>
+</tr>
+<tr>
+<td>BRN1!</td>
+<td>89.66</td>
+<td>+4,04%</td>
+</tr>
+<tr>
+<td>HG1!</td>
+<td>5.4925</td>
+<td>+3,77%</td>
+</tr>
+<tr>
+<td>USDJPY</td>
+<td>161.541</td>
+<td>−0,42%</td>
+</tr>
+<tr>
+<td>EURUSD</td>
+<td>1.07274</td>
+<td>+0,56%</td>
+</tr>
+<tr>
+<td>HYG</td>
+<td>76.25</td>
+<td>+0,22%</td>
+</tr>
+<tr>
+<td>TLT</td>
+<td>80.57</td>
+<td>−1,31%</td>
+</tr>
+<tr>
+<td>BTCUSDT</td>
+<td>46,102.34</td>
+<td>+4,69%</td>
+</tr>
+<tr>
+<td>ETHUSDT</td>
+<td>1,491.35</td>
+<td>+9,62%</td>
+</tr>
+<tr>
+<td>SOLUSDT</td>
+<td>58.02</td>
+<td>+7,03%</td>
+</tr>
+<tr>
+<td>MSTR</td>
+<td>58.79</td>
+<td>+9,61%</td>
+</tr>
+<tr>
+<td>COIN</td>
+<td>92.89</td>
+<td>+7,30%</td>
+</tr>
+</tbody>
+</table>
+<h2>Cripto</h2>
+<ul>
+<li>BTC (US$): 45.830</li>
+<li>BTC 24 h %: 4,10</li>
+<li>Dominancia BTC %: 54,38</li>
+<li>Miedo/codicia: 9</li>
+<li>Funding BTC %: 0,0056</li>
+<li>Liquidaciones 24 h (US$): US$477,7 M</li>
+<li>Liquidaciones 24 h, % largos: 18,70</li>
+<li>CVD spot 15 m (US$): US$171,1 M</li>
+</ul>
+<h2>Contexto del mes (25 sesiones)</h2>
+<ul>
+<li><strong>Régimen.</strong> El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 18 sesiones así. El score fue de −26,3 a −39,7.</li>
+<li><strong>Condiciones.</strong> El FCI fue de −0,71 a −1,45: condiciones financieras más tensas.</li>
+<li><strong>Semáforo.</strong> El semáforo del informe estuvo en rojo en 10 de 10 lecturas disponibles desde el 04/12.</li>
+<li><strong>Acciones.</strong> En la ventana: SPY −4,7%, QQQ −1,8%, IWM −4,5%. SPY está −4,7% bajo su máximo del período (13/11).</li>
+<li><strong>Tasas y dólar.</strong> Rendimientos: el 2 años −5 pb hasta 4,82%; el 10 años −15 pb hasta 4,99%; DXY +2,6%; USDJPY +1,1%.</li>
+<li><strong>Materias primas.</strong> Oro −4,4%, WTI −9,4%, cobre −9,6%.</li>
+<li><strong>Volatilidad.</strong> El VIX se movió entre 18,41 (02/12) y 37,13 (20/11); cierra en 20,31.</li>
+<li><strong>Cripto.</strong> BTC −29,7% en la ventana: de US$65.181 a US$45.811, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.</li>
+<li><strong>Flujos ETF.</strong> ETF de BTC: −95.229 BTC netos en 23 días publicados; 18 con salidas.</li>
+<li><strong>Liquidaciones.</strong> Liquidaciones capturadas: US$15,06 B en 24 sesiones, 62% de largos en promedio.</li>
+</ul>
+<h2>Lectura del día</h2>
+<h3>Resumen</h3>
+<p><strong>Rojo, evitar riesgo nuevo, vector a la baja.</strong> El semáforo cambió de etiqueta y no de color. SPY subió 3,30% y QQQ 4,48% en la segunda rueda de rebote, con tecnología al frente y el VIX de pantalla en 20,31. El crédito apenas se movió: HY, high yield, 3,89% (−2 pb) e IG, grado de inversión, 1,03% (16/12). El BCE subió 25 pb y los inicios de vivienda cayeron 7,1%. BTC rebotó hasta US$45.811 con una purga de cortos, mientras el flujo de ETF siguió negativo.</p>
+<h3>Cuadrante macro</h3>
+<p><strong>Desaceleración con condiciones restrictivas y bancos centrales todavía duros.</strong> El BCE llevó su tasa de depósito a 2,75% y el Banco de Japón decide en la madrugada del 18/12.</p>
+<ul>
+<li><strong>Crédito:</strong> HY 3,89% e IG 1,03% al 16/12, ambos en el extremo caro de su año. La cola CCC−BB subió 2 pb a 1.131 pb.</li>
+<li><strong>Tasas:</strong> 10 años 4,84% (15/12) y pendiente 10–2 años en 0,19%. El fondeo a un día cedió 2 pb a 4,18%.</li>
+<li><strong>Volatilidad:</strong> VIX oficial 23,77 al 16/12; en la rueda, 20,31 (−14,52%). MOVE, volatilidad de bonos, 86,68, en calma.</li>
+<li><strong>Dólar:</strong> DXY, índice dólar, 106,044 (−0,51%), con el oro +1,17%.</li>
+</ul>
+<h3>Acciones y amplitud</h3>
+<p>El alza fue más amplia que la del 16/12 y siguió liderada por tecnología: XLK +5,73% contra consumo básico XLP +0,32%, con el equiponderado RSP en +1,74%. Los nuevos mínimos en NYSE bajaron a 146 desde 455 y el volumen comprador llegó a 82,96%, pero la medición de participación quedó incompleta. Micron publicó ingresos récord por US$63.613 M y guía de US$68.000 M ±1.500 M tras el cierre; MU cedió 5,96% después de hora y NVDA 1,89%.</p>
+<h3>Cripto</h3>
+<ul>
+<li><strong>BTC:</strong> US$45.811 (+4,10% en 24 h); miedo/codicia en 9.</li>
+<li><strong>Derivados:</strong> funding +0,0056%, interés abierto total US$96.027 M (+4,66%) y DVOL, volatilidad implícita, 73,98 (16/12).</li>
+<li><strong>Liquidaciones:</strong> US$477,70 M en 24 h, 81,3% cortos. La última hora sumó solo US$4,37 M.</li>
+<li><strong>ETF:</strong> −6.360 BTC el 16/12, con FBTC como mayor salida. Los fondos apalancados están netos cortos 2.689 contratos en CME y los gestores de activos netos largos 2.224 (14/12).</li>
+<li><strong>Flujo spot:</strong> positivo en las últimas ~45 horas (+US$171,1 M) y todavía vendedor en 7,5 días (−US$441,3 M). Las reservas de Coinbase restan 106.231 BTC en 30 días.</li>
+</ul>
+<h3>Qué cambió hoy</h3>
+<ul>
+<li><strong>Crédito:</strong> HY cedió 2 pb e IG quedó plano. <strong>Mejora parcial</strong>, el agregado sigue caro.</li>
+<li><strong>Amplitud:</strong> mínimos de 455 a 146. <strong>Mejoró</strong>, sin medición completa que lo confirme.</li>
+<li><strong>Demanda spot BTC:</strong> el flujo de corto plazo <strong>giró a positivo</strong>; el ETF y la ventana larga siguen restando.</li>
+<li><strong>T3 · purga de largos:</strong> el día liquidó cortos. <strong>Debilitada</strong>, no refutada.</li>
+<li><strong>Dólar fuerte:</strong> cedió 0,51% con el oro arriba. <strong>Girado</strong> otra vez, tras una rueda.</li>
+<li><strong>Dispersión tecnología vs consumo básico:</strong> XLK +5,73% contra XLP +0,32%, <strong>a favor</strong>.</li>
+</ul>
+<h3>Escenarios</h3>
+<table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Peso</th>
+<th>Qué lo confirmaría</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rebotes potentes dentro de un régimen frágil</td>
+<td>50%</td>
+<td>Crédito y volatilidad oficiales en zona roja, tecnología liderando y amplitud sin confirmar</td>
+</tr>
+<tr>
+<td>Rango con alivio crediticio gradual</td>
+<td>35%</td>
+<td>HY empieza a ceder, bonos en calma y mejora del flujo spot y de ETF en BTC</td>
+</tr>
+<tr>
+<td>Reparación ordenada</td>
+<td>15%</td>
+<td>Compresión conjunta del crédito, amplitud amplia y volatilidad normalizada</td>
+</tr>
+</tbody>
+</table>
+<p>Los pesos son juicio de mesa, no probabilidades estadísticas. Cinco puntos pasan del escenario frágil a la reparación por la fuerza del precio; el escenario base sigue siendo frágil.</p>
+<p><strong>Próximos catalizadores:</strong> Banco de Japón el 18/12 en la madrugada, apertura de semiconductores tras Micron, fila ETF del 17/12 y la próxima observación oficial del crédito.</p>
+<h3>Postura</h3>
+<p>Defensiva, sin cambios. Dos ruedas de rebote mejoran la cinta, pero el crédito y la volatilidad oficiales no repararon y la amplitud no se pudo medir completa. No se persigue el alza de semis ni el rebote de BTC por la purga de cortos. Se vigila que el HY comprima junto con el IG, que la amplitud confirme con medición completa y que el flujo spot de BTC persista con ETF no adverso. El plan agresivo sigue apagado.</p>
+<p><em>No es asesoramiento financiero.</em></p>
+<h2>Lista X curada (redes sociales, con contraste)</h2>
+<p>Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas: <strong>◆ dato</strong> publicado como hecho · <strong>▲ consenso</strong> de la lista · <strong>▼ contraria</strong> · <strong>◇ rumor</strong> sin confirmar. Cada bloque cierra con el contraste contra los datos del terminal.</p>
+<h3>Lo que movió el día</h3>
+<ul>
+<li><strong>◆ Micron reportó ingresos récord de US$63.610 M</strong> y guía de US$66.500–69.500 M para el próximo trimestre, con recompra ampliada (@financialjuice, @FirstSquawk).</li>
+<li><strong>◆ El S&amp;P 500 subió 3,07% hasta 7.187,97</strong> en cierre no oficial y acumuló +4,4% en dos ruedas, la mayor alza desde noviembre de 2022 (@FirstSquawk, Zerohedge).</li>
+<li><strong>◆ Nvidia ganó entre 10% y 12% en la rueda</strong> con el alivio en el frente Lutnick y Jensen Huang; el Nasdaq llegó a +4% (@DeItaone).</li>
+</ul>
+<blockquote>
+<p>Contraste: SPY +3,30%, QQQ +4,48% y tecnología XLK +5,73%, con el equiponderado RSP en +1,74%. CoinGlass registra NVDA +11,85% al cierre, pero −1,89% después de hora, y MU −5,96% después de hora: Micron publicó tras el cierre y la primera reacción fue de venta.</p>
+</blockquote>
+<h3>Fed y tasas</h3>
+<ul>
+<li><strong>◆ Hammack (Fed de Cleveland): la Fed necesitará subir la tasa unas veces más el año próximo</strong> (@KevRGordon).</li>
+<li><strong>◆ Trump volvió a pedir tasas más bajas</strong> (@FirstSquawk).</li>
+<li><strong>▼ Goldman no ve un "Fed put" antes de la primavera de 2027</strong> (Zerohedge).</li>
+<li><strong>◆ Datos del día:</strong> pedidos iniciales de desempleo 181 mil, inicios de vivienda −7,1%, ventas pendientes −0,6% en mínimo récord y GDPNow del cuarto trimestre en +1,5% (@LizAnnSonders).</li>
+</ul>
+<blockquote>
+<p>Contraste: la duración perdió con el rally, TLT −1,31% e IEF −0,70%. El rendimiento a 2 años en pantalla quedó en 4,819%.</p>
+</blockquote>
+<h3>Dólar y posicionamiento</h3>
+<ul>
+<li><strong>▼ McElligott: el "pain trade" de fin de año es al alza y el 85% del S&amp;P está posicionado en contra</strong> (Zerohedge).</li>
+<li><strong>◆ El peso mexicano acumula más de 13% de depreciación en tres meses</strong> (@cacus).</li>
+</ul>
+<blockquote>
+<p>Contraste: DXY, índice dólar, 106,044 (−0,51%) y yen en 161,541 (−0,42%). El dólar cedió en la rueda del rally.</p>
+</blockquote>
+<h3>Commodities</h3>
+<ul>
+<li><strong>◆ Brent cerró en US$89,66 y WTI en US$81,51</strong> (@staunovo).</li>
+<li><strong>◆ Chris Wright: no hay ventas significativas de crudo venezolano a China</strong> (@staunovo).</li>
+</ul>
+<blockquote>
+<p>Contraste: WTI 81,586 (+3,07%), energía XLE +2,64% y oro +1,17% hasta 3.700,65.</p>
+</blockquote>
+<h3>Geopolítica</h3>
+<ul>
+<li><strong>◆ Nuevos lanzamientos de misiles iraníes desde Qeshm, Jask y Bandar Abbas</strong>, y Trump afirmó que EE. UU. controla el estrecho de Ormuz (@WW3_Monitor).</li>
+<li><strong>◆ El canciller iraní dijo que no hay negociación seria con EE. UU.</strong> (@DeItaone).</li>
+</ul>
+<blockquote>
+<p>Canal a precios: el crudo subió por segunda rueda.</p>
+</blockquote>
+<h3>Cripto</h3>
+<ul>
+<li><strong>◆ CryptoQuant: BTC cae 65,5% desde su máximo mientras la oferta de USDT bajó solo 1,3%</strong>; Binance concentra el 63% de las stablecoins en exchanges.</li>
+<li><strong>▼ La relación BTC/oro quedó negativa por primera vez en su historia</strong> (@FinanceLancelot).</li>
+<li><strong>◆ CZ: BNB es su mayor tenencia y compró BTC spot a diario durante una caída de 37%</strong> (@beincrypto).</li>
+</ul>
+<blockquote>
+<p>Contraste: BTC US$45.811 (+4,10% en 24 h) con miedo/codicia en 9. Liquidaciones por US$477,70 M, 81,3% de cortos. El ETF restó 6.360 BTC el 16/12 y las reservas de Binance suman 31.731 BTC en 30 días mientras las de Coinbase restan 106.231.</p>
+</blockquote>
+<h3>Rumores</h3>
+<ul>
+<li><strong>◇ Alice Huang y Kang Wei serían acusados "muy, muy pronto" por desviar chips de Nvidia a China</strong> (@sentdefender).</li>
+<li><strong>◇ Irán reportó una mina naval en Ormuz</strong> (@WW3_Monitor).</li>
+<li><strong>◇ Alibaba, Tencent y ByteDance buscarían achicar sus contratos de memoria con SK Hynix y Samsung</strong> (@negligible_cap).</li>
+</ul>
+<h3>Contradicciones abiertas</h3>
+<ol>
+<li>La lista celebra la "revolución de la IA", pero Micron y los semis devolvieron parte del alza después de hora.</li>
+<li>El precio de BTC sube y el dinero estadounidense no acompaña: ETF negativo, Coinbase drenando y fondos apalancados netos cortos en CME.</li>
+<li>Trump pide bajar tasas, Hammack anticipa más subas y Goldman descarta un rescate de la Fed hasta 2027.</li>
+</ol>
+<p><strong>Para mañana:</strong> ¿qué decide el Banco de Japón? ¿Los semis sostienen la apertura tras el después de hora? ¿La fila ETF del 17/12 confirma o corta el drenaje?</p>
+<hr />
+<p>Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-17T23:07:15+00:00</p></article>
+</body>
+</html>
