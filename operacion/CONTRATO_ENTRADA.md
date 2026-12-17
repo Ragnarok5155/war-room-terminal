@@ -14,6 +14,7 @@ Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercad
 | CoinGlass · liquidaciones | `coinglass-liquidaciones_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
 | CoinGlass · order flow | `coinglass-orderflow_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
 | CoinGlass · on-chain | `coinglass-onchain_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| CoinGlass · institucional | `coinglass-institucional_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
 | Informe War Room | `analisis_macro_*.md` | `.md` | No (fuente del semáforo) |
 | Lista X · análisis | `x-analisis_AAAA-MM-DD.docx` | `.docx` | No |
 | Lista X · recopilatorio | `x-posts_AAAA-MM-DD.docx` | `.docx` | No |

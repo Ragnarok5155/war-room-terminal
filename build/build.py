@@ -885,6 +885,7 @@ def main():
         "cg_liq": ("coinglass-liquidaciones_*.md", "CoinGlass · liquidaciones"),
         "cg_flow": ("coinglass-orderflow_*.md", "CoinGlass · order flow"),
         "cg_onchain": ("coinglass-onchain_*.md", "CoinGlass · on-chain"),
+        "cg_inst": ("coinglass-institucional_*.md", "CoinGlass · institucional"),
         "informe": ("analisis_macro_*.md", "War Room · informe"),
         "lectura": ("lectura_*.md", "War Room · lectura pública"),
         "x": ("x-curado_*.md", "Lista X · curada"),
