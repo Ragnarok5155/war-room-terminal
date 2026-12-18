@@ -36,6 +36,127 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | MSTR | 59.13 | +0,56% |
 | COIN | 93.68 | +0,87% |
 
+## Series oficiales (FRED)
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.99% | 2026-12-17 |
+| BB OAS | 2.22% | 2026-12-17 |
+| B OAS | 4.16% | 2026-12-17 |
+| HY agregado OAS | 3.71% | 2026-12-17 |
+| CCC y peor OAS | 13.54% | 2026-12-17 |
+| Treasury 2Y | 4.71% | 2026-12-16 |
+| Treasury 10Y | 4.9% | 2026-12-16 |
+| Treasury 30Y | 5.3% | 2026-12-16 |
+| Curva 10Y-2Y | 0.18% | 2026-12-17 |
+| Curva 10Y-3M | 0.59% | 2026-12-17 |
+| Breakeven 10Y | 2.13% | 2026-12-17 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8474% | 2026-12-11 |
+| Fed funds efectiva | 4.14% | 2026-12-16 |
+| SOFR | 4.17% | 2026-12-17 |
+| EFFR | 4.14% | 2026-12-17 |
+| VIX | 20.38 | 2026-12-17 |
+| VXN (Nasdaq 100) | 27.11 | 2026-12-17 |
+| OVX (crudo) | 40.3 | 2026-12-17 |
+| Balance de la Fed | 6749679.0 | 2026-12-16 |
+| Cuenta del Tesoro (TGA) | 849676.0 | 2026-12-16 |
+| Reverse repo overnight | 19.502 | 2026-12-17 |
+| NFCI · condiciones financieras (Chicago Fed) | -0.433 | 2026-12-11 |
+| Estres financiero (St. Louis Fed) | -0.2243 | 2026-12-11 |
+| Brent spot (EIA) | 83.33 | 2026-12-15 |
+| WTI spot Cushing (EIA) | 77.73 | 2026-12-15 |
+| Dolar amplio (Fed) | 125.1602 | 2026-12-11 |
+| Hipoteca 30Y | 7.15% | 2026-12-17 |
+| Nasdaq Composite | 24420.18 | 2026-12-17 |
+| BTC Coinbase | 45209.81 | 2026-12-17 |
+| SKEW (Cboe) | 141.01 | 2026-12-17 |
+| VVIX (Cboe) | 92.99 | 2026-12-17 |
+| JGB 10Y (Ministerio de Finanzas) | 2.701% | 2026-12-17 |
+| JGB 30Y (Ministerio de Finanzas) | 3.939% | 2026-12-17 |
+| JGB 40Y (Ministerio de Finanzas) | 3.978% | 2026-12-17 |
+| Distancia CCC - BB | 1131.9999999999998 | 2026-12-17 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8100000000000005% | 2026-12-16 |
+| Spread Brent - WTI spot (EIA) | 5.599999999999994 | 2026-12-15 |
+| Liquidez neta (Fed - TGA - RRP) | 5890.132 | 2026-12-16 |
+
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-16 | NY Empire State Manufacturing Index | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI | -  | - (n=0) | 0 (vinculada) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI | -  | - (n=0) | 0 (vinculada) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | Redbook | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.13% / -0.90% / +4.05% |
+| 2026-12-16 | US Foreign Buying, T-bonds | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | Overall Net Capital Flow | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | TIC Net Long-Term Transactions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | TIC Net Long-Term Transactions including Swaps | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | API Weekly Crude Oil Stock | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / +0.38% / +4.66% |
+| 2026-12-16 | Adjusted Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Core Machinery Orders | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Core Machinery Orders | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Exports | −3,6 % | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Imports | 1,8 % | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Manufacturing & Services PMI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+| 2026-12-16 | S&P Global Manufacturing PMI | 1,3  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+| 2026-12-16 | S&P Global Services PMI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+
+### Agenda de cinco sesiones NYSE
+
+Cobertura por fecha: {'2026-12-21': 'error: TimeoutError', '2026-12-22': 'error: TimeoutError', '2026-12-23': 'error: TimeoutError', '2026-12-24': 'error: TimeoutError', '2026-12-28': 'error: TimeoutError'}. Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.
+
+| Fecha NY | Hora UTC | Evento | Consenso | Fuente |
+|---|---|---|---|---|
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · NY Empire State Manufacturing Index | 15.90 | 7.80 | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI | 5.7% | 6.3% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI | -0.1% | 0.1% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI ex. Food/Energy/Transport | 4.9% | 4.8% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI ex. Food/Energy/Transport | 0.4% | 0.4% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · Redbook | 9.8% | 9.6% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · US Foreign Buying, T-bonds | -22.80B | 80.80B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · Overall Net Capital Flow | 19.10B | 265.60B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · TIC Net Long-Term Transactions | -13.7B | 160.1B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · TIC Net Long-Term Transactions including Swaps | -13.70B | 160.10B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · API Weekly Crude Oil Stock | -1.432M | 2.231M | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Adjusted Trade Balance | -0.75T | -0.77T | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Core Machinery Orders | 0.5% | -0.3% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Core Machinery Orders | 6.6% | 13.4% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Exports | 11.5% | 20.5% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Imports | 27.5% | 21.6% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Trade Balance | -1,216.6B | -480.7B | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Manufacturing & Services PMI | 53.00 | 51.70 | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · S&P Global Manufacturing PMI | 54.8 | 53.6 | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · S&P Global Services PMI | 52.7 | 50.9 | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS.
+
+Última consulta exitosa: 2026-12-18T18:09:49+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
 ## Cripto
 
 - BTC (US$): 45.587
@@ -233,4 +354,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-18T22:56:03+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-18T22:56:50+00:00
