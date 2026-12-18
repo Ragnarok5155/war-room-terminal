@@ -421,7 +421,8 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
 /* MAC · tablero FRED completo */
 mod("MAC","Macro · FRED",["fred"],"Macro","38 series oficiales por bloque, con z y percentil",()=>{
   if(!FR.length)return missing("fred");const bl=[...new Set(FR.map(s=>s.bloque))];
-  return bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
+  const ob=FR.map(s=>s.fecha_obs).filter(Boolean).sort().pop();
+  return`<div class="note">FRED publica cada serie con uno o más días hábiles de rezago: “Obs” es la fecha de mercado del dato. Último dato disponible: ${dd(ob)}.</div>`+bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
     {h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>isN(r.z)?`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`:"—"},
     {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>`<span class="${r.frescura==="OK"?"":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
   (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])}</div>`:"")});
@@ -533,6 +534,11 @@ mod("ONC","On-chain BTC",["cg_onchain"],"Cripto","Direcciones, ballenas, oferta 
    kpi("Depósito / retiro exch.",nf(O.oc_exchange_deposit_addresses,0),"retiro "+nf(O.oc_exchange_withdrawal_addresses,0))}</div>
    <div class="note">Dato on-chain del ${dd(O.oc_fecha_dato)}</div>`});
 
+/* contrato de opciones "Deribit BTC-25DEC26-40000-P" → Put $40.000 · vence 25/12/26 */
+function optK(k,c,btc){const s=String(c||"");const m=s.match(/^(\S+)\s+([A-Z]+)-(\d{1,2})([A-Z]{3})(\d{2})-(\d+)-([CP])$/);
+  if(!m)return kpi(k,esc(s||"—"),isN(btc)?nf(btc,0)+" BTC":"");
+  const ms={JAN:"01",FEB:"02",MAR:"03",APR:"04",MAY:"05",JUN:"06",JUL:"07",AUG:"08",SEP:"09",OCT:"10",NOV:"11",DEC:"12"};
+  return kpi(k,`${m[7]==="P"?"Put":"Call"} $${nf(+m[6],0)}`,`vence ${m[3].padStart(2,"0")}/${ms[m[4]]||m[4]}/${m[5]} · ${esc(m[1])} · ${nf(btc,0)} BTC`)}
 /* INS · dinero institucional */
 mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (COT), reservas en exchanges y opciones",()=>{
   if(!D.cg_inst)return missing("cg_inst");const I=CGi,fl=I.etf_flujo_diario_btc;
@@ -556,8 +562,7 @@ mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (
   h+=H("Opciones BTC")+`<div class="kpis">`+
    kpi("OI calls / puts",isN(I.opt_oi_call_pct)?nf(I.opt_oi_call_pct,1)+"% / "+nf(I.opt_oi_put_pct,1)+"%":"—",nf(I.opt_oi_calls_btc,0)+" / "+nf(I.opt_oi_puts_btc,0)+" BTC")+
    kpi("Vol. 24h calls",isN(I.opt_vol24h_call_pct)?nf(I.opt_vol24h_call_pct,1)+"%":"—",nf(I.opt_vol24h_calls_btc,0)+" BTC")+
-   kpi("Mayor OI",esc(String(I.opt_strike_mayor_oi||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_oi||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_oi_btc,0)+" BTC")+
-   kpi("Mayor volumen",esc(String(I.opt_strike_mayor_vol||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_vol||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_vol_btc,0)+" BTC")+`</div>`;
+   optK("Mayor OI",I.opt_strike_mayor_oi,I.opt_strike_mayor_oi_btc)+optK("Mayor volumen",I.opt_strike_mayor_vol,I.opt_strike_mayor_vol_btc)+`</div>`;
   const eq=[["SPY","spy"],["QQQ","qqq"],["DIA","dia"],["IWM","iwm"]].filter(e=>isN(I[`eq_${e[1]}_pct`])),ac=[["NVDA","nvda"],["MU","mu"],["GOOGL","googl"],["SNDK","sndk"]].filter(e=>isN(I[`eq_${e[1]}_pct`]));
   if(eq.length||ac.length||isN(I.eq_breadth_up)){h+=H("Renta variable · vista CoinGlass")+`<div class="kpis">`+eq.map(e=>kpi(e[0],isN(I[`eq_${e[1]}_precio`])?"$"+nf(I[`eq_${e[1]}_precio`],2):"—",pct(I[`eq_${e[1]}_pct`]))).join("")+
     (isN(I.eq_breadth_up)?kpi("Suben / bajan",nf(I.eq_breadth_up,0)+" / "+nf(I.eq_breadth_down,0),isN(I.eq_breadth_ratio)?"ratio "+nf(I.eq_breadth_ratio,2):""):"")+
