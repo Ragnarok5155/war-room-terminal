@@ -472,7 +472,7 @@ mod("DER","Derivados cripto",["cg_mercado","radar"],"Cripto","OI, funding, long/
   let h=H("CoinGlass · captura "+(CGm.captura_utc_inicio||"").slice(11,16)+" UTC")+`<div class="kpis">`+
    kpi("OI total",usd(CGm.oi_total),pct(CGm.oi_total_24h_pct)+" 24h")+kpi("OI BTC",usd(CGm.oi_btc_total),pct(CGm.oi_btc_24h_pct)+" 24h")+
    kpi("Long/short global",(v=>isN(v)?nf(v,2)+"% L":"—")(isN(CGm.long_short_global)?CGm.long_short_global:parseFloat(String(CGm.long_short_global??"").split("/")[0])))+
-   kpi("Coinbase premium",isN(CGm.coinbase_premium_pct)?sgn(CGm.coinbase_premium_pct,2,"%"):"—",`racha neg. ${CGm.coinbase_racha_negativa_dias??"—"} d · pct1a ${nf(CGm.coinbase_premium_percentil_1y,0)}`)+
+   kpi("Coinbase premium",isN(CGm.coinbase_premium_pct)?sgn(CGm.coinbase_premium_pct,2,"%"):"—",`30d ${isN(CGm.coinbase_premium_30d_pct)?sgn(CGm.coinbase_premium_30d_pct,2,"%"):"—"} · racha neg. ${CGm.coinbase_racha_negativa_dias??"—"} d · pct1a ${nf(CGm.coinbase_premium_percentil_1y,0)}`)+
    kpi("Vol. futuros 24h",usd(CGm.vol_futuros_24h),"spot "+usd(CGm.vol_spot_24h))+kpi("RSI promedio",nf(CGm.avg_rsi,1))+
    kpi("ETF días neg. (10)",CGm.etf_dias_negativos_ultimos_10??"—",esc(CGm.etf_fondo_mayor_salida||""))+kpi("Options OI",CGm.options_oi==null?'<span class="mute">no citable</span>':usd(CGm.options_oi))+`</div>`;
   if(R.okx?.length)h+=H("OKX")+table([{h:"",f:r=>`<b>${esc(r.simbolo)}</b>`},{h:"OI",n:1,f:r=>usd(r.interes_abierto_usd)},{h:"Funding anual.",n:1,f:r=>pct(r.funding_anualizado_pct)}],R.okx);
@@ -498,9 +498,12 @@ mod("LIQ","Liquidaciones",["cg_liq"],"Cripto","Totales por ventana, mapa e imane
   const tot=[["1h",L.liq_1h_total],["4h",L.liq_4h_total],["12h",L.liq_12h_total],["24h",L.liq_24h_total]];const mx=Math.max(...tot.map(t=>t[1]||0));
   let h=H("Totales")+tot.map(t=>`<div style="display:grid;grid-template-columns:38px 1fr 80px;gap:8px;align-items:center;margin:3px 0"><span class="mute">${t[0]}</span><div class="bar"><i style="left:0;width:${(t[1]||0)/mx*100}%;background:var(--tx2)"></i></div><span class="num">${usd(t[1])}</span></div>`).join("");
   if(isN(L.liq_24h_long_pct))h+=`<div style="margin:8px 0 2px;display:flex;justify-content:space-between;font-size:11px"><span class="neg">longs ${usd(L.liq_24h_long)} · ${nf(L.liq_24h_long_pct,1)}%</span><span class="pos">shorts ${usd(L.liq_24h_short)}</span></div><div class="bar" style="height:8px"><i style="left:0;width:${L.liq_24h_long_pct}%;background:var(--neg)"></i><i style="right:0;width:${100-L.liq_24h_long_pct}%;background:var(--pos)"></i></div>`;
+  if(isN(L.liq_4h_long)&&isN(L.liq_4h_short))h+=`<div class="note">Últimas 4 h: longs ${usd(L.liq_4h_long)} · shorts ${usd(L.liq_4h_short)}</div>`;
+  const pa=[["BTC",L.liq_btc_24h],["ETH",L.liq_eth_24h],["Acciones tokenizadas",L.liq_acciones_tokenizadas_24h],["Metales",L.liq_metales_24h]].filter(e=>isN(e[1]));
+  if(pa.length)h+=H("Por activo · 24 h")+`<div class="kpis">${pa.map(e=>kpi(e[0],usd(e[1]),isN(L.liq_24h_total)&&L.liq_24h_total?nf(e[1]/L.liq_24h_total*100,1)+"% del total":"")).join("")}</div>`;
   h+=H("Escalera de liquidez · "+esc(L.liqlevels_vista||""))+ladder();
   h+=`<div class="kpis">${kpi("Abierto en mapa",usd(L.liqmap_total_abierto),`${L.liqmap_shorts_pct??"—"}% shorts arriba`)+kpi("Ratio cercanía",nf(L.liqmap_ratio_cercania,2),"arriba/abajo")+
-    kpi("Orden mayor",usd(L.liq_orden_mayor_usd),`${esc(L.liq_orden_mayor_lado||"")} · ${esc(L.liq_orden_mayor_venue||"")}`)+kpi("Traders 24h",nf(L.liq_traders_24h,0))}</div>`;
+    kpi("Orden mayor",usd(L.liq_orden_mayor_usd),`${esc(L.liq_orden_mayor_lado||"")} · ${esc(L.liq_orden_mayor_venue||"")}`)+kpi("Traders 24h",nf(L.liq_traders_24h,0))+(isN(L.liqmap_liquidado_24h)?kpi("Liquidado en mapa 24h",usd(L.liqmap_liquidado_24h),`longs ${usd(L.liqmap_liquidado_24h_longs)} · shorts ${usd(L.liqmap_liquidado_24h_shorts)}`):"")}</div>`;
   return h});
 
 /* FLW · order flow */
@@ -514,6 +517,9 @@ mod("FLW","Order flow",["cg_flow"],"Cripto","CVD, footprint, libro agregado y mu
     {h:"Desbalance",n:1,f:r=>sgn(F[`libro_${r[1]}_imbalance_1pct`],1,"%")},{h:"Muro bid",n:1,f:r=>isN(F[`libro_${r[1]}_muro_bid_precio`])?`${nf(F[`libro_${r[1]}_muro_bid_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_bid_usd`])}</span>`:"—"},
     {h:"Muro ask",n:1,f:r=>isN(F[`libro_${r[1]}_muro_ask_precio`])?`${nf(F[`libro_${r[1]}_muro_ask_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_ask_usd`])}</span>`:"—"}],bk);
   if(isN(F.muro_cercano_bid_precio)||isN(F.muro_cercano_ask_precio))h+=`<div class="note">Muro más cercano: bid <b style="color:var(--tx)">${nf(F.muro_cercano_bid_precio,0)}</b> ${usd(F.muro_cercano_bid_usd)} (${sgn(F.muro_cercano_bid_dist_pct,2,"%")}) · ask <b style="color:var(--tx)">${nf(F.muro_cercano_ask_precio,0)}</b> ${usd(F.muro_cercano_ask_usd)} (${sgn(F.muro_cercano_ask_dist_pct,2,"%")})${F.muros_bid_ask_ratio?" · bid:ask "+esc(F.muros_bid_ask_ratio):""}</div>`;
+  const mv=Object.entries(F.muros_neto_por_venue||{}).filter(e=>isN(e[1]));
+  if(mv.length){const mm=Math.max(...mv.map(e=>Math.abs(e[1])));h+=H("Muros · neto bid − ask por venue")+mv.map(e=>`<div style="display:grid;grid-template-columns:120px 1fr 80px;gap:8px;align-items:center;margin:3px 0"><span class="mute">${esc(e[0])}</span><div class="bar">${e[1]>=0?`<i style="left:50%;width:${e[1]/mm*50}%;background:var(--pos)"></i>`:`<i style="right:50%;width:${-e[1]/mm*50}%;background:var(--neg)"></i>`}</div><span class="num ${e[1]>0?"pos":e[1]<0?"neg":""}">${usd(e[1])}</span></div>`).join("")+
+    (isN(F.muros_abiertos)?`<div class="note">${nf(F.muros_abiertos,0)} muros abiertos · ${nf(F.muros_colocados_1h,0)} colocados y ${nf(F.muros_cancelados_1h,0)} cancelados en 1 h</div>`:"")}
   if(F.footprint_senal)h+=`<div class="note">Footprint: <b style="color:var(--tx)">${esc(F.footprint_senal)}</b> · POC 15m ${nf(F.footprint_15m_poc,0)} · delta barra ${nf(F.footprint_15m_delta_barra,1)}</div>`;
   return h});
 
@@ -545,11 +551,17 @@ mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (
   const bx=[["Coinbase","coinbase"],["Binance","binance"]].filter(b=>isN(I[`bal_${b[1]}_btc`]));
   h+=H("Reservas BTC en exchanges"+(isN(I.bal_total_btc)?" · total "+nf(I.bal_total_btc/1e6,2)+" M":""));
   if(bx.length)h+=table([{h:"Exchange",f:r=>r[0]},{h:"Saldo",n:1,f:r=>nf(I[`bal_${r[1]}_btc`],0)},{h:"24h",n:1,f:r=>sgn(I[`bal_${r[1]}_24h`],0)},{h:"7d",n:1,f:r=>sgn(I[`bal_${r[1]}_7d`],0)},{h:"30d",n:1,f:r=>sgn(I[`bal_${r[1]}_30d`],0)}],bx);
+  const bp=Object.entries(I.bal_por_exchange||{}).filter(e=>isN(e[1])).sort((a,b)=>b[1]-a[1]);
+  if(bp.length>bx.length){const bm=bp[0][1];h+=bp.map(e=>`<div style="display:grid;grid-template-columns:96px 1fr 90px;gap:8px;align-items:center;margin:3px 0"><span class="mute">${esc(e[0])}</span><div class="bar"><i style="left:0;width:${e[1]/bm*100}%;background:var(--tx2)"></i></div><span class="num">${nf(e[1],0)}</span></div>`).join("")+`<div class="note">Saldo en BTC de los ${bp.length} exchanges con mayor reserva.</div>`}
   h+=H("Opciones BTC")+`<div class="kpis">`+
    kpi("OI calls / puts",isN(I.opt_oi_call_pct)?nf(I.opt_oi_call_pct,1)+"% / "+nf(I.opt_oi_put_pct,1)+"%":"—",nf(I.opt_oi_calls_btc,0)+" / "+nf(I.opt_oi_puts_btc,0)+" BTC")+
    kpi("Vol. 24h calls",isN(I.opt_vol24h_call_pct)?nf(I.opt_vol24h_call_pct,1)+"%":"—",nf(I.opt_vol24h_calls_btc,0)+" BTC")+
    kpi("Mayor OI",esc(String(I.opt_strike_mayor_oi||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_oi||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_oi_btc,0)+" BTC")+
    kpi("Mayor volumen",esc(String(I.opt_strike_mayor_vol||"—").replace(/^\S+\s+/,"")),esc(String(I.opt_strike_mayor_vol||"").split(" ")[0])+" · "+nf(I.opt_strike_mayor_vol_btc,0)+" BTC")+`</div>`;
+  const eq=[["SPY","spy"],["QQQ","qqq"],["DIA","dia"],["IWM","iwm"]].filter(e=>isN(I[`eq_${e[1]}_pct`])),ac=[["NVDA","nvda"],["MU","mu"],["GOOGL","googl"],["SNDK","sndk"]].filter(e=>isN(I[`eq_${e[1]}_pct`]));
+  if(eq.length||ac.length||isN(I.eq_breadth_up)){h+=H("Renta variable · vista CoinGlass")+`<div class="kpis">`+eq.map(e=>kpi(e[0],isN(I[`eq_${e[1]}_precio`])?"$"+nf(I[`eq_${e[1]}_precio`],2):"—",pct(I[`eq_${e[1]}_pct`]))).join("")+
+    (isN(I.eq_breadth_up)?kpi("Suben / bajan",nf(I.eq_breadth_up,0)+" / "+nf(I.eq_breadth_down,0),isN(I.eq_breadth_ratio)?"ratio "+nf(I.eq_breadth_ratio,2):""):"")+
+    ac.map(e=>kpi(e[0],pct(I[`eq_${e[1]}_pct`]),e[1]==="nvda"&&isN(I.eq_nvda_afterhours_pct)?"después de hora "+pct(I.eq_nvda_afterhours_pct):"")).join("")+`</div>`}
   return h});
 
 /* RDR · cripto radar */
