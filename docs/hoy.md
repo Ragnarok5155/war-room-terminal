@@ -38,6 +38,8 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 ## Series oficiales (FRED)
 
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 17/12.
+
 | Serie | Nivel | Fecha del dato |
 |---|---|---|
 | IG agregado OAS | 0.99% | 2026-12-17 |
@@ -174,6 +176,9 @@ Fuente primaria: BLS.
 - CVD spot (barras de 15 min, del 17/12 00:15 al 18/12 21:30 UTC): US$103,1 M
 - CVD spot (barras de 1 h, del 11/12 08:00 al 18/12 21:00 UTC): −US$396,8 M
 - CVD spot (barras de 4 h, del 18/11 16:00 al 18/12 20:00 UTC): −US$1,6 B
+- Liquidaciones 24 h por activo: BTC US$225,4 M · ETH US$109,1 M · Acciones tokenizadas US$20,1 M · Metales US$1,8 M
+- Liquidaciones últimas 4 h: largos US$8,4 M · cortos US$49,7 M
+- Muros del libro, neto compra − venta por mercado: Binance Perp US$131,0 M · Binance Spot −US$19,0 M · OKX Perp −US$18,8 M · OKX Spot US$14,0 M · Bybit Spot US$19,1 M · Coinbase Spot −US$364,0 M · Hyperliquid Perp US$86,9 M
 - Muro más cercano: compra 45.544 (US$1,1 M) · venta 45.624 (US$7,0 M)
 
 On-chain BTC (dato del 17/12):
@@ -214,12 +219,25 @@ Reservas de BTC en exchanges (total 2.632.816 BTC):
 | Coinbase | 795.398 | +35.888 | +265 | −70.849 |
 | Binance | 702.968 | −115 | — | +31.628 |
 
+Saldo en BTC de los 10 exchanges con mayor reserva: Coinbase Pro 795.398 · Binance 702.968 · Bitfinex 438.267 · Kraken 224.408 · OKX 190.670 · Gemini 78.296 · Bybit 77.803 · Bitget 34.343 · bitFlyer 32.870 · Gate 28.255
+
 Opciones BTC:
 
 - Interés abierto calls / puts: 55,62% / 44,38%
 - Volumen 24 h en calls: 52,79%
-- Contrato con mayor interés abierto: Deribit BTC-25DEC26-40000-P (8.308 BTC)
-- Contrato con mayor volumen: Deribit BTC-1JAN27-42000-P (1.666 BTC)
+- Contrato con mayor interés abierto: Put BTC US$40.000, vence 25/12/26 (Deribit) (8.308 BTC)
+- Contrato con mayor volumen: Put BTC US$42.000, vence 01/01/27 (Deribit) (1.666 BTC)
+
+Renta variable según CoinGlass:
+
+- SPY: US$726,96 (+1,15%)
+- QQQ: US$677,33 (+1,53%)
+- DIA: US$495,36 (+1,04%)
+- IWM: US$266,73 (+0,71%)
+- NVDA: (+2,53%), después de hora −0,28%
+- MU: (−6,23%)
+- GOOGL: (+0,91%)
+- Acciones que suben / bajan: 7.889 / 3.853
 
 ## Contexto del mes (26 sesiones)
 
@@ -354,4 +372,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-18T23:13:45+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-18T23:20:30+00:00
