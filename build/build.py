@@ -552,6 +552,17 @@ def _cripto_extra(data):
                 d0, d1 = ven.split("/")
                 rango = f", del {ddmm(d0[:10])} {d0[11:16]} al {ddmm(d1[:10])} {d1[11:16]} UTC"
             L.append(f"- CVD spot (barras de {w.replace('m', ' min').replace('h', ' h')}{rango}): {_usd(v)}")
+    lq = (data.get("cg_liq") or {}).get("kpi") or {}
+    pa = [(n, lq.get(k)) for n, k in (("BTC", "liq_btc_24h"), ("ETH", "liq_eth_24h"),
+          ("Acciones tokenizadas", "liq_acciones_tokenizadas_24h"), ("Metales", "liq_metales_24h"))]
+    pa = [(n, v) for n, v in pa if isinstance(v, (int, float))]
+    if pa:
+        L.append("- Liquidaciones 24 h por activo: " + " · ".join(f"{n} {_usd(v)}" for n, v in pa))
+    if isinstance(lq.get("liq_4h_long"), (int, float)) and isinstance(lq.get("liq_4h_short"), (int, float)):
+        L.append(f"- Liquidaciones últimas 4 h: largos {_usd(lq['liq_4h_long'])} · cortos {_usd(lq['liq_4h_short'])}")
+    mv = [(n, v) for n, v in (f.get("muros_neto_por_venue") or {}).items() if isinstance(v, (int, float))]
+    if mv:
+        L.append("- Muros del libro, neto compra − venta por mercado: " + " · ".join(f"{n} {_usd(v)}" for n, v in mv))
     if isinstance(f.get("muro_cercano_bid_precio"), (int, float)) or isinstance(f.get("muro_cercano_ask_precio"), (int, float)):
         L.append(f"- Muro más cercano: compra {_n(f.get('muro_cercano_bid_precio')) or '—'} ({_usd(f.get('muro_cercano_bid_usd')) or '—'}) · "
                  f"venta {_n(f.get('muro_cercano_ask_precio')) or '—'} ({_usd(f.get('muro_cercano_ask_usd')) or '—'})")
@@ -599,16 +610,41 @@ def _cripto_institucional(data):
               "", "| Exchange | Saldo BTC | 24 h | 7 d | 30 d |", "|---|---:|---:|---:|---:|"]
         L += [f"| {n} | {_n(i.get(f'bal_{k}_btc'))} | {_sg(i.get(f'bal_{k}_24h')) or '—'} | {_sg(i.get(f'bal_{k}_7d')) or '—'} | {_sg(i.get(f'bal_{k}_30d')) or '—'} |"
               for n, k in filas]
+    bp = sorted(((k, v) for k, v in (i.get("bal_por_exchange") or {}).items() if isinstance(v, (int, float))), key=lambda e: -e[1])
+    if len(bp) > len(filas):
+        L += ["", f"Saldo en BTC de los {len(bp)} exchanges con mayor reserva: " + " · ".join(f"{k} {_n(v)}" for k, v in bp)]
     if isinstance(i.get("opt_oi_call_pct"), (int, float)):
         L += ["", "Opciones BTC:", ""]
         L += _lineas([
             ("Interés abierto calls / puts", f"{fmt(i['opt_oi_call_pct'], 2)}% / {_n(i.get('opt_oi_put_pct'), 2, '%') or '—'}"),
             ("Volumen 24 h en calls", _n(i.get("opt_vol24h_call_pct"), 2, "%")),
-            ("Contrato con mayor interés abierto", i.get("opt_strike_mayor_oi") and f"{i['opt_strike_mayor_oi']} ({_n(i.get('opt_strike_mayor_oi_btc')) or '—'} BTC)"),
-            ("Contrato con mayor volumen", i.get("opt_strike_mayor_vol") and f"{i['opt_strike_mayor_vol']} ({_n(i.get('opt_strike_mayor_vol_btc')) or '—'} BTC)"),
+            ("Contrato con mayor interés abierto", i.get("opt_strike_mayor_oi") and f"{_opt(i['opt_strike_mayor_oi'])} ({_n(i.get('opt_strike_mayor_oi_btc')) or '—'} BTC)"),
+            ("Contrato con mayor volumen", i.get("opt_strike_mayor_vol") and f"{_opt(i['opt_strike_mayor_vol'])} ({_n(i.get('opt_strike_mayor_vol_btc')) or '—'} BTC)"),
         ])
+    eq = [(n, k) for n, k in (("SPY", "spy"), ("QQQ", "qqq"), ("DIA", "dia"), ("IWM", "iwm"), ("NVDA", "nvda"), ("MU", "mu"), ("GOOGL", "googl"), ("SNDK", "sndk"))
+          if isinstance(i.get(f"eq_{k}_pct"), (int, float))]
+    if eq or isinstance(i.get("eq_breadth_up"), (int, float)):
+        L += ["", "Renta variable según CoinGlass:", ""]
+        L += [f"- {n}: {('US$' + fmt(i[f'eq_{k}_precio'], 2) + ' ') if isinstance(i.get(f'eq_{k}_precio'), (int, float)) else ''}({_sg(i[f'eq_{k}_pct'], 2, '%')})"
+              + (f", después de hora {_sg(i['eq_nvda_afterhours_pct'], 2, '%')}" if k == "nvda" and isinstance(i.get("eq_nvda_afterhours_pct"), (int, float)) else "")
+              for n, k in eq]
+        if isinstance(i.get("eq_breadth_up"), (int, float)):
+            L.append(f"- Acciones que suben / bajan: {_n(i['eq_breadth_up'])} / {_n(i.get('eq_breadth_down'))}")
     L.append("")
     return L
+
+
+_MES = {"JAN": "01", "FEB": "02", "MAR": "03", "APR": "04", "MAY": "05", "JUN": "06",
+        "JUL": "07", "AUG": "08", "SEP": "09", "OCT": "10", "NOV": "11", "DEC": "12"}
+
+
+def _opt(c):
+    """'Deribit BTC-25DEC26-40000-P' → 'Put BTC US$40.000, vence 25/12/26 (Deribit)'."""
+    m = re.match(r"^(\S+)\s+([A-Z]+)-(\d{1,2})([A-Z]{3})(\d{2})-(\d+)-([CP])$", str(c or ""))
+    if not m:
+        return str(c)
+    return (f"{'Put' if m[7] == 'P' else 'Call'} {m[2]} US${fmt(int(m[6]), 0)}, "
+            f"vence {m[3].zfill(2)}/{_MES.get(m[4], m[4])}/{m[5]} ({m[1]})")
 
 
 def fmt(v, d=1):
@@ -829,7 +865,10 @@ def texto_ia(data, lectura_md, x_md):
         L.append("")
     series = (data.get("fred") or {}).get("series") or []
     if series:
-        L += ["## Series oficiales (FRED)", "", "| Serie | Nivel | Fecha del dato |", "|---|---|---|"]
+        ult = max((x.get("fecha_obs") or "" for x in series), default="")
+        L += ["## Series oficiales (FRED)", "",
+              f"FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: {ddmm(ult) if ult else '—'}.", "",
+              "| Serie | Nivel | Fecha del dato |", "|---|---|---|"]
         L += [f"| {x.get('desc')} | {x.get('nivel')}{'%' if x.get('unidad')=='pct' else ''} | {x.get('fecha_obs')} |"
               for x in series if x.get("nivel") is not None]
         L.append("")
