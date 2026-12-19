@@ -283,6 +283,17 @@ Renta variable según CoinGlass:
 - Tesis **T7 · Fondeo a un día como tensión nueva** · sin señal el 18/12 — SOFR 4,17% (−1 pb). Sin mecanismo demostrado.
 - Tesis **Equiponderado como detector** · RSP acompaña el 18/12 — +1,16% contra QQQ +1,57%.
 
+## Mercados de predicción (Kalshi y Polymarket · captura 19/12)
+
+- Fed 2027-01: suba de 25 pb Kalshi 81% / Polymarket 83%, sin cambios 17% / 16%; pb acumulados esperados 20,9 / 20,6.
+- Fed 2027-03: suba de 25 pb Kalshi 61% / Polymarket 59%, sin cambios 37% / 37%; pb acumulados esperados 33,9 / 34,4.
+- Fed 2027-04: suba de 25 pb Kalshi 26% / Polymarket 25%, sin cambios 65% / 65%; pb acumulados esperados 37,2 / 37,9.
+- Recesión EE. UU. 2027 (kalshi, criterio NBER): 27,0%.
+- Recesión EE. UU. 2026 (polymarket, criterio PBI 2 trimestres negativos (BEA) o anuncio NBER): 1,0%.
+- Recesión EE. UU. 2027 (polymarket, criterio PBI 2 trimestres negativos (BEA) o anuncio NBER): 32,0%.
+- Brechas de 5 puntos o más entre plataformas: K6/P6 >2.7 +5,0 pts; K12/P11 si +5,0 pts.
+- Son probabilidades de mercado, no pronósticos propios ni recomendaciones.
+
 ## Lectura del día
 
 ### Resumen
@@ -403,4 +414,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T05:48:24+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:04:48+00:00
