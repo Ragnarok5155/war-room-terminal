@@ -56,11 +56,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ── cinta ── */
 #tape{height:var(--tape);overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg);position:relative}
+#tape-lbl{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 10px;background:var(--bg);border-right:1px solid var(--line2);font-size:11px;letter-spacing:.08em;color:var(--mute);white-space:nowrap}
+#tape-lbl b{color:var(--tx2);font-weight:var(--w5);margin-left:5px}
 #tape-in{display:flex;width:max-content;animation:tape 90s linear infinite}
 #tape:hover #tape-in{animation-play-state:paused}
 @keyframes tape{to{transform:translateX(-50%)}}
 .tk{height:21px;display:flex;align-items:center;gap:7px;padding:0 12px;border-right:1px solid var(--line);white-space:nowrap;cursor:pointer}
-.tk:hover{background:var(--surf2)}.tk b{font-weight:var(--w5)}
+.tk:hover{background:var(--surf2)}
+.symlink{cursor:pointer;text-decoration:underline dotted var(--line2);text-underline-offset:3px}.symlink:hover{color:var(--sig)}.tk b{font-weight:var(--w5)}
 
 /* ── pestañas de ventana ── */
 #wtabs{height:var(--tabs);display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--surf);overflow-x:auto;scrollbar-width:none}
@@ -223,7 +226,7 @@ table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
   <div id="clock"></div>
   <button id="skin" title="Cambiar tema (Alt T)">◐ DÍA</button>
 </header>
-<div id="tape"><div id="tape-in"></div></div>
+<div id="tape"><div id="tape-lbl" title="Valores del último corte, no en vivo"></div><div id="tape-in"></div></div>
 <nav id="wtabs"></nav>
 <main id="desk"></main>
 <div id="max"></div>
@@ -611,7 +614,7 @@ mod("FAC","Factores · Ken French",["kf"],"Macro","FF3, FF5 y momentum mensual",
 
 /* MET · watchlist completa (grupo de enlace con DES) */
 let METG="Todos";
-mod("MET","Metricas · watchlist",["metricas"],"Mercados","94 símbolos cross-asset de TradingView",(el)=>{
+mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length||"—"} símbolos cross-asset de TradingView`,(el)=>{
   if(!MET.simbolos.length)return missing("metricas");
   const rows=MET.simbolos.filter(s=>METG==="Todos"||s.grupo===METG);
   setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;refresh("MET")});
@@ -677,8 +680,10 @@ function winHTML(code,maxed=false){const m=M[code];const ss=m.srcs.map(src).filt
     <span class="src">${ss.length?`<span class="dot" style="background:${FRESH[worst][0]}" title="${FRESH[worst][1]}"></span>${esc(lbl)}`:""}</span>
     <button class="wb" data-act="link" title="Copiar enlace">⧉</button><button class="wb" data-act="max" title="${maxed?"Restaurar":"Maximizar"}">${maxed?"✕":"⤢"}</button></div>
     <div class="wbd"></div></section>`}
+function linkSyms(body,code){if(code==="DES"||code==="MET")return;
+  body.querySelectorAll("td,b").forEach(n=>{if(n.closest("[data-sym],a,button"))return;const s=n.textContent.trim();if(SYM[s]&&n.children.length===0){n.dataset.sym=s;n.classList.add("symlink");n.title="Abrir ficha de "+s}})}
 function fill(el){const code=el.dataset.code;const body=el.querySelector(".wbd");
-  try{body.innerHTML=M[code].render(body)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
+  try{body.innerHTML=M[code].render(body);linkSyms(body,code)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
   el.querySelector(".wh").ondblclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="max"]').onclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="link"]').onclick=()=>{const u=location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
@@ -718,24 +723,32 @@ function renderTop(){const s=D.informe?.semaforo;
   $("#sem-mini").innerHTML=s?`<span class="dot" style="background:${SEMC[s.color]};box-shadow:0 0 8px ${SEMC[s.color]}"></span><span style="color:${SEMC[s.color]}">${esc(s.etiqueta.toUpperCase())} ${esc(s.vector||"")}</span>`:"";
   $("#sem-mini").onclick=()=>open("SEM");$("#sem-mini").style.cursor="pointer";
   const tk=MET.tape.map(t=>`<div class="tk" data-s="${esc(t.sym)}"><b>${esc(t.sym)}</b><span>${esc(t.last)}</span>${pct(t.chg)}</div>`).join("");
+  const c=(D.meta?.corte||"").split("-");$("#tape-lbl").innerHTML=c.length===3?`CIERRE<b>${c[2]}/${c[1]}</b>`:"CIERRE";
+  $("#tape-in").style.paddingLeft=$("#tape-lbl").offsetWidth+"px";
   $("#tape-in").innerHTML=tk+tk}
 function tick(){const n=new Date();const f=(tz)=>n.toLocaleTimeString("es-AR",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false});
   $("#clock").innerHTML=`${f("America/Argentina/Buenos_Aires")} <i>BA</i> · ${f("America/New_York")} <i>NY</i> · ${f("UTC")} <i>UTC</i>`}
 
 /* ───────────────────────── línea de comando ───────────────────────── */
 let PI=[],PSEL=0;
+const PINNED=["SEM","BRF","CRX","MET","LEC"];
+function recGet(){try{return JSON.parse(localStorage.getItem("wrt-rec")||"[]")}catch(e){return[]}}
+function recAdd(c){try{const r=[c,...recGet().filter(x=>x!==c)].slice(0,6);localStorage.setItem("wrt-rec",JSON.stringify(r))}catch(e){}}
 function palItems(q){q=q.trim().toLowerCase();const out=[];
   SCREENS.forEach((s,i)=>out.push({t:"Pantalla",c:"#"+(i+1),d:s.name,x:modsOf(s).join(" "),go:()=>renderScreen(i)}));
   Object.values(M).forEach(m=>out.push({t:m.cat,c:m.code,d:m.name,x:m.desc,go:()=>open(m.code)}));
   out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
   MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{LINK.sym=s.sym;open("DES");refresh("DES");refresh("MET")}}));
-  if(!q)return out.filter(o=>o.t!=="Símbolo");
+  if(!q){const by=c=>out.find(o=>o.c===c);
+    const rec=recGet().map(by).filter(Boolean).map(o=>({...o,t:"Recientes"}));
+    const pin=PINNED.filter(c=>M[c]).map(by).filter(Boolean).map(o=>({...o,t:"Fijados"}));
+    return[...rec,...pin,...out.filter(o=>o.t!=="Símbolo")]}
   return out.map(o=>{const c=o.c.toLowerCase(),d=(o.d+" "+o.x).toLowerCase();
     const sc=c===q?0:c.startsWith(q)?1:d.includes(q)?2:-1;return{...o,sc}}).filter(o=>o.sc>=0).sort((a,b)=>a.sc-b.sc).slice(0,40)}
 function palRender(){const q=$("#pal-in").value;PI=palItems(q);PSEL=Math.min(PSEL,PI.length-1);let last="";
   $("#pal-res").innerHTML=PI.map((o,i)=>{const g=q?"":(o.t!==last?`<div class="pg">${last=o.t}</div>`:"");
     return g+`<div class="pi ${i===PSEL?"on":""}" data-i="${i}"><b>${esc(o.c)}</b><span class="ty">${esc(o.t)}</span><span class="ds">${esc(o.d)} <i>${esc(o.x)}</i></span></div>`}).join("")||`<div class="empty">Sin resultados</div>`;
-  document.querySelectorAll(".pi").forEach(el=>{el.onclick=()=>{palClose();PI[+el.dataset.i].go()};el.onmousemove=()=>{if(PSEL!==+el.dataset.i){PSEL=+el.dataset.i;document.querySelectorAll(".pi").forEach(x=>x.classList.toggle("on",+x.dataset.i===PSEL))}}});
+  document.querySelectorAll(".pi").forEach(el=>{el.onclick=()=>{palClose();const o=PI[+el.dataset.i];recAdd(o.c);o.go()};el.onmousemove=()=>{if(PSEL!==+el.dataset.i){PSEL=+el.dataset.i;document.querySelectorAll(".pi").forEach(x=>x.classList.toggle("on",+x.dataset.i===PSEL))}}});
   const on=document.querySelector(".pi.on");if(on){const box=$("#pal-res");if(on.offsetTop<box.scrollTop||on.offsetTop>box.scrollTop+box.clientHeight-30)box.scrollTop=on.offsetTop-box.clientHeight/2}}
 function palOpen(){$("#pal").classList.add("on");$("#pal-in").value="";PSEL=0;palRender();$("#pal-in").focus()}
 function palClose(){$("#pal").classList.remove("on")}
@@ -749,7 +762,7 @@ $("#cmd").onclick=palOpen;$("#cmd-m").onclick=palOpen;$("#pal-x").onclick=palClo
 $("#pal-in").oninput=()=>{PSEL=0;palRender()};
 $("#pal-in").onkeydown=e=>{if(e.key==="ArrowDown"){PSEL=Math.min(PSEL+1,PI.length-1);palRender();e.preventDefault()}
   else if(e.key==="ArrowUp"){PSEL=Math.max(PSEL-1,0);palRender();e.preventDefault()}
-  else if(e.key==="Enter"&&PI[PSEL]){palClose();PI[PSEL].go()}else if(e.key==="Escape")palClose()};
+  else if(e.key==="Enter"&&PI[PSEL]){palClose();recAdd(PI[PSEL].c);PI[PSEL].go()}else if(e.key==="Escape")palClose()};
 document.addEventListener("keydown",e=>{const inInput=e.target.tagName==="INPUT";
   if((e.key==="`"||(e.ctrlKey&&e.key.toLowerCase()==="k"))&&!inInput){e.preventDefault();palOpen()}
   else if(e.key==="Escape"){if($("#pal").classList.contains("on"))palClose();else if(MAXC)closeMax()}
