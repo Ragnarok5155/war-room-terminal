@@ -1072,6 +1072,35 @@ def texto_ia(data, lectura_md, x_md):
         L += ["## Cotizaciones del cierre", "", "| Símbolo | Último | Var. % |", "|---|---|---|"]
         L += [f"| {t['sym']} | {t['last']} | {sg(t.get('chg'), 2)} |" for t in tape]
         L.append("")
+    met = data.get("metricas") or {}
+    if met.get("simbolos"):
+        RT = {"strong buy": "Compra fuerte", "buy": "Compra", "neutral": "Neutral", "sell": "Venta", "strong sell": "Venta fuerte"}
+        rt = lambda v: RT.get(str(v or "").strip().lower(), str(v or "—").strip() or "—")
+        L += [f"## Watchlist completa (TradingView · {len(met['simbolos'])} símbolos en {len(met.get('grupos') or [])} bloques)", "",
+              "Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. "
+              "Es una señal de terceros, no una recomendación del terminal.", ""]
+        orden = ["Compra fuerte", "Compra", "Neutral", "Venta", "Venta fuerte"]
+        cuenta = {k: [] for k in orden}
+        for x in met["simbolos"]:
+            c = rt((x.get("tec") or {}).get("Tech"))
+            if c in cuenta:
+                cuenta[c].append(x["sym"])
+        sin = len(met["simbolos"]) - sum(len(v) for v in cuenta.values())
+        L.append("Resumen por calificación técnica: " + " · ".join(f"{k} {len(v)}" for k, v in cuenta.items()) + (f" · sin calificación {sin}" if sin else "") + ".")
+        for k in ("Compra fuerte", "Compra"):
+            if cuenta[k]:
+                L.append(f"- {k}: " + ", ".join(cuenta[k]) + ".")
+        L.append("")
+        for g in met.get("grupos") or []:
+            filas = [x for x in met["simbolos"] if x.get("grupo") == g]
+            if not filas:
+                continue
+            L += [f"### {g}", "", "| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |", "|---|---|---|---|---|---|---|---|"]
+            for x in filas:
+                t, pf = x.get("tec") or {}, x.get("perf") or {}
+                L.append(f"| {x['sym']} | {re.sub(r'\s+[A-Z]+(\s*/\s*[A-Z]+)?$', '', str(x.get('last') or '—'))} | {sg(x['chg'], 2) if isinstance(x.get('chg'), (int, float)) else '—'} | "
+                         f"{pf.get('1M') or '—'} | {rt(t.get('Tech'))} | {rt(t.get('MA'))} | {rt(t.get('Osc'))} | {t.get('RSI (14)') or '—'} |")
+            L.append("")
     series = (data.get("fred") or {}).get("series") or []
     if series:
         ult = max((x.get("fecha_obs") or "" for x in series), default="")
