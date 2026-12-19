@@ -38,7 +38,7 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 ## Series oficiales (FRED)
 
-FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 17/12.
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 18/12.
 
 | Serie | Nivel | Fecha del dato |
 |---|---|---|
@@ -47,14 +47,14 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 | B OAS | 4.16% | 2026-12-17 |
 | HY agregado OAS | 3.71% | 2026-12-17 |
 | CCC y peor OAS | 13.54% | 2026-12-17 |
-| Treasury 2Y | 4.71% | 2026-12-16 |
-| Treasury 10Y | 4.9% | 2026-12-16 |
-| Treasury 30Y | 5.3% | 2026-12-16 |
-| Curva 10Y-2Y | 0.18% | 2026-12-17 |
-| Curva 10Y-3M | 0.59% | 2026-12-17 |
-| Breakeven 10Y | 2.13% | 2026-12-17 |
+| Treasury 2Y | 4.81% | 2026-12-17 |
+| Treasury 10Y | 4.99% | 2026-12-17 |
+| Treasury 30Y | 5.38% | 2026-12-17 |
+| Curva 10Y-2Y | 0.17% | 2026-12-18 |
+| Curva 10Y-3M | 0.56% | 2026-12-18 |
+| Breakeven 10Y | 2.14% | 2026-12-18 |
 | Prima por plazo 10Y (Kim-Wright) | 0.8474% | 2026-12-11 |
-| Fed funds efectiva | 4.14% | 2026-12-16 |
+| Fed funds efectiva | 4.14% | 2026-12-17 |
 | SOFR | 4.17% | 2026-12-17 |
 | EFFR | 4.14% | 2026-12-17 |
 | VIX | 20.38 | 2026-12-17 |
@@ -62,7 +62,7 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 | OVX (crudo) | 40.3 | 2026-12-17 |
 | Balance de la Fed | 6749679.0 | 2026-12-16 |
 | Cuenta del Tesoro (TGA) | 849676.0 | 2026-12-16 |
-| Reverse repo overnight | 19.502 | 2026-12-17 |
+| Reverse repo overnight | 0.468 | 2026-12-18 |
 | NFCI · condiciones financieras (Chicago Fed) | -0.433 | 2026-12-11 |
 | Estres financiero (St. Louis Fed) | -0.2243 | 2026-12-11 |
 | Brent spot (EIA) | 83.33 | 2026-12-15 |
@@ -70,14 +70,14 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 | Dolar amplio (Fed) | 125.1602 | 2026-12-11 |
 | Hipoteca 30Y | 7.15% | 2026-12-17 |
 | Nasdaq Composite | 24420.18 | 2026-12-17 |
-| BTC Coinbase | 45209.81 | 2026-12-17 |
+| BTC Coinbase | 46252.2 | 2026-12-18 |
 | SKEW (Cboe) | 141.01 | 2026-12-17 |
-| VVIX (Cboe) | 92.99 | 2026-12-17 |
+| VVIX (Cboe) | 87.58 | 2026-12-18 |
 | JGB 10Y (Ministerio de Finanzas) | 2.701% | 2026-12-17 |
 | JGB 30Y (Ministerio de Finanzas) | 3.939% | 2026-12-17 |
 | JGB 40Y (Ministerio de Finanzas) | 3.978% | 2026-12-17 |
 | Distancia CCC - BB | 1131.9999999999998 | 2026-12-17 |
-| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8100000000000005% | 2026-12-16 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8600000000000003% | 2026-12-17 |
 | Spread Brent - WTI spot (EIA) | 5.599999999999994 | 2026-12-15 |
 | Liquidez neta (Fed - TGA - RRP) | 5890.132 | 2026-12-16 |
 
@@ -144,7 +144,7 @@ Cobertura por fecha: {'2026-12-21': 'error: TimeoutError', '2026-12-22': 'error:
 
 Fuente primaria: BLS.
 
-Última consulta exitosa: 2026-12-18T18:09:49+00:00.
+Última consulta exitosa: 2026-12-19T01:43:06+00:00.
 
 | Serie | Período | Valor | Estado | Observado UTC |
 |---|---|---:|---|---|
@@ -158,6 +158,23 @@ Fuente primaria: BLS.
 | WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
 | WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
 | WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-17 | MU | 39.65 | 38.23 | 3.71% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-17 | ACN | 4.06 | 3.9 | 4.1% | 4.06 | SEC coincide | 19436395000 | https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/0001467373-26-000057-index.htm |
+| 2026-12-17 | CTAS | 1.41 | 1.36 | 3.68% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-17 | NKE | 0.37 | 0.36 | 2.78% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-17 | GIS | 1.06 | 0.95 | 11.58% | 1.57 | SEC difiere (1.57) | 4659900000 | https://www.sec.gov/Archives/edgar/data/40704/000162828026080045/0001628280-26-080045-index.htm |
+| 2026-12-18 | CCL | — | 0.23 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-18 | DRI | — | 2.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-18 | WGO | — | 0.3 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-18 | AREC | — | -0.1 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-18 | OTLK | — | -0.08 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
 
 ## Cripto
 
@@ -372,4 +389,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-18T23:20:30+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T03:42:59+00:00
