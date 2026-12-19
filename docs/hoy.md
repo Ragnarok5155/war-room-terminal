@@ -292,14 +292,33 @@ Renta variable según CoinGlass:
 
 ## Mercados de predicción (Kalshi y Polymarket · captura 19/12)
 
-- Fed 2027-01: suba de 25 pb Kalshi 81% / Polymarket 83%, sin cambios 17% / 16%; pb acumulados esperados 20,9 / 20,6.
-- Fed 2027-03: suba de 25 pb Kalshi 61% / Polymarket 59%, sin cambios 37% / 37%; pb acumulados esperados 33,9 / 34,4.
-- Fed 2027-04: suba de 25 pb Kalshi 26% / Polymarket 25%, sin cambios 65% / 65%; pb acumulados esperados 37,2 / 37,9.
-- Recesión EE. UU. 2027 (kalshi, criterio NBER): 27,0%.
-- Recesión EE. UU. 2026 (polymarket, criterio PBI 2 trimestres negativos (BEA) o anuncio NBER): 1,0%.
-- Recesión EE. UU. 2027 (polymarket, criterio PBI 2 trimestres negativos (BEA) o anuncio NBER): 32,0%.
-- Brechas de 5 puntos o más entre plataformas: K6/P6 >2.7 +5,0 pts; K12/P11 si +5,0 pts.
-- Son probabilidades de mercado, no pronósticos propios ni recomendaciones.
+Cada par de cifras es Kalshi / Polymarket. pb acumulados: movimiento esperado de la tasa sumado desde la próxima reunión (probabilidad × puntos básicos). «vs anterior» compara con la captura del 18/12, reconstruida desde los gráficos de cada plataforma (precisión ±1-2 puntos).
+
+Senda de la Fed:
+- Reunión 2027-01: suba de 25 pb 81% / 83%, sin cambios 17% / 16%, recorte de 25 pb 0,5% / 0,5%; pb acumulados 20,9 / 20,6. Vs anterior: suba de 25 pb −0,9 pts / +1,0 pts; acumulado −0,9 pb / −0,2 pb.
+- Reunión 2027-03: suba de 25 pb 61% / 59%, sin cambios 37% / 37%, recorte de 25 pb 6,0% / 4,0%; pb acumulados 33,9 / 34,4. Vs anterior: suba de 25 pb −0,2 pts / +0,8 pts; acumulado −1,9 pb / +0,5 pb.
+- Reunión 2027-04: suba de 25 pb 26% / 25%, sin cambios 65% / 65%, recorte de 25 pb 10,0% / 9,0%; pb acumulados 37,2 / 37,9. Vs anterior: suba de 25 pb −0,6 pts / +1,0 pts; acumulado −2,4 pb / +0,8 pb.
+- Serie de pb acumulados hasta la última reunión (Kalshi): 14/12 35,8*, 15/12 35,5*, 16/12 35,4*, 17/12 38,5*, 18/12 39,6*, 19/12 37,2. * = reconstruido.
+
+Próximo dato, probabilidad por resultado (solo resultados con 5% o más en alguna plataforma; en Kalshi se deriva de sus escalones «por encima de X»):
+- CPI interanual: 3,3% 36% / 35%; 3,4% 34% / 36%; 3,5% 8% / 9%.
+- CPI núcleo interanual: 2,7% 11% / 10%; 2,8% 27% / 30%; 2,9% 44% / 45%; 3,0% 13% / 13%.
+- CPI mensual: −0,2% 9% / 9%; −0,1% 35% / 37%; 0,0% 38% / 39%; 0,1% 8% / 6%.
+- Desempleo: 3,9% 23% / 22%; 4,0% 34% / 39%; 4,1% 32% / 29%.
+- Nóminas: 0–25 mil 16% / n/d; 25–50 mil 8% / n/d; 50–75 mil 7% / n/d; 75–100 mil 15% / n/d; 100–125 mil 17% / n/d.
+
+Recesión en EE. UU. (las plataformas usan reglas distintas):
+- 2027, kalshi: 27,0%. Regla: NBER.
+- 2026, polymarket: 1,0%. Regla: PBI 2 trimestres negativos (BEA) o anuncio NBER.
+- 2027, polymarket: 32,0% (vs anterior −0,5 pts). Regla: PBI 2 trimestres negativos (BEA) o anuncio NBER.
+
+Mercados (Kalshi, solo rangos con 5% o más):
+- BTC al cierre del año: 35–40 mil US$ 8,3%; 40–45 mil US$ 19,8%; 45–50 mil US$ 32,9%; 50–55 mil US$ 23,1%; 55–60 mil US$ 9,4%.
+- BTC por debajo de, en algún momento del año: 40 mil US$ 18%; 35 mil US$ 6%; 30 mil US$ 2%.
+- S&P 500 al cierre del año: 7.000–7.200 16%; 7.200–7.400 38%; 7.400–7.600 28%; 7.600–7.800 11%.
+
+- Brechas de 5 puntos o más entre plataformas: CPI núcleo interanual, por encima de 2,7%: Kalshi 87,0% / Polymarket 92,0% (+5,0 pts); Recesión EE. UU. año siguiente, sí: Kalshi 27,0% / Polymarket 32,0% (+5,0 pts, reglas de resolución distintas).
+- Son probabilidades publicadas por cada plataforma, no pronósticos propios ni recomendaciones.
 
 ## Lectura del día
 
@@ -421,4 +440,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 21/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:31:59+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:35:32+00:00
