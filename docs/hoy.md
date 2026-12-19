@@ -11,30 +11,30 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 | Símbolo | Último | Var. % |
 |---|---|---|
-| SPY | 727.31 | +1,14% |
-| QQQ | 677.84 | +1,57% |
-| IWM | 266.80 | +0,71% |
-| DIA | 495.39 | +1,05% |
-| VIX | 17.20 | −15,56% |
-| MOVE | 87.0526 | −0,90% |
-| DXY | 106.450 | +0,40% |
+| SPY | 727.39 | +1,15% |
+| QQQ | 677.90 | +1,57% |
+| IWM | 266.81 | +0,71% |
+| DIA | 495.34 | +1,04% |
+| VIX | 17.40 | −14,58% |
+| MOVE | 87.05 | −0,90% |
+| DXY | 106.441 | +0,39% |
 | US02Y | 4.822% | +0,10% |
 | US10Y | 4.985% | −0,08% |
-| US30Y | 5.377% | +0,07% |
-| XAUUSD | 3,652.415 | −1,15% |
-| SI1! | 42.950 | −1,77% |
-| CL1! | 80.95 | +0,05% |
+| US30Y | 5.375% | +0,04% |
+| XAUUSD | 3,657.895 | −1,01% |
+| SI1! | 43.140 | −1,33% |
+| CL1! | 80.69 | −0,27% |
 | BRN1! | 90.02 | +0,40% |
-| HG1! | 5.4555 | −0,47% |
-| USDJPY | 161.821 | +0,18% |
-| EURUSD | 1.06685 | −0,53% |
+| HG1! | 5.4500 | −0,57% |
+| USDJPY | 161.798 | +0,17% |
+| EURUSD | 1.06666 | −0,55% |
 | HYG | 76.04 | −0,29% |
-| TLT | 80.35 | −0,29% |
-| BTCUSDT | 45,616.40 | +1,72% |
-| ETHUSDT | 1,497.97 | +4,19% |
-| SOLUSDT | 57.31 | +2,14% |
-| MSTR | 59.13 | +0,56% |
-| COIN | 93.68 | +0,87% |
+| TLT | 80.34 | −0,30% |
+| BTCUSDT | 47,017.63 | +2,79% |
+| ETHUSDT | 1,558.69 | +2,83% |
+| SOLUSDT | 59.94 | +3,83% |
+| MSTR | 59.15 | +0,60% |
+| COIN | 93.67 | +0,86% |
 
 ## Series oficiales (FRED)
 
@@ -262,9 +262,9 @@ Renta variable según CoinGlass:
 - **Condiciones.** El FCI fue de −0,71 a −1,52: condiciones financieras más tensas.
 - **Semáforo.** El semáforo del informe estuvo en rojo en 11 de 11 lecturas disponibles desde el 04/12.
 - **Acciones.** En la ventana: SPY −3,6%, QQQ −0,3%, IWM −3,9%. SPY está −3,6% bajo su máximo del período (13/11).
-- **Tasas y dólar.** Rendimientos: el 2 años −4 pb hasta 4,82%; el 10 años −16 pb hasta 4,99%; DXY +3,0%; USDJPY +1,3%.
-- **Materias primas.** Oro −5,6%, WTI −9,0%, cobre −10,2%.
-- **Volatilidad.** El VIX se movió entre 17,20 (18/12) y 37,13 (20/11); cierra en 17,20.
+- **Tasas y dólar.** Rendimientos: el 2 años −4 pb hasta 4,82%; el 10 años −16 pb hasta 4,99%; DXY +2,9%; USDJPY +1,3%.
+- **Materias primas.** Oro −5,5%, WTI −9,3%, cobre −10,3%.
+- **Volatilidad.** El VIX se movió entre 17,40 (18/12) y 37,13 (20/11); cierra en 17,40.
 - **Cripto.** BTC −30,1% en la ventana: de US$65.181 a US$45.587, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.
 - **Flujos ETF.** ETF de BTC: −97.259 BTC netos en 24 días publicados; 19 con salidas.
 - **Liquidaciones.** Liquidaciones capturadas: US$15,53 B en 25 sesiones, 61% de largos en promedio.
@@ -403,4 +403,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T05:45:29+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T05:48:24+00:00
