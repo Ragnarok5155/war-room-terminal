@@ -71,7 +71,7 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Sin cambios en docs/."
           else
-            git commit -m "terminal: corte $(ls entrada | tail -1)"
+            git commit -m "terminal: corte $(basename "$(ls -d entrada/20??-??-?? | tail -1)")"
             # si alguien subió algo mientras corría, se integra antes de publicar (nunca --force)
             git pull --rebase origin main
             git push
