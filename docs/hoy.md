@@ -178,25 +178,25 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 
 ## Cripto
 
-- BTC (US$): 45.587
-- BTC 24 h %: −0,78
-- Dominancia BTC %: 54,19
-- Miedo/codicia: 7
-- Funding BTC %: 0,0079
-- Liquidaciones 24 h (US$): US$478,1 M
-- Liquidaciones 24 h, % largos: 48,10
-- Interés abierto total: US$96,5 B (+0,27% 24 h)
-- Interés abierto BTC: US$35,4 B (−1,30% 24 h)
-- Largos/cortos global: 0,99% largos
-- Prima Coinbase: −0,10%
-- ETF spot, última fila publicada: −2.030 BTC (17/12)
-- CVD spot (barras de 15 min, del 17/12 00:15 al 18/12 21:30 UTC): US$103,1 M
-- CVD spot (barras de 1 h, del 11/12 08:00 al 18/12 21:00 UTC): −US$396,8 M
-- CVD spot (barras de 4 h, del 18/11 16:00 al 18/12 20:00 UTC): −US$1,6 B
-- Liquidaciones 24 h por activo: BTC US$225,4 M · ETH US$109,1 M · Acciones tokenizadas US$20,1 M · Metales US$1,8 M
-- Liquidaciones últimas 4 h: largos US$8,4 M · cortos US$49,7 M
-- Muros del libro, neto compra − venta por mercado: Binance Perp US$131,0 M · Binance Spot −US$19,0 M · OKX Perp −US$18,8 M · OKX Spot US$14,0 M · Bybit Spot US$19,1 M · Coinbase Spot −US$364,0 M · Hyperliquid Perp US$86,9 M
-- Muro más cercano: compra 45.544 (US$1,1 M) · venta 45.624 (US$7,0 M)
+- BTC (US$): 46.876
+- BTC 24 h %: 5,09
+- Dominancia BTC %: 54,45
+- Miedo/codicia: 11
+- Funding BTC %: 0,0092
+- Liquidaciones 24 h (US$): US$534,9 M
+- Liquidaciones 24 h, % largos: 21,60
+- Interés abierto total: US$98,7 B (+5,56% 24 h)
+- Interés abierto BTC: US$36,5 B (−1,49% 24 h)
+- Largos/cortos global: 51,07% largos / 48,93% cortos
+- Prima Coinbase: −0,09%
+- ETF spot, última fila publicada: −134 BTC (18/12)
+- CVD spot (barras de 15 min, del 17/12 07:45 al 19/12 05:00 UTC): US$113,1 M
+- CVD spot (barras de 1 h, del 11/12 16:00 al 19/12 05:00 UTC): −US$279,4 M
+- CVD spot (barras de 4 h, del 19/11 00:00 al 19/12 04:00 UTC): −US$1,5 B
+- Liquidaciones 24 h por activo: BTC US$220,6 M · ETH US$160,7 M · Acciones tokenizadas US$35,7 M · Metales US$1,6 M
+- Liquidaciones últimas 4 h: largos US$6,7 M · cortos US$72,7 M
+- Muros del libro, neto compra − venta por mercado: binance_perp US$121,0 M · binance_spot US$19,6 M · okx_perp US$16,4 M · okx_spot US$10,4 M · bybit_perp US$8,7 M · bybit_spot US$18,7 M · coinbase_spot −US$369,0 M · hyperliquid_perp US$98,1 M
+- Muro más cercano: compra 46.882 (US$1,1 M) · venta 46.902 (US$1,9 M)
 
 On-chain BTC (dato del 17/12):
 
@@ -208,53 +208,60 @@ On-chain BTC (dato del 17/12):
 
 ## Cripto institucional
 
-ETF spot de BTC (última fila publicada: 17/12):
+ETF spot de BTC (última fila publicada: 18/12):
 
-- Flujo diario: −2.030 BTC (−US$89,40 M)
-- Activos netos: US$66,44 B
+- Flujo diario: −134 BTC (−US$6,00 M)
+- Activos netos: US$66,34 B
 - Flujo neto acumulado: US$49,51 B
-- Volumen diario: US$2,30 B
+- Volumen diario: US$2,02 B
 
 | Fondo | AUM | Participación |
 |---|---:|---:|
-| IBIT | US$33,17 B | 49,9% |
+| IBIT | US$33,17 B | 50,0% |
 | FBTC | US$14,92 B | 22,5% |
 | BTC | US$5,42 B | 8,2% |
-| GBTC | US$5,40 B | 8,1% |
+| GBTC | US$5,29 B | 8,0% |
 | BITB | US$2,53 B | 3,8% |
 
-CME, posiciones COT de la CFTC (reporte semanal, dato del 14/12; en contratos, largos − cortos):
+CME, posiciones COT de la CFTC (reporte semanal, dato del 16/12; en contratos, largos − cortos):
 
-- Fondos apalancados, neto: −2.689
-- Gestores de activos, neto: +2.224
-- Interés abierto: 18.931 (−42 en la semana)
+- Fondos apalancados, neto: −2.942
+- Gestores de activos, neto: +2.937
+- Interés abierto: 20.669 (+1.738 en la semana)
 
-Reservas de BTC en exchanges (total 2.632.816 BTC):
+Reservas de BTC en exchanges (total 2.626.878 BTC):
 
 | Exchange | Saldo BTC | 24 h | 7 d | 30 d |
 |---|---:|---:|---:|---:|
-| Coinbase | 795.398 | +35.888 | +265 | −70.849 |
-| Binance | 702.968 | −115 | — | +31.628 |
+| Coinbase | 790.000 | −5.447 | −5.712 | −73.575 |
+| Binance | 702.796 | −1.975 | — | +29.586 |
 
-Saldo en BTC de los 10 exchanges con mayor reserva: Coinbase Pro 795.398 · Binance 702.968 · Bitfinex 438.267 · Kraken 224.408 · OKX 190.670 · Gemini 78.296 · Bybit 77.803 · Bitget 34.343 · bitFlyer 32.870 · Gate 28.255
+Saldo en BTC de los 10 exchanges con mayor reserva: Coinbase Pro 790.000 · Binance 702.796 · Bitfinex 438.303 · Kraken 224.236 · OKX 190.045 · Gemini 78.192 · Bybit 78.178 · Bitget 34.343 · bitFlyer 32.880 · Gate 28.420
 
 Opciones BTC:
 
-- Interés abierto calls / puts: 55,62% / 44,38%
-- Volumen 24 h en calls: 52,79%
-- Contrato con mayor interés abierto: Put BTC US$40.000, vence 25/12/26 (Deribit) (8.308 BTC)
-- Contrato con mayor volumen: Put BTC US$42.000, vence 01/01/27 (Deribit) (1.666 BTC)
+- Interés abierto calls / puts: 55,39% / 44,61%
+- Volumen 24 h en calls: 55,59%
+- Contrato con mayor interés abierto: Put BTC US$40.000, vence 25/12/26 (Deribit) (8.372 BTC)
+- Contrato con mayor volumen: Put BTC US$42.000, vence 01/01/27 (Deribit) (1.663 BTC)
+
+ETF spot de ETH (última fila publicada 2026-12-18):
+
+- Flujo del día: +29.920 ETH
+- Activos totales: US$14,44 B
+- Días con salidas en las últimas 10 ruedas: 5
+- Mayor salida del día: FETH (−3.130 ETH)
 
 Renta variable según CoinGlass:
 
-- SPY: US$726,96 (+1,15%)
-- QQQ: US$677,33 (+1,53%)
-- DIA: US$495,36 (+1,04%)
-- IWM: US$266,73 (+0,71%)
-- NVDA: (+2,53%), después de hora −0,28%
-- MU: (−6,23%)
-- GOOGL: (+0,91%)
-- Acciones que suben / bajan: 7.889 / 3.853
+- SPY: US$728,41 (+1,15%)
+- QQQ: US$679,26 (+1,57%)
+- DIA: US$495,82 (+1,04%)
+- IWM: US$267,29 (+0,71%)
+- NVDA: (+2,50%)
+- MU: (−6,22%)
+- GOOGL: (+0,92%)
+- Acciones que suben / bajan: 8.626 / 4.243
 
 ## Contexto del mes (26 sesiones)
 
@@ -265,9 +272,9 @@ Renta variable según CoinGlass:
 - **Tasas y dólar.** Rendimientos: el 2 años −4 pb hasta 4,82%; el 10 años −16 pb hasta 4,99%; DXY +2,9%; USDJPY +1,3%.
 - **Materias primas.** Oro −5,5%, WTI −9,3%, cobre −10,3%.
 - **Volatilidad.** El VIX se movió entre 17,40 (18/12) y 37,13 (20/11); cierra en 17,40.
-- **Cripto.** BTC −30,1% en la ventana: de US$65.181 a US$45.587, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.
-- **Flujos ETF.** ETF de BTC: −97.259 BTC netos en 24 días publicados; 19 con salidas.
-- **Liquidaciones.** Liquidaciones capturadas: US$15,53 B en 25 sesiones, 61% de largos en promedio.
+- **Cripto.** BTC −28,1% en la ventana: de US$65.181 a US$46.876, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.
+- **Flujos ETF.** ETF de BTC: −95.362 BTC netos en 24 días publicados; 19 con salidas.
+- **Liquidaciones.** Liquidaciones capturadas: US$15,59 B en 25 sesiones, 60% de largos en promedio.
 
 ## Hilos y tesis en seguimiento
 
@@ -414,4 +421,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:19:41+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:26:48+00:00
