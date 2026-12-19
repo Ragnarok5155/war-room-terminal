@@ -135,6 +135,12 @@ table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
 .chip{padding:1px 7px;border:1px solid var(--line2);color:var(--mute);font-size:12px}.chip:hover{color:var(--tx)}.chip.on{color:#000;background:var(--sig);border-color:var(--sig)}
 .note{color:var(--mute);font-size:11px;line-height:15px;margin-top:8px}
+.prd-note{color:var(--mute);font-size:11px;line-height:16px;margin:8px 0 10px}.prd-k{color:var(--tx)}.prd-p{color:var(--mute)}
+.prd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px 18px;align-items:start}.prd-g .h{margin-top:0}.prd-w{grid-column:1/-1}.prd-row{grid-template-columns:86px 1fr 76px}
+.prd-svg{display:block;max-width:760px}.prd-svg text{font-size:10px;fill:var(--mute)}.prd-svg .gr{stroke:var(--line);stroke-dasharray:2 3}
+.prd-svg polyline{fill:none;stroke-width:1.6}.prd-svg .lk{stroke:var(--tx)}.prd-svg .lp{stroke:var(--mute);stroke-dasharray:4 3}.prd-svg .ck{fill:var(--tx)}.prd-svg .cp{fill:var(--mute)}.prd-svg .rec{fill:var(--surf);stroke-width:1.2}.prd-svg .ck.rec{stroke:var(--tx)}.prd-svg .cp.rec{stroke:var(--mute)}
+.prd-bars{display:flex;flex-direction:column;gap:3px}.prd-row{display:grid;gap:8px;align-items:center;font-size:12px}.prd-l{color:var(--tx2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.prd-t{display:flex;flex-direction:column;gap:2px}.prd-t i{display:block;height:5px;min-width:1px}.prd-t .bk{background:var(--tx2)}.prd-t .bp{background:var(--mute);opacity:.6}.prd-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{color:var(--mute);padding:20px 0;text-align:center}
 .ev{font-size:11px;color:var(--sig);cursor:pointer;white-space:nowrap}.ev:hover{text-decoration:underline}
 
@@ -688,6 +694,57 @@ mod("SRC","Fuentes y frescura",[],"Sistema","Estado de cada insumo frente al cor
     {h:"Estado",f:r=>FRESH[r.estado][1]+(r.rezago>0?` · ${r.rezago} d háb.`:"")},{h:"Obs.",f:r=>dd(r.obs)},{h:"",f:r=>r.nota?`<span class="warn" style="font-size:11px">${esc(r.nota)}</span>`:""}],D.fuentes)+
   `<div class="note">Corte ${esc(D.meta.corte)} · build ${esc(D.meta.generado_utc)} · v${esc(D.meta.version)}. “Al día” = observación dentro del rezago normal de la fuente.</div>`);
 
+/* PRD · mercados de predicción: probabilidades publicadas por Kalshi y Polymarket, sin modelo propio */
+let PRDV="cpi_yoy";try{PRDV=localStorage.getItem("wrt-prdv")||"cpi_yoy"}catch(e){}
+const PRDD={cpi_yoy:"CPI a/a",cpi_core_yoy:"CPI núcleo a/a",cpi_mom:"CPI m/m",desempleo:"Desempleo",nominas:"Nóminas"};
+const MESC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const prM=r=>{const m=/^(\d{4})-(\d{2})/.exec(r||"");return m?MESC[+m[2]-1]+" "+m[1].slice(2):esc(r||"—")};
+const prV=v=>isN(v)?nf(v,v%1?1:0):"—";
+const prKP=(k,p)=>`<span class="prd-k">${prV(k)}</span><span class="mute"> / </span><span class="prd-p">${prV(p)}</span>`;
+const prRng=(x,div=1,d)=>{const f=v=>nf(v/div,d??(div>1?0:1));return x.lo==null?"≤"+f(x.hi):x.hi==null?"≥"+f(x.lo):x.lo===x.hi?f(x.lo):f(x.lo)+"–"+f(x.hi)};
+function prdSerie(S){const pts=S.filter(s=>isN(s.acum_k)||isN(s.acum_p));if(pts.length<2)return`<div class="empty">Serie disponible desde el segundo día de capturas.</div>`;
+  const W=600,h=128,P=34,ys=pts.flatMap(s=>[s.acum_k,s.acum_p]).filter(isN),mn=Math.floor(Math.min(...ys)-1),mx=Math.ceil(Math.max(...ys)+1),rg=(mx-mn)||1,n=pts.length-1;
+  const X=i=>P+i/n*(W-2*P),Y=v=>h-20-(v-mn)/rg*(h-34);
+  const ln=(key,c)=>{const q=pts.map((s,i)=>[i,s[key]]).filter(a=>isN(a[1]));if(!q.length)return"";
+    return`<polyline class="l${c}" points="${q.map(a=>X(a[0]).toFixed(1)+","+Y(a[1]).toFixed(1)).join(" ")}"/>`+
+      q.map(a=>`<circle class="c${c}${pts[a[0]].reconstruido?" rec":""}" cx="${X(a[0]).toFixed(1)}" cy="${Y(a[1]).toFixed(1)}" r="3"><title>${dd(pts[a[0]].fecha)} · ${nf(a[1],1)} pb${pts[a[0]].reconstruido?" · reconstruido":""}</title></circle>`).join("")};
+  return`<svg class="prd-svg" viewBox="0 0 ${W} ${h}" width="100%" role="img" aria-label="Puntos básicos acumulados esperados por día, Kalshi y Polymarket">
+    <line x1="${P}" x2="${W-P}" y1="${Y(mx)}" y2="${Y(mx)}" class="gr"/><line x1="${P}" x2="${W-P}" y1="${Y(mn)}" y2="${Y(mn)}" class="gr"/>
+    <text x="${P-4}" y="${Y(mx)+3}" text-anchor="end">${mx}</text><text x="${P-4}" y="${Y(mn)+3}" text-anchor="end">${mn}</text>
+    ${ln("acum_k","k")}${ln("acum_p","p")}
+    ${pts.map((s,i)=>`<text x="${X(i)}" y="${h-4}" text-anchor="middle">${dd(s.fecha)}</text>`).join("")}</svg>`}
+function prdBars(rows,lab){const mxv=Math.max(1,...rows.flatMap(r=>[r.k,r.p]).filter(isN));
+  return`<div class="prd-bars">${rows.map(r=>`<div class="prd-row"><span class="prd-l">${lab(r)}</span><span class="prd-t">${isN(r.k)?`<i class="bk" style="width:${(r.k/mxv*100).toFixed(1)}%"></i>`:""}${isN(r.p)?`<i class="bp" style="width:${(r.p/mxv*100).toFixed(1)}%"></i>`:""}</span><span class="prd-n">${isN(r.k)||r.kt?prV(r.k)+(r.kt&&!isN(r.k)?esc(r.kt):""):""}${(isN(r.k)||r.kt)&&(isN(r.p)||r.pt)?" / ":""}${isN(r.p)||r.pt?`<span class="prd-p">${isN(r.p)?prV(r.p):esc(r.pt)}</span>`:""}</span></div>`).join("")}</div>`}
+mod("PRD","Mercados de predicción",["prediccion"],"Riesgo","Fed, inflación, empleo, recesión y BTC según Kalshi y Polymarket",(el)=>{const P=D.prediccion;
+  if(!P||!P.senda_fed?.length)return missing("prediccion");
+  setTimeout(()=>el.querySelectorAll("[data-prdv]").forEach(b=>b.onclick=()=>{PRDV=b.dataset.prdv;try{localStorage.setItem("wrt-prdv",PRDV)}catch(e){}refresh("PRD")}));
+  const S=P.senda_fed,f0=S[0],fN=S[S.length-1],mov=x=>isN(x?.hold)?100-x.hold:null;
+  const rs=P.recesion||[],anioSig=Math.max(...rs.map(r=>+r.anio).filter(isFinite)),rk=rs.find(r=>r.anio==anioSig&&r.fuente==="kalshi"),rp=rs.find(r=>r.anio==anioSig&&r.fuente==="polymarket");
+  const ant=P.anterior;
+  let h=`<div class="kpis">${kpi(`Fed ${prM(f0.reunion)} · mueve`,prKP(mov(f0.k),mov(f0.p))+'<span class="mute">%</span>',`+25 pb: ${prV(f0.k.hike25)} / ${prV(f0.p.hike25)}%`)}
+    ${kpi(`pb a ${prM(fN.reunion)}`,prKP(fN.ak,fN.ap),`vs ant.: ${sgn(fN.vs_k?.acum,1)} / ${sgn(fN.vs_p?.acum,1)}`)}
+    ${isFinite(anioSig)?kpi(`Recesión ${anioSig}`,prKP(rk?.prob,rp?.prob)+'<span class="mute">%</span>',rp?.vs!=null?`P vs ant.: ${sgn(rp.vs,1)}`:"criterios distintos"):""}
+    ${kpi("Brecha máx.",isN(P.brecha_max)?`<span class="${Math.abs(P.brecha_max)>=5?"warn":""}">${nf(P.brecha_max,1)} pts</span>`:"—",`${P.brechas?.length||0} pares K–P`)}</div>`;
+  h+=`<div class="prd-note"><span class="prd-k">■ Kalshi</span> <span class="prd-p">■ Polymarket</span> · captura ${dd(P.fecha)}${P.captura_utc?" "+esc(String(P.captura_utc).slice(11,16))+" UTC":""}${P.reconstruido?' · <span class="warn">reconstruida desde gráficos (±1-2 pts)</span>':""}${ant?` · "vs" compara con ${dd(ant.fecha)}${ant.reconstruido?' <span class="warn">(reconstruida, ±1-2 pts)</span>':""}`:""}${P.anomalias?` · ${P.anomalias} lecturas con anomalía, excluidas de las brechas`:""}</div>`;
+  h+=`<div class="prd-g"><div class="prd-w">${H("Senda Fed · probabilidad por reunión (%)")}${table([
+      {h:"Reunión",f:r=>`<b>${prM(r.reunion)}</b>`},{h:"Sin cambios",n:1,f:r=>prKP(r.k.hold,r.p.hold)},{h:"+25 pb",n:1,f:r=>prKP(r.k.hike25,r.p.hike25)},
+      {h:"−25 pb",n:1,f:r=>prKP(r.k.cut25,r.p.cut25)},{h:"Δ pb",n:1,f:r=>prKP(r.dk,r.dp)},{h:"Acum.",n:1,f:r=>prKP(r.ak,r.ap)},
+      {h:"vs ant.",n:1,f:r=>`${sgn(r.vs_k?.acum,1)} / ${sgn(r.vs_p?.acum,1)}`}],S)}
+    <div class="note">Δ pb: movimiento esperado en esa reunión (Σ probabilidad × pb). Acum.: suma desde la próxima reunión. Las opciones de menos de 1% cuentan como 0,5.</div></div>
+    <div>${H("pb acumulados esperados · serie")}${prdSerie(P.serie||[])}<div class="note">Hasta ${prM(fN.reunion)}. Línea llena: Kalshi; punteada: Polymarket. Punto hueco: día reconstruido desde los gráficos de cada plataforma.</div></div>`;
+  const ds=P.distribuciones||{},dk=Object.keys(PRDD).filter(k=>ds[k]?.rangos?.length),cur=dk.includes(PRDV)?PRDV:dk[0];
+  if(cur){const d=ds[cur],div=cur==="nominas"?1000:1;
+    h+=`<div>${H("Próximo dato · distribución (%)")}<div class="chips">${dk.map(k=>`<button class="chip ${k===cur?"on":""}" data-prdv="${k}">${PRDD[k]}</button>`).join("")}</div>
+      ${prdBars(d.rangos,r=>prRng(r,div)+(cur==="nominas"?"k":"%"))}<div class="note">${d.kalshi_derivado?"Kalshi publica escalones «por encima de X»: su valor por rango es la diferencia entre dos escalones consecutivos.":"Solo Polymarket en este día."}${cur==="nominas"?" Miles de puestos.":""}</div></div>`}
+  const br=(P.brechas||[]).slice(0,8);
+  h+=`<div>${H("Brechas entre plataformas (pts)")}${br.length?table([{h:"Mercado",f:r=>esc(r.par)},{h:"Opción",f:r=>esc(r.opcion)},{h:"Método",f:r=>esc({punto_medio:"medio"}[r.metodo]||r.metodo)+(r.criterio_distinto?" *":"")},
+      {h:"K",n:1,f:r=>prV(r.k)},{h:"P",n:1,f:r=>`<span class="prd-p">${prV(r.p)}</span>`},{h:"Brecha",n:1,f:r=>`<span class="${Math.abs(r.brecha)>=5?"warn":""}">${r.brecha>0?"+":""}${nf(r.brecha,1)}</span>`}],br):'<div class="empty">Sin pares comparables.</div>'}
+    <div class="note">Directo: misma opción. Acumulado: rangos de Polymarket sumados contra el escalón de Kalshi. Medio: Kalshi sin porcentaje, punto medio entre compra y venta. * Reglas de resolución distintas.</div></div>`;
+  h+=`<div>${H("Recesión EE. UU.")}${rs.length?table([{h:"Año",f:r=>`<b>${esc(r.anio)}</b>`},{h:"Fuente",f:r=>`<span class="${r.fuente==="polymarket"?"prd-p":"prd-k"}">${esc(r.fuente)}</span>`},{h:"Prob. %",n:1,f:r=>prV(r.prob)},{h:"vs ant.",n:1,f:r=>sgn(r.vs,1)},{h:"Criterio",f:r=>`<span class="mute">${esc(r.criterio||"—")}</span>`}],rs):'<div class="empty">Sin datos.</div>'}</div>`;
+  const fy=(P.btc?.fin_de_anio||[]).filter(x=>isN(x.prob)&&x.prob>=1),mnb=(P.btc?.minimo||[]).filter(x=>isN(x.prob)),sp=(P.sp500||[]).filter(x=>isN(x.prob)&&x.prob>=1);
+  if(fy.length||sp.length){h+=`<div>${fy.length?H("BTC al cierre de año · Kalshi (%)")+prdBars(fy.map(x=>({...x,k:x.prob})),x=>prRng(x,1000)+"k")+(mnb.length?`<div class="note">Mínimo del año por debajo de: ${mnb.map(x=>`${nf(x.nivel/1000,0)}k <b>${prV(x.prob)}%</b>`).join(" · ")}</div>`:""):""}
+    ${sp.length?H("S&amp;P 500 al cierre de año · Kalshi (%)")+prdBars(sp.map(x=>({...x,k:x.prob})),x=>prRng(x,1,0)):""}</div>`}
+  return h+`</div><div class="note">Probabilidades publicadas por cada plataforma a la hora de la captura. No son pronósticos propios ni recomendaciones. ${ev("SRC","fuentes")}</div>`});
 /* HLP · ayuda */
 /* TES · hilos y tesis en seguimiento (desde la memoria pública del editor: resultados, sin métodos) */
 const TONO=e=>{e=(e||"").toLowerCase();return /invalid|cerrad|descart/.test(e)?"neg":/debilit|achica|girad/.test(e)?"warn":/confirm|fortalec|acompa|reforz/.test(e)?"pos":/sin señal|pausa/.test(e)?"mute":"sig"};
@@ -712,7 +769,7 @@ const SCREENS=[
   {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF CRX CRX CRX CRX"','"CAL CAL CAL CAL MES MES MES MES MES MOV MOV MOV"'],rows:"1fr 1fr"},
   {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
-  {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"'],rows:"1fr"},
+  {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD"'],rows:"1fr 1.3fr"},
   {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET MET DES DES DES DES"'],rows:"1fr"},
   {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"','"LEC LEC LEC LEC LEC LEC LEC TES TES TES TES TES"'],rows:"1.4fr 1fr"},
 ];
