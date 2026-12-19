@@ -308,6 +308,8 @@ def parse_coinglass(path):
 def _cg(fm, cuerpo):
     for k in ("anomalias", "schema", "viewport", "doc"):
         fm.pop(k, None)
+    for k in [k for k in fm if k.startswith("x0_")]:  # cotejos internos de la captura: no se publican
+        fm.pop(k, None)
     fm = {k: (v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else v) for k, v in fm.items()}
     return {"kpi": fm}
 
@@ -625,12 +627,23 @@ def _cripto_institucional(data):
             ("Contrato con mayor interés abierto", i.get("opt_strike_mayor_oi") and f"{_opt(i['opt_strike_mayor_oi'])} ({_n(i.get('opt_strike_mayor_oi_btc')) or '—'} BTC)"),
             ("Contrato con mayor volumen", i.get("opt_strike_mayor_vol") and f"{_opt(i['opt_strike_mayor_vol'])} ({_n(i.get('opt_strike_mayor_vol_btc')) or '—'} BTC)"),
         ])
+    if isinstance(i.get("eth_etf_flujo_ultimo_dia_eth"), (int, float)) or isinstance(i.get("eth_etf_aum_total"), (int, float)):
+        L += ["", f"ETF spot de ETH (última fila publicada {i.get('eth_etf_ultimo_dia') or 'n/d'}):", ""]
+        if isinstance(i.get("eth_etf_flujo_ultimo_dia_eth"), (int, float)):
+            L.append(f"- Flujo del día: {_sg(i['eth_etf_flujo_ultimo_dia_eth'], 0, ' ETH')}")
+        if isinstance(i.get("eth_etf_aum_total"), (int, float)):
+            L.append(f"- Activos totales: {_usd(i['eth_etf_aum_total'], 2)}")
+        if isinstance(i.get("eth_etf_dias_negativos_ultimos_10"), (int, float)):
+            L.append(f"- Días con salidas en las últimas 10 ruedas: {int(i['eth_etf_dias_negativos_ultimos_10'])}")
+        if i.get("eth_etf_fondo_mayor_salida") and isinstance(i.get("eth_etf_fondo_mayor_salida_eth"), (int, float)):
+            L.append(f"- Mayor salida del día: {i['eth_etf_fondo_mayor_salida']} ({_sg(i['eth_etf_fondo_mayor_salida_eth'], 0, ' ETH')})")
     eq = [(n, k) for n, k in (("SPY", "spy"), ("QQQ", "qqq"), ("DIA", "dia"), ("IWM", "iwm"), ("NVDA", "nvda"), ("MU", "mu"), ("GOOGL", "googl"), ("SNDK", "sndk"))
           if isinstance(i.get(f"eq_{k}_pct"), (int, float))]
     if eq or isinstance(i.get("eq_breadth_up"), (int, float)):
         L += ["", "Renta variable según CoinGlass:", ""]
         L += [f"- {n}: {('US$' + fmt(i[f'eq_{k}_precio'], 2) + ' ') if isinstance(i.get(f'eq_{k}_precio'), (int, float)) else ''}({_sg(i[f'eq_{k}_pct'], 2, '%')})"
-              + (f", después de hora {_sg(i['eq_nvda_afterhours_pct'], 2, '%')}" if k == "nvda" and isinstance(i.get("eq_nvda_afterhours_pct"), (int, float)) else "")
+              + (f", perpetuo {_sg(i['eq_nvda_perp_pct'], 2, '%')}" if k == "nvda" and isinstance(i.get("eq_nvda_perp_pct"), (int, float)) else
+                 f", después de hora {_sg(i['eq_nvda_afterhours_pct'], 2, '%')}" if k == "nvda" and isinstance(i.get("eq_nvda_afterhours_pct"), (int, float)) else "")
               for n, k in eq]
         if isinstance(i.get("eq_breadth_up"), (int, float)):
             L.append(f"- Acciones que suben / bajan: {_n(i['eq_breadth_up'])} / {_n(i.get('eq_breadth_down'))}")

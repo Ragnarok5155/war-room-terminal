@@ -575,7 +575,7 @@ function optK(k,c,btc){const s=String(c||"");const m=s.match(/^(\S+)\s+([A-Z]+)-
 /* INS · dinero institucional */
 mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (COT), reservas en exchanges y opciones",()=>{
   if(!D.cg_inst)return missing("cg_inst");const I=CGi,fl=I.etf_flujo_diario_btc;
-  let h=H("ETF spot · última fila publicada "+dd(CGm.etf_ultimo_dia))+`<div class="kpis">`+
+  let h=H("ETF spot BTC · última fila publicada "+dd(CGm.etf_ultimo_dia))+`<div class="kpis">`+
    kpi("Flujo diario",isN(fl)?sgn(fl,0," BTC"):"—",usd(I.etf_flujo_diario_usd))+
    kpi("Activos netos",usd(I.etf_net_assets_usd,2),"neto acumulado "+usd(I.etf_total_net_inflow_usd,2))+
    kpi("Volumen diario",usd(I.etf_volumen_diario_usd,2))+
@@ -583,6 +583,13 @@ mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (
   const au=Object.entries(I.etf_aum_por_fondo||{}).filter(e=>isN(e[1])).sort((a,b)=>b[1]-a[1]),ta=au.reduce((t,e)=>t+e[1],0);
   if(au.length&&ta)h+=au.slice(0,5).map(e=>`<div style="display:grid;grid-template-columns:44px 1fr 124px;gap:8px;align-items:center;margin:3px 0"><b>${esc(e[0])}</b><div class="bar"><i style="left:0;width:${e[1]/ta*100}%;background:var(--tx2)"></i></div><span class="num">${usd(e[1],2)} <span class="mute">${nf(e[1]/ta*100,1)}%</span></span></div>`).join("")+
    `<div class="note">Participación sobre ${usd(ta,2)} de AUM en ${au.length} fondos.</div>`;
+  if(isN(I.eth_etf_flujo_ultimo_dia_eth)||isN(I.eth_etf_aum_total)){const ef=I.eth_etf_flujo_ultimo_dia_eth;
+    h+=H("ETF spot ETH · última fila publicada "+dd(I.eth_etf_ultimo_dia))+`<div class="kpis">`+
+     kpi("Flujo diario",isN(ef)?sgn(ef,0," ETH"):"—",I.eth_etf_fondo_mayor_salida&&isN(I.eth_etf_fondo_mayor_salida_eth)?`mayor salida ${esc(I.eth_etf_fondo_mayor_salida)} ${sgn(I.eth_etf_fondo_mayor_salida_eth,0)}`:"")+
+     kpi("Activos totales",usd(I.eth_etf_aum_total,2),isN(I.eth_etf_etha_aum)?"ETHA "+usd(I.eth_etf_etha_aum,2):"")+
+     kpi("ETHA",isN(I.eth_etf_etha_precio)?"$"+nf(I.eth_etf_etha_precio,2):"—",pct(I.eth_etf_etha_24h_pct))+
+     (isN(I.eth_etf_dias_negativos_ultimos_10)?kpi("Días con salidas",nf(I.eth_etf_dias_negativos_ultimos_10,0)+' <span class="mute">de 10</span>',"últimas 10 ruedas"):"")+`</div>`+
+     (I.eth_etf_fila_hoy_publicada===false?`<div class="note">La fila del día de la captura todavía no estaba publicada: se muestra la última disponible.</div>`:"")}
   h+=H("CME · COT CFTC · dato del "+dd(I.cot_fecha_dato))+`<div class="kpis">`+
    kpi("Leveraged funds",isN(I.cot_levfunds_neto)?sgn(I.cot_levfunds_neto,0):"—",`L ${nf(I.cot_levfunds_long,0)} · S ${nf(I.cot_levfunds_short,0)}`)+
    kpi("Asset managers",isN(I.cot_assetmgr_neto)?sgn(I.cot_assetmgr_neto,0):"—",`L ${nf(I.cot_assetmgr_long,0)} · S ${nf(I.cot_assetmgr_short,0)}`)+
@@ -599,7 +606,7 @@ mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (
   const eq=[["SPY","spy"],["QQQ","qqq"],["DIA","dia"],["IWM","iwm"]].filter(e=>isN(I[`eq_${e[1]}_pct`])),ac=[["NVDA","nvda"],["MU","mu"],["GOOGL","googl"],["SNDK","sndk"]].filter(e=>isN(I[`eq_${e[1]}_pct`]));
   if(eq.length||ac.length||isN(I.eq_breadth_up)){h+=H("Renta variable · vista CoinGlass")+`<div class="kpis">`+eq.map(e=>kpi(e[0],isN(I[`eq_${e[1]}_precio`])?"$"+nf(I[`eq_${e[1]}_precio`],2):"—",pct(I[`eq_${e[1]}_pct`]))).join("")+
     (isN(I.eq_breadth_up)?kpi("Suben / bajan",nf(I.eq_breadth_up,0)+" / "+nf(I.eq_breadth_down,0),isN(I.eq_breadth_ratio)?"ratio "+nf(I.eq_breadth_ratio,2):""):"")+
-    ac.map(e=>kpi(e[0],pct(I[`eq_${e[1]}_pct`]),e[1]==="nvda"&&isN(I.eq_nvda_afterhours_pct)?"después de hora "+pct(I.eq_nvda_afterhours_pct):"")).join("")+`</div>`}
+    ac.map(e=>kpi(e[0],pct(I[`eq_${e[1]}_pct`]),e[1]==="nvda"&&isN(I.eq_nvda_perp_pct)?"perpetuo "+pct(I.eq_nvda_perp_pct):e[1]==="nvda"&&isN(I.eq_nvda_afterhours_pct)?"después de hora "+pct(I.eq_nvda_afterhours_pct):"")).join("")+`</div>`}
   return h});
 
 /* RDR · cripto radar */
