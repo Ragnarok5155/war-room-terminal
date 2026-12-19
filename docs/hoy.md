@@ -269,6 +269,20 @@ Renta variable según CoinGlass:
 - **Flujos ETF.** ETF de BTC: −97.259 BTC netos en 24 días publicados; 19 con salidas.
 - **Liquidaciones.** Liquidaciones capturadas: US$15,53 B en 25 sesiones, 61% de largos en promedio.
 
+## Hilos y tesis en seguimiento
+
+- Hilo **Crédito** · girado · 18/12 — HY 3,71% (−18 pb) e IG 0,99% (−4 pb) al 17/12; cola CCC−BB 1.132 pb (+1) sin mejora. Compresión conjunta, una sola observación; falta la segunda.
+- Hilo **Amplitud** · abierto — mínimos NYSE 94 y volumen comprador 74,18% el 18/12; participación sin medición completa. RSP +1,16% contra QQQ +1,57%.
+- Hilo **Fed dura** · abierto · desde la suba del 09/12 — BOJ a 1,50% (7–2) el 18/12, vigente el 21/12; Williams ve tasas algo más altas. Michigan 56,4; LEI −0,5%.
+- Hilo **Demanda spot BTC** · abierto — spot ~45 h positivo por segundo día (+103,1 M) el 18/12; 7,5 días −396,8 M y ETF −2.030 BTC (17/12). Prima Coinbase negativa 86 días.
+- Hilo **Dólar fuerte** · abierto · 18/12 — DXY +0,40% a 106,450 con oro −1,15%. Reabierto tras una rueda girado.
+- Hilo **Crudo** · girado · 16/12 — Plano pese a 66 misiles en Ormuz: WTI 81,78 (+0,35%) y Brent 90,02 el 18/12.
+- Tesis **T1 · Cola de crédito frena la reentrada** · debilitada el 18/12 — HY −18 pb e IG −4 pb; la cola no mejora y el HY sigue caro.
+- Tesis **T3 · BTC vulnerable a purga de largos** · debilitada el 18/12 — liquidaciones parejas (48,1% largos) y spot corto positivo.
+- Tesis **T4 · Dispersión tecnología vs consumo básico** · se achica el 18/12 — XLK +1,70% contra XLP +1,26%.
+- Tesis **T7 · Fondeo a un día como tensión nueva** · sin señal el 18/12 — SOFR 4,17% (−1 pb). Sin mecanismo demostrado.
+- Tesis **Equiponderado como detector** · RSP acompaña el 18/12 — +1,16% contra QQQ +1,57%.
+
 ## Lectura del día
 
 ### Resumen
@@ -389,4 +403,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T04:57:44+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T05:28:57+00:00
