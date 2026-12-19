@@ -46,6 +46,7 @@ Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el termi
 | Situación | Qué hacer |
 |---|---|
 | Falta `metricas` o un `coinglass-*` | Publicar igual; la ventana queda marcada FALTA. Mencionarlo en el cierre |
+| Falta `prediccion` | Publicar igual; la ventana PRD muestra la última captura disponible con su fecha. Mencionarlo en el cierre |
 | Faltan los dos archivos de X | No escribir x-curado. La ventana X queda vacía |
 | Falta `analisis_macro` | Escribir la Lectura con los datos y la memoria; el semáforo se arrastra con su aclaración |
 | Falla un recolector de GitHub (dato viejo) | El build lo marca REZAGO o ATRASADO. Mencionarlo en el cierre; no reemplazar el dato |

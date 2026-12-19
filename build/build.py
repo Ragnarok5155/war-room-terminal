@@ -728,6 +728,163 @@ def _extremos(fs, vs):
     return {"ini": ini, "fin": fin, "max": mx, "min": mn, "chg": (fin[1] / ini[1] - 1) * 100 if ini[1] else None}
 
 
+# --- mercados de predicción (Kalshi + Polymarket) ---------------------------
+PRED_NORM = ["cut50plus", "cut25", "hold", "hike25", "hike50plus"]
+
+
+def _pv(o):
+    """Probabilidad publicable de una opción: prob, prob_medio o '<1' como 0,5."""
+    for k in ("prob", "prob_medio"):
+        v = o.get(k)
+        if isinstance(v, (int, float)):
+            return float(v)
+    return 0.5 if str(o.get("prob_texto") or "") == "<1" else None
+
+
+def _pred_lim(corte):
+    """Una captura de fin de semana pertenece al corte del viernes anterior."""
+    d = corte + dt.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return d - dt.timedelta(days=1)
+
+
+def _pred_leer(path):
+    fm, _ = split_frontmatter(leer(path))
+    if fm.get("doc") != "prediccion" or not fecha(fm.get("fecha")):
+        return None
+    return fm
+
+
+def _pred_clave(fm):
+    """Valores comparables día a día (para 'vs ayer' y la serie)."""
+    v = fm.get("vista") or {}
+    c = {"fed": {}, "rec": {}, "cpi": {}}
+    for f in v.get("senda_fed") or []:
+        r = str(f.get("reunion"))
+        c["fed"][r] = {"k": f.get("kalshi") or {}, "p": f.get("polymarket") or {},
+                       "ak": f.get("acumulada_kalshi_pb"), "ap": f.get("acumulada_polymarket_pb")}
+    for r in v.get("recesion") or []:
+        if isinstance(r.get("prob"), (int, float)):
+            c["rec"][f'{r.get("anio")}_{str(r.get("fuente"))[:1]}'] = float(r["prob"])
+    for x in ((v.get("distribuciones") or {}).get("cpi_yoy") or {}).get("rangos") or []:
+        if isinstance(x.get("polymarket"), (int, float)):
+            c["cpi"][str(x.get("lo") if x.get("lo") is not None else f'<={x.get("hi")}')] = float(x["polymarket"])
+    return c
+
+
+def _rn(v, d=1):
+    return round(float(v), d) if isinstance(v, (int, float)) else None
+
+
+def parse_prediccion(raiz, corte):
+    """Captura más reciente (≤ corte o su fin de semana), la anterior y la serie de 10 días."""
+    lim = _pred_lim(corte)
+    archivos = glob.glob(os.path.join(raiz, "20??-??-??", "prediccion_*.md")) + \
+        glob.glob(os.path.join(raiz, "archivo", "prediccion", "prediccion_*.md"))
+    por_fecha = {}
+    for p in archivos:
+        try:
+            fm = _pred_leer(p)
+        except Exception:
+            fm = None
+        if not fm:
+            continue
+        f = fecha(fm["fecha"])
+        if f > lim:
+            continue
+        prev = por_fecha.get(f)
+        # a igual fecha manda la captura real sobre la reconstruida
+        if prev is None or (prev.get("reconstruido") and not fm.get("reconstruido")):
+            por_fecha[f] = fm
+    if not por_fecha:
+        return None
+    fechas = sorted(por_fecha)
+    act = por_fecha[fechas[-1]]
+    ant = por_fecha[fechas[-2]] if len(fechas) > 1 else None
+    v = act.get("vista") or {}
+    ca, cb = _pred_clave(act), (_pred_clave(ant) if ant else None)
+
+    senda = []
+    for f in v.get("senda_fed") or []:
+        r = str(f.get("reunion"))
+        fila = {"reunion": r}
+        for lado, kk in (("k", "kalshi"), ("p", "polymarket")):
+            pr = f.get(kk) or {}
+            fila[lado] = {n: _rn(pr.get(n)) for n in PRED_NORM}
+            fila["d" + lado] = _rn(f.get(f"delta_{kk}_pb"))
+            fila["a" + lado] = _rn(f.get(f"acumulada_{kk}_pb"))
+            fila["parcial_" + lado] = bool(f.get(f"parcial_{kk}"))
+            prev = (cb or {}).get("fed", {}).get(r)
+            if prev:
+                h, ph = pr.get("hike25"), prev[lado].get("hike25")
+                fila["vs_" + lado] = {
+                    "hike25": _rn(h - ph) if isinstance(h, (int, float)) and isinstance(ph, (int, float)) else None,
+                    "acum": _rn(fila["a" + lado] - prev["a" + lado]) if fila["a" + lado] is not None and isinstance(prev["a" + lado], (int, float)) else None}
+        senda.append(fila)
+
+    dist = {}
+    for clave, d in (v.get("distribuciones") or {}).items():
+        filas = []
+        for x in (d or {}).get("rangos") or []:
+            filas.append({"lo": x.get("lo"), "hi": x.get("hi"),
+                          "p": _rn(x.get("polymarket")), "k": _rn(x.get("kalshi")),
+                          "pt": x.get("polymarket_texto"), "kt": x.get("kalshi_texto")})
+        dist[clave] = {"kalshi_derivado": bool((d or {}).get("kalshi_derivado")), "rangos": filas}
+
+    rec = []
+    for r in v.get("recesion") or []:
+        k = f'{r.get("anio")}_{str(r.get("fuente"))[:1]}'
+        p = _rn(r.get("prob"))
+        pv = (cb or {}).get("rec", {}).get(k)
+        rec.append({"anio": r.get("anio"), "fuente": r.get("fuente"), "prob": p, "metodo": r.get("metodo"),
+                    "criterio": r.get("criterio"), "vs": _rn(p - pv) if p is not None and pv is not None else None})
+
+    def pts(lista):
+        return [{"lo": x.get("lo"), "hi": x.get("hi"), "nivel": x.get("umbral"), "fuente": x.get("fuente"),
+                 "prob": _rn(x.get("prob")), "texto": x.get("prob_texto")} for x in lista or []]
+    btc = {k: pts((v.get("btc") or {}).get(k)) for k in ("fin_de_anio", "maximo", "minimo")}
+
+    brechas = []
+    for b in act.get("brechas") or []:
+        vals = [b.get("prob_kalshi"), b.get("prob_polymarket")]
+        if isinstance(b.get("brecha_pts"), (int, float)) and all(isinstance(x, (int, float)) and 0 <= x <= 100 for x in vals):
+            brechas.append({"par": b.get("par"), "opcion": str(b.get("opcion")), "metodo": b.get("metodo"),
+                            "k": _rn(b.get("prob_kalshi")), "p": _rn(b.get("prob_polymarket")),
+                            "brecha": _rn(b.get("brecha_pts")), "criterio_distinto": bool(b.get("criterio_distinto")),
+                            "normalizado": bool(b.get("normalizado"))})
+    brechas.sort(key=lambda b: -abs(b["brecha"]))
+
+    serie = []
+    for f in fechas[-10:]:
+        c = _pred_clave(por_fecha[f])
+        ult = c["fed"].get(sorted(c["fed"])[-1]) if c["fed"] else {}
+        pri = c["fed"].get(sorted(c["fed"])[0]) if c["fed"] else {}
+        serie.append({"fecha": f.isoformat(), "reconstruido": bool(por_fecha[f].get("reconstruido")),
+                      "acum_k": _rn(ult.get("ak")), "acum_p": _rn(ult.get("ap")),
+                      "prox_hike_k": _rn((pri.get("k") or {}).get("hike25")),
+                      "prox_hike_p": _rn((pri.get("p") or {}).get("hike25")),
+                      "rec_sig_p": next((val for kk, val in sorted(c["rec"].items(), reverse=True) if kk.endswith("_p")), None)})
+
+    vol = {}
+    for m in act.get("mercados") or []:
+        if m.get("id") and isinstance(m.get("volumen_usd"), (int, float)):
+            vol[m["id"]] = m["volumen_usd"]
+    return {
+        "fecha": fechas[-1].isoformat(),
+        "captura_utc": act.get("captura_utc_inicio").isoformat() if isinstance(act.get("captura_utc_inicio"), dt.datetime) else act.get("captura_utc_inicio"),
+        "reconstruido": bool(act.get("reconstruido")),
+        "anterior": ({"fecha": fechas[-2].isoformat(), "reconstruido": bool(ant.get("reconstruido"))} if ant else None),
+        "lecturas": {"kalshi": act.get("lecturas_kalshi_ok"), "polymarket": act.get("lecturas_polymarket_ok")},
+        "senda_fed": senda, "distribuciones": dist, "recesion": rec, "btc": btc,
+        "sp500": [{"lo": x.get("lo"), "hi": x.get("hi"), "prob": _rn(x.get("prob")), "texto": x.get("prob_texto")} for x in v.get("sp500") or []],
+        "brechas": brechas[:14], "brecha_max": _rn((act.get("derivados") or {}).get("brecha_max_abs_pts")),
+        "anomalias": len(act.get("anomalias") or []),
+        "serie": serie, "volumen": vol,
+        "fresh": frescura(fechas[-1].isoformat(), corte, 1),
+    }
+
+
 def parse_memoria(path):
     """Hilos y tesis públicos de memoria/memoria.md (solo resultados, sin métodos)."""
     if not os.path.exists(path):
@@ -1032,6 +1189,20 @@ def texto_ia(data, lectura_md, x_md):
         L += [f"- Hilo **{h['tema']}** · {h['estado']}" + (f" · {h['fecha']}" if h.get("fecha") else "") + f" — {h['texto']}" for h in mem.get("hilos", [])]
         L += [f"- Tesis **{(s['id'] + ' · ') if s.get('id') else ''}{s['titulo']}** · {s['estado']}" + (f" el {s['fecha']}" if s.get("fecha") else "") + (f" — {s['texto']}" if s.get("texto") else "") for s in mem.get("tesis", [])]
         L += [""]
+    pr = data.get("prediccion") or {}
+    _pf = lambda v, d=1: fmt(v, d) if isinstance(v, (int, float)) else "n/d"
+    if pr.get("senda_fed"):
+        L += [f"## Mercados de predicción (Kalshi y Polymarket · captura {ddmm(pr['fecha'])}"
+              + (" · reconstruida" if pr.get("reconstruido") else "") + ")", ""]
+        for f in pr["senda_fed"]:
+            L.append(f"- Fed {f['reunion']}: suba de 25 pb Kalshi {_pf(f['k'].get('hike25'), 0)}% / Polymarket {_pf(f['p'].get('hike25'), 0)}%,"
+                     f" sin cambios {_pf(f['k'].get('hold'), 0)}% / {_pf(f['p'].get('hold'), 0)}%; pb acumulados esperados {_pf(f.get('ak'))} / {_pf(f.get('ap'))}.")
+        for r in pr.get("recesion") or []:
+            if r.get("prob") is not None:
+                L.append(f"- Recesión EE. UU. {r['anio']} ({r['fuente']}, criterio {r.get('criterio') or 'n/d'}): {_pf(r['prob'])}%.")
+        top = [b for b in pr.get("brechas") or [] if abs(b["brecha"]) >= 5]
+        L.append("- Brechas de 5 puntos o más entre plataformas: " + ("; ".join(f"{b['par']} {b['opcion']} {sg(b['brecha'], 1, ' pts')}" for b in top) if top else "ninguna") + ".")
+        L += ["- Son probabilidades de mercado, no pronósticos propios ni recomendaciones.", ""]
     if lectura_md:
         L += ["## Lectura del día", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
     if x_md:
@@ -1189,6 +1360,19 @@ def main():
     data["hist"] = H
     data["mes"] = contexto_mes(H)
     data["memoria"] = parse_memoria(os.path.join(ROOT, "memoria", "memoria.md"))
+    try:
+        pr = parse_prediccion(raiz, corte)
+    except Exception as e:  # un insumo roto no tumba el terminal
+        pr = None
+        fuente("prediccion", "Kalshi + Polymarket", "manual", None,
+               {"estado": "ERROR", "obs": None, "rezago": None}, f"{type(e).__name__}: {e}")
+    else:
+        if pr:
+            data["prediccion"] = pr
+            fuente("prediccion", "Kalshi + Polymarket", "manual", None, pr["fresh"],
+                   "reconstruido" if pr["reconstruido"] else "")
+        else:
+            fuente("prediccion", "Kalshi + Polymarket", "manual", None, {"estado": "FALTA", "obs": None, "rezago": None})
 
     os.makedirs(a.out, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

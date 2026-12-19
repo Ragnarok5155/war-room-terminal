@@ -165,6 +165,14 @@ def main():
                x.get("ingresos_consenso") is not None or x.get("ingresos_sorpresa_pct") is not None
                for x in earnings):
             falla("resultados empresariales: procedencia o sorpresa de ingresos inválida")
+        pr = d.get("prediccion")
+        if pr:
+            vals = [x for f in pr.get("senda_fed", []) for lado in ("k", "p") for x in (f.get(lado) or {}).values() if x is not None]
+            vals += [b[c] for b in pr.get("brechas", []) for c in ("k", "p") if b.get(c) is not None]
+            vals += [r["prob"] for r in pr.get("recesion", []) if r.get("prob") is not None]
+            fuera = [x for x in vals if not 0 <= x <= 100]
+            (falla(f"predicción: probabilidades fuera de 0-100: {fuera[:5]}") if fuera
+             else ok(f"predicción {pr.get('fecha')}" + (" (reconstruida)" if pr.get("reconstruido") else "") + f": {len(pr.get('senda_fed', []))} reuniones, serie de {len(pr.get('serie', []))} días"))
         malas = [f["id"] for f in d.get("fuentes", []) if f["estado"] in ("ERROR",)]
         if malas:
             falla(f"fuentes con error de lectura: {malas}")

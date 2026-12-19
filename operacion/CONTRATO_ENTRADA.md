@@ -18,6 +18,11 @@ Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercad
 | Informe War Room | `analisis_macro_*.md` | `.md` | No (fuente del semáforo) |
 | Lista X · análisis | `x-analisis_AAAA-MM-DD.docx` | `.docx` | No |
 | Lista X · recopilatorio | `x-posts_AAAA-MM-DD.docx` | `.docx` | No |
+| Mercados de predicción (Kalshi + Polymarket, tarea programada) | `prediccion_AAAA-MM-DD.md` | `.md` | No (ventana PRD) |
+
+## Mercados de predicción
+
+La ventana PRD toma la captura `prediccion_*.md` más reciente con fecha igual o anterior al corte (una captura de sábado o domingo cuenta para el corte del viernes), la anterior para "vs ayer" y las últimas 10 para la serie. Busca en las carpetas del día y en `archivo/prediccion/` del repo privado. A igual fecha manda la captura real sobre una reconstruida (`reconstruido: true`). Si falta, la ventana queda marcada FALTA.
 
 ## Lo que escribe el editor (Claude)
 
