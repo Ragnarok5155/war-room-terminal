@@ -36,6 +36,259 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 | MSTR | 59.15 | +0,60% |
 | COIN | 93.67 | +0,86% |
 
+## Watchlist completa (TradingView · 135 símbolos en 22 bloques)
+
+Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. Es una señal de terceros, no una recomendación del terminal.
+
+Resumen por calificación técnica: Compra fuerte 10 · Compra 23 · Neutral 17 · Venta 53 · Venta fuerte 9 · sin calificación 23.
+- Compra fuerte: USDMXN, XLC, IGV, CIBR, META, TSLA, AMZN, APP, GE, BRK.B.
+- Compra: DXY, HYPEUSDT, SPY, QQQ, RSP, USMV, MTUM, VUG, IWF, IWP, IWO, USDJPY, XLK, XLRE, XLY, ARGT, NCLD, ROBT, SOXX, ITA, RTX, WELL, PLD.
+
+### Volatilidad y stress
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| DXY | 106.441 | +0,39% | 2.54% | Compra | Compra fuerte | Compra | 69.63 |
+| VIX | 17.40 | −14,58% | −28.16% | Venta fuerte | Venta fuerte | Venta | 42.36 |
+| VVIX | 87.58 | −5,82% | — | — | — | — | — |
+| MOVE | 87.05 | −0,90% | −12.14% | Venta | Venta fuerte | Neutral | 42.76 |
+
+### Crédito y bonos
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| HYG | 76.04 | −0,29% | −0.81% | Venta fuerte | Venta fuerte | Neutral | 39.20 |
+| SHY | 81.11 | −0,31% | −0.25% | Venta fuerte | Venta fuerte | Venta | 38.58 |
+| TLT | 80.34 | −0,30% | 0.54% | Venta fuerte | Venta fuerte | Venta | 44.78 |
+| IEF | 90.95 | −0,24% | 0.50% | Venta fuerte | Venta fuerte | Venta | 46.35 |
+| EMB | 89.72 | −0,30% | −1.18% | Venta fuerte | Venta fuerte | Venta | 38.38 |
+
+### Sentimiento de opciones
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| CPC | 0.63 | −21,25% | — | — | — | — | — |
+| SKEW | 147.39 | +4,52% | — | — | — | — | — |
+
+### Energía
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| WTI | 81.868 | +0,45% | — | — | — | — | — |
+| USO | 136.62 | +0,44% | −2.23% | Neutral | Neutral | Neutral | 47.57 |
+| CL1! | 80.69 | −0,27% | −1.42% | Venta | Venta fuerte | Compra | 44.05 |
+| BRN1! | 90.02 | +0,40% | −1.51% | Neutral | Venta | Compra | 47.41 |
+| OVX | 37.86 | −6,05% | — | — | — | — | — |
+| NGAS | 3.5696 | −1,53% | — | — | — | — | — |
+| USDNTG | 3.519 | −1,23% | — | — | — | — | — |
+
+### Metales y agro
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| GC1! | 3,677.9 | −1,52% | −1.40% | Venta | Venta fuerte | Neutral | 43.38 |
+| XAUUSD | 3,657.895 | −1,01% | −1.96% | Venta | Venta fuerte | Neutral | 43.56 |
+| GVZ | 27.12 | −1,92% | — | — | — | — | — |
+| HG1! | 5.4500 | −0,57% | −3.56% | Venta | Venta fuerte | Compra | 40.44 |
+| SI1! | 43.140 | −1,33% | −4.19% | Venta | Venta fuerte | Neutral | 42.46 |
+| ZW1! | 550'4 | −0,36% | −9.79% | Venta | Venta fuerte | Neutral | 30.93 |
+| SOYBEAN | 1,273.7 | +0,92% | — | — | — | — | — |
+
+### Liquidez
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| M2SL | 23.53 T | +0,51% | — | — | — | — | — |
+
+### Curva EE.UU.
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| US03MY | 4.406% | +0,20% | 2.87% | — | — | — | — |
+| US06MY | 4.621% | +0,13% | 3.45% | — | — | — | — |
+| US02Y | 4.822% | +0,10% | −0.08% | — | — | — | — |
+| US10Y | 4.985% | −0,08% | −2.66% | — | — | — | — |
+| US30Y | 5.375% | +0,04% | −1.70% | — | — | — | — |
+
+### Cripto
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| BTCUSDT | 47,017.63 | +2,79% | −25.51% | Venta | Venta fuerte | Neutral | 37.40 |
+| ETHUSDT | 1,558.69 | +2,83% | −12.38% | Neutral | Neutral | Neutral | 49.94 |
+| SOLUSDT | 59.94 | +3,83% | −18.78% | Venta | Venta fuerte | Neutral | 42.66 |
+| BNBUSDT | 453.0 | +2,26% | −22.26% | Venta | Venta fuerte | Neutral | 37.63 |
+| XRPUSDT | 0.7933 | +2,93% | −18.16% | Venta | Venta | Neutral | 41.32 |
+| TRXUSDT | 0.2822 | +0,43% | −8.88% | Venta | Venta | Neutral | 48.26 |
+| AVAXUSDT | 6.146 | +1,42% | −12.72% | Neutral | Neutral | Neutral | 49.49 |
+| DOGEUSDT | 0.04946 | +3,19% | −15.77% | Neutral | Venta | Compra | 45.38 |
+| HYPEUSDT | 66.10 | −0,57% | −1.07% | Compra | Compra fuerte | Venta | 54.31 |
+| ZECUSDT | 679.9 | +0,68% | −25.57% | Venta | Venta fuerte | Neutral | 41.20 |
+| LINKUSDT | 7.973 | +1,71% | −12.24% | Venta | Venta | Neutral | 49.44 |
+
+### Equities cripto
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| MSTR | 59.15 | +0,60% | −37.75% | Venta | Venta fuerte | Neutral | 31.26 |
+| COIN | 93.67 | +0,86% | −18.69% | Venta | Venta fuerte | Compra | 38.37 |
+| CRCL | 45.58 | +1,60% | −17.30% | Venta | Venta fuerte | Compra | 39.57 |
+
+### Índices EE.UU.
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| SPY | 727.39 | +1,15% | −0.82% | Compra | Compra | Compra | 51.47 |
+| QQQ | 677.90 | +1,57% | 2.55% | Compra | Compra | Compra | 56.17 |
+| DIA | 495.34 | +1,04% | −2.02% | Venta | Venta fuerte | Neutral | 46.11 |
+| IWM | 266.81 | +0,71% | −0.50% | Venta | Venta | Neutral | 47.17 |
+| RSP | 215.04 | +1,16% | −0.08% | Compra | Compra | Neutral | 50.30 |
+| IJH | 71.18 | +0,85% | −0.38% | Venta | Venta fuerte | Neutral | 47.29 |
+| IWC | 165.25 | +0,26% | −0.69% | Venta | Venta | Compra | 46.49 |
+
+### Factores
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| USMV | 101.37 | +1,24% | −0.31% | Compra | Compra fuerte | Neutral | 50.56 |
+| MTUM | 67.26 | +0,70% | 2.37% | Compra | Compra | Compra | 53.62 |
+| VUG | 82.40 | +1,92% | 0.45% | Compra | Compra | Compra | 54.22 |
+| VTV | 220.05 | +1,00% | −1.25% | Neutral | Venta | Neutral | 48.37 |
+| IWF | 112.81 | +1,51% | 1.17% | Compra | Compra | Compra | 54.35 |
+| IWD | 250.43 | +1,38% | −2.26% | Venta | Venta | Neutral | 46.18 |
+| IWP | 132.06 | +1,27% | 6.39% | Compra | Compra | Compra | 56.94 |
+| IWS | 164.24 | +1,04% | −1.81% | Venta | Venta | Neutral | 44.94 |
+| IWO | 348.25 | +0,78% | 3.01% | Compra | Compra | Compra | 53.09 |
+| IWN | 197.24 | +0,61% | −4.14% | Venta | Venta fuerte | Neutral | 39.14 |
+
+### Volatilidad por índice
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| VXN | 23.53 | −13,21% | −27.49% | Venta fuerte | Venta fuerte | Venta | 40.17 |
+| RVX | 18.54 | −13,40% | — | — | — | — | — |
+| VXD | 14.81 | −12,73% | — | — | — | — | — |
+
+### Divisas
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| EURUSD | 1.06666 | −0,55% | −2.80% | Venta fuerte | Venta fuerte | Venta | 30.44 |
+| USDJPY | 161.798 | +0,17% | 1.54% | Compra | Compra fuerte | Compra | 63.86 |
+| USDBRL | 5.6782 | +0,19% | −3.46% | Neutral | Neutral | Venta | 50.83 |
+| GBPUSD | 1.27718 | −0,14% | −2.86% | Venta | Venta fuerte | Neutral | 26.74 |
+| USDMXN | 20.10800 | +1,00% | 6.81% | Compra fuerte | Compra fuerte | Neutral | 70.32 |
+
+### Sectores EE.UU.
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| XLU | 42.97 | +0,59% | −0.53% | Venta | Venta | Neutral | 48.90 |
+| XLC | 113.98 | +2,57% | 7.88% | Compra fuerte | Compra fuerte | Compra | 62.78 |
+| XLK | 168.27 | +1,69% | 2.19% | Compra | Compra | Compra | 55.03 |
+| XLI | 165.98 | +1,43% | 0.84% | Neutral | Compra | Neutral | 51.14 |
+| XLF | 54.91 | +1,22% | −3.29% | Venta | Venta | Neutral | 45.89 |
+| XLB | 48.96 | +1,01% | −2.66% | Venta | Venta fuerte | Neutral | 41.26 |
+| XLV | 178.04 | +0,13% | −3.08% | Venta | Venta | Venta | 43.08 |
+| XLP | 89.14 | +1,27% | −1.85% | Neutral | Venta | Neutral | 45.82 |
+| XLE | 60.05 | +2,32% | −4.68% | Venta | Venta | Neutral | 44.52 |
+| XLRE | 44.30 | +0,20% | 2.43% | Compra | Compra fuerte | Neutral | 57.70 |
+| XLY | 117.67 | +2,00% | 0.38% | Compra | Compra fuerte | Neutral | 52.44 |
+
+### Curva Japón
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| JP03MY | 1.426% | +1,93% | 11.93% | — | — | — | — |
+| JP10Y | 2.683% | +0,60% | −6.19% | — | — | — | — |
+| JP30Y | 3.897% | +0,15% | −3.83% | — | — | — | — |
+| JP40Y | 4.066% | +0,69% | −3.90% | — | — | — | — |
+
+### Ratios
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| EEM/DXY | 0.54 | −1,22% | — | — | — | — | — |
+| GOLD/SILVER | 85.293 | +0,08% | — | — | — | — | — |
+
+### Emergentes
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| FXI | 30.60 | +0,56% | −6.02% | Venta | Venta fuerte | Neutral | 37.33 |
+| KWEB | 21.82 | +0,14% | 0.02% | Venta | Venta | Neutral | 46.50 |
+| EEM | 57.05 | −0,83% | −2.11% | Venta | Venta fuerte | Neutral | 45.29 |
+| EWZ | 29.68 | +0,27% | −4.01% | Venta | Venta fuerte | Compra | 40.49 |
+| EWW | 68.88 | +1,03% | −9.71% | Venta | Venta fuerte | Neutral | 36.86 |
+| INDY | 44.73 | −0,18% | −2.82% | Venta | Venta | Neutral | 39.74 |
+| KSA | 34.13 | +0,62% | −4.45% | Venta | Venta fuerte | Neutral | 38.03 |
+| ARGT | 72.04 | +0,71% | 2.43% | Compra | Compra | Compra | 53.02 |
+| COLO | 42.25 | 0,00% | −5.59% | Venta | Venta | Neutral | 44.27 |
+| EPU | 73.69 | +0,42% | −3.92% | Venta | Venta fuerte | Venta | 41.17 |
+| ECH | 34.60 | −1,03% | −0.37% | Venta fuerte | Venta fuerte | Venta | 46.37 |
+
+### Asia desarrollada
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| EWJ | 88.63 | +0,29% | 0.25% | Neutral | Venta | Compra | 48.63 |
+| EWY | 125.38 | −2,64% | −8.97% | Venta | Venta fuerte | Neutral | 40.02 |
+| EWT | 78.58 | −2,14% | −12.08% | Venta | Venta fuerte | Neutral | 41.70 |
+| EWH | 21.41 | +0,33% | −5.77% | Venta | Venta fuerte | Compra | 35.87 |
+| EWS | 26.52 | −0,19% | −8.17% | Venta | Venta fuerte | Compra | 24.44 |
+
+### Tech temático
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| IGV | 104.43 | +3,19% | 8.61% | Compra fuerte | Compra fuerte | Compra | 59.32 |
+| DRAM | 41.96 | −5,50% | 5.67% | Neutral | Neutral | Neutral | 50.52 |
+| NCLD | 12.90 | +5,48% | −0.77% | Compra | Compra fuerte | Compra | 52.26 |
+| ROBT | 53.95 | +1,11% | 6.05% | Compra | Compra | Compra | 56.39 |
+| SOXX | 148.59 | −0,13% | 3.46% | Compra | Compra | Neutral | 55.43 |
+| CIBR | 116.36 | +4,27% | 25.74% | Compra fuerte | Compra fuerte | Compra | 67.81 |
+
+### Defensa y materiales estratégicos
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| REMX | 46.03 | −0,93% | 0.97% | Neutral | Venta | Neutral | 46.42 |
+| ITA | 73.25 | +2,45% | 5.43% | Compra | Compra fuerte | Neutral | 56.09 |
+
+### Megacaps
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| GOOG | 278.61 | +1,21% | −0.65% | Neutral | Venta | Compra | 49.06 |
+| META | 712.46 | +1,23% | 14.89% | Compra fuerte | Compra fuerte | Compra | 64.84 |
+| TSLA | 393.33 | +4,60% | 2.10% | Compra fuerte | Compra fuerte | Neutral | 55.33 |
+| AMZN | 264.38 | +1,91% | 1.76% | Compra fuerte | Compra fuerte | Compra | 57.08 |
+| MSFT | 452.15 | +2,95% | −10.55% | Venta | Venta | Neutral | 43.16 |
+| NVDA | 141.22 | +2,50% | −11.29% | Neutral | Venta | Compra | 46.08 |
+| AAPL | 337.76 | +2,75% | −4.03% | Neutral | Venta | Neutral | 45.36 |
+
+### Líderes sectoriales
+
+| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
+|---|---|---|---|---|---|---|---|
+| NEE | 82.24 | +1,12% | −2.21% | Venta | Venta fuerte | Neutral | 45.56 |
+| SO | 91.78 | +0,09% | −1.45% | Venta | Venta fuerte | Compra | 42.25 |
+| APP | 491.71 | +9,25% | 23.13% | Compra fuerte | Compra fuerte | Compra | 72.25 |
+| GE | 339.43 | +2,28% | 3.66% | Compra fuerte | Compra fuerte | Neutral | 54.98 |
+| RTX | 201.70 | +2,60% | 2.39% | Compra | Compra fuerte | Neutral | 52.84 |
+| BRK.B | 576.17 | +1,69% | −1.18% | Compra fuerte | Compra fuerte | Neutral | 56.82 |
+| JPM | 304.23 | +1,11% | −7.11% | Venta | Venta fuerte | Neutral | 40.74 |
+| LIN | 494.15 | +0,39% | −3.35% | Venta | Venta fuerte | Neutral | 38.16 |
+| NEM | 106.12 | +1,35% | −0.64% | Venta | Venta fuerte | Neutral | 47.00 |
+| LLY | 1,315.00 | −0,75% | −6.60% | Venta | Venta | Neutral | 37.99 |
+| JNJ | 254.09 | +0,46% | −7.78% | Venta | Venta fuerte | Neutral | 35.81 |
+| WMT | 121.78 | +1,38% | −3.68% | Neutral | Venta | Compra | 42.44 |
+| COST | 1,041.02 | +2,09% | −5.70% | Neutral | Venta | Neutral | 44.72 |
+| XOM | 154.22 | +2,72% | −7.00% | Venta | Venta fuerte | Neutral | 41.90 |
+| CVX | 200.57 | +1,95% | −5.66% | Venta | Venta fuerte | Neutral | 41.00 |
+| WELL | 253.47 | −0,39% | 3.81% | Compra | Compra fuerte | Neutral | 58.86 |
+| PLD | 128.86 | −0,15% | 3.20% | Compra | Compra | Neutral | 54.87 |
+
 ## Series oficiales (FRED)
 
 FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 18/12.
@@ -440,4 +693,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 21/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:51:25+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T18:22:48+00:00
