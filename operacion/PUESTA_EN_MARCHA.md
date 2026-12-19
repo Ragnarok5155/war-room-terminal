@@ -15,7 +15,7 @@ Lo que le da continuidad entre días no es la conversación: es `memoria/memoria
 
 ## Cada día (unos 10 minutos tuyos)
 
-1. **Subir los insumos.** En GitHub: `entrada/` → *Add file → Upload files* → arrastrar los archivos del día dentro de una carpeta `AAAA-MM-DD/`. Los nombres pueden venir como salen de cada herramienta: el editor los normaliza.
+1. **Subir los insumos.** En GitHub, en el repo **privado** `war-room-entrada` → *Add file → Upload files* → arrastrar los archivos del día dentro de una carpeta `AAAA-MM-DD/`. Nunca al repo público. Los nombres pueden venir como salen de cada herramienta: el editor los normaliza.
 2. **Pedir el corte.** En Claude Code, escribir:
 
    > corte de hoy

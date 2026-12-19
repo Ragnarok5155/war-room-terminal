@@ -1,3 +1,6 @@
 _src/
 __pycache__/
 .venv/
+
+# insumos crudos: repo privado war-room-entrada
+entrada/

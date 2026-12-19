@@ -278,7 +278,11 @@ def regimen_kpi(t):
                     out["mri"][k] = mm.group(1).strip()
             vec = re.search(r"VECTOR RAW:?\**\s*\|?\s*([^\n|]+)", t)
             if vec:
-                out["mri"]["vector"] = re.sub(r"\s*(RAW|EMA)\s+", " ", vec.group(1).strip(" *`")).strip()
+                v = re.sub(r"\s*(RAW|EMA)\s+", " ", vec.group(1).strip(" *`")).strip()
+                # Sólo la dirección: el tiempo estimado al próximo umbral (~NW) es método y no se publica.
+                v = re.split(r"[`—]", v)[0]
+                v = re.sub(r"~?\s*\d+\s*[WM]\b", "", v).strip(" ·-")
+                out["mri"]["vector"] = v
     m = re.search(r"FCI \*{0,2}(-?\d+\.\d+) ?([▲▼→])?\*{0,2} — percentil \*{0,2}(\d+)", t)
     if m:
         out["fci"] = {"nivel": float(m.group(1)), "dir": m.group(2) or "", "pct": int(m.group(3))}

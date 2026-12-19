@@ -17,7 +17,7 @@ Leé estos archivos antes de cada corte. Son obligatorios y mandan sobre cualqui
 
 Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el terminal"*. Seguí los pasos en orden y no saltees ninguno.
 
-1. **Inventario.** Identificá la carpeta `entrada/AAAA-MM-DD/`. Si todavía no existe, los insumos están en la computadora de Elías, en una carpeta con el nombre del día en formato `DD-MM-AA`: copialos primero a `entrada/AAAA-MM-DD/`. Listá sus archivos contra el contrato y reportá en una tabla qué está, qué falta y qué tiene nombre irregular. Normalizá los nombres irregulares según el contrato; nunca edites el contenido de un insumo. Un archivo con fecha distinta a la de la carpeta no se copia: se reporta.
+1. **Inventario.** `entrada/` es un clon del repo **privado** `Ragnarok5155/war-room-entrada` (está en `.gitignore` del repo público). Si no existe, cloná primero: `git clone https://github.com/Ragnarok5155/war-room-entrada entrada`; si existe, `git -C entrada pull`. Identificá la carpeta `entrada/AAAA-MM-DD/`. Si todavía no existe, los insumos están en la computadora de Elías, en una carpeta con el nombre del día en formato `DD-MM-AA`: copialos primero a `entrada/AAAA-MM-DD/`. Listá sus archivos contra el contrato y reportá en una tabla qué está, qué falta y qué tiene nombre irregular. Normalizá los nombres irregulares según el contrato; nunca edites el contenido de un insumo. Un archivo con fecha distinta a la de la carpeta no se copia: se reporta.
 2. **Contexto.** Leé `memoria/memoria.md` y los insumos del día. Si existe `analisis_macro_*.md`, es la fuente de verdad del semáforo y del régimen.
 3. **Lista X curada.** Con el Análisis y el Recopilatorio de X, más `metricas` y `coinglass-mercado` para contrastar, escribí `x-curado_AAAA-MM-DD.md` siguiendo la plantilla y las reglas.
 4. **Lectura del día.** Escribí `lectura_AAAA-MM-DD.md` siguiendo la plantilla. Partí del informe si existe; si no, razoná con los datos del día y con la memoria. Usá la memoria para dar continuidad: retomá hilos y tesis, no los reinventes.
@@ -26,7 +26,7 @@ Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el termi
    En un corte local los seis recolectores salen `FALTA` y el verificador avisa "fuentes no al día": es esperable, no tenés sus repos a mano. El workflow los descarga y reconstruye la página al recibir el push, así que **no lo reportes como dato faltante en el cierre**. Si querés confirmarlo, mirá la corrida después del push.
 7. **Revisión.** Mostrá la salida cruda de ambos comandos. Después mostrá `git status` y `git diff --staged --stat`.
    El verificador no detecta componentes internos de los indicadores que lleguen por el payload (subscores, contadores tipo `n/5`, confianza) ni umbrales escritos dentro del código de la página. Si tocás algo que los pueda reintroducir, revisalo a ojo.
-8. **Publicación.** Agregá solo `entrada/AAAA-MM-DD/`, `memoria/` y `docs/`. Commit con el mensaje `terminal: corte DD/MM/AAAA` y push a `main`. El workflow de GitHub vuelve a construir, verifica, publica y avisa en Discord.
+8. **Publicación, en este orden.** (a) Repo privado: en `entrada/`, agregá la carpeta del día, commit `insumos: corte DD/MM/AAAA` y push a `main`. (b) Repo público: agregá solo `memoria/` y `docs/`, commit `terminal: corte DD/MM/AAAA` y push a `main`. El push de `memoria/` dispara el workflow, que descarga los insumos privados, vuelve a construir, verifica, publica y avisa en Discord. Si (a) falla, no hagas (b).
 9. **Control visual.** Cuando el workflow termine, abrí la página publicada en el navegador y recorré las seis pantallas: Apertura, Macro, Cripto, Riesgo, Mercados y Documentos. En cada ventana confirmá que haya contenido real: que no diga `undefined`, que no esté vacía sin motivo y que no le falten datos que sí están en `docs/hoy.json`. Mirá también los errores de consola. El verificador no ejecuta la página, así que este paso es el único que detecta un fallo de render. Si una ventana falla, reportala con su nemónico y lo que muestra; no toques la plantilla dentro del corte.
 10. **Cierre.** Respondé con un máximo de 8 líneas: semáforo, tres datos clave, qué falta y el enlace al commit.
 
@@ -38,7 +38,8 @@ Se dispara cuando Elías dice algo como *"corte de hoy"* o *"actualizá el termi
 - **Memoria acotada.** `memoria/memoria.md` tiene como máximo 6.000 caracteres, 6 hilos, 5 tesis y 10 sesiones en la bitácora. Al agregar una sesión, borrá la más vieja. Un hilo cerrado se marca *cerrado* en el corte en que se cierra y se elimina en el siguiente. El verificador rechaza la memoria si pasa algún límite.
 - **Textos acotados.** Lectura: máximo 750 palabras. Lista X: máximo 700.
 - **Archivos.** No borres insumos de días anteriores: el contexto mensual los necesita. El build ya limita el archivo histórico a 30 páginas.
-- **Git.** Nunca uses `--force` ni reescribas historia. Un commit por corte.
+- **Git.** Nunca uses `--force` ni reescribas historia. Un commit por corte en cada repo.
+- **Privacidad.** Los insumos crudos (métodos, pesos, cobertura y umbrales de los indicadores) viven solo en el repo privado. Nunca copies un archivo de `entrada/` al repo público ni lo saques de `.gitignore`.
 
 ## Si algo falta
 

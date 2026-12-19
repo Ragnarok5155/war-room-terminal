@@ -16,7 +16,7 @@ Elías sube insumos  →  "corte de hoy" en Claude Code  →  build + verificar 
 
 | Origen | Qué aporta | Cómo llega |
 |---|---|---|
-| `entrada/AAAA-MM-DD/` | Watchlist y paneles de TradingView, CoinGlass, informe War Room, lista X | Manual |
+| war-room-entrada (privado) | Watchlist y paneles de TradingView, CoinGlass, informe War Room, lista X | Tareas programadas + manual |
 | fred-arbitro | 38 series FRED, calendario, resultados, SEC EDGAR | Automático |
 | cripto-radar | CoinMarketCap, OKX, Hyperliquid, Deribit, Kraken | Automático |
 | ken-french-arbitro | Factores FF3, FF5 y momentum | Automático |
@@ -35,7 +35,7 @@ operacion/
   plantillas/                  estructura de la Lectura y la Lista X
   candado.sha256               sello del diseño
 memoria/memoria.md             continuidad narrativa, con tope
-entrada/                       insumos por fecha
+entrada/                       clon local del repo privado war-room-entrada (ignorado)
 build/build.py                 parser → docs/hoy.json + docs/index.html
 build/verificar.py             guardián del corte
 build/docx2md.py               conversor .docx → markdown

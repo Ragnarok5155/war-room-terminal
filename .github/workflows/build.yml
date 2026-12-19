@@ -1,10 +1,10 @@
 name: Terminal
 
-# Se reconstruye cuando subís la carpeta del día a entrada/ (o a mano
+# Se reconstruye cuando el editor sube la memoria del corte (o a mano
 # desde Actions → Terminal → Run workflow). Toma lo último de cada recolector.
 on:
   push:
-    paths: ["entrada/**", "site/**", "build/**", ".github/workflows/**"]
+    paths: ["memoria/**", "site/**", "build/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Insumos crudos: viven en el repo privado war-room-entrada y se descargan en entrada/.
+      # Sin continue-on-error: si no se pueden leer, no se publica una página vacía.
+      - uses: actions/checkout@v4
+        with:
+          repository: Ragnarok5155/war-room-entrada
+          path: entrada
+          token: ${{ secrets.REPOS_TOKEN }}
 
       # Repos de datos. Si siguen privados, crear el secreto REPOS_TOKEN
       # (token fine-grained, solo lectura de Contents en esos tres repos).
