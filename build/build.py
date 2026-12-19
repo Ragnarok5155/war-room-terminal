@@ -728,6 +728,33 @@ def _extremos(fs, vs):
     return {"ini": ini, "fin": fin, "max": mx, "min": mn, "chg": (fin[1] / ini[1] - 1) * 100 if ini[1] else None}
 
 
+def parse_memoria(path):
+    """Hilos y tesis públicos de memoria/memoria.md (solo resultados, sin métodos)."""
+    if not os.path.exists(path):
+        return None
+    t = leer(path)
+    out = {"hilos": [], "tesis": []}
+    m = re.search(r"Último corte:\s*(\d{2}/\d{2}/\d{4})", t)
+    out["corte"] = m.group(1) if m else None
+    sec = lambda nombre: (re.search(r"## " + nombre + r"[^\n]*\n(.*?)(?=\n## |\Z)", t, re.S) or [None, ""])[1]
+    for ln in sec("Hilos").splitlines():
+        h = re.match(r"\s*(\d+)\.\s+\*\*(.+?)\*\*\s*·\s*([^·—]+?)(?:\s*·\s*([^—]+?))?\s*—\s*(.+)$", ln)
+        if h:
+            out["hilos"].append({"n": int(h.group(1)), "tema": h.group(2).strip(), "estado": h.group(3).strip(),
+                                 "fecha": (h.group(4) or "").strip() or None, "texto": h.group(5).strip()})
+    for ln in sec("Tesis").splitlines():
+        s = re.match(r"\s*-\s+\*\*(?:(T\d+)\s*·\s*)?(.+?)\*\*\s*—\s*(.+)$", ln)
+        if not s:
+            continue
+        cuerpo = s.group(3).strip()
+        est, _, txt = cuerpo.partition(":")
+        f = re.match(r"(.*?)\s+el\s+(\d{2}/\d{2})\s*$", est.strip())
+        out["tesis"].append({"id": s.group(1), "titulo": s.group(2).strip(),
+                             "estado": (f.group(1) if f else est).strip(), "fecha": f.group(2) if f else None,
+                             "texto": txt.strip() if txt else ""})
+    return out if (out["hilos"] or out["tesis"]) else None
+
+
 def contexto_mes(H):
     """Narrativa factual del período, calculada; sin modelo de lenguaje."""
     fs = H["fechas"]
@@ -999,6 +1026,12 @@ def texto_ia(data, lectura_md, x_md):
         L += [f"## Contexto del mes ({data['mes'].get('n')} sesiones)", ""]
         L += [f"- **{f['t']}.** {f['txt']}" for f in frases]
         L.append("")
+    mem = data.get("memoria") or {}
+    if mem.get("tesis") or mem.get("hilos"):
+        L += ["## Hilos y tesis en seguimiento", ""]
+        L += [f"- Hilo **{h['tema']}** · {h['estado']}" + (f" · {h['fecha']}" if h.get("fecha") else "") + f" — {h['texto']}" for h in mem.get("hilos", [])]
+        L += [f"- Tesis **{(s['id'] + ' · ') if s.get('id') else ''}{s['titulo']}** · {s['estado']}" + (f" el {s['fecha']}" if s.get("fecha") else "") + (f" — {s['texto']}" if s.get("texto") else "") for s in mem.get("tesis", [])]
+        L += [""]
     if lectura_md:
         L += ["## Lectura del día", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
     if x_md:
@@ -1155,6 +1188,7 @@ def main():
     H = historia(raiz, corte)
     data["hist"] = H
     data["mes"] = contexto_mes(H)
+    data["memoria"] = parse_memoria(os.path.join(ROOT, "memoria", "memoria.md"))
 
     os.makedirs(a.out, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

@@ -63,6 +63,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes tape{to{transform:translateX(-50%)}}
 .tk{height:21px;display:flex;align-items:center;gap:7px;padding:0 12px;border-right:1px solid var(--line);white-space:nowrap;cursor:pointer}
 .tk:hover{background:var(--surf2)}
+.tes{padding:7px 0;border-bottom:1px solid var(--line)}.tes:last-of-type{border-bottom:0}
+.tes-h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.tes-h b{color:var(--sig);font-weight:var(--w6);min-width:26px}
+.tes-t{color:var(--tx);flex:1;min-width:140px}.tes-e{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.tes-x{color:var(--tx2);font-size:12px;margin:3px 0 0 34px;line-height:1.45}
+#tour{position:fixed;right:10px;bottom:calc(var(--foot) + 10px);width:min(380px,calc(100vw - 20px));z-index:40;background:var(--surf);border:1px solid var(--line2);border-top:2px solid var(--sig);box-shadow:0 20px 60px rgba(0,0,0,.5);padding:12px 14px;display:none}
+#tour.on{display:block}#tour .tt{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+#tour h4{margin:6px 0 4px;font-size:14px;color:var(--tx)}#tour p{margin:0;color:var(--tx2);font-size:13px;line-height:1.45}
+#tour .tb{display:flex;justify-content:space-between;margin-top:10px}#tour .tb button{padding:8px 12px;border:1px solid var(--line2)}#tour .tb .nx{border-color:var(--sig);color:var(--sig)}
+.tour-hi{outline:2px solid var(--sig);outline-offset:2px;transition:outline-color .2s}
 .symlink{cursor:pointer;text-decoration:underline dotted var(--line2);text-underline-offset:3px}.symlink:hover{color:var(--sig)}.tk b{font-weight:var(--w5)}
 
 /* ── pestañas de ventana ── */
@@ -231,6 +240,7 @@ table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 <main id="desk"></main>
 <div id="max"></div>
 <footer id="foot"></footer>
+<div id="tour" role="dialog" aria-live="polite"></div>
 <div id="pal"><div class="box"><div style="display:flex"><input id="pal-in" style="flex:1;min-width:0" placeholder="BTC, LIQ, MACRO, informe…" autocomplete="off" spellcheck="false"><button id="pal-x" aria-label="Cerrar">✕</button></div><div class="res" id="pal-res"></div></div></div>
 
 <script>
@@ -650,7 +660,15 @@ mod("SRC","Fuentes y frescura",[],"Sistema","Estado de cada insumo frente al cor
   `<div class="note">Corte ${esc(D.meta.corte)} · build ${esc(D.meta.generado_utc)} · v${esc(D.meta.version)}. “Al día” = observación dentro del rezago normal de la fuente.</div>`);
 
 /* HLP · ayuda */
-mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class="doc">
+/* TES · hilos y tesis en seguimiento (desde la memoria pública del editor: resultados, sin métodos) */
+const TONO=e=>{e=(e||"").toLowerCase();return /invalid|cerrad|descart/.test(e)?"neg":/debilit|achica|girad/.test(e)?"warn":/confirm|fortalec|acompa|reforz/.test(e)?"pos":/sin señal|pausa/.test(e)?"mute":"sig"};
+mod("TES","Hilos y tesis",[],"Documentos","Qué sigue el editor día a día y cómo evolucionó cada tesis",()=>{const m=D.memoria;
+  if(!m||(!m.hilos?.length&&!m.tesis?.length))return`<div class="empty">Sin hilos ni tesis en este corte.</div>`;
+  const item=(cod,tit,est,fec,txt)=>`<div class="tes"><div class="tes-h"><b>${esc(cod)}</b><span class="tes-t">${esc(tit)}</span><span class="tes-e ${TONO(est)}">${esc(est)}${fec?` · ${esc(fec)}`:""}</span></div>${txt?`<div class="tes-x">${esc(txt)}</div>`:""}</div>`;
+  return`<div class="doc">${H("Tesis en seguimiento")}${(m.tesis||[]).map((s,i)=>item(s.id||"T·",s.titulo,s.estado,s.fecha,s.texto)).join("")||'<p class="mute">Sin tesis.</p>'}
+    ${H("Hilos abiertos")}${(m.hilos||[]).map(h=>item("H"+h.n,h.tema,h.estado,h.fecha,h.texto)).join("")}
+    <p class="mute" style="font-size:11px;margin-top:10px">Memoria del editor al ${esc(m.corte||"último corte")}. Muestra resultados y su evolución; no describe métodos ni niveles de decisión.</p></div>`});
+mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class="doc"><p><button class="chip" data-tour>▶ Ver el recorrido de 4 pasos</button></p>
   <h3>Navegación</h3><table><tr><td><span class="kbd">\`</span> / <span class="kbd">Ctrl K</span></td><td>Línea de comando: funciones, símbolos y documentos</td></tr>
   <tr><td><span class="kbd">Alt 1–6</span></td><td>Cambiar de pantalla</td></tr><tr><td><span class="kbd">Ctrl Alt [ ]</span></td><td>Pantalla anterior / siguiente</td></tr>
   <tr><td><span class="kbd">Doble clic</span> en encabezado</td><td>Maximizar / restaurar ventana</td></tr><tr><td><span class="kbd">Esc</span></td><td>Cerrar ventana maximizada o comando</td></tr><tr><td><span class="kbd">Alt T</span></td><td>Tema día / noche</td></tr><tr><td><span class="kbd">F1</span></td><td>Esta ayuda</td></tr></table>
@@ -667,7 +685,7 @@ const SCREENS=[
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
   {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"'],rows:"1fr"},
   {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET MET DES DES DES DES"'],rows:"1fr"},
-  {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"'],rows:"1fr"},
+  {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"','"LEC LEC LEC LEC LEC LEC LEC TES TES TES TES TES"'],rows:"1.4fr 1fr"},
 ];
 const modsOf=sc=>[...new Set(sc.areas.join(" ").replace(/"/g,"").split(/\s+/))];
 let CUR=0,ACT=null,MAXC=null;
@@ -737,6 +755,7 @@ function recAdd(c){try{const r=[c,...recGet().filter(x=>x!==c)].slice(0,6);local
 function palItems(q){q=q.trim().toLowerCase();const out=[];
   SCREENS.forEach((s,i)=>out.push({t:"Pantalla",c:"#"+(i+1),d:s.name,x:modsOf(s).join(" "),go:()=>renderScreen(i)}));
   Object.values(M).forEach(m=>out.push({t:m.cat,c:m.code,d:m.name,x:m.desc,go:()=>open(m.code)}));
+  out.push({t:"Sistema",c:"TOUR",d:"Recorrido de 4 pasos",x:"cómo moverse por el terminal",go:()=>tourStart()});
   out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
   MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{LINK.sym=s.sym;open("DES");refresh("DES");refresh("MET")}}));
   if(!q){const by=c=>out.find(o=>o.c===c);
@@ -781,6 +800,21 @@ let SK="noche";try{SK=localStorage.getItem("wrt-skin")||"noche"}catch(e){}
 setSkin(SK);$("#skin").onclick=()=>setSkin(document.documentElement.dataset.skin==="dia"?"noche":"dia");
 document.addEventListener("keydown",e=>{if(e.altKey&&e.key.toLowerCase()==="t"){e.preventDefault();$("#skin").click()}});
 renderTop();tick();setInterval(tick,15000);route();window.addEventListener("hashchange",route);
+/* ── recorrido de primera visita: 4 pasos, no bloquea, se puede saltar y repetir desde Ayuda ── */
+const TOUR=[
+  ["Seis pantallas","Abajo cambiás de pantalla: Apertura, Macro, Cripto, Riesgo, Mercados y Documentos. En el celular también podés deslizar entre ventanas.",()=>$("#foot")],
+  ["Cada dato con su fuente","Cada ventana dice de dónde sale el dato. El punto indica si está al día (verde), con rezago (amarillo), atrasado (rojo) o si falta (gris).",()=>document.querySelector("#desk .win .src")],
+  ["Buscar","Con la lupa (o Ctrl K en la compu) encontrás pantallas, ventanas y los "+(MET.simbolos.length||"")+" símbolos de la watchlist.",()=>innerWidth<=900?$("#cmd-m"):$("#cmd")],
+  ["Fichas de símbolo","Los símbolos subrayados se tocan y abren su ficha con precio, rendimiento y técnicos. El ◐ cambia entre día y noche.",()=>$("#skin")]];
+let TI=0;const tourHi=on=>{document.querySelectorAll(".tour-hi").forEach(e=>e.classList.remove("tour-hi"));if(on){const e=TOUR[TI][2]();e&&e.classList.add("tour-hi")}};
+function tourShow(){const [h,p]=TOUR[TI];$("#tour").innerHTML=`<div class="tt"><span>Recorrido · ${TI+1}/${TOUR.length}</span><button data-tx aria-label="Cerrar">✕</button></div><h4>${h}</h4><p>${p}</p>
+  <div class="tb"><button data-tx>Saltar</button><button class="nx" data-tn>${TI<TOUR.length-1?"Siguiente →":"Listo"}</button></div>`;$("#tour").classList.add("on");tourHi(true)}
+function tourEnd(){$("#tour").classList.remove("on");tourHi(false);try{localStorage.setItem("wrt-tour","1")}catch(e){}}
+function tourStart(){TI=0;tourShow()}
+$("#tour").onclick=e=>{if(e.target.closest("[data-tx]"))tourEnd();else if(e.target.closest("[data-tn]")){if(TI<TOUR.length-1){TI++;tourShow()}else tourEnd()}};
+document.addEventListener("click",e=>{if(e.target.closest("[data-tour]")){e.preventDefault();tourStart()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#tour").classList.contains("on"))tourEnd()});
+(()=>{let visto="1";try{visto=localStorage.getItem("wrt-tour")}catch(e){}if(!visto&&!/notour/.test(location.search))setTimeout(tourStart,900)})();
 </script>
 </body>
 </html>
