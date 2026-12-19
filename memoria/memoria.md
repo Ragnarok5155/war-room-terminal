@@ -16,7 +16,7 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 1. **Crédito** · girado · 18/12 — HY 3,71% (−18 pb) e IG 0,99% (−4 pb) al 17/12; cola CCC−BB 1.132 pb (+1) sin mejora. Compresión conjunta, una sola observación; falta la segunda.
 2. **Amplitud** · abierto — mínimos NYSE 94 y volumen comprador 74,18% el 18/12; participación sin medición completa. RSP +1,16% contra QQQ +1,57%.
 3. **Fed dura** · abierto · desde la suba del 09/12 — BOJ a 1,50% (7–2) el 18/12, vigente el 21/12; Williams ve tasas algo más altas. Michigan 56,4; LEI −0,5%.
-4. **Demanda spot BTC** · abierto — spot ~45 h positivo por segundo día (+103,1 M) el 18/12; 7,5 días −396,8 M y ETF −2.030 BTC (17/12). Prima Coinbase negativa 86 días.
+4. **Demanda spot BTC** · abierto — spot ~45 h positivo por segundo día (+113,1 M) al 19/12; 7,5 días −279,4 M y ETF −134 BTC (18/12). Prima Coinbase negativa 86 días.
 5. **Dólar fuerte** · abierto · 18/12 — DXY +0,40% a 106,450 con oro −1,15%. Reabierto tras una rueda girado.
 6. **Crudo** · girado · 16/12 — Plano pese a 66 misiles en Ormuz: WTI 81,78 (+0,35%) y Brent 90,02 el 18/12.
 
@@ -39,4 +39,4 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 - 15/12 · Rojo profundo ↓ · cola CCC−BB cede y HY/IG se amplían, oro como refugio, amplitud peor · BTC US$45.343 · SPY 688,53 (−1,3%) · VIX 24,6
 - 16/12 · Rojo profundo ↓ · rebote estrecho en tecnología, crudo reacciona a Ormuz, HY 3,91% e IG 1,03% · BTC US$43.838 · SPY 696,10 (+1,1%) · VIX 23,8
 - 17/12 · Rojo, evitar riesgo nuevo ↓ · segunda rueda de rebote liderada por tech, Micron récord, BCE +25 pb, purga de cortos en BTC · BTC US$45.811 · SPY 719,12 (+3,3%) · VIX 20,3
-- 18/12 · Rojo, evitar riesgo nuevo ↓ · HY e IG oficiales comprimen, BOJ a 1,50%, vencimiento récord de opciones · BTC US$45.587 · SPY 727,31 (+1,1%) · VIX 17,2
+- 18/12 · Rojo, evitar riesgo nuevo ↓ · HY e IG oficiales comprimen, BOJ a 1,50%, vencimiento récord de opciones · BTC US$46.876 (sáb.) · SPY 727,31 (+1,1%) · VIX 17,2
