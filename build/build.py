@@ -866,6 +866,14 @@ def parse_prediccion(raiz, corte):
                             "k": _rn(b.get("prob_kalshi")), "p": _rn(b.get("prob_polymarket")),
                             "brecha": _rn(b.get("brecha_pts")), "criterio_distinto": bool(b.get("criterio_distinto")),
                             "normalizado": bool(b.get("normalizado"))})
+    nombres = {"K4": "Tasa Fed a fin de año", "K5": "CPI interanual", "K6": "CPI núcleo interanual", "K7": "CPI mensual",
+               "K8": "Nóminas", "K9": "Desempleo", "K11": "Recesión EE. UU. año en curso", "K12": "Recesión EE. UU. año siguiente"}
+    for b in brechas:
+        k = str(b["par"]).split("/")[0]
+        if k in ("K1", "K2", "K3") and len(senda) >= int(k[1]):
+            b["mercado"] = "Fed " + senda[int(k[1]) - 1]["reunion"]
+        else:
+            b["mercado"] = nombres.get(k, b["par"])
     brechas.sort(key=lambda b: -abs(b["brecha"]))
 
     serie = []
@@ -1204,18 +1212,80 @@ def texto_ia(data, lectura_md, x_md):
         L += [""]
     pr = data.get("prediccion") or {}
     _pf = lambda v, d=1: fmt(v, d) if isinstance(v, (int, float)) else "n/d"
+    _ps = lambda v, d=1, suf="": sg(v, d, suf) if isinstance(v, (int, float)) else "n/d"
+    _pp = lambda v, d=0: fmt(v, d) + "%" if isinstance(v, (int, float)) else "n/d"
+    OPC = {"hike25": "suba de 25 pb", "hike50plus": "suba de 50 pb o más", "hold": "sin cambios", "cut25": "recorte de 25 pb", "cut50plus": "recorte de 50 pb o más", "si": "sí"}
+
+    def _opc(b):
+        o = str(b.get("opcion"))
+        m = re.match(r"^>(-?[\d.]+)$", o)
+        if m:
+            v = float(m.group(1))
+            return "por encima de " + (f"{fmt(v / 1000, 0)} mil puestos" if b.get("mercado") == "Nóminas" else f"{fmt(v, 1)}%")
+        return OPC.get(o, o)
+
+    def _rng(x, div=1, suf="%", d=1):
+        f = lambda v: fmt(v / div, d)
+        if x.get("lo") is None:
+            return f"hasta {f(x['hi'])}{suf}"
+        if x.get("hi") is None:
+            return f"{f(x['lo'])}{suf} o más"
+        return f"{f(x['lo'])}{suf}" if x["lo"] == x["hi"] else f"{f(x['lo'])}–{f(x['hi'])}{suf}"
     if pr.get("senda_fed"):
+        ant = pr.get("anterior") or {}
         L += [f"## Mercados de predicción (Kalshi y Polymarket · captura {ddmm(pr['fecha'])}"
-              + (" · reconstruida" if pr.get("reconstruido") else "") + ")", ""]
+              + (" · reconstruida" if pr.get("reconstruido") else "") + ")", "",
+              "Cada par de cifras es Kalshi / Polymarket. pb acumulados: movimiento esperado de la tasa sumado desde la próxima reunión (probabilidad × puntos básicos)."
+              + (f" «vs anterior» compara con la captura del {ddmm(ant['fecha'])}" + (", reconstruida desde los gráficos de cada plataforma (precisión ±1-2 puntos)." if ant.get("reconstruido") else ".") if ant else ""), ""]
+        L.append("Senda de la Fed:")
         for f in pr["senda_fed"]:
-            L.append(f"- Fed {f['reunion']}: suba de 25 pb Kalshi {_pf(f['k'].get('hike25'), 0)}% / Polymarket {_pf(f['p'].get('hike25'), 0)}%,"
-                     f" sin cambios {_pf(f['k'].get('hold'), 0)}% / {_pf(f['p'].get('hold'), 0)}%; pb acumulados esperados {_pf(f.get('ak'))} / {_pf(f.get('ap'))}.")
-        for r in pr.get("recesion") or []:
-            if r.get("prob") is not None:
-                L.append(f"- Recesión EE. UU. {r['anio']} ({r['fuente']}, criterio {r.get('criterio') or 'n/d'}): {_pf(r['prob'])}%.")
+            vs = ""
+            if f.get("vs_k") or f.get("vs_p"):
+                vs = (f" Vs anterior: suba de 25 pb {_ps((f.get('vs_k') or {}).get('hike25'), 1, ' pts')} / {_ps((f.get('vs_p') or {}).get('hike25'), 1, ' pts')};"
+                      f" acumulado {_ps((f.get('vs_k') or {}).get('acum'), 1, ' pb')} / {_ps((f.get('vs_p') or {}).get('acum'), 1, ' pb')}.")
+            L.append(f"- Reunión {f['reunion']}: suba de 25 pb {_pf(f['k'].get('hike25'), 0)}% / {_pf(f['p'].get('hike25'), 0)}%,"
+                     f" sin cambios {_pf(f['k'].get('hold'), 0)}% / {_pf(f['p'].get('hold'), 0)}%,"
+                     f" recorte de 25 pb {_pf(f['k'].get('cut25'), 1)}% / {_pf(f['p'].get('cut25'), 1)}%;"
+                     f" pb acumulados {_pf(f.get('ak'))} / {_pf(f.get('ap'))}." + vs)
+        ser = [x for x in pr.get("serie") or [] if isinstance(x.get("acum_k"), (int, float))]
+        if len(ser) > 1:
+            L.append("- Serie de pb acumulados hasta la última reunión (Kalshi): " + ", ".join(
+                f"{ddmm(x['fecha'])} {_pf(x['acum_k'])}" + ("*" if x.get("reconstruido") else "") for x in ser) + ". * = reconstruido.")
+        L.append("")
+        DN = {"cpi_yoy": ("CPI interanual", 1, "%", 1), "cpi_core_yoy": ("CPI núcleo interanual", 1, "%", 1), "cpi_mom": ("CPI mensual", 1, "%", 1),
+              "desempleo": ("Desempleo", 1, "%", 1), "nominas": ("Nóminas", 1000, " mil", 0)}
+        dl = []
+        for k, (nom, div, suf, d) in DN.items():
+            rr = (pr.get("distribuciones") or {}).get(k, {}).get("rangos") or []
+            rr = [x for x in rr if max([v for v in (x.get("k"), x.get("p")) if isinstance(v, (int, float))] or [0]) >= 5]
+            if rr:
+                dl.append(f"- {nom}: " + "; ".join(f"{_rng(x, div, suf, d)} {_pp(x.get('k'))} / {_pp(x.get('p'))}" for x in rr) + ".")
+        if dl:
+            L += ["Próximo dato, probabilidad por resultado (solo resultados con 5% o más en alguna plataforma; en Kalshi se deriva de sus escalones «por encima de X»):"] + dl + [""]
+        rs = [r for r in pr.get("recesion") or [] if r.get("prob") is not None]
+        if rs:
+            L.append("Recesión en EE. UU. (las plataformas usan reglas distintas):")
+            L += [f"- {r['anio']}, {r['fuente']}: {_pf(r['prob'])}%" + (f" (vs anterior {_ps(r['vs'], 1, ' pts')})" if isinstance(r.get("vs"), (int, float)) else "")
+                  + f". Regla: {r.get('criterio') or 'n/d'}." for r in rs]
+            L.append("")
+        bt = pr.get("btc") or {}
+        fy = [x for x in bt.get("fin_de_anio") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 5]
+        mn = [x for x in bt.get("minimo") or [] if isinstance(x.get("prob"), (int, float))]
+        sp = [x for x in pr.get("sp500") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 5]
+        if fy or mn or sp:
+            L.append("Mercados (Kalshi, solo rangos con 5% o más):")
+            if fy:
+                L.append("- BTC al cierre del año: " + "; ".join(f"{_rng(x, 1000, ' mil US$', 0)} {_pf(x['prob'])}%" for x in fy) + ".")
+            if mn:
+                L.append("- BTC por debajo de, en algún momento del año: " + "; ".join(f"{fmt(x['nivel'] / 1000, 0)} mil US$ {_pf(x['prob'], 0)}%" for x in mn if isinstance(x.get("nivel"), (int, float))) + ".")
+            if sp:
+                L.append("- S&P 500 al cierre del año: " + "; ".join(f"{_rng(x, 1, '', 0)} {_pf(x['prob'], 0)}%" for x in sp) + ".")
+            L.append("")
         top = [b for b in pr.get("brechas") or [] if abs(b["brecha"]) >= 5]
-        L.append("- Brechas de 5 puntos o más entre plataformas: " + ("; ".join(f"{b['par']} {b['opcion']} {sg(b['brecha'], 1, ' pts')}" for b in top) if top else "ninguna") + ".")
-        L += ["- Son probabilidades de mercado, no pronósticos propios ni recomendaciones.", ""]
+        L.append("- Brechas de 5 puntos o más entre plataformas: " + ("; ".join(
+            f"{b.get('mercado', b['par'])}, {_opc(b)}: Kalshi {_pf(b['k'])}% / Polymarket {_pf(b['p'])}% ({_ps(b['brecha'], 1, ' pts')}"
+            + (", reglas de resolución distintas" if b.get("criterio_distinto") else "") + ")" for b in top) if top else "ninguna") + ".")
+        L += ["- Son probabilidades publicadas por cada plataforma, no pronósticos propios ni recomendaciones.", ""]
     if lectura_md:
         L += ["## Lectura del día", "", re.sub(r"(?m)^## ", "### ", lectura_md.strip()), ""]
     if x_md:
