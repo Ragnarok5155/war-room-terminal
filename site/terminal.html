@@ -274,6 +274,10 @@ const H=t=>`<div class="h">${t}</div>`;
 /* scroll dentro del contenedor (scrollIntoView falla en algunos visores con iframe) */
 function goTo(box,el,pad=8){if(!box||!el)return;const r=el.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollTop+=r.top-b.top-pad}
 const HI=D.hist||{fechas:[],sym:{},cg:{},mri:[],fci:[],sem:[]};
+/* Percentil del movimiento del día: |retorno de hoy| contra los retornos diarios de las sesiones anteriores del historial (mismo origen de datos). */
+function pctDia(sym){const c=(HI.sym?.[sym]||[]).map(Number);const r=[];for(let i=1;i<c.length;i++){if(isN(c[i])&&isN(c[i-1])&&c[i-1]!==0)r.push((c[i]/c[i-1]-1)*100);else r.push(null)}
+  const hoy=r[r.length-1];const prev=r.slice(0,-1).filter(isN);if(!isN(hoy)||prev.length<10)return null;
+  const p=Math.round(prev.filter(x=>Math.abs(x)<Math.abs(hoy)).length/prev.length*100);return{p,n:prev.length,r:hoy}}
 function serie(vs){return(vs||[]).map((v,i)=>[i,v]).filter(p=>isN(p[1]))}
 function spark(vs,w=90,h=22){const p=serie(vs);if(p.length<2)return'<span class="mute">—</span>';
   const ys=p.map(q=>q[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=(mx-mn)||1,n=(vs.length-1)||1;
@@ -345,13 +349,17 @@ mod("CRX","Cripto · vistazo",["cg_mercado","cg_liq","radar"],"Apertura","BTC, m
   return h});
 
 /* MOV · movimientos significativos */
-mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día",()=>{
+function movInusuales(){const rs=MET.simbolos.map(s=>({s,q:pctDia(s.sym)})).filter(x=>x.q&&x.q.p>=85).sort((a,b)=>b.q.p-a.q.p||Math.abs(b.q.r)-Math.abs(a.q.r)).slice(0,10);
+  if(!MET.simbolos.length)return"";
+  return H("Watchlist · movimientos inusuales del día")+(rs.length?table([{h:"Símbolo",f:x=>`<b>${esc(x.s.sym)}</b><div class="mute" style="font-size:11px">${esc(x.s.grupo)}</div>`},{h:"Día",n:1,f:x=>pct(x.q.r)},
+    {h:"Percentil",n:1,f:x=>`<b class="${x.q.p>=95?"sig":""}">P${x.q.p}</b>`},{h:"Base",n:1,f:x=>`<span class="mute">${x.q.n} ses.</span>`}],rs)+`<div class="note">Percentil: el movimiento de hoy es mayor que ese porcentaje de los movimientos diarios de las sesiones anteriores del historial (${rs[0].q.n} como máximo). Se listan los ≥ P85.</div>`:`<div class="empty">Ningún símbolo se movió por encima de su P85 reciente.</div>`)}
+mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día y movimientos inusuales de la watchlist",()=>{
   const rows=FR.filter(s=>isN(s.z)&&Math.abs(s.z)>=1.5).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
-  if(!FR.length)return missing("fred");if(!rows.length)return`<div class="empty">Sin movimientos fuera de ruido.</div>`;
+  if(!FR.length)return missing("fred")+movInusuales();if(!rows.length)return`<div class="empty">Sin movimientos fuera de ruido.</div>`+movInusuales();
   return table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
     {h:"Cambio",n:1,f:r=>sgn(r.cambio,1)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
       return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${z>=0?"var(--pos)":"var(--neg)"}"></i></div><b>${nf(r.z,1)}</b></div>`}},
-    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)});
+    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)+movInusuales()});
 
 /* MES · contexto del mes (calculado) */
 const REGC={NEUTRAL:"var(--dim)",SLOWDOWN:"var(--warn)",CONTRACTION:"var(--neg)",CONTRACCIÓN:"var(--neg)",RECESSION:"var(--neg)",EXPANSION:"var(--pos)",EXPANSIÓN:"var(--pos)",RECOVERY:"var(--sig)"};
@@ -662,7 +670,8 @@ mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, téc
   const s=SYM[LINK.sym];if(!s)return`<div class="empty">Elegí un símbolo en MET o escribilo en la línea de comando.</div>`;
   const blk=(t,o,col=true)=>o?H(t)+`<div class="kpis">${Object.entries(o).map(([k,v])=>{const n=parseFloat(String(v).replace("−","-").replace(/,/g,""));const c=!col?"":/%/.test(v)&&isN(n)?(n>0?"pos":n<0?"neg":""):/buy/i.test(v)?"pos":/sell/i.test(v)?"neg":"";return kpi(esc(k),`<span class="${c}">${esc(v)}</span>`)}).join("")}</div>`:"";
   return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${pct(s.chg)}</div>`+
-   (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
+   (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
+     return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${pct(q.r)}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
 
 /* documentos */
 function docMod(code,name,id,cat,desc,get,cls=""){
