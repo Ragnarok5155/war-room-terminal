@@ -1292,7 +1292,8 @@ def texto_ia(data, lectura_md, x_md):
         x = re.sub(r"(?m)^# .*\n", "", x_md, count=1).strip()
         L += ["## Lista X curada (redes sociales, con contraste)", "", re.sub(r"(?m)^## ", "### ", x), ""]
     L += ["---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
-    return "\n".join(L)
+    # "USD" en lugar de "US$": muchos lectores de IA toman dos "$" como una fórmula matemática y pegan el texto
+    return re.sub(r"US\$(?![\s\d−\-+])", "USD", re.sub(r"US\$\s?(?=[\d−\-+])", "USD ", "\n".join(L)))
 
 
 def main():
