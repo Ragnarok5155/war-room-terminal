@@ -72,6 +72,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #tour h4{margin:6px 0 4px;font-size:14px;color:var(--tx)}#tour p{margin:0;color:var(--tx2);font-size:13px;line-height:1.45}
 #tour .tb{display:flex;justify-content:space-between;margin-top:10px}#tour .tb button{padding:8px 12px;border:1px solid var(--line2)}#tour .tb .nx{border-color:var(--sig);color:var(--sig)}
 .tour-hi{outline:2px solid var(--sig);outline-offset:2px;transition:outline-color .2s}
+.hm-bar{align-items:center;flex-wrap:wrap;overflow:visible}.hm-sep{width:1px;align-self:stretch;background:var(--line2);margin:0 4px}
+.hm-g{margin:8px 0 2px}.hm-gt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:3px}
+.hm-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 7px;min-height:44px;border:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
+.hm-t b{font-weight:var(--w6);color:var(--tx);font-size:12px}.hm-t span{font-size:11px;color:var(--tx);opacity:.88}.hm-t:hover,.hm-t.sel{border-color:var(--sig)}
+@media (max-width:900px){.hm{grid-template-columns:repeat(3,1fr)}.hm-t{min-height:48px}.hm-sep{flex-basis:100%;height:0;width:auto;margin:0;background:none}}
 .symlink{cursor:pointer;text-decoration:underline dotted var(--line2);text-underline-offset:3px}.symlink:hover{color:var(--sig)}.tk b{font-weight:var(--w5)}
 
 /* ── pestañas de ventana ── */
@@ -623,13 +629,27 @@ mod("FAC","Factores · Ken French",["kf"],"Macro","FF3, FF5 y momentum mensual",
   return`<div class="kpis">${kpi("Último mes",esc(K.latest_month?.ff5||"—"),"retornos mensuales en %")+kpi("Integridad",esc(K.integrity),"",K.integrity==="COMPLETA"?"pos":"neg")}</div><div class="doc" style="margin-top:10px">${K.html||""}</div><div class="note">Fuente: biblioteca de Kenneth French (Dartmouth).</div>`});
 
 /* MET · watchlist completa (grupo de enlace con DES) */
-let METG="Todos";
+let METG="Todos",METV="tabla",METK="chg";try{METV=localStorage.getItem("wrt-metv")||"tabla"}catch(e){}
+const METKS=[["chg","Día"],["1S","1S"],["1M","1M"],["YTD","YTD"]];
+const metVal=(r,k)=>{if(k==="chg")return r.chg;const n=parseFloat(String(r.perf?.[k]??"").replace("−","-").replace(/,/g,""));return isN(n)?n:null};
+function metMapa(rows){const vs=rows.map(r=>metVal(r,METK)).filter(isN).map(Math.abs).sort((a,b)=>a-b);
+  const esc_=vs.length?Math.max(vs[Math.floor(vs.length*.9)]||vs[vs.length-1],0.01):1; /* escala robusta: percentil 90 de |variación| */
+  const grupos=[...new Set(rows.map(r=>r.grupo))];
+  return grupos.map(g=>{const rs=rows.filter(r=>r.grupo===g);return`<div class="hm-g"><div class="hm-gt">${esc(g)}</div><div class="hm">${rs.map(r=>{const v=metVal(r,METK);
+    const a=isN(v)?Math.round(Math.min(Math.abs(v)/esc_,1)*62+8):0;const bg=isN(v)?`color-mix(in srgb,${v>=0?"var(--pos)":"var(--neg)"} ${a}%,var(--surf))`:"var(--surf2)";
+    return`<button class="hm-t${r.sym===LINK.sym?" sel":""}" data-sym="${esc(r.sym)}" style="background:${bg}" title="${esc(r.sym)} · ${esc(r.grupo)}"><b>${esc(r.sym)}</b><span>${isN(v)?(v>0?"+":"")+nf(v,2)+"%":"—"}</span></button>`}).join("")}</div></div>`}).join("")+
+    `<div class="note">Color por ${esc(METKS.find(k=>k[0]===METK)[1])}: intensidad relativa al 90% de los movimientos del universo (±${nf(esc_,2)}%). Gris = sin dato. En índices de volatilidad, verde es suba de la volatilidad. Tocá un símbolo → ficha DES.</div>`}
 mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length||"—"} símbolos cross-asset de TradingView`,(el)=>{
   if(!MET.simbolos.length)return missing("metricas");
   const rows=MET.simbolos.filter(s=>METG==="Todos"||s.grupo===METG);
   setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;refresh("MET")});
+    el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{METV=b.dataset.v;try{localStorage.setItem("wrt-metv",METV)}catch(e){}refresh("MET")});
+    el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{METK=b.dataset.k;refresh("MET")});
     el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{LINK.sym=rows[+tr.dataset.i].sym;refresh("MET");refresh("DES");if(window.innerWidth<=900)setActive("DES");else if(!winVisible("DES"))open("DES")})});
-  return`<div class="chips">${["Todos",...MET.grupos].map(g=>`<button class="chip ${g===METG?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`+
+  const vista=`<div class="chips hm-bar">${[["tabla","Tabla"],["mapa","Mapa de calor"]].map(([v,l])=>`<button class="chip ${v===METV?"on":""}" data-v="${v}">${l}</button>`).join("")}${METV==="mapa"?`<span class="hm-sep"></span>`+METKS.map(([k,l])=>`<button class="chip ${k===METK?"on":""}" data-k="${k}">${l}</button>`).join(""):""}</div>`;
+  const grp=`<div class="chips">${["Todos",...MET.grupos].map(g=>`<button class="chip ${g===METG?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`;
+  if(METV==="mapa")return vista+grp+metMapa(rows);
+  return vista+grp+
    table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"Ventana",f:r=>spark(HI.sym[r.sym],64,16)},
      ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`:'<span class="mute">—</span>'}})),
      {h:"Vol/Prom",n:1,f:r=>isN(r.volr)?`<span class="${r.volr>=1.4?"sig":""}">${nf(r.volr,2)}×</span>`:'<span class="mute">—</span>'},
@@ -755,6 +775,7 @@ function recAdd(c){try{const r=[c,...recGet().filter(x=>x!==c)].slice(0,6);local
 function palItems(q){q=q.trim().toLowerCase();const out=[];
   SCREENS.forEach((s,i)=>out.push({t:"Pantalla",c:"#"+(i+1),d:s.name,x:modsOf(s).join(" "),go:()=>renderScreen(i)}));
   Object.values(M).forEach(m=>out.push({t:m.cat,c:m.code,d:m.name,x:m.desc,go:()=>open(m.code)}));
+  out.push({t:"Mercados",c:"HMAP",d:"Mapa de calor de la watchlist",x:"día, semana, mes o año por bloque",go:()=>{METV="mapa";open("MET");refresh("MET")}});
   out.push({t:"Sistema",c:"TOUR",d:"Recorrido de 4 pasos",x:"cómo moverse por el terminal",go:()=>tourStart()});
   out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
   MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{LINK.sym=s.sym;open("DES");refresh("DES");refresh("MET")}}));
