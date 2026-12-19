@@ -281,7 +281,7 @@ Renta variable según CoinGlass:
 - Hilo **Crédito** · girado · 18/12 — HY 3,71% (−18 pb) e IG 0,99% (−4 pb) al 17/12; cola CCC−BB 1.132 pb (+1) sin mejora. Compresión conjunta, una sola observación; falta la segunda.
 - Hilo **Amplitud** · abierto — mínimos NYSE 94 y volumen comprador 74,18% el 18/12; participación sin medición completa. RSP +1,16% contra QQQ +1,57%.
 - Hilo **Fed dura** · abierto · desde la suba del 09/12 — BOJ a 1,50% (7–2) el 18/12, vigente el 21/12; Williams ve tasas algo más altas. Michigan 56,4; LEI −0,5%.
-- Hilo **Demanda spot BTC** · abierto — spot ~45 h positivo por segundo día (+103,1 M) el 18/12; 7,5 días −396,8 M y ETF −2.030 BTC (17/12). Prima Coinbase negativa 86 días.
+- Hilo **Demanda spot BTC** · abierto — spot ~45 h positivo por segundo día (+113,1 M) al 19/12; 7,5 días −279,4 M y ETF −134 BTC (18/12). Prima Coinbase negativa 86 días.
 - Hilo **Dólar fuerte** · abierto · 18/12 — DXY +0,40% a 106,450 con oro −1,15%. Reabierto tras una rueda girado.
 - Hilo **Crudo** · girado · 16/12 — Plano pese a 66 misiles en Ormuz: WTI 81,78 (+0,35%) y Brent 90,02 el 18/12.
 - Tesis **T1 · Cola de crédito frena la reentrada** · debilitada el 18/12 — HY −18 pb e IG −4 pb; la cola no mejora y el HY sigue caro.
@@ -322,11 +322,11 @@ El alza fue amplia en sectores: comunicaciones XLC +2,57%, energía XLE +2,35%, 
 
 ### Cripto
 
-- **BTC:** US$45.587 (−0,78% en 24 h); miedo/codicia en 7.
-- **Derivados:** funding +0,0079%, interés abierto BTC US$35,43 B (−1,30%) y DVOL, volatilidad implícita, 68,12 (17/12).
+- **BTC:** US$46.876 (+5,09% en 24 h, sábado 19/12); miedo/codicia en 11.
+- **Derivados:** funding +0,0092%, interés abierto BTC US$36,45 B (−1,49%) y DVOL, volatilidad implícita, 68,12 (17/12).
 - **Liquidaciones:** US$478,12 M en 24 h, casi parejas: 48,1% largos. Las últimas cuatro horas fueron 86% cortos.
-- **ETF:** −2.030 BTC (−US$89,40 M) el 17/12, con GBTC como mayor salida; siete de los últimos diez días negativos.
-- **Flujo spot:** comprador en ~45 horas (+US$103,1 M) y vendedor en 7,5 días (−US$396,8 M) y 30 días (−US$1,60 B). La prima de Coinbase lleva 86 días negativa (−0,10%).
+- **ETF:** −134 BTC (−US$6,0 M) el 18/12, con BTCW como mayor salida; siete de los últimos diez días negativos.
+- **Flujo spot:** comprador en ~45 horas (+US$113,1 M) y vendedor en 7,5 días (−US$279,4 M) y 30 días (−US$1,49 B). La prima de Coinbase lleva 86 días negativa (−0,09%).
 
 ### Qué cambió hoy
 
@@ -365,7 +365,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 - **▼ Bancos regionales bajo presión:** KRE −21% desde el pico de agosto, con el volumen de puts en máximos desde marzo de 2023 (@KobeissiLetter, @cacus).
 - **◆ Nike cayó 6,7% a mínimos desde 2013** tras ingresos más débiles (@FirstSquawk, @FinanceLancelot).
 
-> Contraste: SPY +1,14% y QQQ +1,57%; el ETF no replica el índice al centavo. Consumo discrecional XLY +2,01% pese a Nike. En CoinGlass suben 7.889 acciones contra 3.853 que bajan.
+> Contraste: SPY +1,14% y QQQ +1,57%; el ETF no replica el índice al centavo. Consumo discrecional XLY +2,01% pese a Nike. En CoinGlass suben 8.626 acciones contra 4.243 que bajan.
 
 ### Fed y tasas
 
@@ -404,7 +404,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 - **◆ Los tenedores de BTC acumulan más de US$400 mil millones en pérdidas no realizadas**, casi el doble del pico de 2022 (@FirstSquawk).
 - **◆ Diciembre es el mes de mayor miedo en la historia del índice miedo/codicia,** con promedio 7,6 (@beincrypto).
 
-> Contraste: BTC US$45.587 (−0,78% en 24 h) con miedo/codicia en 7, no en 10. El ETF restó 2.030 BTC el 17/12 y la prima de Coinbase sigue negativa (−0,10%). Las direcciones en pérdida suman 26,51 M (17/12).
+> Contraste: BTC US$46.876 (+5,09% en 24 h, sábado 19/12) con miedo/codicia en 11. El ETF restó 134 BTC el 18/12 y la prima de Coinbase sigue negativa (−0,09%). Las direcciones en pérdida suman 26,51 M (17/12).
 
 ### Rumores
 
@@ -418,7 +418,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 2. Michigan mejora y Williams no ve recesión, pero el índice adelantado cae y la vivienda sigue débil.
 3. 66 misiles en Ormuz y el crudo casi plano.
 
-**Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 18/12 corta el drenaje?
+**Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 21/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:26:48+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:31:59+00:00
