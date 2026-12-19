@@ -6,7 +6,7 @@ Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercad
 
 | Insumo | Nombre esperado | Formato | Obligatorio |
 |---|---|---|---|
-| Watchlist TradingView (94 símbolos) | `metricas_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
+| Watchlist TradingView (135 símbolos desde el 19/12/2026, 22 bloques) | `metricas_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
 | Paneles de régimen | `regimen-macro_AAAA-MM-DD.md` | `.md` o `.md.docx` | Sí |
 | Paneles de mercado | `mercado_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
 | Paneles de riesgo | `riesgo-credito_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
