@@ -178,25 +178,25 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 
 ## Cripto
 
-- BTC (US$): 46.876
+- BTC (USD): 46.876
 - BTC 24 h %: 5,09
 - Dominancia BTC %: 54,45
 - Miedo/codicia: 11
 - Funding BTC %: 0,0092
-- Liquidaciones 24 h (US$): US$534,9 M
+- Liquidaciones 24 h (USD): USD 534,9 M
 - Liquidaciones 24 h, % largos: 21,60
-- Interés abierto total: US$98,7 B (+5,56% 24 h)
-- Interés abierto BTC: US$36,5 B (−1,49% 24 h)
+- Interés abierto total: USD 98,7 B (+5,56% 24 h)
+- Interés abierto BTC: USD 36,5 B (−1,49% 24 h)
 - Largos/cortos global: 51,07% largos / 48,93% cortos
 - Prima Coinbase: −0,09%
 - ETF spot, última fila publicada: −134 BTC (18/12)
-- CVD spot (barras de 15 min, del 17/12 07:45 al 19/12 05:00 UTC): US$113,1 M
-- CVD spot (barras de 1 h, del 11/12 16:00 al 19/12 05:00 UTC): −US$279,4 M
-- CVD spot (barras de 4 h, del 19/11 00:00 al 19/12 04:00 UTC): −US$1,5 B
-- Liquidaciones 24 h por activo: BTC US$220,6 M · ETH US$160,7 M · Acciones tokenizadas US$35,7 M · Metales US$1,6 M
-- Liquidaciones últimas 4 h: largos US$6,7 M · cortos US$72,7 M
-- Muros del libro, neto compra − venta por mercado: binance_perp US$121,0 M · binance_spot US$19,6 M · okx_perp US$16,4 M · okx_spot US$10,4 M · bybit_perp US$8,7 M · bybit_spot US$18,7 M · coinbase_spot −US$369,0 M · hyperliquid_perp US$98,1 M
-- Muro más cercano: compra 46.882 (US$1,1 M) · venta 46.902 (US$1,9 M)
+- CVD spot (barras de 15 min, del 17/12 07:45 al 19/12 05:00 UTC): USD 113,1 M
+- CVD spot (barras de 1 h, del 11/12 16:00 al 19/12 05:00 UTC): −USD 279,4 M
+- CVD spot (barras de 4 h, del 19/11 00:00 al 19/12 04:00 UTC): −USD 1,5 B
+- Liquidaciones 24 h por activo: BTC USD 220,6 M · ETH USD 160,7 M · Acciones tokenizadas USD 35,7 M · Metales USD 1,6 M
+- Liquidaciones últimas 4 h: largos USD 6,7 M · cortos USD 72,7 M
+- Muros del libro, neto compra − venta por mercado: binance_perp USD 121,0 M · binance_spot USD 19,6 M · okx_perp USD 16,4 M · okx_spot USD 10,4 M · bybit_perp USD 8,7 M · bybit_spot USD 18,7 M · coinbase_spot −USD 369,0 M · hyperliquid_perp USD 98,1 M
+- Muro más cercano: compra 46.882 (USD 1,1 M) · venta 46.902 (USD 1,9 M)
 
 On-chain BTC (dato del 17/12):
 
@@ -210,18 +210,18 @@ On-chain BTC (dato del 17/12):
 
 ETF spot de BTC (última fila publicada: 18/12):
 
-- Flujo diario: −134 BTC (−US$6,00 M)
-- Activos netos: US$66,34 B
-- Flujo neto acumulado: US$49,51 B
-- Volumen diario: US$2,02 B
+- Flujo diario: −134 BTC (−USD 6,00 M)
+- Activos netos: USD 66,34 B
+- Flujo neto acumulado: USD 49,51 B
+- Volumen diario: USD 2,02 B
 
 | Fondo | AUM | Participación |
 |---|---:|---:|
-| IBIT | US$33,17 B | 50,0% |
-| FBTC | US$14,92 B | 22,5% |
-| BTC | US$5,42 B | 8,2% |
-| GBTC | US$5,29 B | 8,0% |
-| BITB | US$2,53 B | 3,8% |
+| IBIT | USD 33,17 B | 50,0% |
+| FBTC | USD 14,92 B | 22,5% |
+| BTC | USD 5,42 B | 8,2% |
+| GBTC | USD 5,29 B | 8,0% |
+| BITB | USD 2,53 B | 3,8% |
 
 CME, posiciones COT de la CFTC (reporte semanal, dato del 16/12; en contratos, largos − cortos):
 
@@ -242,22 +242,22 @@ Opciones BTC:
 
 - Interés abierto calls / puts: 55,39% / 44,61%
 - Volumen 24 h en calls: 55,59%
-- Contrato con mayor interés abierto: Put BTC US$40.000, vence 25/12/26 (Deribit) (8.372 BTC)
-- Contrato con mayor volumen: Put BTC US$42.000, vence 01/01/27 (Deribit) (1.663 BTC)
+- Contrato con mayor interés abierto: Put BTC USD 40.000, vence 25/12/26 (Deribit) (8.372 BTC)
+- Contrato con mayor volumen: Put BTC USD 42.000, vence 01/01/27 (Deribit) (1.663 BTC)
 
 ETF spot de ETH (última fila publicada 2026-12-18):
 
 - Flujo del día: +29.920 ETH
-- Activos totales: US$14,44 B
+- Activos totales: USD 14,44 B
 - Días con salidas en las últimas 10 ruedas: 5
 - Mayor salida del día: FETH (−3.130 ETH)
 
 Renta variable según CoinGlass:
 
-- SPY: US$728,41 (+1,15%)
-- QQQ: US$679,26 (+1,57%)
-- DIA: US$495,82 (+1,04%)
-- IWM: US$267,29 (+0,71%)
+- SPY: USD 728,41 (+1,15%)
+- QQQ: USD 679,26 (+1,57%)
+- DIA: USD 495,82 (+1,04%)
+- IWM: USD 267,29 (+0,71%)
 - NVDA: (+2,50%)
 - MU: (−6,22%)
 - GOOGL: (+0,92%)
@@ -272,9 +272,9 @@ Renta variable según CoinGlass:
 - **Tasas y dólar.** Rendimientos: el 2 años −4 pb hasta 4,82%; el 10 años −16 pb hasta 4,99%; DXY +2,9%; USDJPY +1,3%.
 - **Materias primas.** Oro −5,5%, WTI −9,3%, cobre −10,3%.
 - **Volatilidad.** El VIX se movió entre 17,40 (18/12) y 37,13 (20/11); cierra en 17,40.
-- **Cripto.** BTC −28,1% en la ventana: de US$65.181 a US$46.876, con máximo de US$65.181 el 16/11 y mínimo de US$43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.
+- **Cripto.** BTC −28,1% en la ventana: de USD 65.181 a USD 46.876, con máximo de USD 65.181 el 16/11 y mínimo de USD 43.966 el 16/12. Miedo/codicia promedio 9, mínimo 4.
 - **Flujos ETF.** ETF de BTC: −95.362 BTC netos en 24 días publicados; 19 con salidas.
-- **Liquidaciones.** Liquidaciones capturadas: US$15,59 B en 25 sesiones, 60% de largos en promedio.
+- **Liquidaciones.** Liquidaciones capturadas: USD 15,59 B en 25 sesiones, 60% de largos en promedio.
 
 ## Hilos y tesis en seguimiento
 
@@ -313,8 +313,8 @@ Recesión en EE. UU. (las plataformas usan reglas distintas):
 - 2027, polymarket: 32,0% (vs anterior −0,5 pts). Regla: PBI 2 trimestres negativos (BEA) o anuncio NBER.
 
 Mercados (Kalshi, solo rangos con 5% o más):
-- BTC al cierre del año: 35–40 mil US$ 8,3%; 40–45 mil US$ 19,8%; 45–50 mil US$ 32,9%; 50–55 mil US$ 23,1%; 55–60 mil US$ 9,4%.
-- BTC por debajo de, en algún momento del año: 40 mil US$ 18%; 35 mil US$ 6%; 30 mil US$ 2%.
+- BTC al cierre del año: 35–40 mil USD 8,3%; 40–45 mil USD 19,8%; 45–50 mil USD 32,9%; 50–55 mil USD 23,1%; 55–60 mil USD 9,4%.
+- BTC por debajo de, en algún momento del año: 40 mil USD 18%; 35 mil USD 6%; 30 mil USD 2%.
 - S&P 500 al cierre del año: 7.000–7.200 16%; 7.200–7.400 38%; 7.400–7.600 28%; 7.600–7.800 11%.
 
 - Brechas de 5 puntos o más entre plataformas: CPI núcleo interanual, por encima de 2,7%: Kalshi 87,0% / Polymarket 92,0% (+5,0 pts); Recesión EE. UU. año siguiente, sí: Kalshi 27,0% / Polymarket 32,0% (+5,0 pts, reglas de resolución distintas).
@@ -341,11 +341,11 @@ El alza fue amplia en sectores: comunicaciones XLC +2,57%, energía XLE +2,35%, 
 
 ### Cripto
 
-- **BTC:** US$46.876 (+5,09% en 24 h, sábado 19/12); miedo/codicia en 11.
-- **Derivados:** funding +0,0092%, interés abierto BTC US$36,45 B (−1,49%) y DVOL, volatilidad implícita, 68,12 (17/12).
-- **Liquidaciones:** US$478,12 M en 24 h, casi parejas: 48,1% largos. Las últimas cuatro horas fueron 86% cortos.
-- **ETF:** −134 BTC (−US$6,0 M) el 18/12, con BTCW como mayor salida; siete de los últimos diez días negativos.
-- **Flujo spot:** comprador en ~45 horas (+US$113,1 M) y vendedor en 7,5 días (−US$279,4 M) y 30 días (−US$1,49 B). La prima de Coinbase lleva 86 días negativa (−0,09%).
+- **BTC:** USD 46.876 (+5,09% en 24 h, sábado 19/12); miedo/codicia en 11.
+- **Derivados:** funding +0,0092%, interés abierto BTC USD 36,45 B (−1,49%) y DVOL, volatilidad implícita, 68,12 (17/12).
+- **Liquidaciones:** USD 478,12 M en 24 h, casi parejas: 48,1% largos. Las últimas cuatro horas fueron 86% cortos.
+- **ETF:** −134 BTC (−USD 6,0 M) el 18/12, con BTCW como mayor salida; siete de los últimos diez días negativos.
+- **Flujo spot:** comprador en ~45 horas (+USD 113,1 M) y vendedor en 7,5 días (−USD 279,4 M) y 30 días (−USD 1,49 B). La prima de Coinbase lleva 86 días negativa (−0,09%).
 
 ### Qué cambió hoy
 
@@ -380,7 +380,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 ### Lo que movió el día
 
-- **◆ El S&P 500 y el Nasdaq 100 cerraron +1,5%** y el S&P sumó US$1 billón de capitalización, en el día de un vencimiento récord de opciones por US$7,6 billones (@FirstSquawk, @KobeissiLetter, @DeItaone).
+- **◆ El S&P 500 y el Nasdaq 100 cerraron +1,5%** y el S&P sumó USD 1 billón de capitalización, en el día de un vencimiento récord de opciones por USD 7,6 billones (@FirstSquawk, @KobeissiLetter, @DeItaone).
 - **▼ Bancos regionales bajo presión:** KRE −21% desde el pico de agosto, con el volumen de puts en máximos desde marzo de 2023 (@KobeissiLetter, @cacus).
 - **◆ Nike cayó 6,7% a mínimos desde 2013** tras ingresos más débiles (@FirstSquawk, @FinanceLancelot).
 
@@ -399,13 +399,13 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 - **▼ @FinanceLancelot: el rally llegó justo al "call wall" del vencimiento** y desde el lunes el mercado queda libre para moverse; sostiene el patrón de diciembre de 2018.
 - **◆ Desbalance al cierre fuertemente vendedor:** −9.095,5 M en el S&P 500 y −4.375,1 M en el Nasdaq 100 (@financialjuice).
-- **◆ El Tesoro tenía US$448,7 mil millones de margen bajo el techo de deuda de US$41,1 billones** al 17/12 (@FirstSquawk).
+- **◆ El Tesoro tenía USD 448,7 mil millones de margen bajo el techo de deuda de USD 41,1 billones** al 17/12 (@FirstSquawk).
 
 > Contraste: DXY, índice dólar, 106,450 (+0,40%) y yen en 161,821 (+0,18%).
 
 ### Commodities
 
-- **◆ WTI cerró en US$81,25 (−0,32%)** (@FirstSquawk).
+- **◆ WTI cerró en USD 81,25 (−0,32%)** (@FirstSquawk).
 - **◆ Plataformas petroleras de EE. UU. +4 a 476;** suben los seguros de tanqueros en el Golfo Pérsico (@staunovo).
 
 > Contraste: en pantalla, WTI 81,782 (+0,35%) y Brent 90,02 (+0,40%). Oro −1,15% hasta 3.652,4.
@@ -420,10 +420,10 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 ### Cripto
 
-- **◆ Los tenedores de BTC acumulan más de US$400 mil millones en pérdidas no realizadas**, casi el doble del pico de 2022 (@FirstSquawk).
+- **◆ Los tenedores de BTC acumulan más de USD 400 mil millones en pérdidas no realizadas**, casi el doble del pico de 2022 (@FirstSquawk).
 - **◆ Diciembre es el mes de mayor miedo en la historia del índice miedo/codicia,** con promedio 7,6 (@beincrypto).
 
-> Contraste: BTC US$46.876 (+5,09% en 24 h, sábado 19/12) con miedo/codicia en 11. El ETF restó 134 BTC el 18/12 y la prima de Coinbase sigue negativa (−0,09%). Las direcciones en pérdida suman 26,51 M (17/12).
+> Contraste: BTC USD 46.876 (+5,09% en 24 h, sábado 19/12) con miedo/codicia en 11. El ETF restó 134 BTC el 18/12 y la prima de Coinbase sigue negativa (−0,09%). Las direcciones en pérdida suman 26,51 M (17/12).
 
 ### Rumores
 
@@ -440,4 +440,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rebote sobrevive al fin del vencimiento el lunes 21/12? ¿El BOJ mueve el yen y los bonos japoneses cuando la suba entre en vigencia? ¿La fila ETF del 21/12 corta el drenaje?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:35:32+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-19T17:51:25+00:00
