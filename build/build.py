@@ -1050,6 +1050,106 @@ def verif_eps(e):
     return "SEC coincide"
 
 
+def _html_tablas_md(html):
+    """Convierte encabezados h3 y tablas simples de HTML a markdown (versión para IA)."""
+    out = []
+    for m in re.finditer(r"<h3>(.*?)</h3>|<table>(.*?)</table>", html or "", re.S):
+        if m.group(1):
+            out += [f"### {re.sub(r'<[^>]+>', '', m.group(1)).strip()}", ""]
+            continue
+        filas = [[re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)]
+                 for tr in re.findall(r"<tr>(.*?)</tr>", m.group(2), re.S)]
+        filas = [[fmt(float(c), len(c.split(".")[1])) if re.fullmatch(r"-?\d+\.\d+", c) else c for c in f] for f in filas if f]
+        if not filas:
+            continue
+        out.append("| " + " | ".join(filas[0]) + " |")
+        out.append("|" + "---|" * len(filas[0]))
+        out += ["| " + " | ".join(f) + " |" for f in filas[1:]]
+        out.append("")
+    return out
+
+
+def _radar_ia(data):
+    """Ventana RDR más los datos del radar que usan VOL y DER."""
+    R = data.get("radar") or {}
+    if not R:
+        return []
+    g = R.get("globales") or {}
+    mc = R.get("miedo_codicia") or {}
+    fg = [f"{(mc.get(k) or {}).get('valor')} ({n})" for k, n in (("coinmarketcap", "CoinMarketCap"), ("alternative_me", "alternative.me"))
+          if isinstance((mc.get(k) or {}).get("valor"), (int, float))]
+    rsi = R.get("rsi") or {}
+    rsim = {r.get("simbolo"): r.get("rsi_4h") for r in rsi.get("por_moneda") or []}
+    L = [f"## Cripto radar · top 20 (datos del {ddmm(R['fecha'])})" if R.get("fecha") else "## Cripto radar · top 20", ""]
+    L += _lineas([
+        ("Capitalización total", _usd(g.get("market_cap_total_usd"), 2)),
+        ("Volumen 24 h", _usd(g.get("volumen_24h_usd"), 2)),
+        ("Dominancia BTC / ETH", f"{fmt(g['dominancia_btc_pct'], 2)}% / {fmt(g['dominancia_eth_pct'], 2)}%"
+         if isinstance(g.get("dominancia_btc_pct"), (int, float)) and isinstance(g.get("dominancia_eth_pct"), (int, float)) else None),
+        ("Miedo/codicia", " · ".join(fg) if fg else None),
+        ("Alt season", (R.get("altseason") or {}).get("valor") if isinstance(R.get("altseason"), dict) else None),
+        ("RSI 4 h promedio", _n(rsi.get("promedio"), 1)),
+    ])
+    for s, x in (R.get("dvol") or {}).items():
+        if isinstance(x.get("valor"), (int, float)):
+            L.append(f"- DVOL {s}, volatilidad implícita: {fmt(x['valor'], 2)} (cierre previo {fmt(x['ultimo_cierre'], 2)})"
+                     if isinstance(x.get("ultimo_cierre"), (int, float)) else f"- DVOL {s}, volatilidad implícita: {fmt(x['valor'], 2)}")
+    for s, x in (R.get("largo_corto") or {}).items():
+        if isinstance(x.get("ratio"), (int, float)):
+            L.append(f"- Cuentas largas por corta {s} (OKX): {fmt(x['ratio'], 2)}"
+                     + (f", hace 24 h {fmt(x['ratio_hace_24h'], 2)}" if isinstance(x.get("ratio_hace_24h"), (int, float)) else ""))
+    for x in R.get("okx") or []:
+        if isinstance(x.get("interes_abierto_usd"), (int, float)):
+            L.append(f"- OKX {x.get('simbolo')}: interés abierto {_usd(x['interes_abierto_usd'], 2)}"
+                     + (f", funding anualizado {fmt(x['funding_anualizado_pct'], 2)}%" if isinstance(x.get("funding_anualizado_pct"), (int, float)) else ""))
+    top = R.get("top") or []
+    if top:
+        L += ["", "| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |", "|---|---|---|---|---|---|---|---|"]
+        for r in top:
+            p = r.get("precio_usd")
+            L.append(f"| {r.get('puesto')} | {r.get('simbolo')} ({r.get('nombre')}) | "
+                     f"{fmt(p, 4 if isinstance(p, (int, float)) and p < 10 else 2) if isinstance(p, (int, float)) else '—'} | "
+                     + " | ".join(sg(r[k], 2) if isinstance(r.get(k), (int, float)) else "—" for k in ("cambio_24h_pct", "cambio_7d_pct", "cambio_30d_pct"))
+                     + f" | {fmt(rsim[r['simbolo']], 1) if isinstance(rsim.get(r.get('simbolo')), (int, float)) else '—'}"
+                     f" | {_usd(r.get('market_cap_usd'), 2) or '—'} |")
+    L.append("")
+    return L
+
+
+def _edgar_ia(data):
+    """Ventana FIL: presentaciones SEC de los emisores seguidos."""
+    E = data.get("edgar") or {}
+    if not E:
+        return []
+    todas = (E.get("new") or []) + (E.get("recent") or [])
+    L = ["## Presentaciones SEC EDGAR", ""]
+    chk = f"Emisores revisados: {E['companies']}" if E.get("companies") else "Emisores revisados"
+    L.append(chk + f" · presentaciones nuevas hoy: {len(E.get('new') or [])}.")
+    if todas:
+        L += ["", "| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |", "|---|---|---|---|---|---|---|"]
+        for r in todas:
+            L.append(f"| {r.get('priority') or '—'} | {r.get('ticker') or '—'} | {r.get('name') or '—'} | {r.get('form') or '—'} | "
+                     f"{ddmm(r['filed']) if r.get('filed') else '—'} | {r.get('reason') or '—'} | {r.get('url') or '—'} |")
+    else:
+        L.append("Sin presentaciones en la ventana.")
+    L.append("")
+    return L
+
+
+def _kf_ia(data):
+    """Ventana FAC: factores de Kenneth French."""
+    K = data.get("kf") or {}
+    if not K:
+        return []
+    L = ["## Factores · Ken French (retornos mensuales en %)", ""]
+    lm = K.get("latest_month") or {}
+    L.append(f"Último mes publicado: {lm.get('ff5') or lm.get('ff3') or '—'} · integridad {K.get('integrity') or '—'}. "
+             "Fuente: biblioteca de Kenneth French (Dartmouth).")
+    L.append("")
+    L += _html_tablas_md(K.get("html"))
+    return L
+
+
 def texto_ia(data, lectura_md, x_md):
     """Versión en texto plano del corte, para que una IA pueda leer el link."""
     m = data["meta"]; inf = data.get("informe") or {}; sem = inf.get("semaforo") or {}
@@ -1059,7 +1159,8 @@ def texto_ia(data, lectura_md, x_md):
          "Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; "
          "algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.", ""]
     if sem:
-        L += [f"**Semáforo de régimen:** {sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
+        col = (sem.get("color") or "").capitalize()
+        L += [f"**Semáforo de régimen:** {(col + ' · ') if col else ''}{sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
     reg = (data.get("regimen") or {})
     mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
     if mri:
@@ -1204,6 +1305,8 @@ def texto_ia(data, lectura_md, x_md):
               "Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el "
               "filing de la empresa y no sostienen por sí solas que haya superado lo esperado.",
               ""]
+    L += _edgar_ia(data)
+    L += _kf_ia(data)
     k = {}
     for cg in ("cg_mercado", "cg_liq", "cg_flow"):
         k.update((data.get(cg) or {}).get("kpi") or {})
@@ -1223,6 +1326,7 @@ def texto_ia(data, lectura_md, x_md):
         L += _cripto_extra(data)
         L.append("")
     L += _cripto_institucional(data)
+    L += _radar_ia(data)
     agenda = [e for e in ((data.get("calendario") or {}).get("agenda") or []) if e.get("importancia") == "High"][:10]
     if agenda:
         L += ["## Agenda de alto impacto (hora de Buenos Aires)", ""]
@@ -1499,7 +1603,7 @@ def main():
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
-                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, series oficiales, cripto, cripto institucional (ETF, CME, reservas, opciones), agenda, contexto del mes, lectura y lista X curada.\n"
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.\n"
                 f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
     bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
               'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
