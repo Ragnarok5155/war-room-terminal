@@ -2,7 +2,7 @@
 
 Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.
 
-**Semáforo de régimen:** Tablero incompleto ↑
+**Semáforo de régimen:** Rojo · Tablero incompleto ↑
 
 **Régimen macro:** SLOWDOWN · score −39,0
 
@@ -434,6 +434,46 @@ Fuente primaria: BLS.
 
 El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
 
+## Presentaciones SEC EDGAR
+
+Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
+
+| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |
+|---|---|---|---|---|---|---|
+| ALTA | COST | Costco | 10-Q | 16/12 | Informe financiero; revisar documento y cifras | https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm |
+| NORMAL | JPM | JPMorgan Chase | 8-K | 15/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm |
+| NORMAL | UNH | UnitedHealth Group | 8-K | 15/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm |
+| NORMAL | EQIX | Equinix | 8-K | 14/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/1101239/000110465926136948/tm2631772d1_8k.htm |
+| ALTA | JNJ | Johnson & Johnson | 8-K | 14/12 | 5.02 dirección | https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm |
+
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 44.845
@@ -521,6 +561,45 @@ Renta variable según CoinGlass:
 - GOOGL: (+2,68%)
 - SNDK: (−0,51%)
 - Acciones que suben / bajan: 6.911 / 4.722
+
+## Cripto radar · top 20 (datos del 21/12)
+
+- Capitalización total: USD 1,70 T
+- Volumen 24 h: USD 55,75 B
+- Dominancia BTC / ETH: 53,03% / 10,60%
+- Miedo/codicia: 14 (alternative.me)
+- RSI 4 h promedio: 44,1
+- DVOL BTC, volatilidad implícita: 65,96 (cierre previo 69,68)
+- DVOL ETH, volatilidad implícita: 73,48 (cierre previo 74,35)
+- Cuentas largas por corta BTC (OKX): 2,82, hace 24 h 2,23
+- Cuentas largas por corta ETH (OKX): 2,58, hace 24 h 2,06
+- OKX BTC: interés abierto USD 1,41 B, funding anualizado 1,63%
+- OKX ETH: interés abierto USD 1,01 B, funding anualizado 0,18%
+- OKX SOL: interés abierto USD 160,84 M, funding anualizado 5,87%
+- OKX XRP: interés abierto USD 61,83 M, funding anualizado −0,44%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 44.983,62 | −3,16% | −3,06% | −25,41% | 41,8 | USD 905,07 B |
+| 2 | ETH (Ethereum) | 1.480,28 | −3,80% | +3,94% | −12,10% | 45,7 | USD 181,07 B |
+| 3 | USDT (Tether USDt) | 0,9990 | −0,01% | −0,02% | +0,12% | — | USD 170,00 B |
+| 4 | USDC (USDC) | 0,9998 | +0,00% | −0,01% | −0,01% | — | USD 69,13 B |
+| 5 | BNB (BNB) | 439,30 | −2,54% | −0,18% | −19,92% | 44,7 | USD 57,77 B |
+| 6 | XRP (XRP) | 0,7517 | −3,49% | −1,03% | −19,10% | 40,4 | USD 47,92 B |
+| 7 | SOL (Solana) | 57,61 | −3,17% | +1,86% | −18,04% | 46,5 | USD 34,33 B |
+| 8 | TRX (TRON) | 0,2781 | −0,77% | +0,07% | −8,80% | — | USD 26,45 B |
+| 9 | HYPE (Hyperliquid) | 65,49 | −2,22% | +5,94% | +6,48% | — | USD 16,37 B |
+| 10 | ZEC (Zcash) | 615,82 | −7,40% | −6,76% | −21,91% | — | USD 10,48 B |
+| 11 | LEO (UNUS SED LEO) | 8,8828 | −0,11% | −7,47% | −2,77% | — | USD 8,17 B |
+| 12 | DOGE (Dogecoin) | 0,0476 | −2,44% | +2,44% | −13,63% | 47,4 | USD 7,49 B |
+| 13 | XMR (Monero) | 376,56 | −3,16% | +7,08% | −23,22% | — | USD 7,10 B |
+| 14 | LINK (Chainlink) | 7,6480 | −3,07% | +9,16% | −11,10% | 48,0 | USD 5,95 B |
+| 15 | USDe (Ethena USDe) | 0,9994 | −0,04% | −0,03% | +0,02% | — | USD 5,17 B |
+| 16 | ADA (Cardano) | 0,1249 | −5,76% | +4,74% | −13,77% | 38,1 | USD 4,60 B |
+| 17 | DAI (Dai) | 0,9993 | −0,04% | −0,02% | +0,01% | — | USD 4,21 B |
+| 18 | XLM (Stellar) | 0,1108 | −4,91% | −7,41% | −14,04% | — | USD 3,96 B |
+| 19 | BCH (Bitcoin Cash) | 174,73 | −4,18% | −4,29% | −12,18% | — | USD 3,52 B |
+| 20 | LTC (Litecoin) | 41,67 | −4,58% | +3,53% | +4,35% | — | USD 3,25 B |
 
 ## Agenda de alto impacto (hora de Buenos Aires)
 
@@ -706,4 +785,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿compran los fondos de tendencia? ¿El rebalanceo llega al equiponderado? ¿Reacciona el yen cuando hable Ueda el 23/12?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-21T22:41:46+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-21T22:50:13+00:00

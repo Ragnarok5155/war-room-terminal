@@ -2,5 +2,5 @@
 
 > Terminal diario de mercados financieros en español. Se actualiza cada día hábil.
 
-- [Corte del día en texto](https://ragnarok5155.github.io/war-room-terminal/hoy.md): semáforo, cotizaciones, series oficiales, cripto, cripto institucional (ETF, CME, reservas, opciones), agenda, contexto del mes, lectura y lista X curada.
+- [Corte del día en texto](https://ragnarok5155.github.io/war-room-terminal/hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.
 - [Datos del corte en JSON](https://ragnarok5155.github.io/war-room-terminal/hoy.json)
