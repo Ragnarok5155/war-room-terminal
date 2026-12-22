@@ -486,6 +486,9 @@ Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
 - Largos/cortos global: 50,70% largos / 49,30% cortos
 - Prima Coinbase: −0,14%
 - ETF spot, última fila publicada: −4.670 BTC (21/12)
+- CVD spot (barras de 15 min, del 21/12 01:30 al 22/12 22:45 UTC): −USD 148,4 M
+- CVD spot (barras de 1 h, del 15/12 09:00 al 22/12 22:00 UTC): −USD 49,7 M
+- CVD spot (barras de 4 h, del 22/11 16:00 al 22/12 20:00 UTC): −USD 1,1 B
 - Liquidaciones 24 h por activo: BTC USD 180,0 M · ETH USD 92,5 M · Acciones tokenizadas USD 20,0 M · Metales USD 3,3 M
 - Liquidaciones últimas 4 h: largos USD 14,0 M · cortos USD 175,0 M
 - Muros del libro, neto compra − venta por mercado: binance_perp USD 200,0 M · binance_spot −USD 22,5 M · okx_perp USD 41,5 M · okx_spot USD 2,0 M · bybit_perp USD 38,1 M · bybit_spot USD 14,1 M · coinbase_spot −USD 377,0 M · hyperliquid_perp USD 168,0 M
@@ -784,4 +787,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el PCE define a los bonos? ¿El flujo ETF del 22/12 valida el salto de BTC? ¿Los semiconductores arrastran al resto?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-22T22:53:11+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-22T22:56:01+00:00
