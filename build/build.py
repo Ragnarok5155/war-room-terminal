@@ -561,13 +561,15 @@ def _cripto_extra(data):
          f"{_sg(m.get('etf_flujo_ultimo_dia_btc'), 0, ' BTC')} ({ddmm(str(m['etf_ultimo_dia'])) if m.get('etf_ultimo_dia') else '—'})"),
     ])
     for w in ("15m", "1h", "4h"):
-        v, ven = f.get(f"cvd_{w}_spot"), f.get(f"cvd_{w}_ventana")
-        if isinstance(v, (int, float)):
+        ven = f.get(f"cvd_{w}_ventana")
+        partes = [f"{n} {_usd(f.get(k), 2)}" for n, k in (("futuros", f"cvd_{w}_futuros"), ("spot", f"cvd_{w}_spot"))
+                  if isinstance(f.get(k), (int, float))]
+        if partes:
             rango = ""
             if isinstance(ven, str) and "/" in ven:
                 d0, d1 = ven.split("/")
                 rango = f", del {ddmm(d0[:10])} {d0[11:16]} al {ddmm(d1[:10])} {d1[11:16]} UTC"
-            L.append(f"- CVD spot (barras de {w.replace('m', ' min').replace('h', ' h')}{rango}): {_usd(v)}")
+            L.append(f"- CVD BTC (barras de {w.replace('m', ' min').replace('h', ' h')}{rango}): " + " · ".join(partes))
     lq = (data.get("cg_liq") or {}).get("kpi") or {}
     pa = [(n, lq.get(k)) for n, k in (("BTC", "liq_btc_24h"), ("ETH", "liq_eth_24h"),
           ("Acciones tokenizadas", "liq_acciones_tokenizadas_24h"), ("Metales", "liq_metales_24h"))]
