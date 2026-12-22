@@ -311,6 +311,16 @@ def _cg(fm, cuerpo):
     for k in [k for k in fm if k.startswith("x0_")]:  # cotejos internos de la captura: no se publican
         fm.pop(k, None)
     fm = {k: (v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else v) for k, v in fm.items()}
+    # La captura cambia a veces la forma de estos dos campos; se llevan a la forma habitual.
+    mv = fm.get("muros_neto_por_venue")
+    if isinstance(mv, str):  # "Binance Perp +200000000 (nota); OKX Spot -2020000"
+        fm["muros_neto_por_venue"] = {
+            m.group(1).lower().replace(" ", "_"): int(m.group(2))
+            for m in re.finditer(r"(?:^|;)\s*([A-Za-z][A-Za-z ]*?)\s+([+-]?\d+)\b", mv)}
+    ls = fm.get("long_short_global")
+    if isinstance(ls, (int, float)) and 0 < ls < 10:  # cociente largos/cortos, no porcentaje
+        largos = round(100 * ls / (1 + ls), 2)
+        fm["long_short_global"] = f"{largos}/{round(100 - largos, 2)}"
     return {"kpi": fm}
 
 
