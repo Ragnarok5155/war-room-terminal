@@ -2,35 +2,34 @@
 
 Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora. Al agregar una sesión se borra la más vieja. Un hilo cerrado se marca *cerrado* y se elimina en el corte siguiente.
 
-Último corte: 21/12/2026
+Último corte: 22/12/2026
 
 ## Estado vigente
 
-- **Semáforo:** Rojo, vector ↑ desde el 21/12 (antes ↓ desde el 07/12). Etiqueta "Tablero incompleto" el 21/12 (antes "Evitar riesgo nuevo"); mismo color. Rojo en toda la secuencia comprobable desde el 02/12. El vector giró por la segunda observación oficial seguida de alivio en crédito y volatilidad.
-- **Régimen MRI:** SLOWDOWN desde el 23/11 (antes NEUTRAL); score −39 al 21/12.
+- **Semáforo:** Rojo, vector ↑ desde el 21/12 (antes ↓ desde el 07/12). Etiqueta "Tablero incompleto" (antes "Evitar riesgo nuevo"). Rojo en toda la secuencia comprobable desde el 02/12. El vector se sostiene por la tercera observación oficial seguida de alivio en crédito.
+- **Régimen MRI:** SLOWDOWN desde el 23/11 (antes NEUTRAL); score −38,7 al 22/12.
 - **Condiciones financieras:** restrictivas; tasa real alta, dólar amplio en máximo de un año.
-- **Postura:** defensiva; sin exposición nueva a riesgo. Plan agresivo sin exposición, con un setup condicional en vigilancia.
+- **Postura:** defensiva; sin exposición nueva a riesgo. Plan agresivo sin exposición; el setup condicional se retiró el 22/12 sin activarse.
 
 ## Hilos (máx. 6)
 
-1. **Crédito** · girado · 18/12 — Segunda compresión oficial al 18/12: HY 3,65% (−6 pb) e IG 0,97% (−2 pb); cola CCC−BB 1.132 pb sin cambio. Falta la tercera observación.
-2. **Amplitud** · abierto — mínimos NYSE 80 y volumen comprador 67,39% el 21/12; participación sin medición completa. RSP −0,11% contra SPY +0,57%.
-3. **Fed dura** · abierto · desde la suba del 09/12 — BOJ 1,50% vigente desde el 21/12; 10 años 5,02%; mercados de predicción 85% para una suba de la Fed en enero.
-4. **Demanda spot BTC** · girado · 21/12 — spot vendedor en las tres ventanas (~45 h −204,2 M). ETF +281 BTC el 18/12, primer positivo tras cuatro salidas. Prima Coinbase negativa 89 días.
-5. **Dólar fuerte** · abierto — DXY −0,23% a 106,199 el 21/12: pausa de una rueda con el dólar amplio en máximo de un año (18/12).
-6. **Crudo** · abierto · 21/12 — Reabierto: WTI 81,71 (+1,26%) y Brent 90,61 con más de 50 misiles iraníes en Ormuz.
+1. **Crédito** · girado · 18/12 — Tercera compresión oficial al 21/12: HY 3,57% (−8 pb) e IG 0,96% (−1 pb); cola CCC−BB 1.132 pb, tres observaciones sin cambio.
+2. **Amplitud** · abierto — mínimos NYSE 84 y volumen comprador 54,18% el 22/12; participación sin medición completa. RSP −0,14% contra SPY −0,38%: resistió porque cayeron las líderes.
+3. **Fed dura** · abierto · desde la suba del 09/12 — 10 años oficial 5,02% (21/12); mercados de predicción 84% para una suba en enero. Confianza del consumidor 92,2 contra 101,6 esperado, sin reacción de los bonos.
+4. **Demanda spot BTC** · girado · 21/12 — el 22/12 el contado compró en el salto (+169,4 M en 3 h, contra +1.400 M en futuros) y sigue vendedor en ~45 h (−148,4 M). ETF −4.670 BTC el 21/12; falta el del 22/12. Prima Coinbase negativa 90 días.
+5. **Dólar fuerte** · abierto — DXY 106,122 (−0,02%) el 22/12, quieto, con el dólar amplio en máximo de un año (18/12).
+6. **Crudo** · abierto · 21/12 — WTI 84,47 (+3,43%) y Brent 93,90 (+3,63%) el 22/12; Brent +11,18% en la semana por Ormuz e infraestructura saudí.
 
 ## Tesis en seguimiento (máx. 5)
 
-- **T1 · Cola de crédito frena la reentrada** — debilitada el 21/12: segunda compresión; el HY sigue caro y la cola no se mueve.
-- **T3 · BTC vulnerable a purga de largos** — reforzada el 21/12: 80,9% de largos liquidados, contado vendedor y 3,04 largos por corto entre minoristas.
-- **T4 · Dispersión tecnología vs consumo básico** — distorsionada el 21/12 por el ex-dividendo de XLP (−2,09%).
-- **T7 · Fondeo a un día como tensión nueva** — sin señal el 21/12: SOFR 4,18% (+1 pb, 18/12). Sin mecanismo demostrado.
-- **Rebote angosto con tasas altas** (antes "Equiponderado como detector") — abierta el 21/12: RSP −0,11% contra SPY +0,57%; en la semana RSP +0,82% contra SPY +3,36%, con el 10 años en 5%.
+- **T1 · Cola de crédito frena la reentrada** — debilitada el 22/12: tercera compresión; el HY sigue caro y la cola no se mueve.
+- **T3 · BTC vulnerable a purga de largos** — parcial el 22/12: 61,4% de cortos liquidados y minoristas en 2,36 largos por corto (desde 3,04), con el ETF en contra.
+- **T4 · Dispersión tecnología vs consumo básico** — invertida el 22/12: XLK −2,25% contra XLP +0,77%. Descriptiva.
+- **T7 · Fondeo a un día como tensión nueva** — sin señal el 22/12: SOFR 4,17% (21/12). Sin mecanismo demostrado.
+- **Rebote angosto con tasas altas** (antes "Equiponderado como detector") — abierta el 22/12: en la semana RSP +1,55% contra SPY +3,81%, con el 10 años en 5%.
 
 ## Bitácora (últimas 10 sesiones)
 
-- 08/12 · Rojo profundo ↓ · BTC US$47.412 · SPY 724,36 · VIX 21,7
 - 09/12 · Rojo profundo ↓ · Fed sube la tasa · BTC US$50.179 · SPY 724,75 · VIX 20,7
 - 10/12 · Rojo profundo ↓ · BTC US$47.524 · SPY 703,46 (−2,9%) · VIX 26,3
 - 11/12 · Rojo profundo ↓ · rebote tech concentrado, crudo −6% · BTC US$46.749 · SPY 705,34 · VIX 23,6
@@ -40,3 +39,4 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 - 17/12 · Rojo, evitar riesgo nuevo ↓ · segunda rueda de rebote liderada por tech, Micron récord, BCE +25 pb, purga de cortos en BTC · BTC US$45.811 · SPY 719,12 (+3,3%) · VIX 20,3
 - 18/12 · Rojo, evitar riesgo nuevo ↓ · HY e IG oficiales comprimen, BOJ a 1,50%, vencimiento récord de opciones · BTC US$46.876 (sáb.) · SPY 727,31 (+1,1%) · VIX 17,2
 - 21/12 · Rojo, tablero incompleto, vector gira ↑ · segunda compresión del crédito, rebote angosto con 10 años en 5%, purga de largos en BTC · BTC US$44.892 · SPY 731,55 (+0,6%) · VIX 16,9
+- 22/12 · Rojo, tablero incompleto ↑ · tercera compresión del crédito, semis en baja, crudo +3,6%, confianza floja, purga de cortos en BTC · BTC US$47.620 · SPY 728,68 (−0,4%) · VIX 17,3
