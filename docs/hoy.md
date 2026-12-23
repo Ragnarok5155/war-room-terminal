@@ -289,6 +289,183 @@ Resumen por calificación técnica: Compra fuerte 6 · Compra 30 · Neutral 24 �
 | WELL | 262.81 | +1,61% | 9.64% | Compra fuerte | Compra fuerte | Compra | 69.94 |
 | PLD | 131.70 | +1,46% | 5.37% | Compra | Compra fuerte | Compra | 62.69 |
 
+## Series oficiales (FRED)
+
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 23/12.
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.97% | 2026-12-22 |
+| BB OAS | 2.11% | 2026-12-22 |
+| B OAS | 3.99% | 2026-12-22 |
+| HY agregado OAS | 3.58% | 2026-12-22 |
+| CCC y peor OAS | 13.41% | 2026-12-22 |
+| Treasury 2Y | 4.85% | 2026-12-22 |
+| Treasury 10Y | 5.02% | 2026-12-22 |
+| Treasury 30Y | 5.41% | 2026-12-22 |
+| Curva 10Y-2Y | 0.17% | 2026-12-22 |
+| Curva 10Y-3M | 0.57% | 2026-12-22 |
+| Breakeven 10Y | 2.16% | 2026-12-22 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8779% | 2026-12-18 |
+| Fed funds efectiva | 4.14% | 2026-12-22 |
+| SOFR | 4.17% | 2026-12-22 |
+| EFFR | 4.14% | 2026-12-22 |
+| VIX | 17.35 | 2026-12-22 |
+| VXN (Nasdaq 100) | 23.72 | 2026-12-22 |
+| OVX (crudo) | 39.74 | 2026-12-22 |
+| Balance de la Fed | 6749679.0 | 2026-12-16 |
+| Cuenta del Tesoro (TGA) | 849676.0 | 2026-12-16 |
+| Reverse repo overnight | 1.415 | 2026-12-23 |
+| NFCI · condiciones financieras (Chicago Fed) | -0.438 | 2026-12-18 |
+| Estres financiero (St. Louis Fed) | -0.2358 | 2026-12-18 |
+| Brent spot (EIA) | 93.05 | 2026-12-22 |
+| WTI spot Cushing (EIA) | 86.64 | 2026-12-22 |
+| Dolar amplio (Fed) | 125.8799 | 2026-12-18 |
+| Hipoteca 30Y | 7.15% | 2026-12-17 |
+| Nasdaq Composite | 24745.98 | 2026-12-22 |
+| BTC Coinbase | 47403.4 | 2026-12-22 |
+| SKEW (Cboe) | 152.34 | 2026-12-22 |
+| VVIX (Cboe) | 87.35 | 2026-12-22 |
+| JGB 10Y (Ministerio de Finanzas) | 2.754% | 2026-12-22 |
+| JGB 30Y (Ministerio de Finanzas) | 3.998% | 2026-12-22 |
+| JGB 40Y (Ministerio de Finanzas) | 4.057% | 2026-12-22 |
+| Distancia CCC - BB | 1130.0 | 2026-12-22 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8599999999999994% | 2026-12-22 |
+| Spread Brent - WTI spot (EIA) | 6.409999999999997 | 2026-12-22 |
+| Liquidez neta (Fed - TGA - RRP) | 5890.132 | 2026-12-16 |
+
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-16 | NY Empire State Manufacturing Index | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI | -  | - (n=0) | 0 (vinculada) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI | -  | - (n=0) | 0 (vinculada) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | PPI ex. Food/Energy/Transport | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.27% / -1.11% / +3.79% |
+| 2026-12-16 | Redbook | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.13% / -0.90% / +4.05% |
+| 2026-12-16 | US Foreign Buying, T-bonds | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | Overall Net Capital Flow | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | TIC Net Long-Term Transactions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | TIC Net Long-Term Transactions including Swaps | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.02% / +0.33% / +5.20% |
+| 2026-12-16 | API Weekly Crude Oil Stock | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / +0.38% / +4.66% |
+| 2026-12-16 | Adjusted Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Core Machinery Orders | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Core Machinery Orders | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Exports | −3,6 % | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Imports | 1,8 % | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.02% / +0.88% / +1.69% |
+| 2026-12-16 | Manufacturing & Services PMI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+| 2026-12-16 | S&P Global Manufacturing PMI | 1,3  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+| 2026-12-16 | S&P Global Services PMI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.56% / +1.06% / +2.61% |
+
+### Agenda de cinco sesiones NYSE
+
+Cobertura por fecha: {'2026-12-24': 'error: TimeoutError', '2026-12-28': 'error: TimeoutError', '2026-12-29': 'error: TimeoutError', '2026-12-30': 'error: TimeoutError', '2026-12-31': 'error: TimeoutError'}. Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.
+
+| Fecha NY | Hora UTC | Evento | Consenso | Fuente |
+|---|---|---|---|---|
+| 2026-12-24 | 2026-12-24T23:30:00+00:00 | Tokyo Core CPI y/y | 3.2% | ForexFactory (tercero) |
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · NY Empire State Manufacturing Index | 15.90 | 7.80 | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI | 5.7% | 6.3% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI | -0.1% | 0.1% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI ex. Food/Energy/Transport | 4.9% | 4.8% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · PPI ex. Food/Energy/Transport | 0.4% | 0.4% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · Redbook | 9.8% | 9.6% | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · US Foreign Buying, T-bonds | -22.80B | 80.80B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · Overall Net Capital Flow | 19.10B | 265.60B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · TIC Net Long-Term Transactions | -13.7B | 160.1B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · TIC Net Long-Term Transactions including Swaps | -13.70B | 160.10B | Primera observación |
+| 2026-12-16T21:41:24+00:00 | 2026-12-16 | EE. UU. · API Weekly Crude Oil Stock | -1.432M | 2.231M | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Adjusted Trade Balance | -0.75T | -0.77T | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Core Machinery Orders | 0.5% | -0.3% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Core Machinery Orders | 6.6% | 13.4% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Exports | 11.5% | 20.5% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Imports | 27.5% | 21.6% | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Trade Balance | -1,216.6B | -480.7B | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · Manufacturing & Services PMI | 53.00 | 51.70 | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · S&P Global Manufacturing PMI | 54.8 | 53.6 | Primera observación |
+| 2026-12-17T02:49:16+00:00 | 2026-12-16 | Japón · S&P Global Services PMI | 52.7 | 50.9 | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS.
+
+Última consulta exitosa: 2026-12-23T21:25:58+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | PAYX | 1.3 | 1.29 | 0.78% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-22 | KBH | 1.07 | 1.17 | -8.55% | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-22 | DRUG | -0.41 | -0.79 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-22 | LMNR | -0.49 | 0.08 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-22 | CTOR | -0.06 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-23 | UCFI | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-23 | CAAS | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-23 | SJ | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-23 | AACG | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-23 | JOB | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
+
+## Presentaciones SEC EDGAR
+
+Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
+
+| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |
+|---|---|---|---|---|---|---|
+| ALTA | COST | Costco | 10-Q | 16/12 | Informe financiero; revisar documento y cifras | https://www.sec.gov/Archives/edgar/data/909832/000090983226000185/cost-20261122.htm |
+
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 46.945
@@ -375,6 +552,50 @@ Renta variable según CoinGlass:
 - GOOGL: (−0,21%)
 - SNDK: (+1,22%)
 - Acciones que suben / bajan: 7.291 / 3.678
+
+## Cripto radar · top 20 (datos del 23/12)
+
+- Capitalización total: USD 1,73 T
+- Volumen 24 h: USD 71,87 B
+- Dominancia BTC / ETH: 54,87% / 10,72%
+- Miedo/codicia: 9 (CoinMarketCap) · 10 (alternative.me)
+- Alt season: 49
+- RSI 4 h promedio: 53,3
+- DVOL BTC, volatilidad implícita: 63,36 (cierre previo 66,75)
+- DVOL ETH, volatilidad implícita: 70,88 (cierre previo 72,01)
+- Cuentas largas por corta BTC (OKX): 2,42, hace 24 h 2,57
+- Cuentas largas por corta ETH (OKX): 3,02, hace 24 h 2,97
+- OKX BTC: interés abierto USD 1,55 B, funding anualizado 9,83%
+- OKX ETH: interés abierto USD 1,00 B, funding anualizado 10,95%
+- OKX SOL: interés abierto USD 163,37 M, funding anualizado 8,25%
+- OKX XRP: interés abierto USD 60,21 M, funding anualizado 10,95%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 47.084,07 | +3,58% | +7,70% | −23,10% | 56,2 | USD 947,76 B |
+| 2 | ETH (Ethereum) | 1.513,67 | +1,87% | +12,27% | −12,43% | 52,4 | USD 185,17 B |
+| 3 | USDT (Tether USDt) | 0,9989 | −0,01% | +0,01% | −0,01% | — | USD 169,73 B |
+| 4 | USDC (USDC) | 0,9998 | +0,00% | −0,01% | −0,01% | — | USD 68,68 B |
+| 5 | BNB (BNB) | 453,44 | +1,99% | +6,48% | −18,79% | 56,1 | USD 59,63 B |
+| 6 | XRP (XRP) | 0,7715 | +3,68% | +5,65% | −18,18% | 53,3 | USD 49,18 B |
+| 7 | SOL (Solana) | 59,39 | +2,55% | +10,61% | −18,54% | 55,1 | USD 35,42 B |
+| 8 | TRX (TRON) | 0,2834 | +1,60% | +1,51% | −8,42% | — | USD 26,95 B |
+| 9 | HYPE (Hyperliquid) | 68,65 | +5,32% | +8,79% | +6,54% | — | USD 17,16 B |
+| 10 | ZEC (Zcash) | 719,51 | +12,85% | +14,29% | −10,43% | — | USD 12,25 B |
+| 11 | LEO (UNUS SED LEO) | 8,8831 | −0,71% | −6,23% | −3,02% | — | USD 8,17 B |
+| 12 | DOGE (Dogecoin) | 0,0493 | +2,26% | +13,26% | −13,14% | 54,5 | USD 7,76 B |
+| 13 | XMR (Monero) | 370,71 | −0,82% | +5,84% | −26,32% | — | USD 6,99 B |
+| 14 | LINK (Chainlink) | 7,6875 | +1,52% | +12,04% | −14,44% | 50,3 | USD 5,98 B |
+| 15 | USDe (Ethena USDe) | 0,9997 | +0,05% | +0,01% | −0,02% | — | USD 5,33 B |
+| 16 | ADA (Cardano) | 0,1269 | +2,80% | +6,29% | −14,61% | 48,8 | USD 4,68 B |
+| 17 | DAI (Dai) | 0,9991 | −0,06% | +0,03% | −0,07% | — | USD 4,23 B |
+| 18 | XLM (Stellar) | 0,1147 | +2,92% | +1,54% | −12,24% | — | USD 4,10 B |
+| 19 | BCH (Bitcoin Cash) | 182,41 | +3,03% | +4,48% | −9,13% | — | USD 3,67 B |
+| 20 | LTC (Litecoin) | 42,71 | +2,17% | +4,56% | +3,13% | — | USD 3,33 B |
+
+## Agenda de alto impacto (hora de Buenos Aires)
+
+- mié 23/12 22:05 · JPY · BOJ Gov Ueda Speaks (consenso —, anterior —)
 
 ## Contexto del mes (29 sesiones)
 
@@ -559,4 +780,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rally sigue con media rueda y poco volumen? ¿Se sostiene la tregua en Ucrania? ¿Trump firma los controles de chips?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-23T22:34:59+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-23T22:35:49+00:00
