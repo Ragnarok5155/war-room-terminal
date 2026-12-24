@@ -40,6 +40,8 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. Es una señal de terceros, no una recomendación del terminal.
 
+Acciones y ETF de acciones de la lista en el día: suben 70 de 79, bajan 9; variación mediana +0,59%. No mide la amplitud del mercado.
+
 Resumen por calificación técnica: Compra fuerte 6 · Compra 30 · Neutral 24 · Venta 48 · Venta fuerte 4 · sin calificación 23.
 - Compra fuerte: DXY, XLRE, CIBR, RTX, BRK.B, WELL.
 - Compra: HYPEUSDT, SPY, QQQ, RSP, USMV, VUG, VTV, IWD, USDJPY, USDMXN, XLU, XLC, XLI, XLV, XLY, KWEB, IGV, REMX, ITA, META, TSLA, AMZN, AAPL, SO, APP, GE, WMT, COST, CVX, PLD.
@@ -322,7 +324,7 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 | WTI spot Cushing (EIA) | 86.64 | 2026-12-22 |
 | Dolar amplio (Fed) | 125.8799 | 2026-12-18 |
 | Hipoteca 30Y | 7.15% | 2026-12-17 |
-| Nasdaq Composite | 24745.98 | 2026-12-22 |
+| Nasdaq Composite | 25028.96 | 2026-12-23 |
 | BTC Coinbase | 46886.18 | 2026-12-23 |
 | SKEW (Cboe) | 154.8 | 2026-12-23 |
 | VVIX (Cboe) | 81.53 | 2026-12-23 |
@@ -364,11 +366,49 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 
 Se publicaron después y su valor todavía no está en este calendario: Core PCE Price Index m/m (23/12, consenso 0.2%); Final GDP q/q (23/12, consenso 4.3%); Final GDP Price Index q/q (23/12, consenso 1.9%).
 
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-22 | Italian PPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.04% / -0.34% / +3.86% |
+| 2026-12-22 | Italian PPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.04% / -0.34% / +3.86% |
+| 2026-12-22 | Spanish Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.04% / -0.34% / +3.86% |
+| 2026-12-22 | ADP Employment Change Weekly | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.09% / +0.40% / +4.61% |
+| 2026-12-22 | Redbook | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.41% / +0.47% / +3.79% |
+| 2026-12-22 | CB Consumer Confidence | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.01% / +0.17% / +2.44% |
+| 2026-12-22 | Richmond Manufacturing Index | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.01% / +0.17% / +2.44% |
+| 2026-12-22 | Richmond Manufacturing Shipments | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.01% / +0.17% / +2.44% |
+| 2026-12-22 | Richmond Services Index | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.01% / +0.17% / +2.44% |
+| 2026-12-22 | 52-Week Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.27% / -0.68% / +3.37% |
+| 2026-12-22 | 20-Year Bond Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.06% / +0.55% / +4.18% |
+| 2026-12-22 | M2 Money Supply | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.06% / +0.55% / +4.18% |
+| 2026-12-22 | API Weekly Crude Oil Stock | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.12% / +1.75% / -1.76% |
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | Italia · Italian PPI | 0.3% | 1.6% | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | Italia · Italian PPI | 15.2% | 16.0% | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | España · Spanish Trade Balance | -8.03B | -7.82B | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · ADP Employment Change Weekly | 4.75K | 2.75K | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · Redbook | 11.6% | 9.8% | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · CB Consumer Confidence | 92.2 | 102.4 | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · Richmond Manufacturing Index | 4 | 3 | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · Richmond Manufacturing Shipments | 7 | 2 | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · Richmond Services Index | -8 | -7 | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · 52-Week Bill Auction | 4.515% | 4.365% | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · 20-Year Bond Auction | 5.440% | 5.459% | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · M2 Money Supply | 23.62T | 23.53T | Primera observación |
+| 2026-12-24T04:55:31+00:00 | 2026-12-22 | EE. UU. · API Weekly Crude Oil Stock | 2.484M | -1.432M | Primera observación |
+
 ## Versiones observadas de series oficiales BLS
 
 Fuente primaria: BLS.
 
-Última consulta exitosa: 2026-12-24T02:56:40+00:00.
+Última consulta exitosa: 2026-12-24T04:55:45+00:00.
 
 | Serie | Período | Valor | Estado | Observado UTC |
 |---|---|---:|---|---|
@@ -762,4 +802,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rally sigue con media rueda y poco volumen? ¿Se sostiene la tregua en Ucrania? ¿Trump firma los controles de chips?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-24T04:50:02+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-24T04:59:32+00:00
