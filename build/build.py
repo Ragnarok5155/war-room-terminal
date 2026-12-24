@@ -18,6 +18,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from releases import macro_releases, earnings_intelligence, historial_observado
+import calendario as cal_nasdaq
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -423,6 +424,19 @@ def parse_fred(base, corte):
             "agenda": cal.get("agenda", []),
             "fresh": frescura(cal.get("fecha_ny"), corte),
         }
+        # La captura propia del calendario manda: trae la fecha real de cada publicación.
+        C = out["calendario"]
+        filas, faltan, corr = cal_nasdaq.publicaciones(base, corte, C["consensos_prepublicacion"])
+        if filas:
+            C["publicados"] = filas
+            C["fresh"] = frescura(max(f["fecha_ny"] for f in filas), corte)
+        C["sin_valor"] = faltan
+        C["proximos"] = cal_nasdaq.proximos(C["agenda"], corte)
+        C["feriados"] = cal_nasdaq.feriados((eventos or {}).get("dias_habiles"), corte)
+        sirve = lambda f: cal_nasdaq.fecha_confiable(f, corr, corte, dias_habiles)
+        C["publicaciones_observadas"] = [x for x in C["publicaciones_observadas"] if sirve(x.get("fecha_ny"))]
+        if eventos:
+            eventos["eventos"] = [e for e in eventos.get("eventos", []) if sirve((e.get("clave") or [None])[0])]
     if eventos:
         out["eventos_verificados"] = {
             "generado_utc": eventos.get("generado_utc"),
@@ -802,6 +816,47 @@ def _rn(v, d=1):
     return round(float(v), d) if isinstance(v, (int, float)) else None
 
 
+MESES3 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+OPCIONES = {"hike25": "suba de 25 pb", "hike50plus": "suba de 50 pb o más", "hold": "sin cambios", "cut25": "recorte de 25 pb",
+            "cut50plus": "recorte de 50 pb o más", "si": "sí"}
+
+
+def pred_nombre(b):
+    """Nombre del mercado y de la opción en palabras, sin códigos internos."""
+    m = re.match(r"^Fed (\d{4})-(\d{2})", b["mercado"])
+    mercado = f"Fed {MESES3[int(m.group(2)) - 1]} {m.group(1)[2:]}" if m else b["mercado"]
+    o = b["opcion"]
+    m = re.match(r"^(>=|>|<=|<)(-?[\d.]+)$", o)
+    if not m:
+        return mercado, OPCIONES.get(o, o)
+    v = float(m.group(2))
+    if b["mercado"] == "Nóminas":
+        cifra = f"{fmt(v / 1000, 0)} mil puestos" if v else "0 puestos"
+    else:
+        cifra = f"{fmt(v, 1)}%"
+    return mercado, {">=": f"{cifra} o más", ">": f"más de {cifra}", "<=": f"{cifra} o menos", "<": f"menos de {cifra}"}[m.group(1)]
+
+
+def curvas(H, corte):
+    """Curvas de hoy, de hace una semana y de hace un mes con las sesiones guardadas."""
+    out = {}
+    for pais, syms, plazos in (("us", ["US03MY", "US06MY", "US02Y", "US10Y", "US30Y"], ["3M", "6M", "2Y", "10Y", "30Y"]),
+                               ("jp", ["JP03MY", "JP10Y", "JP30Y", "JP40Y"], ["3Y", "10Y", "30Y", "40Y"])):
+        filas = [(fecha(f), [(H["sym"].get(s) or [None] * len(H["fechas"]))[i] for s in syms]) for i, f in enumerate(H["fechas"])]
+        filas = [(f, v) for f, v in filas if all(isinstance(x, (int, float)) for x in v)]
+        if not filas or filas[-1][0] != corte:
+            continue
+        c = {"plazos": plazos, "hoy": filas[-1][1]}
+        for clave, dias, margen in (("sem", 7, 4), ("mes", 30, 6)):
+            meta = corte - dt.timedelta(days=dias)
+            prev = [(f, v) for f, v in filas if meta - dt.timedelta(days=margen) <= f <= meta]
+            if prev:
+                f, v = prev[-1]
+                c[clave] = {"fecha": f.isoformat(), "v": v, "pb": [round((a - b) * 100, 1) for a, b in zip(c["hoy"], v)]}
+        out[pais] = c
+    return out
+
+
 def parse_prediccion(raiz, corte):
     """Captura más reciente (≤ corte o su fin de semana), la anterior y la serie de 10 días."""
     lim = _pred_lim(corte)
@@ -886,6 +941,7 @@ def parse_prediccion(raiz, corte):
             b["mercado"] = "Fed " + senda[int(k[1]) - 1]["reunion"]
         else:
             b["mercado"] = nombres.get(k, b["par"])
+        b["mercado_txt"], b["opcion_txt"] = pred_nombre(b)
     brechas.sort(key=lambda b: -abs(b["brecha"]))
 
     serie = []
@@ -1228,7 +1284,7 @@ def texto_ia(data, lectura_md, x_md):
         L += ["## Publicaciones macroeconómicas recientes", "",
               "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |",
               "|---|---|---|---|---|---|---|---|---|"]
-        for e in macro[:20]:
+        for e in sorted(macro, key=lambda x: (x.get("fecha") or "", bool(x.get("consenso"))), reverse=True)[:30]:
             val = e["sorpresa"]
             sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
             nombre = e.get('evento') or '—'
@@ -1244,8 +1300,12 @@ def texto_ia(data, lectura_md, x_md):
                      f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | "
                      f"{e.get('veredicto') or '—'}: {e.get('justificacion') or 'sin clasificación'} | {cotejo} |")
         L.append("")
+    sv = (data.get("calendario") or {}).get("sin_valor") or []
+    if sv:
+        L += ["Se publicaron después y su valor todavía no está en este calendario: "
+              + "; ".join(f"{x['evento']} ({ddmm(x['fecha_ny'])}, consenso {x.get('consenso') or '—'})" for x in sv) + ".", ""]
     verified = data.get("eventos_verificados") or {}
-    if verified:
+    if verified.get("eventos"):
         L += ["## Eventos vinculados y reacción observada", "",
               "Una reacción de precios no demuestra causalidad.", "",
               "| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |",
@@ -1259,13 +1319,6 @@ def texto_ia(data, lectura_md, x_md):
                      f"{fmt(e['z_sorpresa']) if e.get('z_sorpresa') is not None else '-'} "
                      f"(n={e.get('n_historial_previo', 0)}) | {len(e.get('revisiones_oficiales') or [])} "
                      f"({e.get('estado_revision') or 'pendiente'}) | {' / '.join(changes)} |")
-        L += ["", "### Agenda de cinco sesiones NYSE", "",
-              f"Cobertura por fecha: {verified.get('cobertura_agenda') or {}}. "
-              "Feriados bursátiles excluidos según NYSE; una fecha sin filas no garantiza ausencia de publicaciones. Eventos en feriados bursátiles quedan fuera de esta ventana.", "",
-              "| Fecha NY | Hora UTC | Evento | Consenso | Fuente |", "|---|---|---|---|---|"]
-        for e in verified.get("agenda", []):
-            L.append(f"| {e.get('fecha_ny') or '-'} | {e.get('momento_utc') or '-'} | "
-                     f"{e.get('evento') or '-'} | {e.get('consenso') or '-'} | {e.get('fuente') or 'ForexFactory (tercero)'} |")
         L.append("")
     historial_pub = (data.get("macro_releases") or {}).get("historial_observado") or []
     if historial_pub:
@@ -1339,10 +1392,20 @@ def texto_ia(data, lectura_md, x_md):
         L.append("")
     L += _cripto_institucional(data)
     L += _radar_ia(data)
-    agenda = [e for e in ((data.get("calendario") or {}).get("agenda") or []) if e.get("importancia") == "High"][:10]
-    if agenda:
-        L += ["## Agenda de alto impacto (hora de Buenos Aires)", ""]
-        L += [f"- {e['fecha_ba']} · {e['moneda']} · {e['evento']} (consenso {e.get('consenso') or '—'}, anterior {e.get('anterior') or '—'})" for e in agenda]
+    cal = data.get("calendario") or {}
+    if cal.get("proximos") or cal.get("feriados"):
+        L += ["## Agenda próxima (hora de Buenos Aires)", ""]
+        L += [f"- {e['cuando']} · {e['pais']} · {e['evento']} · importancia {e['importancia']} (consenso {e.get('consenso') or '—'}, anterior {e.get('anterior') or '—'})" for e in cal.get("proximos") or []]
+        L += [f"- {ddmm(f)} · Feriado: la bolsa de Nueva York no abre" for f in cal.get("feriados") or []]
+        L.append("")
+    cv = data.get("curvas") or {}
+    if cv:
+        L += ["## Curvas de rendimientos: hoy, hace una semana y hace un mes", "",
+              "| País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |", "|---|---|---:|---:|---:|"]
+        for pais, c in cv.items():
+            for i, pl in enumerate(c["plazos"]):
+                L.append(f"| {'EE. UU.' if pais == 'us' else 'Japón'} | {pl} | {fmt(c['hoy'][i], 3)} | "
+                         + " | ".join(sg(c[k]["pb"][i], 1, "") if c.get(k) else "—" for k in ("sem", "mes")) + " |")
         L.append("")
     frases = (data.get("mes") or {}).get("frases") or []
     if frases:
@@ -1359,15 +1422,6 @@ def texto_ia(data, lectura_md, x_md):
     _pf = lambda v, d=1: fmt(v, d) if isinstance(v, (int, float)) else "n/d"
     _ps = lambda v, d=1, suf="": sg(v, d, suf) if isinstance(v, (int, float)) else "n/d"
     _pp = lambda v, d=0: fmt(v, d) + "%" if isinstance(v, (int, float)) else "n/d"
-    OPC = {"hike25": "suba de 25 pb", "hike50plus": "suba de 50 pb o más", "hold": "sin cambios", "cut25": "recorte de 25 pb", "cut50plus": "recorte de 50 pb o más", "si": "sí"}
-
-    def _opc(b):
-        o = str(b.get("opcion"))
-        m = re.match(r"^>(-?[\d.]+)$", o)
-        if m:
-            v = float(m.group(1))
-            return "por encima de " + (f"{fmt(v / 1000, 0)} mil puestos" if b.get("mercado") == "Nóminas" else f"{fmt(v, 1)}%")
-        return OPC.get(o, o)
 
     def _rng(x, div=1, suf="%", d=1):
         f = lambda v: fmt(v / div, d)
@@ -1428,7 +1482,7 @@ def texto_ia(data, lectura_md, x_md):
             L.append("")
         top = [b for b in pr.get("brechas") or [] if abs(b["brecha"]) >= 5]
         L.append("- Brechas de 5 puntos o más entre plataformas: " + ("; ".join(
-            f"{b.get('mercado', b['par'])}, {_opc(b)}: Kalshi {_pf(b['k'])}% / Polymarket {_pf(b['p'])}% ({_ps(b['brecha'], 1, ' pts')}"
+            f"{b['mercado_txt']}, {b['opcion_txt']}: Kalshi {_pf(b['k'])}% / Polymarket {_pf(b['p'])}% ({_ps(b['brecha'], 1, ' pts')}"
             + (", reglas de resolución distintas" if b.get("criterio_distinto") else "") + ")" for b in top) if top else "ninguna") + ".")
         L += ["- Son probabilidades publicadas por cada plataforma, no pronósticos propios ni recomendaciones.", ""]
     if lectura_md:
@@ -1588,6 +1642,7 @@ def main():
     H = historia(raiz, corte)
     data["hist"] = H
     data["mes"] = contexto_mes(H)
+    data["curvas"] = curvas(H, corte)
     data["memoria"] = parse_memoria(os.path.join(ROOT, "memoria", "memoria.md"))
     try:
         pr = parse_prediccion(raiz, corte)
