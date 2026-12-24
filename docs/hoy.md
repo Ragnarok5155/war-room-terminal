@@ -619,6 +619,36 @@ Renta variable según CoinGlass:
 | Japón | 30Y | 3,976 | +17,5 | +0,4 |
 | Japón | 40Y | 4,146 | +17,0 | −0,9 |
 
+## Tráfico por estrechos marítimos (semana al 20/12)
+
+Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.
+
+| Estrecho | Barcos/día | vs 12 meses | vs hace un año | Petroleros/día | vs 12 meses |
+|---|---:|---:|---:|---:|---:|
+| Ormuz | 3,7 | −79,6% | −92,4% | 0,6 | −93,7% |
+| Bab el-Mandeb | 28,6 | −11,7% | −11,9% | 6,7 | −41,7% |
+| Suez | 43,0 | +4,0% | +4,2% | 14,3 | −10,8% |
+| Buena Esperanza | 72,3 | −17,9% | −8,3% | 13,9 | −24,5% |
+| Bósforo | 51,9 | −27,6% | −45,0% | 15,7 | −15,0% |
+| Kerch | 1,0 | −85,5% | −94,0% | 0,7 | −52,7% |
+| Panamá | 27,6 | −10,4% | −14,6% | 12,6 | −7,0% |
+| Malaca | 213,1 | −5,2% | −10,9% | 71,9 | −4,8% |
+| Taiwán | 205,4 | −11,6% | −11,2% | 43,1 | −8,7% |
+| Gibraltar | 109,9 | −16,9% | −20,7% | 34,4 | −21,7% |
+| Dover | 157,9 | −5,1% | −12,3% | 51,3 | −10,5% |
+| Øresund | 38,7 | −6,5% | −23,0% | 10,0 | +3,6% |
+
+Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elaboración propia. Cuenta barcos con señal AIS: los que la apagan no aparecen.
+
+## Mediana de tasa de la Fed (proyección del 09/12)
+
+- Fin de 2026: 4,1% (anterior 4,1%)
+- Fin de 2027: 4,6% (anterior 4,1%)
+- Fin de 2028: 4,1% (anterior 3,9%)
+- Fin de 2029: 3,6% (anterior 3,6%)
+- Largo plazo: 3,4% (anterior 3,2%)
+- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 38%, en el rango 34%, por encima 28%; Polymarket, por debajo 50%, en el rango 26%, por encima 24%.
+
 ## Contexto del mes (29 sesiones)
 
 - **Régimen.** El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 22 sesiones así. El score fue de −26,3 a −38,8.
@@ -802,4 +832,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿el rally sigue con media rueda y poco volumen? ¿Se sostiene la tregua en Ucrania? ¿Trump firma los controles de chips?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-24T04:59:32+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-24T05:08:54+00:00

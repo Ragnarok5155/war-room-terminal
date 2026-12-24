@@ -736,7 +736,16 @@ function prdSerie(S){const pts=S.filter(s=>isN(s.acum_k)||isN(s.acum_p));if(pts.
     ${pts.map((s,i)=>`<text x="${X(i)}" y="${h-4}" text-anchor="middle">${dd(s.fecha)}</text>`).join("")}</svg>`}
 function prdBars(rows,lab){const mxv=Math.max(1,...rows.flatMap(r=>[r.k,r.p]).filter(isN));
   return`<div class="prd-bars">${rows.map(r=>`<div class="prd-row"><span class="prd-l">${lab(r)}</span><span class="prd-t">${isN(r.k)?`<i class="bk" style="width:${(r.k/mxv*100).toFixed(1)}%"></i>`:""}${isN(r.p)?`<i class="bp" style="width:${(r.p/mxv*100).toFixed(1)}%"></i>`:""}</span><span class="prd-n">${isN(r.k)||r.kt?prV(r.k)+(r.kt&&!isN(r.k)?esc(r.kt):""):""}${(isN(r.k)||r.kt)&&(isN(r.p)||r.pt)?" / ":""}${isN(r.p)||r.pt?`<span class="prd-p">${isN(r.p)?prV(r.p):esc(r.pt)}</span>`:""}</span></div>`).join("")}</div>`}
-mod("PRD","Mercados de predicción",["prediccion"],"Riesgo","Fed, inflación, empleo, recesión y BTC según Kalshi y Polymarket",(el)=>{const P=D.prediccion;
+/* mediana de la Fed frente a los contratos de fin de año: ambos llevados al mismo rango objetivo */
+function prdFed(){const F=D.fed_proy;if(!F)return"";const p=F.proyeccion,a=F.anterior,m=F.mercado;
+  const filas=Object.entries(p.medianas).map(([y,v])=>({t:"Fin de "+y,v,ant:a?.medianas?.[y]})).concat([{t:"Largo plazo",v:p.largo_plazo,ant:a?.largo_plazo}]);
+  const vol=["k","p"].filter(k=>m?.[k]?.vol).map(k=>`${k==="k"?"Kalshi":"Polymarket"} US$${nf(m[k].vol/1000,0)} mil`).join(", ");
+  return`<div>${H(`Mediana de la Fed · ${dd(p.fecha)}`)}${table([{h:"Tasa a",f:r=>`<b>${r.t}</b>`},{h:"Mediana",n:1,f:r=>nf(r.v,1)+"%"},
+      ...(a?[{h:dd(a.fecha),n:1,f:r=>isN(r.ant)?nf(r.ant,1)+"%":"—"},{h:"Cambio, pts",n:1,f:r=>isN(r.ant)?sgn(r.v-r.ant,1):"—"}]:[])],filas)}
+      <div class="note">Punto medio del rango objetivo, según los miembros del comité. ${ev("SRC","fuentes")}</div></div>`+
+    (m?`<div>${H(`Fin de ${m.anio} · el mercado frente a la Fed (%)`)}${prdBars([["encima","Por encima"],["en","En el rango"],["debajo","Por debajo"]].map(([c,t])=>({t,k:m.k?.[c],p:m.p?.[c]})),r=>r.t)}
+      <div class="note">Rango de la mediana de la Fed: <b>${nf(m.rango[0],2)}–${nf(m.rango[1],2)}%</b>.${m.p?" Polymarket, normalizado a 100.":""}${vol?` Volumen: ${vol}.`:""}</div></div>`:"")}
+mod("PRD","Mercados de predicción",["prediccion","fed_proy"],"Riesgo","Fed, inflación, empleo, recesión y BTC según Kalshi y Polymarket",(el)=>{const P=D.prediccion;
   if(!P||!P.senda_fed?.length)return missing("prediccion");
   setTimeout(()=>el.querySelectorAll("[data-prdv]").forEach(b=>b.onclick=()=>{PRDV=b.dataset.prdv;try{localStorage.setItem("wrt-prdv",PRDV)}catch(e){}refresh("PRD")}));
   const S=P.senda_fed,f0=S[0],fN=S[S.length-1],mov=x=>isN(x?.hold)?100-x.hold:null;
@@ -753,6 +762,7 @@ mod("PRD","Mercados de predicción",["prediccion"],"Riesgo","Fed, inflación, em
       {h:"vs ant.",n:1,f:r=>`${sgn(r.vs_k?.acum,1)} / ${sgn(r.vs_p?.acum,1)}`}],S)}
     <div class="note">Δ pb: movimiento esperado en esa reunión (Σ probabilidad × pb). Acum.: suma desde la próxima reunión. Las opciones de menos de 1% cuentan como 0,5.</div></div>
     <div>${H("pb acumulados esperados · serie")}${prdSerie(P.serie||[])}<div class="note">Hasta ${prM(fN.reunion)}. Línea llena: Kalshi; punteada: Polymarket. Punto hueco: día reconstruido desde los gráficos de cada plataforma.</div></div>`;
+  h+=prdFed();
   const ds=P.distribuciones||{},dk=Object.keys(PRDD).filter(k=>ds[k]?.rangos?.length),cur=dk.includes(PRDV)?PRDV:dk[0];
   if(cur){const d=ds[cur],div=cur==="nominas"?1000:1;
     h+=`<div>${H("Próximo dato · distribución (%)")}<div class="chips">${dk.map(k=>`<button class="chip ${k===cur?"on":""}" data-prdv="${k}">${PRDD[k]}</button>`).join("")}</div>
@@ -766,6 +776,17 @@ mod("PRD","Mercados de predicción",["prediccion"],"Riesgo","Fed, inflación, em
   if(fy.length||sp.length){h+=`<div>${fy.length?H("BTC al cierre de año · Kalshi (%)")+prdBars(fy.map(x=>({...x,k:x.prob})),x=>prRng(x,1000)+"k")+(mnb.length?`<div class="note">Mínimo del año por debajo de: ${mnb.map(x=>`${nf(x.nivel/1000,0)}k <b>${prV(x.prob)}%</b>`).join(" · ")}</div>`:""):""}
     ${sp.length?H("S&amp;P 500 al cierre de año · Kalshi (%)")+prdBars(sp.map(x=>({...x,k:x.prob})),x=>prRng(x,1,0)):""}</div>`}
   return h+`</div><div class="note">Probabilidades publicadas por cada plataforma a la hora de la captura. No son pronósticos propios ni recomendaciones. ${ev("SRC","fuentes")}</div>`});
+/* EST · estrechos marítimos: conteo diario de barcos de PortWatch, medias propias */
+let ESTV="total";
+mod("EST","Estrechos marítimos",["estrechos"],"Riesgo","Barcos por día en Ormuz, Suez, Panamá y otros pasos, contra lo habitual",(el)=>{const E=D.estrechos;if(!E?.filas?.length)return missing("estrechos");
+  setTimeout(()=>el.querySelectorAll("[data-est]").forEach(b=>b.onclick=()=>{ESTV=b.dataset.est;refresh("EST")}));
+  const g=(r,k)=>r[ESTV]?.[k];
+  return`<div class="chips">${[["total","Todos los barcos"],["petroleros","Petroleros"]].map(([k,t])=>`<button class="chip ${k===ESTV?"on":""}" data-est="${k}">${t}</button>`).join("")}</div>`+
+    table([{h:"Paso",f:r=>`<b>${esc(r.nombre)}</b>`},{h:"Por día",n:1,f:r=>isN(g(r,"d7"))?nf(g(r,"d7"),1):"—"},
+      {h:"vs 12 m",n:1,f:r=>isN(g(r,"vs_media"))?sgn(g(r,"vs_media"),0,"%"):"—"},{h:"vs 1 año",n:1,f:r=>isN(g(r,"vs_anio"))?sgn(g(r,"vs_anio"),0,"%"):"—"},
+      ...(ESTV==="total"?[{h:"12 meses",n:1,f:r=>spark(r.semanal,70)}]:[])],E.filas)+
+    `<div class="note">Media de 7 días al ${dd(E.obs)}. «vs 12 m»: contra la media de los 365 días previos. «vs 1 año»: contra la misma semana del año pasado. Cuenta barcos con señal AIS; los que la apagan no aparecen.</div>
+     <div class="note">Fuente: ${esc(E.cita)}. Medias de elaboración propia.</div>`});
 /* HLP · ayuda */
 /* TES · hilos y tesis en seguimiento (desde la memoria pública del editor: resultados, sin métodos) */
 const TONO=e=>{e=(e||"").toLowerCase();return /invalid|cerrad|descart/.test(e)?"neg":/debilit|achica|girad/.test(e)?"warn":/confirm|fortalec|acompa|reforz/.test(e)?"pos":/sin señal|pausa/.test(e)?"mute":"sig"};
@@ -790,7 +811,7 @@ const SCREENS=[
   {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF CRX CRX CRX CRX"','"CAL CAL CAL CAL MES MES MES MES MES MOV MOV MOV"'],rows:"1fr 1fr"},
   {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
-  {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD PRD"'],rows:"1fr 1.3fr"},
+  {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD EST EST EST EST"'],rows:"1fr 1.3fr"},
   {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET MET DES DES DES DES"'],rows:"1fr"},
   {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"','"LEC LEC LEC LEC LEC LEC LEC TES TES TES TES TES"'],rows:"1.4fr 1fr"},
 ];

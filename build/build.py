@@ -536,6 +536,31 @@ def parse_kf(base, corte):
     }}
 
 
+# --- proyecciones de la Fed y estrechos marítimos ---------------------------
+ESTRECHOS = [("Strait of Hormuz", "Ormuz"), ("Bab el-Mandeb Strait", "Bab el-Mandeb"), ("Suez Canal", "Suez"),
+             ("Cape of Good Hope", "Buena Esperanza"), ("Bosporus Strait", "Bósforo"), ("Kerch Strait", "Kerch"),
+             ("Panama Canal", "Panamá"), ("Malacca Strait", "Malaca"), ("Taiwan Strait", "Taiwán"),
+             ("Gibraltar Strait", "Gibraltar"), ("Dover Strait", "Dover"), ("Oresund Strait", "Øresund")]
+
+
+def parse_contexto(base, corte):
+    out = {}
+    fed = jload(os.path.join(base, "estado/fed_proyecciones.json"))
+    if fed and (fed.get("proyeccion") or {}).get("medianas"):
+        # La proyección es trimestral: lo que envejece es la consulta, no la fecha de la reunión.
+        leido = min(fecha(fed["leido_utc"][:10]), corte)
+        out["fed_proy"] = {"proyeccion": fed["proyeccion"], "anterior": fed.get("anterior"),
+                           "fresh": {**frescura(leido.isoformat(), corte, 3), "obs": fed["proyeccion"]["fecha"]}}
+    est = jload(os.path.join(base, "estado/estrechos.json"))
+    if est and est.get("estrechos"):
+        por = {x["nombre"]: x for x in est["estrechos"]}
+        filas = [{"nombre": n, **{k: por[i].get(k) for k in ("total", "petroleros", "semanal")}} for i, n in ESTRECHOS if i in por]
+        # PortWatch publica una vez por semana, con varios días de demora.
+        out["estrechos"] = {"filas": filas, "obs": est["ultimo_dato"], "cita": est["fuente"],
+                            "fresh": frescura(est["ultimo_dato"], corte, 8)}
+    return out
+
+
 # ------------------------------------------------------------ contexto mensual
 def _n(v, d=0, suf=""):
     return (fmt(v, d) + suf) if isinstance(v, (int, float)) else None
@@ -845,6 +870,56 @@ def pred_nombre(b):
     return mercado, {">=": f"{cifra} o más", ">": f"más de {cifra}", "<=": f"{cifra} o menos", "<": f"menos de {cifra}"}[m.group(1)]
 
 
+def fed_fin_anio(mercados):
+    """Contratos sobre el techo del rango de la Fed a fin de un año, por plataforma.
+    Devuelve {año: {"k"|"p": {"sobre": {nivel: prob. de quedar por encima}, "vol": US$}}}."""
+    out = {}
+    for m in mercados or []:
+        cod = str(m.get("contrato") or "")
+        k, p = re.match(r"kxfedfundsyear-(\d{2})jan01$", cod), re.match(r"what-will-the-fed-rate-be-at-the-end-of-(\d{4})$", cod)
+        ops = [(o, _pv(o)) for o in m.get("opciones") or []]
+        if k:
+            anio, lado = 2000 + int(k.group(1)) - 1, "k"
+            sobre = {float(o["umbral"]): v for o, v in ops if o.get("tipo") == "arriba" and v is not None}
+        elif p:
+            anio, lado = int(p.group(1)), "p"
+            total = sum(v for _, v in ops if v is not None)
+            if not total or any(v is None for _, v in ops):
+                continue
+            # cada opción es un nivel del techo; se normaliza porque la suma no da 100
+            niv = [(float(o["umbral"] if "umbral" in o else o["hi"]), v / total * 100) for o, v in ops]
+            sobre = {n: sum(v for q, v in niv if q > n) for n, _ in niv}
+        else:
+            continue
+        if sobre:
+            out.setdefault(anio, {})[lado] = {"sobre": sobre, "vol": m.get("volumen_usd")}
+    return out
+
+
+def rango_fed(mediana):
+    """Rango objetivo cuyo punto medio, a un decimal, es la mediana publicada (4,6 → 4,50–4,75)."""
+    piso = round((mediana - 0.125) * 4) / 4
+    return (piso, piso + 0.25) if abs(piso + 0.125 - mediana) < 0.06 else None
+
+
+def fed_vs_mercado(proy, fin):
+    """Probabilidad de mercado de terminar por debajo, en, o por encima del rango mediano de la Fed."""
+    for anio in sorted(fin or {}):
+        med = (proy.get("medianas") or {}).get(str(anio))
+        rg = rango_fed(med) if med is not None else None
+        if not rg:
+            continue
+        r = {"anio": anio, "mediana": med, "rango": list(rg)}
+        for lado, x in fin[anio].items():
+            a, b = x["sobre"].get(rg[0]), x["sobre"].get(rg[1])
+            if a is None or b is None or b > a:     # sin esos escalones, o precios incoherentes
+                continue
+            r[lado] = {"debajo": round(100 - a, 1), "en": round(a - b, 1), "encima": round(b, 1), "vol": x["vol"]}
+        if "k" in r or "p" in r:
+            return r
+    return None
+
+
 def curvas(H, corte):
     """Curvas de hoy, de hace una semana y de hace un mes con las sesiones guardadas."""
     out = {}
@@ -977,7 +1052,7 @@ def parse_prediccion(raiz, corte):
         "sp500": [{"lo": x.get("lo"), "hi": x.get("hi"), "prob": _rn(x.get("prob")), "texto": x.get("prob_texto")} for x in v.get("sp500") or []],
         "brechas": brechas[:14], "brecha_max": _rn((act.get("derivados") or {}).get("brecha_max_abs_pts")),
         "anomalias": len(act.get("anomalias") or []),
-        "serie": serie, "volumen": vol,
+        "serie": serie, "volumen": vol, "fed_fin_anio": fed_fin_anio(act.get("mercados")),
         "fresh": frescura(fechas[-1].isoformat(), corte, 1),
     }
 
@@ -1420,6 +1495,27 @@ def texto_ia(data, lectura_md, x_md):
                 L.append(f"| {'EE. UU.' if pais == 'us' else 'Japón'} | {pl} | {fmt(c['hoy'][i], 3)} | "
                          + " | ".join(sg(c[k]["pb"][i], 1, "") if c.get(k) else "—" for k in ("sem", "mes")) + " |")
         L.append("")
+    es = data.get("estrechos") or {}
+    if es:
+        L += [f"## Tráfico por estrechos marítimos (semana al {ddmm(es['obs'])})", "",
+              "Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.", "",
+              "| Estrecho | Barcos/día | vs 12 meses | vs hace un año | Petroleros/día | vs 12 meses |", "|---|---:|---:|---:|---:|---:|"]
+        for x in es["filas"]:
+            t, q = x.get("total") or {}, x.get("petroleros") or {}
+            L.append(f"| {x['nombre']} | {_n(t.get('d7'), 1) or '—'} | " + " | ".join(sg(t[k], 1, "%") if isinstance(t.get(k), (int, float)) else "—" for k in ("vs_media", "vs_anio"))
+                     + f" | {_n(q.get('d7'), 1) or '—'} | {sg(q['vs_media'], 1, '%') if isinstance(q.get('vs_media'), (int, float)) else '—'} |")
+        L += ["", f"Fuente: {es['cita']}. Medias de elaboración propia. Cuenta barcos con señal AIS: los que la apagan no aparecen.", ""]
+    fp = data.get("fed_proy") or {}
+    if fp:
+        p, an = fp["proyeccion"], fp.get("anterior") or {}
+        L += [f"## Mediana de tasa de la Fed (proyección del {ddmm(p['fecha'])})", ""]
+        L += [f"- Fin de {a}: {fmt(v, 1)}%" + (f" (anterior {fmt(an['medianas'][a], 1)}%)" if a in (an.get("medianas") or {}) else "") for a, v in p["medianas"].items()]
+        L.append(f"- Largo plazo: {fmt(p['largo_plazo'], 1)}%" + (f" (anterior {fmt(an['largo_plazo'], 1)}%)" if an.get("largo_plazo") is not None else ""))
+        fm_ = fp.get("mercado")
+        if fm_:
+            L.append(f"- El mercado frente al rango mediano de la Fed a fin de {fm_['anio']} ({fmt(fm_['rango'][0], 2)}–{fmt(fm_['rango'][1], 2)}%): " + "; ".join(
+                f"{n}, por debajo {fmt(fm_[k]['debajo'], 0)}%, en el rango {fmt(fm_[k]['en'], 0)}%, por encima {fmt(fm_[k]['encima'], 0)}%" for k, n in (("k", "Kalshi"), ("p", "Polymarket")) if k in fm_) + ".")
+        L.append("")
     frases = (data.get("mes") or {}).get("frases") or []
     if frases:
         L += [f"## Contexto del mes ({data['mes'].get('n')} sesiones)", ""]
@@ -1589,6 +1685,7 @@ def main():
         "repos_fred": (parse_fred, a.fred, None),
         "repos_cripto": (parse_cripto, a.cripto, None),
         "repos_kf": (parse_kf, a.kf, None),
+        "repos_contexto": (parse_contexto, a.fred, None),
     }.items():
         if not os.path.isdir(base):
             continue
@@ -1601,6 +1698,8 @@ def main():
         ("edgar", "SEC EDGAR · 33 emisores", "edgar-arbitro/estado/ultimo.json"),
         ("radar", "Mercado cripto", "cripto-radar/datos/AAAA-MM-DD.json"),
         ("kf", "Ken French · factores", "ken-french-arbitro/estado/war_room.json"),
+        ("fed_proy", "Fed · proyecciones (FRED)", "fred-arbitro/estado/fed_proyecciones.json"),
+        ("estrechos", "IMF PortWatch · estrechos", "fred-arbitro/estado/estrechos.json"),
     ]:
         if k in data:
             fuente(k, nombre, "auto", archivo, data[k]["fresh"])
@@ -1665,7 +1764,10 @@ def main():
                {"estado": "ERROR", "obs": None, "rezago": None}, f"{type(e).__name__}: {e}")
     else:
         if pr:
+            fin = pr.pop("fed_fin_anio")
             data["prediccion"] = pr
+            if data.get("fed_proy"):
+                data["fed_proy"]["mercado"] = fed_vs_mercado(data["fed_proy"]["proyeccion"], fin)
             fuente("prediccion", "Kalshi + Polymarket", "manual", None, pr["fresh"],
                    "reconstruido" if pr["reconstruido"] else "")
         else:
@@ -1683,7 +1785,7 @@ def main():
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
-                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.\n"
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, curvas de rendimientos, estrechos marítimos, proyecciones de la Fed, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.\n"
                 f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
     bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
               'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
