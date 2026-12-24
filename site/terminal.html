@@ -73,6 +73,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #tour .tb{display:flex;justify-content:space-between;margin-top:10px}#tour .tb button{padding:8px 12px;border:1px solid var(--line2)}#tour .tb .nx{border-color:var(--sig);color:var(--sig)}
 .tour-hi{outline:2px solid var(--sig);outline-offset:2px;transition:outline-color .2s}
 .hm-bar{align-items:center;flex-wrap:wrap;overflow:visible}.hm-sep{width:1px;align-self:stretch;background:var(--line2);margin:0 4px}
+@media (min-width:901px){.kpis.ds-k{grid-template-columns:repeat(4,1fr)}}.hm-t span.pos{color:var(--pos)}.hm-t span.neg{color:var(--neg)}
+.ds{display:flex;gap:3px;height:150px;margin-top:14px;border-bottom:1px solid var(--line2)}.ds button{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;padding:0;height:100%}
+.ds span{font-size:11px;text-align:center;color:var(--tx2);font-variant-numeric:tabular-nums}.ds i{display:block;min-height:0;flex:none;opacity:.72}.ds .up i{background:var(--pos)}.ds .dn i{background:var(--neg)}
+.ds button:hover:not(:disabled) i,.ds .on i{opacity:1}.ds .on span{color:var(--sig);font-weight:var(--w6)}.ds .on i{box-shadow:0 0 0 2px var(--sig)}.ds button:disabled{cursor:default}
+.ds-x{position:relative;height:18px;font-size:10px;color:var(--mute);margin-top:3px}.ds-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .hm-g{margin:8px 0 2px}.hm-gt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 .hm{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:3px}
 .hm-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:6px 7px;min-height:44px;border:1px solid var(--line);text-align:left;font-variant-numeric:tabular-nums}
@@ -395,7 +400,7 @@ mod("MES","Contexto del mes",["metricas","cg_mercado","regimen"],"Apertura","Nar
   if(M_.peores?.length)h+=H("Extremos de la watchlist en la ventana")+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">`+
     [["Peores",M_.peores],["Mejores",M_.mejores]].map(([t,a])=>`<div><div class="mute" style="font-size:11px;margin-bottom:4px">${t}</div>${a.map(([s_,c])=>`<div class="click" data-sym="${esc(s_)}" style="display:flex;justify-content:space-between;cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0"><b>${esc(s_)}</b>${pct(c,1)}</div>`).join("")}</div>`).join("")+`</div>`;
   return h});
-document.addEventListener("click",e=>{const c=e.target.closest("[data-sym]");if(c&&SYM[c.dataset.sym]){LINK.sym=c.dataset.sym;open("DES");refresh("DES");refresh("MET")}});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-sym]");if(c&&SYM[c.dataset.sym]){selSym(c.dataset.sym)}});
 
 /* CAL · calendario */
 mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato oficial BLS",()=>{
@@ -420,7 +425,7 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
     if(sin.length)h+=`<div class="note">Sin consenso previo</div>`+table([{h:"Hora",f:r=>`<span class="mute">${hora(r)}</span>`},{h:"Evento",f:nom},
       {h:"Dato",n:1,f:r=>`<b>${esc(r.publicado||"—")}</b>`},{h:"Anterior",n:1,f:r=>esc(r.anterior||"—")}],sin)}
   if(!dias.length)h+=H("Publicado")+`<div class="empty">Sin publicaciones capturadas en los últimos días.</div>`;
-  const reac=(D.eventos_verificados?.eventos||[]).filter(e=>Object.values(e.reaccion_mercado||{}).some(x=>Object.values(x||{}).some(Boolean)));
+  const reac=(D.eventos_verificados?.eventos||[]).filter(e=>e.clave?.[1]==="EE. UU."&&Object.values(e.reaccion_mercado||{}).some(x=>Object.values(x||{}).some(Boolean)));
   if(reac.length)h+=H("Reacción de BTC tras la publicación")+table([{h:"Evento",f:r=>`${esc(r.clave?.[2]||"—")}${sub(dd(r.clave?.[0]))}`},
     ...["15m","1h","24h"].map(w=>({h:w,n:1,f:r=>{const v=r.reaccion_mercado?.BTC?.[w];return v?sgn(v.cambio,2,"%"):"—"}}))],reac.slice(-12).reverse());
   const bls=mr.bls_observaciones||[];
@@ -650,16 +655,35 @@ function metMapa(rows){const vs=rows.map(r=>metVal(r,METK)).filter(isN).map(Math
     const a=isN(v)?Math.round(Math.min(Math.abs(v)/esc_,1)*62+8):0;const bg=isN(v)?`color-mix(in srgb,${v>=0?"var(--pos)":"var(--neg)"} ${a}%,var(--surf))`:"var(--surf2)";
     return`<button class="hm-t${r.sym===LINK.sym?" sel":""}" data-sym="${esc(r.sym)}" style="background:${bg}" title="${esc(r.sym)} · ${esc(r.grupo)}"><b>${esc(r.sym)}</b><span>${isN(v)?(v>0?"+":"")+nf(v,2)+"%":"—"}</span></button>`}).join("")}</div></div>`}).join("")+
     `<div class="note">Color por ${esc(METKS.find(k=>k[0]===METK)[1])}: intensidad relativa al 90% de los movimientos del universo (±${nf(esc_,2)}%). Gris = sin dato. En índices de volatilidad, verde es suba de la volatilidad. Tocá un símbolo → ficha DES.</div>`}
+/* distribución: cuántos símbolos suben o bajan y cuánto. Por defecto solo acciones y ETF: en el VIX o en una tasa, "sube" significa otra cosa */
+const METE={chg:[-3,-2,-1,-.5,0,.5,1,2,3],"1S":[-10,-5,-2,-1,0,1,2,5,10],"1M":[-20,-10,-5,-2,0,2,5,10,20],YTD:[-40,-20,-10,-5,0,5,10,20,40]};
+let METB=null;
+function metDist(rows){const E=METE[METK],vs=rows.map(r=>({r,v:metVal(r,METK)})).filter(x=>isN(x.v)).sort((a,b)=>b.v-a.v),n=vs.length;
+  if(!n)return`<div class="empty">Sin datos para este bloque.</div>`;
+  const q=p=>{const a=vs.map(x=>x.v).reverse(),k=(n-1)*p,i=Math.floor(k);return a[i]+(a[Math.min(i+1,n-1)]-a[i])*(k-i)};
+  const bin=v=>E.filter(e=>v>0?e<v:e<=v).length,B=Array.from({length:10},()=>[]);vs.forEach(x=>{if(x.v!==0)B[bin(x.v)].push(x)});
+  const up=vs.filter(x=>x.v>0).length,dn=vs.filter(x=>x.v<0).length,mx=Math.max(1,...B.map(b=>b.length)),l=e=>(e>0?"+":"")+nf(e,e%1?1:0);
+  const rng=i=>i===0?`menos de ${l(E[0])}%`:i===9?`más de ${l(E[8])}%`:`de ${l(E[i-1])}% a ${l(E[i])}%`;
+  const tile=x=>`<button class="hm-t${x.r.sym===LINK.sym?" sel":""}" data-sym="${esc(x.r.sym)}" title="${esc(x.r.sym)} · ${esc(x.r.grupo)}"><b>${esc(x.r.sym)}</b><span class="${x.v>0?"pos":x.v<0?"neg":"mute"}">${x.v>0?"+":""}${nf(x.v,2)}%</span></button>`;
+  let h=`<div class="kpis ds-k">${kpi("Suben",`${up} de ${n}`,`${nf(up/n*100,0)}% de la selección`)+kpi("Bajan",String(dn),n-up-dn?`${n-up-dn} sin cambio`:`${nf(dn/n*100,0)}% de la selección`)+
+    kpi("Mediana",sgn(q(.5),2,"%"),"el del medio")+kpi("Mitad central",`${l(+q(.25).toFixed(1))} a ${l(+q(.75).toFixed(1))}%`,"50% del medio")}</div>
+    <div class="ds" role="group" aria-label="Cantidad de símbolos por tramo de variación">${B.map((b,i)=>`<button data-b="${i}" class="${i<5?"dn":"up"}${METB===i?" on":""}" ${b.length?"":"disabled"} title="${b.length} ${rng(i)}" aria-label="${b.length} símbolos, ${rng(i)}"><span>${b.length||""}</span><i style="height:calc((100% - 18px)*${(b.length/mx).toFixed(3)})"></i></button>`).join("")}</div>
+    <div class="ds-x">${E.map((e,i)=>`<span style="left:${(i+1)*10}%">${l(e)}${i===8?"%":""}</span>`).join("")}</div>`;
+  if(METB!=null&&B[METB]?.length)h+=H(`${B[METB].length} ${B[METB].length===1?"símbolo":"símbolos"} · ${rng(METB)}`)+`<div class="hm">${B[METB].map(tile).join("")}</div>`;
+  else{const k=Math.min(6,Math.floor(n/2));if(k)h+=H("Los que más suben")+`<div class="hm">${vs.slice(0,k).map(tile).join("")}</div>`+H("Los que más bajan")+`<div class="hm">${vs.slice(-k).reverse().map(tile).join("")}</div>`}
+  return h+`<div class="note">Tocá una barra para ver sus símbolos. ${METG==="Todos"?"Cuenta solo acciones y ETF de acciones de la watchlist; elegí un bloque para ver otro. ":""}No mide la amplitud del mercado: es la lista que sigue el terminal.</div>`}
 mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length||"—"} símbolos cross-asset de TradingView`,(el)=>{
   if(!MET.simbolos.length)return missing("metricas");
   const rows=MET.simbolos.filter(s=>METG==="Todos"||s.grupo===METG);
-  setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;refresh("MET")});
-    el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{METV=b.dataset.v;try{localStorage.setItem("wrt-metv",METV)}catch(e){}refresh("MET")});
-    el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{METK=b.dataset.k;refresh("MET")});
-    el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{LINK.sym=rows[+tr.dataset.i].sym;refresh("MET");refresh("DES");if(window.innerWidth<=900)setActive("DES");else if(!winVisible("DES"))open("DES")})});
-  const vista=`<div class="chips hm-bar">${[["tabla","Tabla"],["mapa","Mapa de calor"]].map(([v,l])=>`<button class="chip ${v===METV?"on":""}" data-v="${v}">${l}</button>`).join("")}${METV==="mapa"?`<span class="hm-sep"></span>`+METKS.map(([k,l])=>`<button class="chip ${k===METK?"on":""}" data-k="${k}">${l}</button>`).join(""):""}</div>`;
+  setTimeout(()=>{el.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{METG=b.dataset.g;METB=null;refresh("MET")});
+    el.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{METV=b.dataset.v;METB=null;try{localStorage.setItem("wrt-metv",METV)}catch(e){}refresh("MET")});
+    el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{METK=b.dataset.k;METB=null;refresh("MET")});
+    el.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{METB=METB===+b.dataset.b?null:+b.dataset.b;const y=el.scrollTop;refresh("MET");document.querySelectorAll('.win[data-code="MET"] .wbd').forEach(w=>w.scrollTop=y)});
+    el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>selSym(rows[+tr.dataset.i].sym))});
+  const vista=`<div class="chips hm-bar">${[["tabla","Tabla"],["mapa","Mapa de calor"],["dist","Distribución"]].map(([v,l])=>`<button class="chip ${v===METV?"on":""}" data-v="${v}">${l}</button>`).join("")}${METV!=="tabla"?`<span class="hm-sep"></span>`+METKS.map(([k,l])=>`<button class="chip ${k===METK?"on":""}" data-k="${k}">${l}</button>`).join(""):""}</div>`;
   const grp=`<div class="chips">${["Todos",...MET.grupos].map(g=>`<button class="chip ${g===METG?"on":""}" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>`;
   if(METV==="mapa")return vista+grp+metMapa(rows);
+  if(METV==="dist"){const ac=new Set(MET.grupos_acciones||[]);return vista+grp.replace(">Todos<",">Acciones y ETF<")+metDist(METG==="Todos"&&ac.size?rows.filter(r=>ac.has(r.grupo)):rows)}
   return vista+grp+
    table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"Ventana",f:r=>spark(HI.sym[r.sym],64,16)},
      ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`:'<span class="mute">—</span>'}})),
@@ -672,7 +696,7 @@ mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length
 mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, técnicos y riesgo de un símbolo",()=>{
   const s=SYM[LINK.sym];if(!s)return`<div class="empty">Elegí un símbolo en MET o escribilo en la línea de comando.</div>`;
   const blk=(t,o,col=true)=>o?H(t)+`<div class="kpis">${Object.entries(o).map(([k,v])=>{const n=parseFloat(String(v).replace("−","-").replace(/,/g,""));const c=!col?"":/%/.test(v)&&isN(n)?(n>0?"pos":n<0?"neg":""):/buy/i.test(v)?"pos":/sell/i.test(v)?"neg":"";return kpi(esc(k),`<span class="${c}">${esc(v)}</span>`)}).join("")}</div>`:"";
-  return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${pct(s.chg)}</div>`+
+  return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${pct(s.chg)}</div><button class="ev" data-share="${esc(s.sym)}">⧉ compartir esta ficha</button>`+
    (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
      return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${pct(q.r)}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
 
@@ -758,7 +782,7 @@ mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class
   <h3>Cómo leer</h3><p>Cada ventana muestra su fuente y un punto de frescura: <span class="pos">●</span> al día · <span class="warn">●</span> rezago · <span class="neg">●</span> atrasado · <span class="mute">●</span> falta.
   Los resúmenes llevan a su <span class="sig">→ evidencia</span>: el documento o la captura de donde sale el dato.</p>
   <p>El <span style="color:var(--rumor)">violeta</span> se usa solo para el canal de rumores (lista X). El cian marca foco e interacción. Verde y rojo, solo dirección.</p>
-  <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla o una ventana concreta.</p>
+  <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla, una ventana o un símbolo (por ejemplo, <b>#SPY</b>).</p>
   <p class="mute">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
 
 /* ───────────────────────── pantallas ───────────────────────── */
@@ -787,11 +811,17 @@ function fill(el){const code=el.dataset.code;const body=el.querySelector(".wbd")
   try{body.innerHTML=M[code].render(body);linkSyms(body,code)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
   el.querySelector(".wh").ondblclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="max"]').onclick=()=>MAXC===code?closeMax():maximize(code);
-  el.querySelector('[data-act="link"]').onclick=()=>{const u=location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
+  el.querySelector('[data-act="link"]').onclick=()=>{const u=code==="DES"?symURL(LINK.sym):location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
 function refresh(code){document.querySelectorAll(`.win[data-code="${code}"]`).forEach(el=>{const n=document.createElement("div");n.innerHTML=winHTML(code,el.parentElement.id==="max");const nw=n.firstElementChild;
   if(el.classList.contains("act"))nw.classList.add("act"); /* conserva la ventana visible en celular */
   el.replaceWith(nw);fill(nw)})}
-const winVisible=c=>!!document.querySelector(`#desk .win[data-code="${c}"]`);
+/* símbolo elegido: abre su ficha y deja la dirección lista para compartir (#SPY) */
+const symURL=s=>location.href.split(/[?#]/)[0]+"#"+encodeURIComponent(s);
+function selSym(s){if(!SYM[s])return;LINK.sym=s;if(MAXC&&MAXC!=="DES")closeMax(false);
+  if(MAXC!=="DES")open("DES");refresh("DES");refresh("MET");history.replaceState(null,"",symURL(s))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-share]");if(!b)return;const u=symURL(b.dataset.share),t=b.textContent;
+  if(window.innerWidth<=900&&navigator.share){navigator.share({title:`${b.dataset.share} · WAR ROOM TERMINAL`,url:u}).catch(()=>{});return}
+  const p=navigator.clipboard?.writeText(u);p?p.then(()=>{b.textContent="✓ enlace copiado";setTimeout(()=>b.textContent=t,1600)},()=>prompt("Copiá el enlace",u)):prompt("Copiá el enlace",u)});
 function flash(el){el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),700)}
 
 function renderScreen(i,push=true){CUR=i;const sc=SCREENS[i];const desk=$("#desk");closeMax(false);
@@ -817,7 +847,7 @@ function open(code){const i=SCREENS.findIndex(s=>modsOf(s).includes(code));
   if(i>=0&&window.innerWidth<=900){if(i!==CUR)renderScreen(i);setActive(code);return}
   if(i>=0&&window.innerWidth>900){if(i!==CUR)renderScreen(i);setActive(code);const w=document.querySelector(`#desk .win[data-code="${code}"]`);flash(w)}else maximize(code)}
 document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if(o){e.preventDefault();open(o.dataset.open)}
-  const tk=e.target.closest(".tk");if(tk){LINK.sym=tk.dataset.s;open("DES");refresh("DES");refresh("MET")}});
+  const tk=e.target.closest(".tk");if(tk){selSym(tk.dataset.s)}});
 
 /* ───────────────────────── franja superior ───────────────────────── */
 function renderTop(){const s=D.informe?.semaforo;
@@ -839,9 +869,10 @@ function palItems(q){q=q.trim().toLowerCase();const out=[];
   SCREENS.forEach((s,i)=>out.push({t:"Pantalla",c:"#"+(i+1),d:s.name,x:modsOf(s).join(" "),go:()=>renderScreen(i)}));
   Object.values(M).forEach(m=>out.push({t:m.cat,c:m.code,d:m.name,x:m.desc,go:()=>open(m.code)}));
   out.push({t:"Mercados",c:"HMAP",d:"Mapa de calor de la watchlist",x:"día, semana, mes o año por bloque",go:()=>{METV="mapa";open("MET");refresh("MET")}});
+  out.push({t:"Mercados",c:"DIST",d:"Distribución de subas y bajas",x:"histograma de la watchlist por día, semana, mes o año",go:()=>{METV="dist";METB=null;open("MET");refresh("MET")}});
   out.push({t:"Sistema",c:"TOUR",d:"Recorrido de 4 pasos",x:"cómo moverse por el terminal",go:()=>tourStart()});
   out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
-  MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{LINK.sym=s.sym;open("DES");refresh("DES");refresh("MET")}}));
+  MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{selSym(s.sym)}}));
   if(!q){const by=c=>out.find(o=>o.c===c);
     const rec=recGet().map(by).filter(Boolean).map(o=>({...o,t:"Recientes"}));
     const pin=PINNED.filter(c=>M[c]).map(by).filter(Boolean).map(o=>({...o,t:"Fijados"}));
@@ -877,7 +908,9 @@ document.addEventListener("keydown",e=>{const inInput=e.target.tagName==="INPUT"
 function route(){const h=location.hash.slice(1);const m=h.match(/^(w|des)-(.+)$/);const t=m?m[1]:"s",v=m?decodeURIComponent(m[2]):h;
   if(t==="w"&&M[v]){if(!$("#desk").children.length)renderScreen(0,false);maximize(v)}
   else if(t==="des"&&SYM[v]){LINK.sym=v;renderScreen(4,false);setActive("DES")}
-  else{const i=SCREENS.findIndex(s=>s.id===v);renderScreen(i>=0?i:0,false)}}
+  else{const i=SCREENS.findIndex(s=>s.id===v);if(i>=0||!v)return renderScreen(Math.max(i,0),false);
+    let s=v;try{s=decodeURIComponent(v)}catch(e){}s=SYM[s]?s:s.toUpperCase();
+    if(SYM[s]){LINK.sym=s;renderScreen(4,false);setActive("DES")}else renderScreen(0,false)}}
 document.title=`WAR ROOM TERMINAL · ${dd(D.meta.corte)}`+(D.informe?.semaforo?` · ${D.informe.semaforo.etiqueta} ${D.informe.semaforo.vector||""}`:"");
 function setSkin(k){document.documentElement.dataset.skin=k;$("#skin").textContent=k==="dia"?"◐ NOCHE":"◐ DÍA";try{localStorage.setItem("wrt-skin",k)}catch(e){}}
 let SK="noche";try{SK=localStorage.getItem("wrt-skin")||"noche"}catch(e){}

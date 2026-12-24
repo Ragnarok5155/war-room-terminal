@@ -223,6 +223,11 @@ TAPE = ["SPY", "QQQ", "IWM", "DIA", "VIX", "MOVE", "DXY", "US02Y", "US10Y", "US3
         "BTCUSDT", "ETHUSDT", "SOLUSDT", "MSTR", "COIN"]
 
 
+# Bloques de la watchlist que son acciones o ETF de acciones: en el resto, "sube" no significa lo mismo.
+GRUPOS_ACCIONES = {"Equities cripto", "Índices EE.UU.", "Factores", "Sectores EE.UU.", "Emergentes", "Asia desarrollada",
+                   "Tech temático", "Defensa y materiales estratégicos", "Megacaps", "Líderes sectoriales"}
+
+
 def parse_metricas(path):
     texto = leer(path)
     cap = re.search(r"\*\*Captura:\*\*\s*([\d-]+ [\d:]+)", texto)
@@ -254,6 +259,7 @@ def parse_metricas(path):
     return {
         "captura": cap.group(1) if cap else None,
         "grupos": orden_grupos,
+        "grupos_acciones": [g for g in orden_grupos if g in GRUPOS_ACCIONES],
         "simbolos": list(simbolos.values()),
         "tape": tape,
     }
@@ -433,7 +439,9 @@ def parse_fred(base, corte):
         C["sin_valor"] = faltan
         C["proximos"] = cal_nasdaq.proximos(C["agenda"], corte)
         C["feriados"] = cal_nasdaq.feriados((eventos or {}).get("dias_habiles"), corte)
-        sirve = lambda f: cal_nasdaq.fecha_confiable(f, corr, corte, dias_habiles)
+        # Si el recolector ya guardó fechas verificadas, su historial no se vuelve a filtrar.
+        desvio = {} if cal.get("fechas_nasdaq") == "verificadas" else corr
+        sirve = lambda f: cal_nasdaq.fecha_confiable(f, desvio, corte, dias_habiles)
         C["publicaciones_observadas"] = [x for x in C["publicaciones_observadas"] if sirve(x.get("fecha_ny"))]
         if eventos:
             eventos["eventos"] = [e for e in eventos.get("eventos", []) if sirve((e.get("clave") or [None])[0])]
@@ -1248,6 +1256,11 @@ def texto_ia(data, lectura_md, x_md):
         L += [f"## Watchlist completa (TradingView · {len(met['simbolos'])} símbolos en {len(met.get('grupos') or [])} bloques)", "",
               "Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. "
               "Es una señal de terceros, no una recomendación del terminal.", ""]
+        acc = sorted(x["chg"] for x in met["simbolos"] if x["grupo"] in GRUPOS_ACCIONES and isinstance(x.get("chg"), (int, float)))
+        if acc:
+            mediana = (acc[(len(acc) - 1) // 2] + acc[len(acc) // 2]) / 2
+            L += [f"Acciones y ETF de acciones de la lista en el día: suben {sum(v > 0 for v in acc)} de {len(acc)}, "
+                  f"bajan {sum(v < 0 for v in acc)}; variación mediana {sg(mediana, 2)}. No mide la amplitud del mercado.", ""]
         orden = ["Compra fuerte", "Compra", "Neutral", "Venta", "Venta fuerte"]
         cuenta = {k: [] for k in orden}
         for x in met["simbolos"]:
