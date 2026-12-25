@@ -32,6 +32,8 @@ Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatil
 ## Coherencia
 
 - El semáforo, el veredicto y los escenarios cuentan la misma historia. Si el semáforo es rojo, la postura no puede ser agresiva.
+- La etiqueta del semáforo describe el mercado: el color y su motivo principal ("Rojo, crédito en mejora"). Nunca el estado de los paneles: "Tablero incompleto" no se usa, aunque lo diga el informe.
+- Es habitual que los paneles de amplitud y de tasas reales lleguen sin datos o atrasados. No es excluyente: no cambia la etiqueta ni frena el corte. Si importa para la lectura, se menciona una vez en el cuerpo, sin completar el dato faltante.
 - Los pesos de los escenarios suman exactamente 100%.
 - Lo que la Lectura afirma sobre el período tiene que coincidir con el panel **MES** (que se calcula solo).
 

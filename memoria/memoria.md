@@ -6,7 +6,7 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 
 ## Estado vigente
 
-- **Semáforo:** Rojo, vector ↑ desde el 21/12 (antes ↓ desde el 07/12). Etiqueta "Tablero incompleto" (antes "Evitar riesgo nuevo"). Rojo en toda la secuencia comprobable desde el 02/12. El vector se mantiene: crédito, cola y volatilidad mejoran juntos (23/12).
+- **Semáforo:** Rojo, vector ↑ desde el 21/12 (antes ↓ desde el 07/12). Etiqueta "Rojo, crédito en mejora" desde el 24/12 (antes "Tablero incompleto"). Rojo en toda la secuencia comprobable desde el 02/12. El vector se mantiene: crédito, cola y volatilidad mejoran juntos (23/12).
 - **Régimen MRI:** SLOWDOWN desde el 23/11 (antes NEUTRAL); score −38,3 al 24/12.
 - **Condiciones financieras:** restrictivas; tasa real alta, dólar amplio en máximo de un año.
 - **Postura:** defensiva; sin exposición nueva a riesgo. Plan agresivo sin exposición; el setup bajista en BTC (23/12) se retiró el 24/12 sin activarse. Ninguno en vigilancia.
@@ -39,4 +39,4 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 - 21/12 · Rojo, tablero incompleto, vector gira ↑ · segunda compresión del crédito, rebote angosto con 10 años en 5%, purga de largos en BTC · BTC US$44.892 · SPY 731,55 (+0,6%) · VIX 16,9
 - 22/12 · Rojo, tablero incompleto ↑ · tercera compresión del crédito, semis en baja, crudo +3,6%, confianza floja, purga de cortos en BTC · BTC US$47.620 · SPY 728,68 (−0,4%) · VIX 17,3
 - 23/12 · Rojo, tablero incompleto ↑ · pausa del crédito, PCE en línea, actividad floja, rebote de tech, crudo −3,5%, contado de BTC vendedor · BTC US$46.945 · SPY 734,48 (+0,8%) · VIX 15,8
-- 24/12 · Rojo, tablero incompleto ↑ · media rueda amplia con semis en baja, crédito retoma la mejora, Japón a 30 años sobre 4%, contado de BTC comprador · BTC US$48.423 · SPY 739,65 (+0,7%) · VIX 14,8
+- 24/12 · Rojo, crédito en mejora ↑ · media rueda amplia con semis en baja, crédito retoma la mejora, Japón a 30 años sobre 4%, contado de BTC comprador · BTC US$48.423 · SPY 739,65 (+0,7%) · VIX 14,8

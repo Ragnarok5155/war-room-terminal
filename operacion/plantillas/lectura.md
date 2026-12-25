@@ -1,6 +1,6 @@
 ---
 semaforo: rojo          # rojo | naranja | amarillo | verde — se copia del informe; sin informe, de la memoria
-etiqueta: Rojo profundo # texto del semáforo, tal como lo usa el informe
+etiqueta: Rojo profundo # color y motivo principal del mercado; nunca el estado de los paneles
 vector: "↓"             # ↑ ↓ → ↗ ↘
 ---
 
