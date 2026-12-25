@@ -291,6 +291,207 @@ Resumen por calificación técnica: Compra fuerte 7 · Compra 45 · Neutral 26 �
 | WELL | 266.81 | +1,52% | 10.93% | Compra fuerte | Compra fuerte | Compra | 73.57 |
 | PLD | 133.04 | +1,02% | 6.83% | Compra | Compra fuerte | Compra | 65.74 |
 
+## Series oficiales (FRED)
+
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 24/12.
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.96% | 2026-12-23 |
+| BB OAS | 2.08% | 2026-12-23 |
+| B OAS | 3.96% | 2026-12-23 |
+| HY agregado OAS | 3.55% | 2026-12-23 |
+| CCC y peor OAS | 13.32% | 2026-12-23 |
+| Treasury 2Y | 4.85% | 2026-12-22 |
+| Treasury 10Y | 5.02% | 2026-12-22 |
+| Treasury 30Y | 5.41% | 2026-12-22 |
+| Curva 10Y-2Y | 0.19% | 2026-12-24 |
+| Curva 10Y-3M | 0.58% | 2026-12-24 |
+| Breakeven 10Y | 2.17% | 2026-12-24 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8779% | 2026-12-18 |
+| Fed funds efectiva | 4.14% | 2026-12-22 |
+| SOFR | 4.19% | 2026-12-23 |
+| EFFR | 4.14% | 2026-12-23 |
+| VIX | 15.68 | 2026-12-23 |
+| VXN (Nasdaq 100) | 21.07 | 2026-12-23 |
+| OVX (crudo) | 38.04 | 2026-12-23 |
+| Balance de la Fed | 6749679.0 | 2026-12-16 |
+| Cuenta del Tesoro (TGA) | 849676.0 | 2026-12-16 |
+| Reverse repo overnight | 0.85 | 2026-12-24 |
+| NFCI · condiciones financieras (Chicago Fed) | -0.438 | 2026-12-18 |
+| Estres financiero (St. Louis Fed) | -0.2358 | 2026-12-18 |
+| Brent spot (EIA) | 93.05 | 2026-12-22 |
+| WTI spot Cushing (EIA) | 86.64 | 2026-12-22 |
+| Dolar amplio (Fed) | 125.8799 | 2026-12-18 |
+| Hipoteca 30Y | 7.21% | 2026-12-24 |
+| Nasdaq Composite | 25187.15 | 2026-12-24 |
+| BTC Coinbase | 49359.4 | 2026-12-24 |
+| SKEW (Cboe) | 152.37 | 2026-12-24 |
+| VVIX (Cboe) | 79.12 | 2026-12-24 |
+| JGB 10Y (Ministerio de Finanzas) | 2.774% | 2026-12-24 |
+| JGB 30Y (Ministerio de Finanzas) | 4.023% | 2026-12-24 |
+| JGB 40Y (Ministerio de Finanzas) | 4.07% | 2026-12-24 |
+| Distancia CCC - BB | 1124.0 | 2026-12-23 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8599999999999994% | 2026-12-22 |
+| Spread Brent - WTI spot (EIA) | 6.409999999999997 | 2026-12-22 |
+| Liquidez neta (Fed - TGA - RRP) | 5890.132 | 2026-12-16 |
+
+## Publicaciones macroeconómicas recientes
+
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |
+|---|---|---|---|---|---|---|---|---|
+| todo el día | Coincident Indicator | 0.0% | 0.4% | -0.4 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| todo el día | Leading Index (variante sin identificar) | 0.2% | 0.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| todo el día | Leading Index (variante sin identificar) | 117.1 | 117.3 | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | Tokyo Core CPI | 3.1% | 3.2% | -0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | Unemployment Rate | 2.5% | 2.4% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 07:15 | Spanish Consumer Confidence | 85.3 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 12:00 | 4-Week Bill Auction | 4.165% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 12:00 | 8-Week Bill Auction | 4.295% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | CPI Tokyo Ex Food & Energy | 2.4% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | Jobs/applications ratio | 1.20 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | Tokyo CPI | 3.1% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 24/12 20:30 | CPI Tokyo Ex Food and Energy | -0.1% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 04:00 | German Import Price Index (variante sin identificar) | -0.3% | -0.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 05:00 | Spanish GDP (variante sin identificar) | 0.7% | 0.6% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 05:00 | Spanish GDP (variante sin identificar) | 2.7% | 2.7% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:00 | Building Permits (variante sin identificar) | -6.4% | -8.2% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:00 | Building Permits (variante sin identificar) | 1.214M | 1.191M | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Core Durable Goods Orders | -0.2% | 0.4% | -0.6 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Core PCE Price Index (variante sin identificar) | 0.2% | 0.2% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Core PCE Price Index (variante sin identificar) | 3.4% | 3.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Core PCE Prices | 2.60% | 2.50% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Corporate Profits | 3.7% | 3.8% | -0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Durable Goods Orders | -1.6% | -0.7% | -0.9 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | GDP | 4.3% | 4.3% | +0 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | GDP Price Index | 2.0% | 1.8% | +0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | GDP Sales | 2.4% | 2.6% | -0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | Initial Jobless Claims | 181K | 190K | -9000 K | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | PCE Price index | 3.8% | 3.7% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | PCE price index | 0.1% | 0.1% | +0 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 23/12 10:30 | PCE Prices | 2.2% | 2.1% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-23 | EIA Weekly Refinery Utilization Rates | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.08% / +1.07% / +6.93% |
+| 2026-12-23 | Gasoline Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.08% / +1.07% / +6.93% |
+| 2026-12-23 | Natural Gas Storage | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.21% / +0.42% / +6.51% |
+| 2026-12-23 | 5-Year TIPS Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
+| 2026-12-23 | U.S. Baker Hughes Oil Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
+| 2026-12-23 | U.S. Baker Hughes Total Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
+| 2026-12-23 | Atlanta Fed GDPNow | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.03% / +0.26% / +4.15% |
+| 2026-12-23 | Corporate Services Price Index (CSPI) | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
+| 2026-12-23 | Foreign Bonds Buying | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
+| 2026-12-23 | Foreign Investments in Japanese Stocks | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
+| 2026-12-23 | 2-Year JGB Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.15% / +0.42% / +4.76% |
+| 2026-12-24 | Spanish Consumer Confidence | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.00% / -0.14% / +4.36% |
+| 2026-12-24 | 4-Week Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +1.70% / +0.65% / +0.88% |
+| 2026-12-24 | 8-Week Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +1.70% / +0.65% / +0.88% |
+| 2026-12-24 | CPI Tokyo Ex Food & Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | Jobs/applications ratio | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | Tokyo Core CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | Tokyo CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | CPI Tokyo Ex Food and Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | Unemployment Rate | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · EIA Weekly Refinery Utilization Rates | 1.3% | -0.8% | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Gasoline Inventories | 0.877M | 3.109M | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Natural Gas Storage | -101B | -55B | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · 5-Year TIPS Auction | 2.712% | 2.367% | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · U.S. Baker Hughes Oil Rig Count | 477 | 476 | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · U.S. Baker Hughes Total Rig Count | 614 | 612 | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Atlanta Fed GDPNow | 0.8% | 1.5% | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Corporate Services Price Index (CSPI) | 3.7% | 4.2% | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Foreign Bonds Buying | -1,361.7B | 621.7B | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Foreign Investments in Japanese Stocks | 248.8B | -546.0B | Primera observación |
+| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · 2-Year JGB Auction | 1.897% | 1.820% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | España · Spanish Consumer Confidence | 85.3 | 78.0 | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | EE. UU. · 4-Week Bill Auction | 4.165% | 4.135% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | EE. UU. · 8-Week Bill Auction | 4.295% | 4.245% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · CPI Tokyo Ex Food & Energy | 2.4% | 2.3% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Jobs/applications ratio | 1.20 | 1.19 | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Tokyo Core CPI | 3.1% | 2.9% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Tokyo CPI | 3.1% | 2.8% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · CPI Tokyo Ex Food and Energy | -0.1% | 0.0% | Primera observación |
+| 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Unemployment Rate | 2.5% | 2.4% | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS.
+
+Última consulta exitosa: 2026-12-25T17:12:28+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | HUBG | 0.49 | 0.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-24 | QUIT | -0.28 | -0.17 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-24 | UXIN | -0.03 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-24 | ICG | 0.17 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-24 | BZAI | -0.14 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-25 | SIDU | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-25 | OTLK | — | -0.08 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-25 | PVL | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-25 | AAME | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-25 | SCLX | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
+
+## Presentaciones SEC EDGAR
+
+Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
+Sin presentaciones en la ventana.
+
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 48.443
@@ -378,6 +579,50 @@ Renta variable según CoinGlass:
 - SNDK: (+0,17%)
 - Acciones que suben / bajan: 7.961 / 2.691
 
+## Cripto radar · top 20 (datos del 24/12)
+
+- Capitalización total: USD 1,79 T
+- Volumen 24 h: USD 70,26 B
+- Dominancia BTC / ETH: 55,51% / 10,69%
+- Miedo/codicia: 12 (CoinMarketCap) · 15 (alternative.me)
+- Alt season: 35
+- RSI 4 h promedio: 60,0
+- DVOL BTC, volatilidad implícita: 62,65 (cierre previo 63,02)
+- DVOL ETH, volatilidad implícita: 71,44 (cierre previo 71,38)
+- Cuentas largas por corta BTC (OKX): 1,63, hace 24 h 2,37
+- Cuentas largas por corta ETH (OKX): 2,20, hace 24 h 2,60
+- OKX BTC: interés abierto USD 1,67 B, funding anualizado 2,82%
+- OKX ETH: interés abierto USD 1,03 B, funding anualizado 2,67%
+- OKX SOL: interés abierto USD 172,17 M, funding anualizado 2,36%
+- OKX XRP: interés abierto USD 71,27 M, funding anualizado 10,95%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 49.532,43 | +5,09% | +11,23% | −16,20% | 65,5 | USD 997,07 B |
+| 2 | ETH (Ethereum) | 1.568,45 | +2,38% | +10,08% | −5,29% | 58,7 | USD 191,88 B |
+| 3 | USDT (Tether USDt) | 0,9994 | +0,04% | +0,12% | +0,08% | — | USD 169,82 B |
+| 4 | USDC (USDC) | 0,9998 | −0,02% | +0,02% | −0,01% | — | USD 69,24 B |
+| 5 | BNB (BNB) | 464,05 | +2,31% | +6,94% | −14,20% | 60,3 | USD 61,03 B |
+| 6 | XRP (XRP) | 0,8156 | +5,41% | +7,01% | −10,70% | 63,9 | USD 51,99 B |
+| 7 | SOL (Solana) | 61,48 | +4,03% | +11,04% | −10,35% | 61,2 | USD 36,68 B |
+| 8 | TRX (TRON) | 0,2857 | +0,44% | +2,43% | −7,04% | — | USD 27,17 B |
+| 9 | HYPE (Hyperliquid) | 70,23 | +2,69% | +12,48% | +19,47% | — | USD 17,55 B |
+| 10 | ZEC (Zcash) | 810,73 | +14,83% | +25,00% | +11,22% | — | USD 13,81 B |
+| 11 | LEO (UNUS SED LEO) | 8,8848 | −0,03% | −1,01% | −1,93% | — | USD 8,17 B |
+| 12 | DOGE (Dogecoin) | 0,0501 | +0,82% | +9,69% | −8,00% | 56,1 | USD 7,89 B |
+| 13 | XMR (Monero) | 390,03 | +4,11% | +9,97% | −22,62% | — | USD 7,35 B |
+| 14 | LINK (Chainlink) | 7,9509 | +2,21% | +5,82% | −8,89% | 57,9 | USD 6,19 B |
+| 15 | USDe (Ethena USDe) | 0,9998 | +0,01% | +0,04% | −0,01% | — | USD 5,37 B |
+| 16 | ADA (Cardano) | 0,1311 | +2,83% | +2,16% | −7,69% | 56,5 | USD 4,83 B |
+| 17 | XLM (Stellar) | 0,1200 | +4,89% | +1,26% | −1,83% | — | USD 4,29 B |
+| 18 | DAI (Dai) | 0,9998 | +0,04% | +0,01% | +0,00% | — | USD 4,24 B |
+| 19 | BCH (Bitcoin Cash) | 184,52 | +0,73% | +3,21% | −5,69% | — | USD 3,72 B |
+| 20 | CC (Canton) | 0,0830 | +5,29% | +13,46% | +12,56% | — | USD 3,34 B |
+
+## Agenda próxima (hora de Buenos Aires)
+
+- 01/01 · Feriado: la bolsa de Nueva York no abre
+
 ## Curvas de rendimientos: hoy, hace una semana y hace un mes
 
 | País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |
@@ -391,6 +636,36 @@ Renta variable según CoinGlass:
 | Japón | 10Y | 2,733 | +6,6 | +1,1 |
 | Japón | 30Y | 3,995 | +10,4 | +4,9 |
 | Japón | 40Y | 4,159 | +12,1 | +2,5 |
+
+## Tráfico por estrechos marítimos (semana al 20/12)
+
+Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.
+
+| Estrecho | Barcos/día | vs 12 meses | vs hace un año | Petroleros/día | vs 12 meses |
+|---|---:|---:|---:|---:|---:|
+| Ormuz | 3,7 | −79,6% | −92,4% | 0,6 | −93,7% |
+| Bab el-Mandeb | 28,6 | −11,7% | −11,9% | 6,7 | −41,7% |
+| Suez | 43,0 | +4,0% | +4,2% | 14,3 | −10,8% |
+| Buena Esperanza | 72,3 | −17,9% | −8,3% | 13,9 | −24,5% |
+| Bósforo | 51,9 | −27,6% | −45,0% | 15,7 | −15,0% |
+| Kerch | 1,0 | −85,5% | −94,0% | 0,7 | −52,7% |
+| Panamá | 27,6 | −10,4% | −14,6% | 12,6 | −7,0% |
+| Malaca | 213,1 | −5,2% | −10,9% | 71,9 | −4,8% |
+| Taiwán | 205,4 | −11,6% | −11,2% | 43,1 | −8,7% |
+| Gibraltar | 109,9 | −16,9% | −20,7% | 34,4 | −21,7% |
+| Dover | 157,9 | −5,1% | −12,3% | 51,3 | −10,5% |
+| Øresund | 38,7 | −6,5% | −23,0% | 10,0 | +3,6% |
+
+Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elaboración propia. Cuenta barcos con señal AIS: los que la apagan no aparecen.
+
+## Mediana de tasa de la Fed (proyección del 09/12)
+
+- Fin de 2026: 4,1% (anterior 4,1%)
+- Fin de 2027: 4,6% (anterior 4,1%)
+- Fin de 2028: 4,1% (anterior 3,9%)
+- Fin de 2029: 3,6% (anterior 3,6%)
+- Largo plazo: 3,4% (anterior 3,2%)
+- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 35%, en el rango 35%, por encima 30%; Polymarket, por debajo 47%, en el rango 28%, por encima 25%.
 
 ## Contexto del mes (30 sesiones)
 
@@ -574,4 +849,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Trump firma los controles de chips y cómo responde China? ¿La suba amplia se repite con volumen normal? ¿El crudo sigue ignorando a Ormuz?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-25T17:37:34+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-25T17:38:15+00:00
