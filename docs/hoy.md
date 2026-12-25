@@ -2,7 +2,7 @@
 
 Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.
 
-**Semáforo de régimen:** Rojo · Tablero incompleto ↑
+**Semáforo de régimen:** Rojo · Rojo, crédito en mejora ↑
 
 **Régimen macro:** SLOWDOWN · score −38,3
 **Condiciones financieras (FCI):** −1,43 ▼ (dato 2026-12-22)
@@ -727,7 +727,7 @@ Mercados (Kalshi, solo rangos con 5% o más):
 
 ### Resumen
 
-**Rojo, tablero incompleto, vector al alza.** El S&P 500 ganó 0,71% hasta 7.430,93 en media rueda, con los 11 sectores arriba y los semiconductores en baja. El crédito oficial retomó la mejora: el HY, high yield, bajó 3 pb hasta 3,55% (23/12). El bono japonés a 30 años superó 4% por primera vez en el registro oficial. BTC subió con compra de contado. No cambió el fondo: el HY sigue caro, la amplitud quedó sin medición propia y el volumen fue de feriado.
+**Rojo, crédito en mejora, vector al alza.** El S&P 500 ganó 0,71% hasta 7.430,93 en media rueda, con los 11 sectores arriba y los semiconductores en baja. El crédito oficial retomó la mejora: el HY, high yield, bajó 3 pb hasta 3,55% (23/12). El bono japonés a 30 años superó 4% por primera vez en el registro oficial. BTC subió con compra de contado. No cambió el fondo: el HY sigue caro, la amplitud quedó sin medición propia y el volumen fue de feriado.
 
 ### Cuadrante macro
 
@@ -849,4 +849,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Trump firma los controles de chips y cómo responde China? ¿La suba amplia se repite con volumen normal? ¿El crudo sigue ignorando a Ormuz?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-25T17:38:15+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-25T17:49:53+00:00
