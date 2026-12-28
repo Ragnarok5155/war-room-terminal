@@ -1,6 +1,6 @@
 # Contrato de entrada
 
-Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercado (hora de Buenos Aires), no la de subida. Fin de semana: no hay carpeta.
+Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercado (hora de Buenos Aires), no la de subida. Fin de semana: no hay carpeta; los archivos de X del sábado y del domingo van en la del lunes.
 
 ## Insumos que sube Elías
 
@@ -41,10 +41,13 @@ Los nombres que exporta cada herramienta varían. El editor los renombra (sin to
 | `_Análisis completo de los mercados…docx` o similar con “Análisis” | `x-analisis_AAAA-MM-DD.docx` |
 | `_Recopilatorio de posts…docx`, `posts de x…docx` | `x-posts_AAAA-MM-DD.docx` |
 | `_Panorama del día…docx` | `x-analisis_AAAA-MM-DD.docx` |
+| Dos `x-posts` de la misma fecha (`x-posts_FECHA.md` y `x-posts_FECHA - 2.md`) | Según el contenido: “Análisis completo…” a `x-analisis_FECHA.md`, “Recopilatorio…” a `x-posts_FECHA.md` |
 | Cualquier nombre con `~`, `(`, `)` o espacios dobles | El nombre esperado de la tabla |
 | `coinglass-*_AAAA-MM-DD.md.docx` | Se deja: el build lee `.md.docx` |
 
 Si un archivo trae una fecha distinta de la carpeta (por ejemplo, CoinGlass del día anterior), no se renombra: se reporta en el inventario.
+
+**Excepción de los lunes.** Los archivos de X del sábado y del domingo anteriores entran en la carpeta del lunes con su fecha original (`x-analisis_` y `x-posts_`). Vale solo para X, no para los demás insumos. Si faltan, el corte sigue con los del lunes.
 
 ## Recolectores automáticos (no se suben)
 

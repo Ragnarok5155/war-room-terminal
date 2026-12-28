@@ -39,7 +39,7 @@ Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatil
 
 ## Lista X
 
-- Fuente única: los archivos de X del día. El contraste con datos usa solo `metricas`, `coinglass-*` y `docs/hoy.json`.
+- Fuente única: los archivos de X del día. Los lunes se suman los del sábado y el domingo: manda lo del lunes, cada punto del fin de semana lleva su fecha y se omite lo que el lunes ya superó. El límite de palabras no cambia. El contraste con datos usa solo `metricas`, `coinglass-*` y `docs/hoy.json`.
 - Cada punto lleva una sola marca: **◆ dato**, **▲ consenso**, **▼ contraria**, **◇ rumor**.
 - Un número roto o dudoso del original se omite o se reemplaza por el de los datos, aclarándolo.
 - La lista X es el **canal de rumores**: el violeta del terminal le pertenece solo a ella.

@@ -38,6 +38,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 Reglas rápidas:
 - Una línea por punto, con el número clave y quién lo dijo cuando importa.
 - Omití una sección si la lista no tuvo nada relevante (excepto "Lo que movió el día" y "Contradicciones abiertas").
+- Los lunes, la línea de fuentes dice "últimas 24 h y fin de semana" y los puntos del sábado o domingo llevan fecha.
 - Sin humor, sin relleno, máximo 700 palabras.
 - El contraste usa solo metricas, coinglass y docs/hoy.json.
 -->
