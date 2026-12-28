@@ -483,6 +483,12 @@ Sin presentaciones en la ventana.
 - CVD BTC (barras de 15 min, del 27/12 00:00 al 28/12 21:15 UTC): futuros USD 420,80 M · spot −USD 53,51 M
 - CVD BTC (barras de 1 h, del 21/12 08:00 al 28/12 21:00 UTC): futuros USD 1,49 B · spot USD 101,30 M
 - CVD BTC (barras de 4 h, del 28/11 16:00 al 28/12 20:00 UTC): futuros −USD 7,58 B · spot −USD 778,70 M
+- CVD de Coinbase spot por ventana: 15m USD 17,09 M · 1h USD 185,50 M · 4h −USD 588,60 M
+- Libro BTC, futuros agregado ±1%: desbalance compra − venta −3,2% de mediana (entre −3,6% y −0,8%)
+- Libro BTC, spot agregado ±1%: desbalance compra − venta −9,2% de mediana (entre −9,4% y −6,3%)
+- Libro BTC, Coinbase spot ±1%: desbalance compra − venta −7,0% de mediana (entre −8,3% y −6,7%)
+- Libro BTC, Binance perpetuo ±1%: desbalance compra − venta −9,4% de mediana (entre −11,3% y −0,5%)
+- Libro BTC, agregado ±0,5%: desbalance compra − venta −8,7% de mediana (entre −8,9% y +1,4%), cambió de signo
 - Liquidaciones 24 h por activo: BTC USD 130,6 M · ETH USD 59,1 M · Acciones tokenizadas USD 18,4 M · Metales USD 2,8 M
 - Liquidaciones últimas 4 h: largos USD 15,3 M · cortos USD 37,2 M
 - Muros del libro, neto compra − venta por mercado: binance_perp USD 9,8 M · binance_spot −USD 119,0 M · okx_perp −USD 20,3 M · okx_spot −USD 7,0 M · bybit_perp USD 72,4 M · bybit_spot USD 8,6 M · coinbase_spot −USD 389,0 M · hyperliquid_perp USD 72,5 M
@@ -755,7 +761,7 @@ Defensiva, sin exposición nueva. Que las acciones absorbieran el ataque suma, p
 
 ## Lista X curada (redes sociales, con contraste)
 
-Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas: **◆ dato** publicado como hecho · **▲ consenso** de la lista · **▼ contraria** · **◇ rumor** sin confirmar. Cada bloque cierra con el contraste contra los datos del terminal.
+Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin de semana. Marcas: **◆ dato** publicado como hecho · **▲ consenso** de la lista · **▼ contraria** · **◇ rumor** sin confirmar. Cada bloque cierra con el contraste contra los datos del terminal.
 
 ### Lo que movió el día
 
@@ -768,14 +774,21 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 ### Fed y tasas
 
 - **▲ La suba de la Fed en enero tiene 88% de probabilidad,** un nuevo máximo (@KobeissiLetter).
+- **◆ El crédito high yield comprimió 36 pb** entre el 15/12 y el 23/12 (27/12, @cacus).
 - **◆ El interés neto de la deuda llegó a USD 1,05 billones en el año fiscal 2026,** contra USD 965.000 M de defensa (@FinanceLancelot).
 
-> Contraste: Kalshi marca 88% y Polymarket 89%, casi igual que el 24/12. El 10 años quedó en 5,032%, sin reacción visible al ataque.
+> Contraste: Kalshi marca 88% y Polymarket 89%. HY bajó otros 2 pb hasta 3,53% (24/12). El 10 años quedó en 5,032%.
+
+### Acciones
+
+- **◆ El 52% del S&P 500 está sobre su media de 50 días,** 10 puntos más en una semana (27/12, @KobeissiLetter).
+- **◆ Los minoristas compraron un récord de USD 336.400 M en acciones en 2026** (27/12, Goldman, vía @KobeissiLetter).
+
+> Contraste: RSP −0,06% contra SPY −0,21%; bajaron 55 de 79 activos seguidos.
 
 ### Dólar y posicionamiento
 
 - **▼ El índice dólar prueba la resistencia de una tendencia bajista de cuatro años y medio,** con posible tercer rechazo (@Barchart).
-- **◆ Órdenes de cierre vendedoras por USD 1.159 M en el S&P 500** (@financialjuice).
 
 > Contraste: DXY 106,445 y yen en 162,730, ambos a favor del dólar. Por ahora no hay rechazo.
 
@@ -783,14 +796,15 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 - **◆ El Brent cerró en 90,15 (−0,72%) y el WTI en 79,89 (−1,29%),** tras un rebote inicial por el ataque (@FirstSquawk, @DeItaone).
 - **◆ La reserva estratégica de petróleo de EE. UU. está en su nivel más bajo registrado** (@staunovo).
-- **◆ El gas natural de EE. UU. cayó cerca de 14%** (vía @staunovo).
 
-> Contraste: OVX, volatilidad del petróleo, sube apenas 1,60% hasta 37,38. El gas marca −11,88%. Energía XLE +0,37%, el mejor sector.
+> Contraste: OVX, volatilidad del petróleo, sube apenas 1,60% hasta 37,38. Energía XLE +0,37%, el mejor sector.
 
 ### Geopolítica
 
 - **◆ Trump dijo que no hay plazo y que "no terminamos" con Cuba;** admitió que no había inteligencia de un ataque inminente (@DeItaone).
 - **◆ Díaz-Canel puso a las fuerzas en alerta, rechazó concesiones** y dijo que Cuba no atacará a EE. UU. (@FirstSquawk, @Osint613).
+- **◆ Israel mató al jefe militar de Hezbolá en Beirut** (26/12, @WW3_Monitor).
+- **◆ EE. UU. pidió por carta diálogo directo a Irán,** que no respondió (27/12, @DeItaone, @staunovo).
 - **◆ Demócratas de la Cámara impulsan una resolución de poderes de guerra** para frenar las hostilidades (@DeItaone).
 
 > Canal a precios: dólar arriba, oro y BTC abajo. El crudo no sostuvo la suba y defensa ITA cedió 0,44%.
@@ -800,15 +814,13 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 - **◆ BTC cayó más de 3% tras el anuncio del ataque** (@beincrypto).
 - **◆ El robo a Coinbase fue de unos USD 87,5 M;** el atacante hizo pruebas durante 19 meses en Kraken y KuCoin (@beincrypto). El dinero sería de la empresa, no de clientes (@cacus).
 - **◆ Mt. Gox movió USD 1.660 M en BTC** (@beincrypto).
-- **◆ Bitmine recompró USD 27 M en acciones** y tiene 5% de la oferta de ETH (@beincrypto).
 
 > Contraste: BTC USD 48.787 (−1,84%), miedo/codicia en 12 y 69% de las liquidaciones en largos. COIN −3,62%. Los ETF habían sumado 5.990 BTC el 24/12.
 
 ### Rumores
 
-- **◇ Un misil ruso habría entrado en espacio aéreo finlandés** (vía @staunovo).
+- **◇ Un operador apostó millones a un sacudón en bonos para el 22/1** (27/12, @zerohedge).
 - **◇ Escenarios de crudo entre USD 75 y USD 140** por la tensión con Irán (@zerohedge).
-- **◇ Una venta de BTC del gobierno de EE. UU.,** aun pequeña, sorprendería al mercado (@zerohedge).
 
 > Contraste: el crudo en baja no descuenta el extremo alto de ese rango.
 
@@ -817,9 +829,8 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 1. Washington justifica el ataque por una amenaza directa, y Trump admite que no había inteligencia de un ataque inminente.
 2. Hay conflicto en el Caribe y tensión con Irán, con el crudo en baja.
 3. El oro cae en un día de guerra: pesaron más el dólar y las tasas.
-4. Cuba promete no ceder y a la vez pide diálogo.
 
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:35:07+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:41:02+00:00
