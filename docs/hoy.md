@@ -438,6 +438,34 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
 Sin presentaciones en la ventana.
 
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 48.808
@@ -523,6 +551,46 @@ Renta variable según CoinGlass:
 - GOOGL: (−0,94%)
 - SNDK: (+0,27%)
 - Acciones que suben / bajan: 3.825 / 7.092
+
+## Cripto radar · top 20 (datos del 28/12)
+
+- Capitalización total: USD 1,77 T
+- Volumen 24 h: USD 49,03 B
+- Dominancia BTC / ETH: 55,52% / 10,80%
+- Miedo/codicia: 12 (CoinMarketCap) · 13 (alternative.me)
+- Alt season: 34
+- RSI 4 h promedio: 43,8
+- DVOL BTC, volatilidad implícita: 61,05 (cierre previo 62,51)
+- DVOL ETH, volatilidad implícita: 67,77 (cierre previo 68,00)
+- Cuentas largas por corta BTC (OKX): 1,82, hace 24 h 1,50
+- Cuentas largas por corta ETH (OKX): 2,84, hace 24 h 1,87
+- OKX BTC: interés abierto USD 1,65 B, funding anualizado 7,25%
+- OKX ETH: interés abierto USD 1,02 B, funding anualizado 3,35%
+- OKX SOL: interés abierto USD 168,98 M, funding anualizado 4,42%
+- OKX XRP: interés abierto USD 61,59 M, funding anualizado −0,52%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 48.837,00 | −1,53% | +8,46% | — | 50,7 | USD 982,82 B |
+| 2 | ETH (Ethereum) | 1.563,64 | −1,36% | +5,07% | — | 50,8 | USD 191,30 B |
+| 3 | USDT (Tether) | 0,9993 | −0,03% | −0,01% | — | — | USD 169,22 B |
+| 4 | USDC (USDC) | 0,9998 | −0,00% | +0,01% | — | — | USD 69,24 B |
+| 5 | BNB (BNB) | 461,29 | −1,26% | +4,75% | — | 49,7 | USD 60,66 B |
+| 6 | XRP (XRP) | 0,7683 | −3,71% | +1,89% | — | 38,5 | USD 48,98 B |
+| 7 | SOL (Solana) | 59,63 | −1,08% | +3,46% | — | 48,6 | USD 35,58 B |
+| 8 | FIGR_HELOC (Figure Heloc) | 1,0110 | — | +0,90% | — | — | USD 29,16 B |
+| 9 | TRX (TRON) | 0,2844 | −0,74% | +1,76% | — | — | USD 27,05 B |
+| 10 | HYPE (Hyperliquid) | 68,49 | −1,95% | +4,43% | — | — | USD 16,09 B |
+| 11 | ZEC (Zcash) | 811,05 | +1,04% | +30,51% | — | — | USD 13,87 B |
+| 12 | LEO (LEO Token) | 8,9900 | +0,48% | +1,24% | — | — | USD 8,27 B |
+| 13 | USDS (USDS) | 1,0000 | −0,00% | +0,01% | — | — | USD 7,84 B |
+| 14 | XMR (Monero) | 394,89 | −1,77% | +5,92% | — | — | USD 7,44 B |
+| 15 | DOGE (Dogecoin) | 0,0472 | −2,49% | −1,20% | — | 36,8 | USD 7,42 B |
+| 16 | WBT (WhiteBIT Coin) | 49,83 | −1,64% | +6,21% | — | — | USD 5,90 B |
+| 17 | LINK (Chainlink) | 7,4900 | −4,03% | −2,78% | — | 37,2 | USD 5,82 B |
+| 18 | USDE (Ethena USDe) | 0,9996 | −0,03% | +0,02% | — | — | USD 4,81 B |
+| 19 | ADA (Cardano) | 0,1227 | −1,71% | −2,59% | — | 38,2 | USD 4,62 B |
+| 20 | DAI (Dai) | 1,0000 | −0,03% | −0,00% | — | — | USD 4,28 B |
 
 ## Agenda próxima (hora de Buenos Aires)
 
@@ -754,4 +822,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:34:04+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:35:07+00:00
