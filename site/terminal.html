@@ -541,14 +541,23 @@ mod("FLW","Order flow",["cg_flow"],"Cripto","CVD, footprint, libro agregado y mu
   const cvd=["15m","1h","4h"].map(w=>({w,fut:F[`cvd_${w}_futuros`],spot:F[`cvd_${w}_spot`],tb:F[`cvd_${w}_taker_buy_pct`],lec:F[`cvd_${w}_lectura`]}));
   let h=H("CVD · "+esc(F.cvd_mercados_seleccionados||"")+" mercados")+table([{h:"Ventana",f:r=>r.w},{h:"Futuros",n:1,f:r=>isN(r.fut)?sgn(r.fut/1e6,2," M"):"—"},{h:"Spot",n:1,f:r=>isN(r.spot)?sgn(r.spot/1e6,2," M"):"—"},
     {h:"Taker buy",n:1,f:r=>isN(r.tb)?nf(r.tb,1)+"%":"—"},{h:"Lectura",f:r=>r.lec?esc(r.lec):'<span class="mute">sin ventana válida</span>'}],cvd);
+  /* desbalance: mediana de las lecturas y, debajo, mínimo a máximo; gris si cruza el cero (sin dirección) */
+  const desb=k=>{const u=F[`libro_${k}`],m=F[`libro_${k}_mediana`],a=F[`libro_${k}_min`],b=F[`libro_${k}_max`];if(!isN(m)||!isN(a)||!isN(b))return sgn(u,1,"%");
+    return(a<0&&b>0?`<span class="mute">${nf(m,1)}%</span>`:sgn(m,1,"%"))+`<br><span class="mute" style="font-size:11px;white-space:nowrap">${nf(a,1)} a ${nf(b,1)}</span>`};
   const bk=[["Futuros agg.","futagg"],["Spot agg.","spotagg"],["Coinbase spot","coinbase"],["Binance perp","binance"]].filter(b=>isN(F[`libro_${b[1]}_bid_depth_1pct`]));
-  if(bk.length)h+=H("Libro ±1%")+table([{h:"Libro",f:r=>r[0]},{h:"Bid",n:1,f:r=>usd(F[`libro_${r[1]}_bid_depth_1pct`])},{h:"Ask",n:1,f:r=>usd(F[`libro_${r[1]}_ask_depth_1pct`])},
-    {h:"Desbalance",n:1,f:r=>sgn(F[`libro_${r[1]}_imbalance_1pct`],1,"%")},{h:"Muro bid",n:1,f:r=>isN(F[`libro_${r[1]}_muro_bid_precio`])?`${nf(F[`libro_${r[1]}_muro_bid_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_bid_usd`])}</span>`:"—"},
+  if(isN(F.libro_agregado_bids_05pct))bk.push(["Agregado ±0,5%","agregado"]);
+  if(bk.length)h+=H("Libro ±1%")+table([{h:"Libro",f:r=>r[0]},{h:"Bid",n:1,f:r=>usd(r[1]==="agregado"?F.libro_agregado_bids_05pct:F[`libro_${r[1]}_bid_depth_1pct`])},{h:"Ask",n:1,f:r=>usd(r[1]==="agregado"?F.libro_agregado_asks_05pct:F[`libro_${r[1]}_ask_depth_1pct`])},
+    {h:"Desbalance",n:1,f:r=>desb(r[1]==="agregado"?"agregado_imbalance_05pct":r[1]+"_imbalance_1pct")},{h:"Muro bid",n:1,f:r=>isN(F[`libro_${r[1]}_muro_bid_precio`])?`${nf(F[`libro_${r[1]}_muro_bid_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_bid_usd`])}</span>`:"—"},
     {h:"Muro ask",n:1,f:r=>isN(F[`libro_${r[1]}_muro_ask_precio`])?`${nf(F[`libro_${r[1]}_muro_ask_precio`],0)} <span class="mute">${usd(F[`libro_${r[1]}_muro_ask_usd`])}</span>`:"—"}],bk);
+  if(bk.some(b=>isN(F[`libro_${b[1]}_imbalance_1pct_mediana`])))h+=`<div class="note">Desbalance: mediana de varias lecturas en pocos minutos y, debajo, mínimo a máximo. En gris: cambió de signo, sin dirección clara.</div>`;
+  if(isN(F.libro_agregado_paso50_bids_btc)&&isN(F.libro_agregado_paso50_asks_btc))h+=`<div class="note">Agregado ±${nf(F.libro_agregado_paso50_rango_pct,2)}%: bid <b style="color:var(--tx)">${nf(F.libro_agregado_paso50_bids_btc,0)} BTC</b> · ask <b style="color:var(--tx)">${nf(F.libro_agregado_paso50_asks_btc,0)} BTC</b></div>`;
   if(isN(F.muro_cercano_bid_precio)||isN(F.muro_cercano_ask_precio))h+=`<div class="note">Muro más cercano: bid <b style="color:var(--tx)">${nf(F.muro_cercano_bid_precio,0)}</b> ${usd(F.muro_cercano_bid_usd)} (${sgn(F.muro_cercano_bid_dist_pct,2,"%")}) · ask <b style="color:var(--tx)">${nf(F.muro_cercano_ask_precio,0)}</b> ${usd(F.muro_cercano_ask_usd)} (${sgn(F.muro_cercano_ask_dist_pct,2,"%")})${F.muros_bid_ask_ratio?" · bid:ask "+esc(F.muros_bid_ask_ratio):""}</div>`;
   const mv=Object.entries(F.muros_neto_por_venue||{}).filter(e=>isN(e[1]));
   if(mv.length){const mm=Math.max(...mv.map(e=>Math.abs(e[1])));h+=H("Muros · neto bid − ask por venue")+mv.map(e=>`<div style="display:grid;grid-template-columns:120px 1fr 80px;gap:8px;align-items:center;margin:3px 0"><span class="mute">${esc(e[0])}</span><div class="bar">${e[1]>=0?`<i style="left:50%;width:${e[1]/mm*50}%;background:var(--pos)"></i>`:`<i style="right:50%;width:${-e[1]/mm*50}%;background:var(--neg)"></i>`}</div><span class="num ${e[1]>0?"pos":e[1]<0?"neg":""}">${usd(e[1])}</span></div>`).join("")+
     (isN(F.muros_abiertos)?`<div class="note">${nf(F.muros_abiertos,0)} muros abiertos · ${nf(F.muros_colocados_1h,0)} colocados y ${nf(F.muros_cancelados_1h,0)} cancelados en 1 h</div>`:"")}
+  const M=v=>isN(v)?sgn(v/1e6,1," M"):"—",s4=D.cg_flow.cvd_serie_4h||[],cm=D.cg_flow.cvd_mercados||[];
+  if(s4.length){h+=H("CVD · barras de 4 h")+table([{h:"Barra",f:r=>esc(r.t)+(r.wip?' <span class="mute">en curso</span>':"")},{h:"BTC",n:1,f:r=>sgn(r.px,2,"%")},{h:"Futuros",n:1,f:r=>M(r.fut)},{h:"Spot",n:1,f:r=>M(r.spot)},{h:"Taker buy",n:1,f:r=>isN(r.tb)?nf(r.tb,1)+"%":"—"}],s4)}
+  if(cm.length)h+=H("CVD · por mercado")+table([{h:"Mercado",f:r=>esc(r.n)},...["15m","1h","4h"].map(w=>({h:w,n:1,f:r=>M(r[w])}))],cm);
   if(F.footprint_senal)h+=`<div class="note">Footprint: <b style="color:var(--tx)">${esc(F.footprint_senal)}</b> · POC 15m ${nf(F.footprint_15m_poc,0)} · delta barra ${nf(F.footprint_15m_delta_barra,1)}</div>`;
   return h});
 
