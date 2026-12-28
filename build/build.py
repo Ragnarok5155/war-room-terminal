@@ -665,17 +665,19 @@ def _cripto_extra(data):
                 d0, d1 = ven.split("/")
                 rango = f", del {ddmm(d0[:10])} {d0[11:16]} al {ddmm(d1[:10])} {d1[11:16]} UTC"
             L.append(f"- CVD BTC (barras de {w.replace('m', ' min').replace('h', ' h')}{rango}): " + " · ".join(partes))
-    cb = [(w, f.get(f"cvd_{w}_coinbase_spot_delta")) for w in ("15m", "1h", "4h")]
-    cb = [f"{w} {_usd(v, 2)}" for w, v in cb if isinstance(v, (int, float))]
-    if cb:
-        L.append("- CVD de Coinbase spot por ventana: " + " · ".join(cb))
     for n, k in (("futuros agregado ±1%", "futagg_imbalance_1pct"), ("spot agregado ±1%", "spotagg_imbalance_1pct"),
                  ("Coinbase spot ±1%", "coinbase_imbalance_1pct"), ("Binance perpetuo ±1%", "binance_imbalance_1pct"),
                  ("agregado ±0,5%", "agregado_imbalance_05pct")):
         me, mi, ma = (f.get(f"libro_{k}_{s}") for s in ("mediana", "min", "max"))
         if all(isinstance(v, (int, float)) for v in (me, mi, ma)):
             L.append(f"- Libro BTC, {n}: desbalance compra − venta {_sg(me, 1, '%')} de mediana (entre {_sg(mi, 1, '%')} y {_sg(ma, 1, '%')})"
-                     + (", cambió de signo" if mi < 0 < ma else ""))
+                     + (", cambió de signo: sin dirección clara" if mi < 0 < ma else ""))
+    b5, a5 = f.get("libro_agregado_bids_05pct"), f.get("libro_agregado_asks_05pct")
+    if isinstance(b5, (int, float)) and isinstance(a5, (int, float)):
+        L.append(f"- Libro BTC agregado ±0,5%: compra {_usd(b5)} · venta {_usd(a5)}")
+    b50, a50 = f.get("libro_agregado_paso50_bids_btc"), f.get("libro_agregado_paso50_asks_btc")
+    if isinstance(b50, (int, float)) and isinstance(a50, (int, float)):
+        L.append(f"- Libro BTC agregado ±{_n(f.get('libro_agregado_paso50_rango_pct'), 2) or '—'}%: compra {_n(b50)} BTC · venta {_n(a50)} BTC")
     lq = (data.get("cg_liq") or {}).get("kpi") or {}
     pa = [(n, lq.get(k)) for n, k in (("BTC", "liq_btc_24h"), ("ETH", "liq_eth_24h"),
           ("Acciones tokenizadas", "liq_acciones_tokenizadas_24h"), ("Metales", "liq_metales_24h"))]
@@ -690,6 +692,16 @@ def _cripto_extra(data):
     if isinstance(f.get("muro_cercano_bid_precio"), (int, float)) or isinstance(f.get("muro_cercano_ask_precio"), (int, float)):
         L.append(f"- Muro más cercano: compra {_n(f.get('muro_cercano_bid_precio')) or '—'} ({_usd(f.get('muro_cercano_bid_usd')) or '—'}) · "
                  f"venta {_n(f.get('muro_cercano_ask_precio')) or '—'} ({_usd(f.get('muro_cercano_ask_usd')) or '—'})")
+    flw = data.get("cg_flow") or {}
+    if flw.get("cvd_serie_4h"):
+        L += ["", "CVD BTC por barra de 4 h (hora de Buenos Aires; compras menos ventas a mercado):", "",
+              "| Barra | BTC | Futuros | Spot | Compras a mercado |", "|---|---:|---:|---:|---:|"]
+        L += [f"| {x['t']}{' (en curso)' if x.get('wip') else ''} | {_sg(x.get('px'), 2, '%') or '—'} | {_usd(x.get('fut')) or '—'} | "
+              f"{_usd(x.get('spot')) or '—'} | {_n(x.get('tb'), 1, '%') or '—'} |" for x in flw["cvd_serie_4h"]]
+    if flw.get("cvd_mercados"):
+        L += ["", "CVD BTC por mercado (neto de cada ventana; las fechas de cada ventana están arriba):", "",
+              "| Mercado | Barras de 15 min | Barras de 1 h | Barras de 4 h |", "|---|---:|---:|---:|"]
+        L += [f"| {x['n']} | " + " | ".join(_usd(x.get(w)) or "—" for w in ("15m", "1h", "4h")) + " |" for x in flw["cvd_mercados"]]
     if o:
         L += ["", f"On-chain BTC (dato del {ddmm(str(o['oc_fecha_dato'])) if o.get('oc_fecha_dato') else '—'}):", ""]
         L += _lineas([
