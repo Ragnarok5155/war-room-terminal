@@ -1,375 +1,354 @@
-# WAR ROOM TERMINAL · corte 24/12/2026
+# WAR ROOM TERMINAL · corte 28/12/2026
 
 Terminal diario de mercados financieros (macro, crédito, tasas, acciones y cripto), en español. Este texto es la versión para lectura por IA de la página publicada. Las cifras son del corte indicado; algunas series oficiales llegan con días de rezago y se marca su fecha. No es asesoramiento financiero.
 
 **Semáforo de régimen:** Rojo · Rojo, crédito en mejora ↑
 
-**Régimen macro:** SLOWDOWN · score −38,3
+**Régimen macro:** SLOWDOWN · score −36,2
 **Condiciones financieras (FCI):** −1,43 ▼ (dato 2026-12-22)
 
 ## Cotizaciones del cierre
 
 | Símbolo | Último | Var. % |
 |---|---|---|
-| SPY | 739.65 | +0,71% |
-| QQQ | 679.45 | +0,32% |
-| IWM | 268.07 | +0,49% |
-| DIA | 504.53 | +0,87% |
-| VIX | 14.83 | −5,42% |
-| MOVE | 82.72 | −2,72% |
-| DXY | 106.111 | −0,23% |
-| US02Y | 4.855% | −0,12% |
-| US10Y | 5.028% | +0,20% |
-| US30Y | 5.432% | +0,37% |
-| XAUUSD | 3,637.035 | +0,31% |
-| SI1! | 42.755 | +2,26% |
-| CL1! | 80.93 | −0,44% |
-| BRN1! | 88.22 | −0,26% |
-| HG1! | 5.5135 | +0,77% |
-| USDJPY | 161.934 | +0,07% |
-| EURUSD | 1.07042 | +0,26% |
-| HYG | 76.37 | +0,22% |
-| TLT | 79.75 | −0,18% |
-| BTCUSDT | 48,499.99 | +3,04% |
-| ETHUSDT | 1,544.56 | +1,20% |
-| SOLUSDT | 60.18 | +1,59% |
-| MSTR | 65.02 | +5,88% |
-| COIN | 100.80 | +2,62% |
+| SPY | 738.69 | −0,21% |
+| QQQ | 678.69 | −0,32% |
+| IWM | 267.22 | −0,32% |
+| DIA | 504.08 | −0,09% |
+| VIX | 15.43 | +4,05% |
+| MOVE | 88.68 | +7,20% |
+| DXY | 106.445 | +0,30% |
+| US02Y | 4.854% | −0,02% |
+| US10Y | 5.032% | +0,08% |
+| US30Y | 5.434% | +0,04% |
+| XAUUSD | 3,594.550 | −1,17% |
+| SI1! | 41.965 | −1,84% |
+| CL1! | 80.20 | −0,90% |
+| BRN1! | 87.99 | −0,26% |
+| HG1! | 5.4800 | −0,61% |
+| USDJPY | 162.730 | +0,47% |
+| EURUSD | 1.06670 | −0,34% |
+| HYG | 76.30 | −0,09% |
+| TLT | 79.69 | +0,03% |
+| BTCUSDT | 48,682.48 | −1,22% |
+| ETHUSDT | 1,556.75 | −1,41% |
+| SOLUSDT | 59.35 | −0,74% |
+| MSTR | 63.63 | −3,44% |
+| COIN | 98.04 | −3,62% |
 
 ## Watchlist completa (TradingView · 135 símbolos en 22 bloques)
 
 Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. Es una señal de terceros, no una recomendación del terminal.
 
-Acciones y ETF de acciones de la lista en el día: suben 72 de 79, bajan 7; variación mediana +0,71%. No mide la amplitud del mercado.
+Acciones y ETF de acciones de la lista en el día: suben 22 de 79, bajan 55; variación mediana −0,29%. No mide la amplitud del mercado.
 
-Resumen por calificación técnica: Compra fuerte 7 · Compra 45 · Neutral 26 · Venta 30 · Venta fuerte 4 · sin calificación 23.
-- Compra fuerte: HYPEUSDT, RSP, USMV, XLRE, GE, RTX, WELL.
-- Compra: DXY, ZECUSDT, SPY, QQQ, DIA, IJH, VUG, VTV, IWF, IWD, IWP, IWS, IWO, USDJPY, USDMXN, XLU, XLC, XLI, XLF, XLV, XLE, XLY, FXI, KWEB, EWJ, IGV, NCLD, ROBT, CIBR, ITA, META, TSLA, AMZN, AAPL, NEE, SO, APP, BRK.B, LIN, NEM, LLY, WMT, XOM, CVX, PLD.
+Resumen por calificación técnica: Compra fuerte 2 · Compra 40 · Neutral 16 · Venta 46 · Venta fuerte 8 · sin calificación 23.
+- Compra fuerte: DXY, USDJPY.
+- Compra: HYPEUSDT, SPY, QQQ, RSP, USMV, VUG, VTV, IWD, IWS, USDBRL, USDMXN, XLU, XLC, XLI, XLF, XLV, XLP, XLE, XLRE, XLY, IGV, CIBR, REMX, ITA, META, TSLA, AMZN, AAPL, NEE, SO, APP, GE, RTX, BRK.B, LIN, COST, XOM, CVX, WELL, PLD.
 
 ### Volatilidad y stress
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| DXY | 106.111 | −0,23% | 1.73% | Compra | Compra fuerte | Neutral | 63.06 |
-| VIX | 14.83 | −5,42% | −44.08% | Venta | Venta fuerte | Venta | 38.89 |
-| VVIX | 79.12 | −2,96% | — | — | — | — | — |
-| MOVE | 82.72 | −2,72% | −18.21% | Venta fuerte | Venta fuerte | Neutral | 37.54 |
+| DXY | 106.445 | +0,30% | 2.52% | Compra fuerte | Compra fuerte | Neutral | 66.03 |
+| VIX | 15.43 | +4,05% | −38.01% | Venta | Venta fuerte | Compra | 40.26 |
+| VVIX | 79.22 | +0,13% | — | — | — | — | — |
+| MOVE | 88.68 | +7,20% | −8.12% | Venta | Venta | Neutral | 47.42 |
 
 ### Crédito y bonos
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| HYG | 76.37 | +0,22% | 0.09% | Neutral | Neutral | Compra | 49.84 |
-| SHY | 81.13 | +0,06% | −0.56% | Venta | Venta fuerte | Compra | 41.43 |
-| TLT | 79.75 | −0,18% | −2.48% | Venta | Venta fuerte | Venta | 40.04 |
-| IEF | 90.70 | −0,06% | −1.10% | Venta | Venta fuerte | Neutral | 43.94 |
-| EMB | 89.96 | +0,03% | −0.46% | Venta | Venta fuerte | Compra | 43.53 |
+| HYG | 76.30 | −0,09% | −0.49% | Venta | Venta | Venta | 47.72 |
+| SHY | 81.13 | 0,00% | −0.59% | Venta | Venta fuerte | Neutral | 41.18 |
+| TLT | 79.69 | +0,03% | −2.62% | Venta | Venta fuerte | Neutral | 40.10 |
+| IEF | 90.71 | −0,02% | −1.28% | Venta | Venta fuerte | Neutral | 43.52 |
+| EMB | 89.88 | −0,09% | −1.53% | Venta | Venta fuerte | Compra | 42.61 |
 
 ### Sentimiento de opciones
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| CPC | 0.72 | −13,25% | — | — | — | — | — |
+| CPC | 0.61 | −15,28% | — | — | — | — | — |
 | SKEW | 152.37 | −1,57% | — | — | — | — | — |
 
 ### Energía
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| WTI | 81.333 | −0,69% | — | — | — | — | — |
-| USO | 136.02 | −1,05% | 0.67% | Venta | Venta fuerte | Neutral | 46.84 |
-| CL1! | 80.93 | −0,44% | 0.71% | Venta | Venta fuerte | Neutral | 45.43 |
-| BRN1! | 88.22 | −0,26% | 1.54% | Venta | Venta fuerte | Neutral | 44.65 |
-| OVX | 36.79 | −3,29% | — | — | — | — | — |
-| NGAS | 3.1210 | −11,91% | — | — | — | — | — |
-| USDNTG | 3.491 | −2,02% | — | — | — | — | — |
+| WTI | 80.788 | −0,67% | — | — | — | — | — |
+| USO | 135.50 | −0,38% | −3.26% | Venta | Venta fuerte | Neutral | 46.10 |
+| CL1! | 80.20 | −0,90% | −4.67% | Venta | Venta fuerte | Compra | 43.87 |
+| BRN1! | 87.99 | −0,26% | −4.19% | Venta | Venta fuerte | Neutral | 44.26 |
+| OVX | 37.38 | +1,60% | — | — | — | — | — |
+| NGAS | 2.7501 | −11,88% | — | — | — | — | — |
+| USDNTG | 3.063 | −12,26% | — | — | — | — | — |
 
 ### Metales y agro
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| GC1! | 3,646.7 | +0,78% | 0.28% | Venta | Venta fuerte | Compra | 42.86 |
-| XAUUSD | 3,637.035 | +0,31% | −0.02% | Venta | Venta fuerte | Compra | 43.44 |
-| GVZ | 25.59 | −5,08% | — | — | — | — | — |
-| HG1! | 5.5135 | +0,77% | −1.83% | Venta | Venta fuerte | Compra | 44.38 |
-| SI1! | 42.755 | +2,26% | −0.69% | Venta | Venta fuerte | Compra | 43.46 |
-| ZW1! | 550'2 | −0,54% | −7.64% | Venta fuerte | Venta fuerte | Neutral | 35.60 |
-| SOYBEAN | 1,280.0 | −0,52% | — | — | — | — | — |
+| GC1! | 3,604.9 | −1,15% | −0.41% | Venta | Venta fuerte | Venta | 40.13 |
+| XAUUSD | 3,594.550 | −1,17% | 0.78% | Venta | Venta fuerte | Neutral | 40.54 |
+| GVZ | 26.63 | +4,06% | — | — | — | — | — |
+| HG1! | 5.4800 | −0,61% | −0.03% | Venta | Venta fuerte | Compra | 42.83 |
+| SI1! | 41.965 | −1,84% | 0.62% | Venta | Venta fuerte | Neutral | 41.23 |
+| ZW1! | 538'0 | −2,23% | −9.50% | Venta fuerte | Venta fuerte | Venta | 30.81 |
+| SOYBEAN | 1,257.8 | −1,73% | — | — | — | — | — |
 
 ### Liquidez
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| M2SL | 23.62 T | +0,39% | — | — | — | — | — |
+| M2SL | 23.62 T | +0,39% | — | — | — | — | — |
 
 ### Curva EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| US03MY | 4.442% | −0,22% | 3.59% | — | — | — | — |
-| US06MY | 4.672% | +0,06% | 3.80% | — | — | — | — |
-| US02Y | 4.855% | −0,12% | 3.45% | — | — | — | — |
-| US10Y | 5.028% | +0,20% | 1.70% | — | — | — | — |
-| US30Y | 5.432% | +0,37% | 2.30% | — | — | — | — |
+| US03MY | 4.426% | −0,36% | 3.44% | — | — | — | — |
+| US06MY | 4.666% | −0,13% | 3.90% | — | — | — | — |
+| US02Y | 4.854% | −0,02% | 4.16% | — | — | — | — |
+| US10Y | 5.032% | +0,08% | 3.24% | — | — | — | — |
+| US30Y | 5.434% | +0,04% | 3.41% | — | — | — | — |
 
 ### Cripto
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| BTCUSDT | 48,499.99 | +3,04% | −20.71% | Neutral | Venta | Compra | 45.69 |
-| ETHUSDT | 1,544.56 | +1,20% | −9.57% | Neutral | Neutral | Compra | 49.72 |
-| SOLUSDT | 60.18 | +1,59% | −16.25% | Neutral | Venta | Compra | 45.92 |
-| BNBUSDT | 458.7 | +1,04% | −17.47% | Neutral | Venta | Compra | 43.34 |
-| XRPUSDT | 0.7972 | +2,84% | −15.05% | Neutral | Venta | Compra | 46.04 |
-| TRXUSDT | 0.2861 | +0,53% | −7.67% | Neutral | Compra | Neutral | 53.41 |
-| AVAXUSDT | 5.902 | +0,85% | −12.87% | Neutral | Venta | Compra | 45.99 |
-| DOGEUSDT | 0.04946 | −0,68% | −12.17% | Venta | Venta | Compra | 46.84 |
-| HYPEUSDT | 69.05 | +1,23% | 8.69% | Compra fuerte | Compra fuerte | Compra | 58.57 |
-| ZECUSDT | 757.2 | +6,23% | −2.09% | Compra | Compra | Compra | 51.00 |
-| LINKUSDT | 7.809 | +1,21% | −13.23% | Neutral | Venta | Compra | 47.79 |
+| BTCUSDT | 48,682.48 | −1,22% | −18.75% | Venta | Venta | Neutral | 45.89 |
+| ETHUSDT | 1,556.75 | −1,41% | −6.40% | Venta | Venta | Neutral | 49.89 |
+| SOLUSDT | 59.35 | −0,74% | −17.19% | Venta | Venta fuerte | Neutral | 43.88 |
+| BNBUSDT | 460.2 | −0,88% | −17.06% | Venta | Venta | Neutral | 43.73 |
+| XRPUSDT | 0.7653 | −3,07% | −19.37% | Venta fuerte | Venta fuerte | Neutral | 40.52 |
+| TRXUSDT | 0.2845 | −0,73% | −5.45% | Venta | Venta | Venta | 50.63 |
+| AVAXUSDT | 5.571 | −2,40% | −15.76% | Venta | Venta fuerte | Neutral | 38.34 |
+| DOGEUSDT | 0.04692 | −2,33% | −18.74% | Venta fuerte | Venta fuerte | Neutral | 40.84 |
+| HYPEUSDT | 68.20 | −1,52% | 7.33% | Compra | Compra fuerte | Neutral | 54.78 |
+| ZECUSDT | 812.8 | +2,15% | 10.49% | Neutral | Compra | Venta | 54.47 |
+| LINKUSDT | 7.456 | −3,22% | −20.49% | Venta fuerte | Venta fuerte | Neutral | 41.26 |
 
 ### Equities cripto
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| MSTR | 65.02 | +5,88% | −19.87% | Venta | Venta | Compra | 40.73 |
-| COIN | 100.80 | +2,62% | −5.11% | Neutral | Venta | Compra | 46.36 |
-| CRCL | 47.42 | +1,28% | −4.24% | Neutral | Venta | Compra | 45.14 |
+| MSTR | 63.63 | −3,44% | −24.70% | Venta | Venta fuerte | Neutral | 38.84 |
+| COIN | 98.04 | −3,62% | −9.70% | Venta | Venta fuerte | Neutral | 43.27 |
+| CRCL | 46.27 | −3,43% | −7.93% | Venta | Venta | Neutral | 41.95 |
 
 ### Índices EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| SPY | 739.65 | +0,71% | 3.51% | Compra | Compra fuerte | Compra | 56.78 |
-| QQQ | 679.45 | +0,32% | 6.37% | Compra | Compra | Neutral | 56.59 |
-| DIA | 504.53 | +0,87% | 2.23% | Compra | Compra | Compra | 53.54 |
-| IWM | 268.07 | +0,49% | 1.53% | Venta | Venta | Compra | 49.27 |
-| RSP | 217.85 | +0,83% | 2.86% | Compra fuerte | Compra fuerte | Compra | 56.05 |
-| IJH | 71.94 | +0,52% | 2.08% | Compra | Compra | Compra | 51.55 |
-| IWC | 165.71 | +0,71% | 2.23% | Venta | Venta fuerte | Compra | 47.84 |
+| SPY | 738.69 | −0,21% | 1.70% | Compra | Compra fuerte | Neutral | 55.66 |
+| QQQ | 678.69 | −0,32% | 4.94% | Compra | Compra | Neutral | 55.28 |
+| DIA | 504.08 | −0,09% | −0.54% | Neutral | Neutral | Neutral | 53.09 |
+| IWM | 267.22 | −0,32% | −1.88% | Venta | Venta fuerte | Neutral | 47.38 |
+| RSP | 217.73 | −0,06% | 0.05% | Compra | Compra fuerte | Neutral | 55.20 |
+| IJH | 71.94 | 0,00% | −0.95% | Neutral | Neutral | Neutral | 50.78 |
+| IWC | 164.77 | −0,57% | −1.28% | Venta | Venta fuerte | Venta | 44.95 |
 
 ### Factores
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| USMV | 103.22 | +0,87% | 3.38% | Compra fuerte | Compra fuerte | Compra | 58.52 |
-| MTUM | 67.46 | +0,34% | 7.76% | Neutral | Neutral | Neutral | 54.07 |
-| VUG | 83.58 | +0,76% | 4.86% | Compra | Compra | Compra | 56.82 |
-| VTV | 223.33 | +0,79% | 2.53% | Compra | Compra fuerte | Compra | 54.98 |
-| IWF | 114.20 | +0,64% | 5.70% | Compra | Compra | Neutral | 56.33 |
-| IWD | 256.12 | +0,87% | 2.00% | Compra | Compra fuerte | Compra | 55.70 |
-| IWP | 132.46 | +0,37% | 8.58% | Compra | Compra | Neutral | 56.89 |
-| IWS | 167.20 | +0,84% | 1.72% | Compra | Compra fuerte | Compra | 53.03 |
-| IWO | 348.11 | +0,35% | 4.68% | Compra | Compra | Compra | 52.75 |
-| IWN | 199.62 | +0,68% | −1.60% | Venta | Venta fuerte | Compra | 44.87 |
+| USMV | 103.23 | +0,01% | 1.14% | Compra | Compra fuerte | Compra | 58.46 |
+| MTUM | 67.50 | +0,06% | 7.02% | Neutral | Neutral | Neutral | 53.60 |
+| VUG | 83.29 | −0,35% | 3.32% | Compra | Compra | Neutral | 55.54 |
+| VTV | 223.14 | −0,09% | 0.13% | Compra | Compra fuerte | Compra | 54.41 |
+| IWF | 113.76 | −0,39% | 4.27% | Neutral | Compra | Neutral | 55.04 |
+| IWD | 255.87 | −0,10% | −0.41% | Compra | Compra fuerte | Compra | 55.10 |
+| IWP | 131.91 | −0,42% | 5.09% | Neutral | Compra | Neutral | 54.85 |
+| IWS | 167.16 | −0,02% | −1.32% | Compra | Compra fuerte | Compra | 52.40 |
+| IWO | 346.06 | −0,59% | 0.60% | Venta | Venta | Neutral | 49.85 |
+| IWN | 199.45 | −0,09% | −4.34% | Venta | Venta fuerte | Neutral | 43.96 |
 
 ### Volatilidad por índice
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| VXN | 20.14 | −4,41% | −48.53% | Venta | Venta fuerte | Neutral | 36.73 |
-| RVX | 16.62 | −3,65% | — | — | — | — | — |
-| VXD | 13.01 | −1,44% | — | — | — | — | — |
+| VXN | 21.41 | +6,31% | −40.99% | Venta | Venta fuerte | Compra | 39.32 |
+| RVX | 17.73 | +6,68% | — | — | — | — | — |
+| VXD | 14.09 | +8,30% | — | — | — | — | — |
 
 ### Divisas
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EURUSD | 1.07042 | +0,26% | −1.79% | Venta | Venta fuerte | Compra | 36.80 |
-| USDJPY | 161.934 | +0,07% | 1.82% | Compra | Compra fuerte | Venta | 64.34 |
-| USDBRL | 5.6487 | +0,06% | −4.75% | Neutral | Neutral | Neutral | 48.39 |
-| GBPUSD | 1.27912 | +0,28% | −1.86% | Venta | Venta fuerte | Neutral | 32.94 |
-| USDMXN | 19.84731 | −0,21% | 3.59% | Compra | Compra | Venta | 58.59 |
+| EURUSD | 1.06670 | −0,34% | −2.76% | Venta fuerte | Venta fuerte | Neutral | 34.01 |
+| USDJPY | 162.730 | +0,47% | 2.18% | Compra fuerte | Compra fuerte | Compra | 70.55 |
+| USDBRL | 5.6822 | +0,59% | 0.54% | Compra | Compra fuerte | Neutral | 52.06 |
+| GBPUSD | 1.27715 | −0,15% | −2.57% | Venta fuerte | Venta fuerte | Venta | 31.61 |
+| USDMXN | 19.89910 | +0,28% | 0.99% | Compra | Compra fuerte | Neutral | 60.13 |
 
 ### Sectores EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| XLU | 43.69 | +0,78% | 1.35% | Compra | Compra fuerte | Compra | 56.51 |
-| XLC | 118.03 | +1,21% | 14.31% | Compra | Compra fuerte | Compra | 69.58 |
-| XLK | 167.10 | +0,17% | 5.76% | Neutral | Neutral | Neutral | 53.94 |
-| XLI | 169.66 | +0,65% | 5.35% | Compra | Compra fuerte | Compra | 57.28 |
-| XLF | 56.10 | +1,04% | 1.06% | Compra | Compra fuerte | Compra | 54.28 |
-| XLB | 49.73 | +0,85% | 0.59% | Venta | Venta fuerte | Neutral | 47.39 |
-| XLV | 181.48 | +0,96% | 1.02% | Compra | Compra fuerte | Neutral | 52.67 |
-| XLP | 89.01 | +0,72% | −1.94% | Neutral | Neutral | Neutral | 47.60 |
-| XLE | 62.12 | +0,94% | 3.31% | Compra | Compra | Compra | 53.55 |
-| XLRE | 45.17 | +1,19% | 5.76% | Compra fuerte | Compra fuerte | Compra | 65.05 |
-| XLY | 119.01 | +0,52% | 2.29% | Compra | Compra fuerte | Compra | 56.30 |
+| XLU | 43.63 | −0,14% | −0.09% | Compra | Compra fuerte | Compra | 56.12 |
+| XLC | 116.97 | −0,90% | 9.23% | Compra | Compra fuerte | Venta | 65.59 |
+| XLK | 167.35 | −0,13% | 4.99% | Neutral | Neutral | Venta | 53.19 |
+| XLI | 169.68 | +0,01% | 2.59% | Compra | Compra fuerte | Neutral | 56.95 |
+| XLF | 56.00 | −0,18% | −1.75% | Compra | Compra fuerte | Neutral | 53.44 |
+| XLB | 49.88 | +0,30% | −3.72% | Venta | Venta fuerte | Neutral | 48.09 |
+| XLV | 181.35 | −0,07% | −0.98% | Compra | Compra fuerte | Compra | 52.57 |
+| XLP | 89.26 | +0,28% | −2.87% | Compra | Compra | Neutral | 49.44 |
+| XLE | 62.31 | +0,37% | 1.05% | Compra | Compra fuerte | Compra | 54.20 |
+| XLRE | 45.18 | +0,02% | 2.62% | Compra | Compra fuerte | Venta | 64.81 |
+| XLY | 118.53 | −0,40% | −0.35% | Compra | Compra fuerte | Neutral | 54.39 |
 
 ### Curva Japón
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| JP03MY | 1.324% | −4,89% | 4.83% | — | — | — | — |
-| JP10Y | 2.733% | +0,11% | −0.73% | — | — | — | — |
-| JP30Y | 3.995% | +0,48% | 1.27% | — | — | — | — |
-| JP40Y | 4.159% | +0,31% | 0.75% | — | — | — | — |
+| JP03MY | 1.350% | 0,00% | 8.09% | — | — | — | — |
+| JP10Y | 2.720% | −0,07% | 3.15% | — | — | — | — |
+| JP30Y | 4.027% | +0,73% | 3.15% | — | — | — | — |
+| JP40Y | 4.194% | +0,60% | 1.35% | — | — | — | — |
 
 ### Ratios
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EEM/DXY | 0.54 | +0,52% | — | — | — | — | — |
-| GOLD/SILVER | 85.351 | −0,96% | — | — | — | — | — |
+| EEM/DXY | 0.53 | −0,91% | — | — | — | — | — |
+| GOLD/SILVER | 85.862 | +0,93% | — | — | — | — | — |
 
 ### Emergentes
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| FXI | 31.77 | +0,79% | 1.76% | Compra | Compra | Neutral | 53.06 |
-| KWEB | 22.57 | +0,67% | 7.81% | Compra | Compra | Compra | 56.13 |
-| EEM | 57.11 | +0,30% | −0.13% | Venta | Venta fuerte | Compra | 46.09 |
-| EWZ | 30.32 | +0,30% | 1.20% | Venta | Venta fuerte | Compra | 45.65 |
-| EWW | 71.22 | +0,24% | −1.15% | Neutral | Venta | Neutral | 48.71 |
-| INDY | 44.07 | −0,50% | −5.49% | Venta | Venta fuerte | Neutral | 36.10 |
-| KSA | 33.80 | +0,03% | −2.99% | Venta fuerte | Venta fuerte | Neutral | 34.95 |
-| ARGT | 73.89 | +0,63% | 9.60% | Neutral | Neutral | Neutral | 58.56 |
-| COLO | 43.03 | +0,16% | 5.83% | Neutral | Neutral | Neutral | 50.76 |
-| EPU | 74.12 | +0,50% | 1.80% | Venta | Venta fuerte | Compra | 44.04 |
-| ECH | 34.51 | +0,06% | 2.80% | Venta | Venta fuerte | Compra | 46.40 |
+| FXI | 31.42 | −1,12% | −2.04% | Venta | Venta | Neutral | 48.15 |
+| KWEB | 22.02 | −2,44% | −0.59% | Venta | Venta fuerte | Neutral | 47.94 |
+| EEM | 56.76 | −0,61% | −1.98% | Venta | Venta fuerte | Neutral | 44.41 |
+| EWZ | 30.12 | −0,68% | −11.51% | Venta | Venta fuerte | Neutral | 44.12 |
+| EWW | 71.37 | +0,21% | −1.56% | Venta | Venta | Neutral | 49.26 |
+| INDY | 43.84 | −0,52% | −6.49% | Venta | Venta fuerte | Neutral | 34.61 |
+| KSA | 33.51 | −0,86% | −3.69% | Venta fuerte | Venta fuerte | Venta | 31.80 |
+| ARGT | 73.14 | −1,02% | 3.23% | Neutral | Neutral | Venta | 55.10 |
+| COLO | 42.70 | −0,77% | 0.38% | Venta | Venta | Neutral | 46.59 |
+| EPU | 73.08 | −1,40% | −3.63% | Venta | Venta fuerte | Neutral | 41.19 |
+| ECH | 34.37 | −0,41% | −0.26% | Venta | Venta fuerte | Neutral | 45.20 |
 
 ### Asia desarrollada
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EWJ | 89.87 | +0,03% | 3.35% | Compra | Neutral | Compra | 52.83 |
-| EWY | 126.70 | −0,50% | −4.74% | Venta | Venta fuerte | Neutral | 41.98 |
-| EWT | 75.45 | +0,59% | −12.88% | Venta fuerte | Venta fuerte | Neutral | 39.37 |
-| EWH | 22.14 | +0,68% | 0.16% | Neutral | Neutral | Compra | 51.45 |
-| EWS | 27.11 | +0,56% | −3.45% | Venta | Venta fuerte | Compra | 37.36 |
+| EWJ | 89.51 | −0,40% | 0.67% | Neutral | Neutral | Venta | 50.70 |
+| EWY | 124.77 | −1,52% | −6.99% | Venta fuerte | Venta fuerte | Venta | 40.62 |
+| EWT | 75.89 | +0,58% | −12.47% | Venta | Venta fuerte | Neutral | 39.66 |
+| EWH | 22.07 | −0,32% | −1.08% | Venta | Venta | Neutral | 50.05 |
+| EWS | 27.04 | −0,26% | −4.77% | Venta | Venta fuerte | Compra | 36.31 |
 
 ### Tech temático
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| IGV | 104.87 | +1,25% | 11.56% | Compra | Compra fuerte | Neutral | 59.53 |
-| DRAM | 40.14 | −1,83% | 7.37% | Venta | Venta fuerte | Compra | 47.66 |
-| NCLD | 12.34 | +1,65% | 7.12% | Compra | Compra | Compra | 49.87 |
-| ROBT | 54.47 | +1,35% | 10.15% | Compra | Compra | Compra | 57.09 |
-| SOXX | 141.03 | −1,47% | 5.99% | Neutral | Venta | Neutral | 50.23 |
-| CIBR | 119.20 | +0,84% | 26.69% | Compra | Compra fuerte | Compra | 69.45 |
+| IGV | 104.31 | −0,53% | 7.87% | Compra | Compra fuerte | Neutral | 57.31 |
+| DRAM | 39.92 | −1,11% | 7.77% | Venta | Venta fuerte | Neutral | 46.43 |
+| NCLD | 12.41 | +0,57% | 10.90% | Neutral | Compra | Neutral | 49.71 |
+| ROBT | 53.63 | −1,54% | 5.61% | Neutral | Neutral | Neutral | 52.48 |
+| SOXX | 142.76 | +0,71% | 7.39% | Venta | Venta | Neutral | 50.31 |
+| CIBR | 119.02 | −0,15% | 23.46% | Compra | Compra fuerte | Neutral | 68.18 |
 
 ### Defensa y materiales estratégicos
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| REMX | 47.28 | −0,59% | 7.50% | Neutral | Venta | Neutral | 51.33 |
-| ITA | 75.85 | +0,72% | 11.46% | Compra | Compra fuerte | Neutral | 62.75 |
+| REMX | 47.49 | +0,44% | 3.86% | Compra | Neutral | Compra | 51.53 |
+| ITA | 75.52 | −0,44% | 8.29% | Compra | Compra fuerte | Neutral | 61.04 |
 
 ### Megacaps
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| GOOG | 288.00 | +0,88% | 3.64% | Neutral | Neutral | Compra | 56.03 |
-| META | 735.53 | +0,73% | 25.00% | Compra | Compra fuerte | Neutral | 68.64 |
-| TSLA | 392.17 | −0,47% | 2.54% | Compra | Compra fuerte | Compra | 55.27 |
-| AMZN | 273.82 | +0,21% | 8.69% | Compra | Compra fuerte | Neutral | 63.69 |
-| MSFT | 464.80 | +1,00% | −4.79% | Neutral | Venta | Compra | 49.72 |
-| NVDA | 140.72 | −0,06% | −10.85% | Neutral | Venta | Compra | 47.39 |
-| AAPL | 345.58 | +0,92% | −0.69% | Compra | Compra fuerte | Compra | 53.05 |
+| GOOG | 285.80 | −1,18% | 3.19% | Neutral | Neutral | Neutral | 53.22 |
+| META | 728.91 | −1,08% | 15.89% | Compra | Compra fuerte | Venta | 65.33 |
+| TSLA | 385.70 | −1,99% | −1.66% | Compra | Compra fuerte | Neutral | 51.08 |
+| AMZN | 273.99 | −0,08% | 9.38% | Compra | Compra fuerte | Venta | 63.34 |
+| MSFT | 463.70 | −0,63% | −7.15% | Venta | Venta | Neutral | 48.55 |
+| NVDA | 141.89 | +0,04% | −6.69% | Venta | Venta | Venta | 47.39 |
+| AAPL | 343.84 | −0,53% | −3.93% | Compra | Compra fuerte | Compra | 51.40 |
 
 ### Líderes sectoriales
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| NEE | 83.95 | +0,50% | 0.20% | Compra | Compra | Compra | 53.22 |
-| SO | 94.38 | +1,02% | 1.43% | Compra | Compra fuerte | Neutral | 57.05 |
-| APP | 505.65 | +1,84% | 35.44% | Compra | Compra fuerte | Compra | 74.15 |
-| GE | 360.12 | +1,14% | 12.63% | Compra fuerte | Compra fuerte | Compra | 63.57 |
-| RTX | 211.51 | +1,01% | 8.23% | Compra fuerte | Compra fuerte | Compra | 65.16 |
-| BRK.B | 588.21 | +0,48% | 2.41% | Compra | Compra fuerte | Neutral | 64.18 |
-| JPM | 311.50 | +0,81% | −1.04% | Neutral | Venta | Compra | 48.63 |
-| LIN | 509.55 | +0,96% | −1.40% | Compra | Compra | Neutral | 50.43 |
-| NEM | 108.69 | +0,83% | 9.02% | Compra | Compra | Compra | 51.38 |
-| LLY | 1,349.86 | +1,55% | −1.49% | Compra | Compra | Neutral | 48.11 |
-| JNJ | 257.76 | +0,62% | −4.53% | Venta | Venta | Neutral | 42.66 |
-| WMT | 124.39 | +0,84% | −4.02% | Compra | Compra fuerte | Neutral | 52.43 |
-| COST | 1,051.81 | +0,50% | −1.83% | Neutral | Neutral | Neutral | 49.42 |
-| XOM | 160.16 | +0,62% | 1.74% | Compra | Compra | Compra | 51.98 |
-| CVX | 209.73 | +0,59% | 1.30% | Compra | Compra fuerte | Compra | 53.35 |
-| WELL | 266.81 | +1,52% | 10.93% | Compra fuerte | Compra fuerte | Compra | 73.57 |
-| PLD | 133.04 | +1,02% | 6.83% | Compra | Compra fuerte | Compra | 65.74 |
+| NEE | 84.14 | +0,23% | −0.20% | Compra | Compra fuerte | Compra | 54.15 |
+| SO | 94.43 | +0,05% | −0.53% | Compra | Compra fuerte | Compra | 57.67 |
+| APP | 499.08 | −1,30% | 25.63% | Compra | Compra fuerte | Venta | 71.17 |
+| GE | 359.30 | −0,23% | 11.43% | Compra | Compra fuerte | Neutral | 62.90 |
+| RTX | 210.23 | −0,54% | 6.07% | Compra | Compra fuerte | Neutral | 63.63 |
+| BRK.B | 589.18 | +0,23% | 1.61% | Compra | Compra fuerte | Compra | 65.38 |
+| JPM | 311.49 | 0,00% | −3.27% | Neutral | Venta | Neutral | 48.53 |
+| LIN | 510.28 | +0,40% | −2.72% | Compra | Compra fuerte | Compra | 52.36 |
+| NEM | 107.98 | −0,65% | 2.20% | Venta | Venta | Neutral | 49.87 |
+| LLY | 1,345.88 | −0,29% | −2.92% | Neutral | Compra | Neutral | 47.54 |
+| JNJ | 259.13 | +0,53% | −4.83% | Neutral | Venta | Compra | 46.08 |
+| WMT | 124.33 | −0,30% | −5.82% | Neutral | Compra | Venta | 50.69 |
+| COST | 1,053.13 | +0,13% | −2.94% | Compra | Compra | Neutral | 50.18 |
+| XOM | 161.40 | +0,77% | 0.89% | Compra | Compra | Compra | 53.80 |
+| CVX | 213.21 | +1,66% | −0.02% | Compra | Compra fuerte | Compra | 57.47 |
+| WELL | 265.29 | −0,57% | 7.70% | Compra | Compra fuerte | Venta | 71.06 |
+| PLD | 133.23 | +0,14% | 4.38% | Compra | Compra fuerte | Venta | 66.06 |
 
 ## Series oficiales (FRED)
 
-FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 24/12.
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 28/12.
 
 | Serie | Nivel | Fecha del dato |
 |---|---|---|
-| IG agregado OAS | 0.96% | 2026-12-23 |
-| BB OAS | 2.08% | 2026-12-23 |
-| B OAS | 3.96% | 2026-12-23 |
-| HY agregado OAS | 3.55% | 2026-12-23 |
-| CCC y peor OAS | 13.32% | 2026-12-23 |
-| Treasury 2Y | 4.85% | 2026-12-22 |
-| Treasury 10Y | 5.02% | 2026-12-22 |
-| Treasury 30Y | 5.41% | 2026-12-22 |
-| Curva 10Y-2Y | 0.19% | 2026-12-24 |
-| Curva 10Y-3M | 0.58% | 2026-12-24 |
-| Breakeven 10Y | 2.17% | 2026-12-24 |
+| IG agregado OAS | 0.96% | 2026-12-24 |
+| BB OAS | 2.06% | 2026-12-24 |
+| B OAS | 3.94% | 2026-12-24 |
+| HY agregado OAS | 3.53% | 2026-12-24 |
+| CCC y peor OAS | 13.36% | 2026-12-24 |
+| Treasury 2Y | 4.85% | 2026-12-24 |
+| Treasury 10Y | 5.04% | 2026-12-24 |
+| Treasury 30Y | 5.43% | 2026-12-24 |
+| Curva 10Y-2Y | 0.19% | 2026-12-28 |
+| Curva 10Y-3M | 0.54% | 2026-12-28 |
+| Breakeven 10Y | 2.17% | 2026-12-28 |
 | Prima por plazo 10Y (Kim-Wright) | 0.8779% | 2026-12-18 |
-| Fed funds efectiva | 4.14% | 2026-12-22 |
-| SOFR | 4.19% | 2026-12-23 |
-| EFFR | 4.14% | 2026-12-23 |
-| VIX | 15.68 | 2026-12-23 |
-| VXN (Nasdaq 100) | 21.07 | 2026-12-23 |
-| OVX (crudo) | 38.04 | 2026-12-23 |
-| Balance de la Fed | 6749679.0 | 2026-12-16 |
-| Cuenta del Tesoro (TGA) | 849676.0 | 2026-12-16 |
-| Reverse repo overnight | 0.85 | 2026-12-24 |
+| Fed funds efectiva | 4.14% | 2026-12-25 |
+| SOFR | 4.22% | 2026-12-24 |
+| EFFR | 4.14% | 2026-12-24 |
+| VIX | 14.82 | 2026-12-24 |
+| VXN (Nasdaq 100) | 20.14 | 2026-12-24 |
+| OVX (crudo) | 36.79 | 2026-12-24 |
+| Balance de la Fed | 6758063.0 | 2026-12-23 |
+| Cuenta del Tesoro (TGA) | 900374.0 | 2026-12-23 |
+| Reverse repo overnight | 0.85 | 2026-12-28 |
 | NFCI · condiciones financieras (Chicago Fed) | -0.438 | 2026-12-18 |
 | Estres financiero (St. Louis Fed) | -0.2358 | 2026-12-18 |
 | Brent spot (EIA) | 93.05 | 2026-12-22 |
 | WTI spot Cushing (EIA) | 86.64 | 2026-12-22 |
-| Dolar amplio (Fed) | 125.8799 | 2026-12-18 |
+| Dolar amplio (Fed) | 125.3748 | 2026-12-24 |
 | Hipoteca 30Y | 7.21% | 2026-12-24 |
 | Nasdaq Composite | 25187.15 | 2026-12-24 |
-| BTC Coinbase | 49359.4 | 2026-12-24 |
+| BTC Coinbase | 49226.34 | 2026-12-27 |
 | SKEW (Cboe) | 152.37 | 2026-12-24 |
 | VVIX (Cboe) | 79.12 | 2026-12-24 |
-| JGB 10Y (Ministerio de Finanzas) | 2.774% | 2026-12-24 |
-| JGB 30Y (Ministerio de Finanzas) | 4.023% | 2026-12-24 |
-| JGB 40Y (Ministerio de Finanzas) | 4.07% | 2026-12-24 |
-| Distancia CCC - BB | 1124.0 | 2026-12-23 |
-| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8599999999999994% | 2026-12-22 |
+| JGB 10Y (Ministerio de Finanzas) | 2.765% | 2026-12-25 |
+| JGB 30Y (Ministerio de Finanzas) | 4.032% | 2026-12-25 |
+| JGB 40Y (Ministerio de Finanzas) | 4.079% | 2026-12-25 |
+| Distancia CCC - BB | 1130.0 | 2026-12-24 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.87% | 2026-12-24 |
 | Spread Brent - WTI spot (EIA) | 6.409999999999997 | 2026-12-22 |
-| Liquidez neta (Fed - TGA - RRP) | 5890.132 | 2026-12-16 |
+| Liquidez neta (Fed - TGA - RRP) | 5856.274 | 2026-12-23 |
 
 ## Publicaciones macroeconómicas recientes
 
 | Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |
 |---|---|---|---|---|---|---|---|---|
-| todo el día | Coincident Indicator | 0.0% | 0.4% | -0.4 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| todo el día | Leading Index (variante sin identificar) | 0.2% | 0.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| todo el día | Leading Index (variante sin identificar) | 117.1 | 117.3 | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | Tokyo Core CPI | 3.1% | 3.2% | -0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | Unemployment Rate | 2.5% | 2.4% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 07:15 | Spanish Consumer Confidence | 85.3 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 12:00 | 4-Week Bill Auction | 4.165% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 12:00 | 8-Week Bill Auction | 4.295% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | CPI Tokyo Ex Food & Energy | 2.4% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | Jobs/applications ratio | 1.20 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | Tokyo CPI | 3.1% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 24/12 20:30 | CPI Tokyo Ex Food and Energy | -0.1% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 04:00 | German Import Price Index (variante sin identificar) | -0.3% | -0.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 05:00 | Spanish GDP (variante sin identificar) | 0.7% | 0.6% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 05:00 | Spanish GDP (variante sin identificar) | 2.7% | 2.7% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:00 | Building Permits (variante sin identificar) | -6.4% | -8.2% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:00 | Building Permits (variante sin identificar) | 1.214M | 1.191M | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Core Durable Goods Orders | -0.2% | 0.4% | -0.6 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Core PCE Price Index (variante sin identificar) | 0.2% | 0.2% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Core PCE Price Index (variante sin identificar) | 3.4% | 3.4% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Core PCE Prices | 2.60% | 2.50% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Corporate Profits | 3.7% | 3.8% | -0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Durable Goods Orders | -1.6% | -0.7% | -0.9 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | GDP | 4.3% | 4.3% | +0 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | GDP Price Index | 2.0% | 1.8% | +0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | GDP Sales | 2.4% | 2.6% | -0.2 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | Initial Jobless Claims | 181K | 190K | -9000 K | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | PCE Price index | 3.8% | 3.7% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | PCE price index | 0.1% | 0.1% | +0 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
-| 23/12 10:30 | PCE Prices | 2.2% | 2.1% | +0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 10:30 | Goods Trade Balance | -162.70B | -145.70B | -1.7e+10 B | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 10:30 | Wholesale Inventories | 0.2% | 0.5% | -0.3 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 10:30 | Retail Inventories Ex Auto | -0.3% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production | 0.2% | 1.3% | -1.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Retail Sales | 2.2% | 2.7% | -0.5 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production forecast 1m ahead | 2.4% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production forecast 2m ahead | 13.6% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Large Retailers' Sales | -0.9% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Large Scale Retail Sales | -1.0% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
 
 ## Eventos vinculados y reacción observada
 
@@ -377,40 +356,31 @@ Una reacción de precios no demuestra causalidad.
 
 | Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
 |---|---|---:|---:|---|---|
-| 2026-12-23 | EIA Weekly Refinery Utilization Rates | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.08% / +1.07% / +6.93% |
-| 2026-12-23 | Gasoline Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.08% / +1.07% / +6.93% |
-| 2026-12-23 | Natural Gas Storage | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.21% / +0.42% / +6.51% |
-| 2026-12-23 | 5-Year TIPS Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
-| 2026-12-23 | U.S. Baker Hughes Oil Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
-| 2026-12-23 | U.S. Baker Hughes Total Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.15% / -0.07% / +5.65% |
-| 2026-12-23 | Atlanta Fed GDPNow | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.03% / +0.26% / +4.15% |
-| 2026-12-23 | Corporate Services Price Index (CSPI) | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
-| 2026-12-23 | Foreign Bonds Buying | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
 | 2026-12-23 | Foreign Investments in Japanese Stocks | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.14% / -0.07% / +4.77% |
 | 2026-12-23 | 2-Year JGB Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.15% / +0.42% / +4.76% |
 | 2026-12-24 | Spanish Consumer Confidence | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.00% / -0.14% / +4.36% |
 | 2026-12-24 | 4-Week Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +1.70% / +0.65% / +0.88% |
 | 2026-12-24 | 8-Week Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +1.70% / +0.65% / +0.88% |
-| 2026-12-24 | CPI Tokyo Ex Food & Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
-| 2026-12-24 | Jobs/applications ratio | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
-| 2026-12-24 | Tokyo Core CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
-| 2026-12-24 | Tokyo CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
-| 2026-12-24 | CPI Tokyo Ex Food and Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
-| 2026-12-24 | Unemployment Rate | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / pendiente |
+| 2026-12-24 | CPI Tokyo Ex Food & Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-24 | Jobs/applications ratio | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-24 | Tokyo Core CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-24 | Tokyo CPI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-24 | CPI Tokyo Ex Food and Energy | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-24 | Unemployment Rate | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.39% / +0.15% / +1.51% |
+| 2026-12-27 | Industrial Production | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-27 | Industrial Production forecast 1m ahead | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-27 | Industrial Production forecast 2m ahead | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-27 | Large Retailers' Sales | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-27 | Large Scale Retail Sales | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-27 | Retail Sales | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.20% / -0.35% / pendiente |
+| 2026-12-28 | Goods Trade Balance | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.68% / -0.22% / pendiente |
+| 2026-12-28 | Retail Inventories Ex Auto | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.68% / -0.22% / pendiente |
+| 2026-12-28 | Wholesale Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.68% / -0.22% / pendiente |
 
 ## Historial de publicaciones observadas
 
 | Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
 |---|---|---|---|---|---|
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · EIA Weekly Refinery Utilization Rates | 1.3% | -0.8% | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Gasoline Inventories | 0.877M | 3.109M | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Natural Gas Storage | -101B | -55B | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · 5-Year TIPS Auction | 2.712% | 2.367% | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · U.S. Baker Hughes Oil Rig Count | 477 | 476 | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · U.S. Baker Hughes Total Rig Count | 614 | 612 | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | EE. UU. · Atlanta Fed GDPNow | 0.8% | 1.5% | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Corporate Services Price Index (CSPI) | 3.7% | 4.2% | Primera observación |
-| 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Foreign Bonds Buying | -1,361.7B | 621.7B | Primera observación |
 | 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · Foreign Investments in Japanese Stocks | 248.8B | -546.0B | Primera observación |
 | 2026-12-24T19:30:37+00:00 | 2026-12-23 | Japón · 2-Year JGB Auction | 1.897% | 1.820% | Primera observación |
 | 2026-12-25T17:12:28+00:00 | 2026-12-24 | España · Spanish Consumer Confidence | 85.3 | 78.0 | Primera observación |
@@ -422,12 +392,21 @@ Una reacción de precios no demuestra causalidad.
 | 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Tokyo CPI | 3.1% | 2.8% | Primera observación |
 | 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · CPI Tokyo Ex Food and Energy | -0.1% | 0.0% | Primera observación |
 | 2026-12-25T17:12:28+00:00 | 2026-12-24 | Japón · Unemployment Rate | 2.5% | 2.4% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Industrial Production | 0.2% | -1.4% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Industrial Production forecast 1m ahead | 2.4% | 3.9% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Industrial Production forecast 2m ahead | 13.6% | -1.1% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Large Retailers' Sales | -0.9% | 1.9% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Large Scale Retail Sales | -1.0% | 2.0% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-27 | Japón · Retail Sales | 2.2% | 3.7% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-28 | EE. UU. · Goods Trade Balance | -162.70B | -149.68B | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-28 | EE. UU. · Retail Inventories Ex Auto | -0.3% | 0.5% | Primera observación |
+| 2026-12-28T22:18:30+00:00 | 2026-12-28 | EE. UU. · Wholesale Inventories | 0.2% | 1.1% | Primera observación |
 
 ## Versiones observadas de series oficiales BLS
 
 Fuente primaria: BLS.
 
-Última consulta exitosa: 2026-12-25T17:12:28+00:00.
+Última consulta exitosa: 2026-12-28T22:18:31+00:00.
 
 | Serie | Período | Valor | Estado | Observado UTC |
 |---|---|---:|---|---|
@@ -446,16 +425,11 @@ Fuente primaria: BLS.
 
 | Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-24 | HUBG | 0.49 | 0.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-24 | QUIT | -0.28 | -0.17 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-24 | UXIN | -0.03 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-24 | ICG | 0.17 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-24 | BZAI | -0.14 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-25 | SIDU | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-25 | OTLK | — | -0.08 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-25 | PVL | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-25 | AAME | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
-| 2026-12-25 | SCLX | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | HTT | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | AIV | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | LOT | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | ENGN | — | -0.53 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | GDEV | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
 
 El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
 
@@ -464,80 +438,52 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
 Sin presentaciones en la ventana.
 
-## Factores · Ken French (retornos mensuales en %)
-
-Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
-
-### FF3
-
-| Mes | Mkt-RF | SMB | HML | RF |
-|---|---|---|---|---|
-| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
-| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
-| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
-
-### FF5
-
-| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
-|---|---|---|---|---|---|---|
-| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
-| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
-| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
-
-### MOM
-
-| Mes | Mom |
-|---|---|
-| 2026-08 | −5,94 |
-| 2026-09 | 6,72 |
-| 2026-10 | −6,16 |
-
 ## Cripto
 
-- BTC (USD): 48.443
-- BTC 24 h %: 3,14
-- Dominancia BTC %: 55,30
-- Miedo/codicia: 14
-- Funding BTC %: 0,0054
-- Liquidaciones 24 h (USD): USD 368,3 M
-- Liquidaciones 24 h, % largos: 30,00
-- Interés abierto total: USD 97,2 B (+1,95% 24 h)
-- Interés abierto BTC: USD 37,6 B (−0,12% 24 h)
-- Largos/cortos global: 50,01% largos
-- Prima Coinbase: −0,07%
-- ETF spot, última fila publicada: +412 BTC (23/12)
-- CVD BTC (barras de 15 min, del 23/12 00:00 al 24/12 21:15 UTC): futuros −USD 37,08 M · spot USD 108,20 M
-- CVD BTC (barras de 1 h, del 17/12 08:00 al 24/12 21:00 UTC): futuros USD 174,60 M · spot USD 74,45 M
-- CVD BTC (barras de 4 h, del 24/11 16:00 al 24/12 20:00 UTC): futuros −USD 8,64 B · spot −USD 916,60 M
-- Liquidaciones 24 h por activo: BTC USD 164,1 M · ETH USD 85,4 M · Acciones tokenizadas USD 12,2 M · Metales USD 2,2 M
-- Liquidaciones últimas 4 h: largos USD 66,4 M · cortos USD 9,2 M
-- Muros del libro, neto compra − venta por mercado: binance_perp USD 49,8 M · binance_spot −USD 45,0 M · okx_perp −USD 19,1 M · okx_spot −USD 5,8 M · bybit_perp USD 22,3 M · bybit_spot USD 11,0 M · coinbase_spot −USD 377,0 M · hyperliquid_perp USD 129,0 M
-- Muro más cercano: compra 48.422 (USD 1,1 M) · venta 48.500 (USD 2,9 M)
+- BTC (USD): 48.808
+- BTC 24 h %: −1,84
+- Dominancia BTC %: 55,48
+- Miedo/codicia: 12
+- Funding BTC %: 0,0060
+- Liquidaciones 24 h (USD): USD 336,0 M
+- Liquidaciones 24 h, % largos: 69,30
+- Interés abierto total: USD 96,3 B (−2,31% 24 h)
+- Interés abierto BTC: USD 35,0 B (−2,59% 24 h)
+- Largos/cortos global: 49,82% largos
+- Prima Coinbase: −0,11%
+- ETF spot, última fila publicada: +5.990 BTC (24/12)
+- CVD BTC (barras de 15 min, del 27/12 00:00 al 28/12 21:15 UTC): futuros USD 420,80 M · spot −USD 53,51 M
+- CVD BTC (barras de 1 h, del 21/12 08:00 al 28/12 21:00 UTC): futuros USD 1,49 B · spot USD 101,30 M
+- CVD BTC (barras de 4 h, del 28/11 16:00 al 28/12 20:00 UTC): futuros −USD 7,58 B · spot −USD 778,70 M
+- Liquidaciones 24 h por activo: BTC USD 130,6 M · ETH USD 59,1 M · Acciones tokenizadas USD 18,4 M · Metales USD 2,8 M
+- Liquidaciones últimas 4 h: largos USD 15,3 M · cortos USD 37,2 M
+- Muros del libro, neto compra − venta por mercado: binance_perp USD 9,8 M · binance_spot −USD 119,0 M · okx_perp −USD 20,3 M · okx_spot −USD 7,0 M · bybit_perp USD 72,4 M · bybit_spot USD 8,6 M · coinbase_spot −USD 389,0 M · hyperliquid_perp USD 72,5 M
+- Muro más cercano: compra 48.772 (USD 1,5 M) · venta 48.861 (USD 1,1 M)
 
-On-chain BTC (dato del 23/12):
+On-chain BTC (dato del 27/12):
 
-- Direcciones activas: 618.660
-- Direcciones en ganancia: 55,8%
-- Direcciones en pérdida: 25.260.417
-- Ballenas (≥1.000 BTC): 1.318
-- Oferta sin mover hace 1 año o más: 62,92%
+- Direcciones activas: 521.817
+- Direcciones en ganancia: 57,8%
+- Direcciones en pérdida: 24.136.256
+- Ballenas (≥1.000 BTC): 1.337
+- Oferta sin mover hace 1 año o más: 63,04%
 
 ## Cripto institucional
 
-ETF spot de BTC (última fila publicada: 23/12):
+ETF spot de BTC (última fila publicada: 24/12):
 
-- Flujo diario: +412 BTC (USD 19,80 M)
-- Activos netos: USD 68,88 B
-- Flujo neto acumulado: USD 49,25 B
-- Volumen diario: USD 2,30 B
+- Flujo diario: +5.990 BTC (USD 281,70 M)
+- Activos netos: USD 66,65 B
+- Flujo neto acumulado: USD 49,53 B
+- Volumen diario: USD 1,86 B
 
 | Fondo | AUM | Participación |
 |---|---:|---:|
-| IBIT | USD 33,17 B | 48,1% |
-| FBTC | USD 14,92 B | 21,7% |
-| GBTC | USD 5,47 B | 7,9% |
-| BTC | USD 5,42 B | 7,9% |
-| TBIT | USD 3,61 B | 5,2% |
+| IBIT | USD 33,17 B | 49,8% |
+| FBTC | USD 14,92 B | 22,4% |
+| GBTC | USD 5,59 B | 8,4% |
+| BTC | USD 5,42 B | 8,1% |
+| BITB | USD 2,53 B | 3,8% |
 
 CME, posiciones COT de la CFTC (reporte semanal, dato del 21/12; en contratos, largos − cortos):
 
@@ -545,97 +491,57 @@ CME, posiciones COT de la CFTC (reporte semanal, dato del 21/12; en contratos, l
 - Gestores de activos, neto: +1.886
 - Interés abierto: 17.633 (−3.036 en la semana)
 
-Reservas de BTC en exchanges (total 2.690.803 BTC):
+Reservas de BTC en exchanges (total 2.686.241 BTC):
 
 | Exchange | Saldo BTC | 24 h | 7 d | 30 d |
 |---|---:|---:|---:|---:|
-| Coinbase | 823.952 | +4.877 | −1.745 | −30.392 |
-| Binance | 708.132 | +1.639 | — | +12.087 |
+| Coinbase | 824.177 | +1.122 | −292 | −28.455 |
+| Binance | 709.092 | +207 | — | +8.226 |
 
-Saldo en BTC de los 15 exchanges con mayor reserva: Coinbase Pro 823.952 · Binance 708.132 · Bitfinex 437.850 · Kraken 224.658 · OKX 188.947 · Gemini 80.085 · Bybit 79.000 · bitFlyer 54.219 · Bitget 34.343 · Gate 28.767 · KuCoin 7.574 · Coinone 7.270 · Bithumb 6.883 · Bitstamp 6.595 · Poloniex 2.529
+Saldo en BTC de los 15 exchanges con mayor reserva: Coinbase Pro 824.177 · Binance 709.092 · Bitfinex 434.924 · Kraken 226.057 · OKX 187.101 · Gemini 80.786 · Bybit 76.802 · bitFlyer 54.234 · Bitget 34.343 · Gate 28.520 · KuCoin 7.336 · Coinone 7.271 · Bithumb 6.685 · Bitstamp 6.380 · Poloniex 2.532
 
 Opciones BTC:
 
-- Interés abierto calls / puts: 57,62% / 42,38%
-- Volumen 24 h en calls: 56,85%
-- Contrato con mayor interés abierto: Call BTC USD 80.000, vence 25/12/26 (Deribit) (8.259 BTC)
-- Contrato con mayor volumen: Call BTC USD 60.000, vence 26/03/27 (Deribit) (2.256 BTC)
+- Interés abierto calls / puts: 54,95% / 45,05%
+- Volumen 24 h en calls: 57,19%
+- Contrato con mayor interés abierto: Call BTC USD 70.000, vence 24/09/27 (Deribit) (7.335 BTC)
+- Contrato con mayor volumen: Call BTC USD 65.000, vence 26/03/27 (Deribit) (1.816 BTC)
 
-ETF spot de ETH (última fila publicada 2026-12-23):
+ETF spot de ETH (última fila publicada 2026-12-24):
 
-- Flujo del día: −8.860 ETH
+- Flujo del día: +23.860 ETH
 - Activos totales: USD 14,44 B
-- Mayor salida del día: ETHA (−8.860 ETH)
 
 Renta variable según CoinGlass:
 
-- SPY: USD 739,66 (+0,79%)
-- QQQ: USD 679,63 (+0,53%)
-- DIA: USD 504,06 (+0,87%)
-- IWM: USD 267,85 (+0,49%)
-- NVDA: (+0,72%), perpetuo −0,11%
-- MU: (−1,41%)
-- GOOGL: (+1,21%)
-- SNDK: (+0,17%)
-- Acciones que suben / bajan: 7.961 / 2.691
-
-## Cripto radar · top 20 (datos del 24/12)
-
-- Capitalización total: USD 1,79 T
-- Volumen 24 h: USD 70,26 B
-- Dominancia BTC / ETH: 55,51% / 10,69%
-- Miedo/codicia: 12 (CoinMarketCap) · 15 (alternative.me)
-- Alt season: 35
-- RSI 4 h promedio: 60,0
-- DVOL BTC, volatilidad implícita: 62,65 (cierre previo 63,02)
-- DVOL ETH, volatilidad implícita: 71,44 (cierre previo 71,38)
-- Cuentas largas por corta BTC (OKX): 1,63, hace 24 h 2,37
-- Cuentas largas por corta ETH (OKX): 2,20, hace 24 h 2,60
-- OKX BTC: interés abierto USD 1,67 B, funding anualizado 2,82%
-- OKX ETH: interés abierto USD 1,03 B, funding anualizado 2,67%
-- OKX SOL: interés abierto USD 172,17 M, funding anualizado 2,36%
-- OKX XRP: interés abierto USD 71,27 M, funding anualizado 10,95%
-
-| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
-|---|---|---|---|---|---|---|---|
-| 1 | BTC (Bitcoin) | 49.532,43 | +5,09% | +11,23% | −16,20% | 65,5 | USD 997,07 B |
-| 2 | ETH (Ethereum) | 1.568,45 | +2,38% | +10,08% | −5,29% | 58,7 | USD 191,88 B |
-| 3 | USDT (Tether USDt) | 0,9994 | +0,04% | +0,12% | +0,08% | — | USD 169,82 B |
-| 4 | USDC (USDC) | 0,9998 | −0,02% | +0,02% | −0,01% | — | USD 69,24 B |
-| 5 | BNB (BNB) | 464,05 | +2,31% | +6,94% | −14,20% | 60,3 | USD 61,03 B |
-| 6 | XRP (XRP) | 0,8156 | +5,41% | +7,01% | −10,70% | 63,9 | USD 51,99 B |
-| 7 | SOL (Solana) | 61,48 | +4,03% | +11,04% | −10,35% | 61,2 | USD 36,68 B |
-| 8 | TRX (TRON) | 0,2857 | +0,44% | +2,43% | −7,04% | — | USD 27,17 B |
-| 9 | HYPE (Hyperliquid) | 70,23 | +2,69% | +12,48% | +19,47% | — | USD 17,55 B |
-| 10 | ZEC (Zcash) | 810,73 | +14,83% | +25,00% | +11,22% | — | USD 13,81 B |
-| 11 | LEO (UNUS SED LEO) | 8,8848 | −0,03% | −1,01% | −1,93% | — | USD 8,17 B |
-| 12 | DOGE (Dogecoin) | 0,0501 | +0,82% | +9,69% | −8,00% | 56,1 | USD 7,89 B |
-| 13 | XMR (Monero) | 390,03 | +4,11% | +9,97% | −22,62% | — | USD 7,35 B |
-| 14 | LINK (Chainlink) | 7,9509 | +2,21% | +5,82% | −8,89% | 57,9 | USD 6,19 B |
-| 15 | USDe (Ethena USDe) | 0,9998 | +0,01% | +0,04% | −0,01% | — | USD 5,37 B |
-| 16 | ADA (Cardano) | 0,1311 | +2,83% | +2,16% | −7,69% | 56,5 | USD 4,83 B |
-| 17 | XLM (Stellar) | 0,1200 | +4,89% | +1,26% | −1,83% | — | USD 4,29 B |
-| 18 | DAI (Dai) | 0,9998 | +0,04% | +0,01% | +0,00% | — | USD 4,24 B |
-| 19 | BCH (Bitcoin Cash) | 184,52 | +0,73% | +3,21% | −5,69% | — | USD 3,72 B |
-| 20 | CC (Canton) | 0,0830 | +5,29% | +13,46% | +12,56% | — | USD 3,34 B |
+- SPY: USD 738,58 (−0,22%)
+- QQQ: USD 678,67 (−0,32%)
+- DIA: USD 504,08 (−0,09%)
+- IWM: USD 267,21 (−0,32%)
+- NVDA: (+0,01%), perpetuo −1,06%
+- MU: (−1,83%)
+- GOOGL: (−0,94%)
+- SNDK: (+0,27%)
+- Acciones que suben / bajan: 3.825 / 7.092
 
 ## Agenda próxima (hora de Buenos Aires)
 
+- mié 30/12 16:00 · EE. UU. · FOMC Meeting Minutes · importancia alta (consenso —, anterior —)
 - 01/01 · Feriado: la bolsa de Nueva York no abre
 
 ## Curvas de rendimientos: hoy, hace una semana y hace un mes
 
 | País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |
 |---|---|---:|---:|---:|
-| EE. UU. | 3M | 4,442 | +4,8 | +16,4 |
-| EE. UU. | 6M | 4,672 | +5,7 | +17,6 |
-| EE. UU. | 2Y | 4,855 | +3,6 | +16,4 |
-| EE. UU. | 10Y | 5,028 | +3,5 | +9,6 |
-| EE. UU. | 30Y | 5,432 | +5,3 | +11,3 |
-| Japón | 3Y | 1,324 | −7,5 | +1,5 |
-| Japón | 10Y | 2,733 | +6,6 | +1,1 |
-| Japón | 30Y | 3,995 | +10,4 | +4,9 |
-| Japón | 40Y | 4,159 | +12,1 | +2,5 |
+| EE. UU. | 3M | 4,426 | +1,3 | +16,3 |
+| EE. UU. | 6M | 4,666 | +2,4 | +17,2 |
+| EE. UU. | 2Y | 4,854 | −0,8 | +14,4 |
+| EE. UU. | 10Y | 5,032 | +1,4 | +9,6 |
+| EE. UU. | 30Y | 5,434 | +3,0 | +10,7 |
+| Japón | 3Y | 1,350 | −7,2 | +7,9 |
+| Japón | 10Y | 2,720 | +1,2 | +8,3 |
+| Japón | 30Y | 4,027 | +8,0 | +16,8 |
+| Japón | 40Y | 4,194 | +8,1 | +11,4 |
 
 ## Tráfico por estrechos marítimos (semana al 20/12)
 
@@ -665,116 +571,117 @@ Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elabora
 - Fin de 2028: 4,1% (anterior 3,9%)
 - Fin de 2029: 3,6% (anterior 3,6%)
 - Largo plazo: 3,4% (anterior 3,2%)
-- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 35%, en el rango 35%, por encima 30%; Polymarket, por debajo 47%, en el rango 28%, por encima 25%.
+- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 33%, en el rango 33%, por encima 34%; Polymarket, por debajo 45%, en el rango 28%, por encima 28%.
 
-## Contexto del mes (30 sesiones)
+## Contexto del mes (31 sesiones)
 
-- **Régimen.** El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 23 sesiones así. El score fue de −26,3 a −38,3.
+- **Régimen.** El MRI pasó de NEUTRAL a SLOWDOWN en la lectura del 23/11 y lleva 24 sesiones así. El score fue de −26,3 a −36,2.
 - **Condiciones.** El FCI fue de −0,71 a −1,43: condiciones financieras más tensas.
-- **Semáforo.** El semáforo del informe estuvo en rojo en 15 de 15 lecturas disponibles desde el 04/12.
-- **Acciones.** En la ventana: SPY −1,9%, QQQ −0,1%, IWM −3,4%. SPY está −1,9% bajo su máximo del período (13/11).
-- **Tasas y dólar.** Rendimientos: el 2 años −1 pb hasta 4,86%; el 10 años −12 pb hasta 5,03%; DXY +2,6%; USDJPY +1,4%.
-- **Materias primas.** Oro −6,0%, WTI −9,0%, cobre −9,2%.
-- **Volatilidad.** El VIX se movió entre 14,83 (24/12) y 37,13 (20/11); cierra en 14,83.
-- **Cripto.** BTC −25,7% en la ventana: de USD 65.181 a USD 48.423, con máximo de USD 65.181 el 16/11 y mínimo de USD 43.966 el 16/12. Miedo/codicia promedio 10, mínimo 4.
-- **Flujos ETF.** ETF de BTC: −100.925 BTC netos en 27 días publicados; 20 con salidas.
-- **Liquidaciones.** Liquidaciones capturadas: USD 17,12 B en 29 sesiones, 59% de largos en promedio.
+- **Semáforo.** El semáforo del informe estuvo en rojo en 16 de 16 lecturas disponibles desde el 04/12.
+- **Acciones.** En la ventana: SPY −2,1%, QQQ −0,2%, IWM −3,7%. SPY está −2,1% bajo su máximo del período (13/11).
+- **Tasas y dólar.** Rendimientos: el 2 años −1 pb hasta 4,85%; el 10 años −11 pb hasta 5,03%; DXY +2,9%; USDJPY +1,9%.
+- **Materias primas.** Oro −7,1%, WTI −9,8%, cobre −9,8%.
+- **Volatilidad.** El VIX se movió entre 14,83 (24/12) y 37,13 (20/11); cierra en 15,43.
+- **Cripto.** BTC −25,2% en la ventana: de USD 65.181 a USD 48.787, con máximo de USD 65.181 el 16/11 y mínimo de USD 43.966 el 16/12. Miedo/codicia promedio 10, mínimo 4.
+- **Flujos ETF.** ETF de BTC: −94.935 BTC netos en 28 días publicados; 20 con salidas.
+- **Liquidaciones.** Liquidaciones capturadas: USD 17,46 B en 30 sesiones, 59% de largos en promedio.
 
 ## Hilos y tesis en seguimiento
 
-- Hilo **Crédito** · girado · 18/12 — retoma la mejora tras una pausa de una observación: HY 3,55% (−3 pb), IG 0,96% (−1 pb), cola CCC−BB 1.124 pb (−6 pb), al 23/12. El lunes 28/12 sale la del 24/12.
-- Hilo **Amplitud** · abierto — sin medición propia el 24/12. Reuters: NYSE 3,97 a 1 y mínimos 77 desde 198, conteo no comparable con los 95 del 23/12. RSP +0,83% contra SPY +0,71%, con semis en baja y volumen de feriado.
-- Hilo **Fed dura** · abierto · desde la suba del 09/12 — 88% para una suba en enero, sin cambio; 10 años 5,03%. PCE subyacente 3,4%; estimación del 4T en 0,8%. Minutas el 30/12.
-- Hilo **Demanda spot BTC** · girado · 24/12 — apareció la compra: contado +108,2 M desde el 22/12 contra −37,1 M en futuros. ETF +412 BTC el 23/12; falta el del 24/12. Prima Coinbase negativa 92 días.
-- Hilo **Dólar fuerte** · abierto — DXY 106,111 (−0,23%) el 24/12, con el dólar amplio en máximo de un año (18/12). Bono japonés a 30 años en 4,02% (24/12), primer registro oficial sobre 4%; IPC subyacente de Tokio 3,1%.
-- Hilo **Crudo** · girado · 23/12 — Brent 90,80 y WTI 80,93 el 24/12, quietos pese a los ataques en Ormuz. Inflación implícita 2,17%.
-- Tesis **T1 · Cola de crédito frena la reentrada** · debilitada; la cola empezó a acompañar el 23/12.
-- Tesis **T3 · BTC vulnerable a purga de largos** · debilitada el 24/12 — contado comprador, ETF en entrada y minoristas en 1,60 largos por corto (desde 2,54). Un solo cierre; revisar el 28/12.
-- Tesis **T4 · Dispersión tecnología vs consumo básico** · descriptiva; XLK +0,17% contra XLP +0,72% el 24/12.
-- Tesis **T7 · Fondeo a un día como tensión nueva** · sin señal — SOFR 4,19% (23/12). Sin mecanismo demostrado.
+- Hilo **Crédito** · girado · 18/12 — sigue la mejora, menos pareja: HY 3,53% (−2 pb), IG 0,96% sin cambio y cola CCC−BB 1.130 pb (+6 pb), al 24/12.
+- Hilo **Amplitud** · abierto — medición parcial el 28/12: 61 mínimos y 25 máximos en NYSE, desde 95 mínimos el 23/12. Bajaron 55 de 79 activos seguidos. RSP −0,06% contra SPY −0,21%, con volumen de feriado.
+- Hilo **Fed dura** · abierto · desde la suba del 09/12 — 88% para una suba en enero, sin cambio; 10 años 5,03%. PIB del 4T sobre 1,5%: 34% en Kalshi, desde 56%. Minutas el 30/12.
+- Hilo **Demanda spot BTC** · abierto — la compra del 24/12 no siguió: contado −53,5 M desde el 26/12 contra +420,8 M en futuros. ETF +5.990 BTC el 24/12, segunda entrada. Prima Coinbase negativa 96 días.
+- Hilo **Dólar fuerte** · abierto — DXY 106,445 (+0,30%) y yen 162,73 el 28/12. Bono japonés a 30 años en 4,03% (25/12). Oro −1,17%.
+- Hilo **Crudo** · girado · 23/12 — Brent 90,15 y WTI 79,89 el 28/12, en baja pese al ataque de EE. UU. a Cuba. Inflación implícita 2,17%.
+- Tesis **T1 · Cola de crédito frena la reentrada** · debilitada; la cola acompañó el 23/12 y volvió a ampliarse el 24/12.
+- Tesis **T3 · BTC vulnerable a purga de largos** · debilitada, sin confirmar — el cierre del 28/12 fue mixto, con ETF en entrada, contado vendedor, 69% de liquidaciones en largos y minoristas en 1,74 largos por corto.
+- Tesis **T4 · Dispersión tecnología vs consumo básico** · descriptiva; XLK −0,13% contra XLP +0,28% el 28/12.
+- Tesis **T7 · Fondeo a un día como tensión nueva** · en observación — SOFR 4,22% (24/12), máximo de un año cerca del cierre de año. Sin mecanismo demostrado.
 
-## Mercados de predicción (Kalshi y Polymarket · captura 24/12)
+## Mercados de predicción (Kalshi y Polymarket · captura 28/12)
 
-Cada par de cifras es Kalshi / Polymarket. pb acumulados: movimiento esperado de la tasa sumado desde la próxima reunión (probabilidad × puntos básicos). «vs anterior» compara con la captura del 23/12.
+Cada par de cifras es Kalshi / Polymarket. pb acumulados: movimiento esperado de la tasa sumado desde la próxima reunión (probabilidad × puntos básicos). «vs anterior» compara con la captura del 24/12.
 
 Senda de la Fed:
-- Reunión 2027-01: suba de 25 pb 88% / 88%, sin cambios 13% / 12%, recorte de 25 pb n/d% / 0,5%; pb acumulados 23,0 / 22,1. Vs anterior: suba de 25 pb 0,0 pts / 0,0 pts; acumulado +0,4 pb / 0,0 pb.
-- Reunión 2027-03: suba de 25 pb 62% / 63%, sin cambios 35% / 34%, recorte de 25 pb 4,0% / 3,0%; pb acumulados 37,5 / 37,1. Vs anterior: suba de 25 pb +1,0 pts / +2,0 pts; acumulado +1,4 pb / +0,5 pb.
-- Reunión 2027-04: suba de 25 pb 24% / 26%, sin cambios 63% / 65%, recorte de 25 pb 7,0% / 9,0%; pb acumulados 41,8 / 40,9. Vs anterior: suba de 25 pb 0,0 pts / 0,0 pts; acumulado +1,4 pb / +0,5 pb.
-- Serie de pb acumulados hasta la última reunión (Kalshi): 14/12 35,8*, 15/12 35,5*, 16/12 35,4*, 17/12 38,5*, 18/12 39,6*, 19/12 37,2, 21/12 38,2, 22/12 40,5, 23/12 40,4, 24/12 41,8. * = reconstruido.
+- Reunión 2027-01: suba de 25 pb 88% / 89%, sin cambios 11% / 11%, recorte de 25 pb 0,5% / 0,5%; pb acumulados 22,6 / 22,4. Vs anterior: suba de 25 pb 0,0 pts / +1,0 pts; acumulado −0,4 pb / +0,3 pb.
+- Reunión 2027-03: suba de 25 pb 62% / 63%, sin cambios 37% / 34%, recorte de 25 pb 4,0% / 3,0%; pb acumulados 37,1 / 37,4. Vs anterior: suba de 25 pb 0,0 pts / 0,0 pts; acumulado −0,4 pb / +0,3 pb.
+- Reunión 2027-04: suba de 25 pb 30% / 32%, sin cambios 61% / 59%, recorte de 25 pb 8,0% / 7,0%; pb acumulados 41,9 / 43,7. Vs anterior: suba de 25 pb +6,0 pts / +6,0 pts; acumulado +0,1 pb / +2,8 pb.
+- Serie de pb acumulados hasta la última reunión (Kalshi): 15/12 35,5*, 16/12 35,4*, 17/12 38,5*, 18/12 39,6*, 19/12 37,2, 21/12 38,2, 22/12 40,5, 23/12 40,4, 24/12 41,8, 28/12 41,9. * = reconstruido.
 
 Próximo dato, probabilidad por resultado (solo resultados con 5% o más en alguna plataforma; en Kalshi se deriva de sus escalones «por encima de X»):
-- CPI interanual: hasta 3,2% n/d / 19%; 3,3% 43% / 41%; 3,4% 31% / 31%.
-- CPI núcleo interanual: 2,7% n/d / 10%; 2,8% 31% / 30%; 2,9% 42% / 40%; 3,0% n/d / 15%.
-- CPI mensual: −0,2% n/d / 11%; −0,1% 39% / 37%; 0,0% 37% / 36%; 0,1% n/d / 8%.
-- Desempleo: 3,9% n/d / 22%; 4,0% 29% / 38%; 4,1% 40% / 32%; 4,2% o más n/d / 5%.
-- Nóminas: hasta 0 mil n/d / 14%; 0–25 mil n/d / 9%; 25–50 mil n/d / 11%; 50–75 mil 13% / 12%; 75–100 mil 14% / 16%; 100–125 mil n/d / 14%; 125 mil o más n/d / 24%.
+- CPI interanual: hasta 3,2% n/d / 18%; 3,3% 46% / 43%; 3,4% 31% / 31%.
+- CPI núcleo interanual: 2,7% 10% / 10%; 2,8% 33% / 32%; 2,9% 43% / 41%; 3,0% 10% / 12%.
+- CPI mensual: −0,2% 10% / 11%; −0,1% 43% / 41%; 0,0% 35% / 38%; 0,1% 8% / 6%.
+- Desempleo: 3,9% 14% / 20%; 4,0% 42% / 40%; 4,1% 35% / 32%.
+- Nóminas: hasta 0 mil n/d / 11%; 0–25 mil 16% / 14%; 25–50 mil 10% / 7%; 50–75 mil 10% / 14%; 75–100 mil n/d / 16%; 100–125 mil n/d / 11%; 125 mil o más n/d / 28%.
 
 Recesión en EE. UU. (las plataformas usan reglas distintas):
-- 2026, kalshi: 1,0% (vs anterior 0,0 pts). Regla: NBER.
-- 2027, kalshi: 26,9% (vs anterior −1,3 pts). Regla: NBER.
-- 2027, polymarket: 31,0% (vs anterior +1,0 pts). Regla: Sí si hay dos trimestres seguidos de PIB real negativo (T2 2025 a T4 2027, BEA) o el NBER anuncia recesión en 2025-2027 antes del avance del T4 2027.
+- 2027, kalshi: 27,5% (vs anterior +0,6 pts). Regla: NBER.
+- 2026, polymarket: 1,0%. Regla: Sí si hay dos trimestres seguidos de PBI real negativo entre T2 2025 y T4 2026 o si el NBER anuncia una recesión en 2025-2026.
+- 2027, polymarket: 30,0% (vs anterior −1,0 pts). Regla: Sí si hay dos trimestres seguidos de PBI real negativo entre T2 2025 y T4 2027 o si el NBER anuncia una recesión en 2025-2027.
 
 Mercados (Kalshi, solo rangos con 5% o más):
-- BTC al cierre del año: 40–45 mil USD 12,2%; 45–50 mil USD 46,8%; 50–55 mil USD 30,3%.
-- BTC por debajo de, en algún momento del año: 40 mil USD 7%; 35 mil USD 2%; 30 mil USD 2%; 40 mil USD 6%; 35 mil USD 2%; 30 mil USD 1%.
-- S&P 500 al cierre del año: 7.200–7.400 24%; 7.400–7.600 60%; 7.600–7.800 13%.
+- BTC al cierre del año: 40–45 mil USD 9,6%; 45–50 mil USD 56,7%; 50–55 mil USD 27,2%.
+- BTC por debajo de, en algún momento del año: 40 mil USD 3%; 40 mil USD 2%; 35 mil USD 1%.
+- S&P 500 al cierre del año: 7.200–7.400 31%; 7.400–7.600 61%.
 
-- Brechas de 5 puntos o más entre plataformas: Desempleo, más de 4,0%: Kalshi 45,0% / Polymarket 37,0% (−8,0 pts); Nóminas, más de 75 mil puestos: Kalshi 46,0% / Polymarket 54,0% (+8,0 pts); Nóminas, más de 50 mil puestos: Kalshi 59,0% / Polymarket 66,0% (+7,0 pts); Nóminas, más de 100 mil puestos: Kalshi 32,0% / Polymarket 38,0% (+6,0 pts).
+- Brechas de 5 puntos o más entre plataformas: ninguna.
 - Son probabilidades publicadas por cada plataforma, no pronósticos propios ni recomendaciones.
 
 ## Lectura del día
 
 ### Resumen
 
-**Rojo, crédito en mejora, vector al alza.** El S&P 500 ganó 0,71% hasta 7.430,93 en media rueda, con los 11 sectores arriba y los semiconductores en baja. El crédito oficial retomó la mejora: el HY, high yield, bajó 3 pb hasta 3,55% (23/12). El bono japonés a 30 años superó 4% por primera vez en el registro oficial. BTC subió con compra de contado. No cambió el fondo: el HY sigue caro, la amplitud quedó sin medición propia y el volumen fue de feriado.
+**Rojo, crédito en mejora, vector al alza: semáforo sin revisión del día, se mantiene el del 24/12.** EE. UU. atacó Cuba en la madrugada y el mercado reaccionó poco: SPY cedió 0,21% y el crudo terminó en baja. Cedieron más el oro, −1,17%, y BTC, −1,84%, con el dólar en alza. El crédito oficial sumó otra mejora: el HY, high yield, bajó 2 pb hasta 3,53% (24/12). La cola no acompañó. El fondo no cambió: tasas altas, amplitud floja y volumen de feriado.
 
 ### Cuadrante macro
 
-**Desaceleración con política restrictiva, sin datos nuevos de actividad en EE. UU.** La tasa real a 10 años sigue alta, 2,86% (22/12), y la inflación implícita en calma, 2,17%. Los mercados de predicción mantienen 88% para una suba de la Fed en enero. En Tokio, el IPC subyacente dio 3,1%, contra 3,2% esperado y 2,9% anterior.
+**Desaceleración con política restrictiva.** El déficit comercial de bienes de EE. UU. fue de USD 162.700 M, contra USD 145.700 M esperados. En Kalshi, la probabilidad de que el PIB del cuarto trimestre crezca más de 1,5% cayó de 56% a 34%, en un mercado chico. La suba de la Fed en enero sigue en 88%.
 
-- **Crédito:** IG, grado de inversión, 0,96% (−1 pb). La cola CCC−BB cedió 6 pb hasta 1.124 pb (23/12).
-- **Tasas:** 10 años 5,028% y 30 años 5,432%, ambos en alza; 2 años 4,855%. Las acciones subieron sin ayuda de los bonos. Japón a 30 años, 4,02%.
-- **Volatilidad:** VIX 14,83 (−5,42%). VVIX, volatilidad del VIX, 79,12, mínimo de un año. SKEW 152,37: la cobertura de cola sigue cara. MOVE, volatilidad de bonos, 82,72.
-- **Dólar:** DXY, índice dólar, 106,111 (−0,23%). Yen 161,934.
+- **Crédito:** IG, grado de inversión, 0,96%, sin cambio. La cola CCC−BB se amplió 6 pb hasta 1.130 pb (24/12).
+- **Tasas:** 10 años 5,032%, 2 años 4,854% y 30 años 5,434%, casi quietos. Tasa real a 10 años, 2,87% (24/12). SOFR, fondeo a un día, 4,22% (+3 pb, 24/12), máximo de un año.
+- **Volatilidad:** VIX 15,43 (+4,05%) y MOVE, volatilidad de bonos, 88,68 (+7,20%): se inquietaron más los bonos.
+- **Dólar:** DXY, índice dólar, 106,445 (+0,30%). Yen 162,730, más débil. Japón a 30 años, 4,032% (25/12).
 
 ### Acciones y amplitud
 
-Suba amplia, con poca gente. Lideraron comunicaciones XLC +1,21% e inmobiliario XLRE +1,19%; tecnología XLK fue la más débil, +0,17%. SPY +0,71%, QQQ +0,32%, IWM +0,49%. El equiponderado RSP, +0,83%, le ganó a SPY. SOXX cayó 1,47% y el software IGV subió 1,25%. En NYSE subieron 3,97 acciones por cada una que bajó y los mínimos de 52 semanas pasaron de 198 a 77, según Reuters; ese conteo no es comparable con el publicado ayer. SPY operó 0,45 veces su volumen habitual.
+Baja leve y extendida. QQQ −0,32%, IWM −0,32% y el equiponderado RSP −0,06%, otra vez mejor que SPY. De 79 acciones y fondos seguidos, bajaron 55. En NYSE hubo 61 mínimos de 52 semanas contra 25 máximos, con medición parcial. Lideraron energía XLE +0,37% y materiales XLB +0,30%; cayeron comunicaciones XLC −0,90% y consumo discrecional XLY −0,40%. Los semiconductores SOXX subieron 0,71%, con Broadcom en +1,44%; la memoria DRAM perdió 1,11%. SPY operó 0,43 veces su volumen habitual.
 
 ### Cripto
 
-- **BTC:** USD 48.423 (+3,14% en 24 h) a las 18:23; cerró el día en USD 49.186. Miedo/codicia en 14.
-- **Derivados:** funding +0,0054%. Minoristas con 1,60 largos por corto en Binance, desde 2,54: soltaron largos durante la suba.
-- **Liquidaciones:** USD 368,34 M en 24 h, 70% cortos; en las últimas 4 horas dominaron los largos.
-- **ETF:** +412 BTC el 23/12, tras dos salidas. Los de ETH perdieron 8.860 ETH.
-- **Flujo spot:** comprador por USD 108,2 M desde la noche del 22/12, contra −USD 37,1 M en futuros. Prima de Coinbase negativa por 92 días.
-- **On-chain:** 55,8% de las direcciones en ganancia (23/12), cerca del piso de cuatro años.
+- **BTC:** USD 48.787 (−1,84% en 24 h) a las 18:23. Tocó 50.469 el domingo y 47.616 el lunes. Miedo/codicia en 12.
+- **Derivados:** funding +0,0060%. Interés abierto en BTC −2,59%. Minoristas con 1,74 largos por corto en Binance, desde 1,60.
+- **Liquidaciones:** USD 336,03 M en 24 h, 69% largos; en las últimas 4 horas dominaron los cortos.
+- **ETF:** +5.990 BTC el 24/12 (USD 281,7 M), segunda entrada seguida y la mayor en diez ruedas.
+- **Flujo spot:** vendedor por USD 53,5 M desde la noche del 26/12, contra compras de USD 420,8 M en futuros. En la semana compran ambos.
+- **Libro:** más ventas que compras cerca del precio, tanto en contado como en futuros. La magnitud es inestable.
 
 ### Qué cambió hoy
 
-- **Crédito:** la pausa duró una observación. **Retoma la mejora.**
-- **T1 · cola de crédito frena la reentrada:** la cola por fin acompaña. **Sigue debilitada.**
-- **T3 · BTC vulnerable a purga de largos:** contado comprador, menos largos y ETF en positivo. **Debilitada**, con un solo cierre a favor.
-- **Demanda spot BTC:** apareció la compra que faltaba. **Girado.**
-- **Rebote angosto con tasas altas:** RSP suma 3,79% en la semana contra 5,01% de SPY; la brecha se achica. **Abierto.**
-- **Crudo:** Brent 90,80, quieto pese a los ataques en Ormuz. **Sin cambios.**
+- **Crédito:** HY mejora, IG queda quieto y la cola se amplía. **Sigue la mejora, menos pareja.**
+- **T1 · cola de crédito frena la reentrada:** la cola volvió a separarse. **Debilitada, sin cerrar.**
+- **T3 · BTC vulnerable a purga de largos:** ETF fuerte, pero contado vendedor y largos liquidados. **El segundo cierre no confirmó la mejora.**
+- **Demanda spot BTC:** la compra del 24/12 no siguió el fin de semana. **Abierto.**
+- **Rebote angosto con tasas altas:** RSP suma 1,26% en la semana contra 0,94% de SPY. **Debilitada.**
+- **T7 · fondeo a un día:** SOFR sube cerca del cierre de año. **En observación, sin señal.**
+- **Crudo:** Brent 90,15 y WTI 79,89, en baja pese al ataque. **Sin cambios.**
 
 ### Escenarios
 
 | Escenario | Peso | Qué lo confirmaría |
 |---|---|---|
-| Rebote dentro de un régimen frágil | 40% | Índice arriba, base angosta, HY caro |
+| Rebote dentro de un régimen frágil | 40% | Índice arriba, crédito caro y cola sin acompañar |
 | Rango con reparación crediticia gradual | 40% | El crédito sigue comprimiendo con volatilidad baja |
-| Reparación ordenada del riesgo | 20% | Amplitud medible, contado de BTC comprador y 10 años en baja |
+| Reparación ordenada del riesgo | 20% | Amplitud firme, contado de BTC comprador y 10 años en baja |
 
-Los pesos son juicio de mesa, no probabilidades estadísticas. Sin cambios: media rueda no alcanza para moverlos.
+Los pesos son juicio de mesa, no probabilidades estadísticas. Sin cambios.
 
-**Próximos catalizadores:** viernes 25/12, feriado. Lunes 28/12, crédito oficial del 24/12, reapertura de Tokio y subastas a 2 y 5 años. Miércoles 30/12 a las 16:00, minutas de la Fed.
+**Próximos catalizadores:** miércoles 30/12 a las 16:00, minutas de la Fed. Jueves 31/12, pedidos de desempleo. Viernes, feriado. Sin fecha: nuevos pasos en Cuba.
 
 ### Postura
 
-Defensiva, sin exposición nueva. El mercado subió con los semiconductores apagados, un dato a favor que debe repetirse con volumen normal. No se persigue el índice en máximos desde mediados de noviembre ni BTC después del salto. Se vigilan el crédito del lunes, la vuelta de la medición de amplitud y el ETF del 24/12. Plan agresivo sin exposición: el setup bajista en BTC se retiró sin activarse y no queda ninguno en vigilancia.
+Defensiva, sin exposición nueva. Que las acciones absorbieran el ataque suma, pero con tan poco volumen prueba poco. Se vigilan la cola de crédito, el fondeo de cierre de año, las minutas y si el contado de BTC vuelve a comprar. Plan agresivo sin exposición y sin novedades.
 
 *No es asesoramiento financiero.*
 
@@ -784,69 +691,67 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 
 ### Lo que movió el día
 
-- **◆ El S&P 500 suma 6,6% desde el 16/12** y unos USD 5 billones de valor, en parte por cierre de cortos (@cacus).
-- **◆ Trump dijo que firmará pronto los controles de exportación de chips de IA;** Beijing amenaza con represalias (NBC, vía @negligible_cap; @spectatorindex).
-- **◆ Mejor día del año en avances contra descensos del S&P 500** (@KevRGordon).
+- **◆ EE. UU. atacó objetivos militares en Cuba durante la madrugada;** Trump habló de una "fase uno" (@DeItaone, @WW3_Monitor).
+- **◆ El oro llegó a caer 1,6% hasta USD 3.581** por el dólar más firme; pierde 17% en el año (@FirstSquawk).
+- **◆ Wall Street cerró en rojo leve:** S&P 500 −0,18%, Nasdaq −0,34% y Dow −0,13%, cifras preliminares (@FirstSquawk).
 
-> Contraste: SPY +0,71% y equiponderado RSP +0,83%, con los 11 sectores arriba. Semiconductores SOXX −1,47%. SPY operó 0,45 veces su volumen habitual.
+> Contraste: SPY −0,21%, QQQ −0,32%, oro al contado −1,17% y DXY +0,30%. VIX 15,43 (+4,05%). SPY operó 0,43 veces su volumen habitual.
 
-### Tesoro y vivienda
+### Fed y tasas
 
-- **◆ Al Tesoro le quedan USD 471.100 M de capacidad de deuda** bajo el límite de USD 41,1 billones, al 23/12 (@FirstSquawk).
-- **◆ La hipoteca a 30 años está en 7,15%,** con cuatro semanas de caída en las solicitudes (@FinanceLancelot).
-- **▼ La vivienda está congelada:** la hipotecaria UWMC cotiza a USD 0,98, 91,4% bajo su máximo de 2021 (@FinanceLancelot).
+- **▲ La suba de la Fed en enero tiene 88% de probabilidad,** un nuevo máximo (@KobeissiLetter).
+- **◆ El interés neto de la deuda llegó a USD 1,05 billones en el año fiscal 2026,** contra USD 965.000 M de defensa (@FinanceLancelot).
 
-> Contraste: 10 años 5,028% y 30 años 5,432%, ambos en alza. Aun así, inmobiliario XLRE subió 1,19%. La lista no habló de la Fed.
+> Contraste: Kalshi marca 88% y Polymarket 89%, casi igual que el 24/12. El 10 años quedó en 5,032%, sin reacción visible al ataque.
 
-### Acciones
+### Dólar y posicionamiento
 
-- **▲ Empieza la ventana del "rally de Navidad"** (@KevRGordon); el sentimiento está en su nivel más optimista desde agosto (@Barchart).
-- **◆ Las recompras del S&P 500 van a un récord de USD 1,2 billones en 2026** y cerca de USD 1,4 billones en 2027 (@KevRGordon).
-- **◆ Las acciones ligadas a la inversión en IA pesan 85% en Taiwán,** 65% en Corea del Sur y 34% en EE. UU. (@KobeissiLetter).
-- **▼ La burbuja de IA ya se pinchó** y el regreso de las acciones meme es su final (@FinanceLancelot).
+- **▼ El índice dólar prueba la resistencia de una tendencia bajista de cuatro años y medio,** con posible tercer rechazo (@Barchart).
+- **◆ Órdenes de cierre vendedoras por USD 1.159 M en el S&P 500** (@financialjuice).
 
-> Contraste: VIX 14,83 (−5,42%). Software IGV +1,25% y memoria DRAM −1,83%.
+> Contraste: DXY 106,445 y yen en 162,730, ambos a favor del dólar. Por ahora no hay rechazo.
 
 ### Commodities
 
-- **◆ El Brent cerró en 90,80 (+0,17%) y el WTI en 80,93 (−0,44%)** (@financialjuice, @staunovo).
-- **◆ La bolsa de metales de Londres limita el diferencial del aluminio** por un estrangulamiento histórico (Bloomberg, vía @staunovo).
-- **◆ El arroz de EE. UU. sube 106,9% en 2026,** segunda mayor alza anual desde 2000 (@FinanceLancelot).
+- **◆ El Brent cerró en 90,15 (−0,72%) y el WTI en 79,89 (−1,29%),** tras un rebote inicial por el ataque (@FirstSquawk, @DeItaone).
+- **◆ La reserva estratégica de petróleo de EE. UU. está en su nivel más bajo registrado** (@staunovo).
+- **◆ El gas natural de EE. UU. cayó cerca de 14%** (vía @staunovo).
 
-> Contraste: OVX, volatilidad del petróleo, −3,29% hasta 36,79. Oro al contado +0,31%; plata, futuro, +2,26%.
+> Contraste: OVX, volatilidad del petróleo, sube apenas 1,60% hasta 37,38. El gas marca −11,88%. Energía XLE +0,37%, el mejor sector.
 
 ### Geopolítica
 
-- **◆ India reportó dos marineros desaparecidos y tres heridos** en el ataque a un petrolero cerca de Omán (@WW3_Monitor).
-- **◆ Bessent afirmó que Ormuz está abierto para todos menos Irán** y que el mundo no necesita su petróleo (@financialjuice, @FirstSquawk).
-- **◆ Rusia y Ucrania respetan en general la tregua navideña,** con violaciones denunciadas (@staunovo, @WW3_Monitor).
+- **◆ Trump dijo que no hay plazo y que "no terminamos" con Cuba;** admitió que no había inteligencia de un ataque inminente (@DeItaone).
+- **◆ Díaz-Canel puso a las fuerzas en alerta, rechazó concesiones** y dijo que Cuba no atacará a EE. UU. (@FirstSquawk, @Osint613).
+- **◆ Demócratas de la Cámara impulsan una resolución de poderes de guerra** para frenar las hostilidades (@DeItaone).
 
-> Canal a precios: el crudo no reaccionó. Defensa ITA +0,72%.
+> Canal a precios: dólar arriba, oro y BTC abajo. El crudo no sostuvo la suba y defensa ITA cedió 0,44%.
 
 ### Cripto
 
-- **◆ Sberbank abrió la compra y venta de BTC y ETH a todos sus clientes,** sin transferencias externas hasta 2027 (@beincrypto).
-- **◆ En un torneo de Bybit, solo 24,7% de las cuentas terminó en ganancia** y 43,6% de las de derivados fue liquidada al menos una vez (@beincrypto).
+- **◆ BTC cayó más de 3% tras el anuncio del ataque** (@beincrypto).
+- **◆ El robo a Coinbase fue de unos USD 87,5 M;** el atacante hizo pruebas durante 19 meses en Kraken y KuCoin (@beincrypto). El dinero sería de la empresa, no de clientes (@cacus).
+- **◆ Mt. Gox movió USD 1.660 M en BTC** (@beincrypto).
+- **◆ Bitmine recompró USD 27 M en acciones** y tiene 5% de la oferta de ETH (@beincrypto).
 
-> Contraste: BTC USD 48.423 (+3,14%), miedo/codicia en 14 y ETF con entrada de 412 BTC el 23/12. Los futuros movieron USD 171.590 M contra USD 16.950 M de contado.
+> Contraste: BTC USD 48.787 (−1,84%), miedo/codicia en 12 y 69% de las liquidaciones en largos. COIN −3,62%. Los ETF habían sumado 5.990 BTC el 24/12.
 
 ### Rumores
 
-- **◇ Irán habría lanzado 24 misiles hacia Ormuz en diez horas** (@WW3_Monitor).
-- **◇ Trump decidiría en semanas si hace falta una acción militar en Cuba** (NBC, vía @WW3_Monitor).
-- **◇ Rebote de enero en 25 acciones perdedoras del año** (@zerohedge).
-- **◇ Un "super El Niño" amenazaría la oferta de alimentos** (@FinanceLancelot).
+- **◇ Un misil ruso habría entrado en espacio aéreo finlandés** (vía @staunovo).
+- **◇ Escenarios de crudo entre USD 75 y USD 140** por la tensión con Irán (@zerohedge).
+- **◇ Una venta de BTC del gobierno de EE. UU.,** aun pequeña, sorprendería al mercado (@zerohedge).
 
-> Contraste: trigo −0,54% y soja −0,52%; los granos no acompañan la alarma.
+> Contraste: el crudo en baja no descuenta el extremo alto de ese rango.
 
 ### Contradicciones abiertas
 
-1. Bessent dice que Ormuz está abierto; la lista cuenta misiles y barcos alcanzados.
-2. Tregua comercial extendida ayer, con controles de chips por firmarse y represalias anunciadas.
-3. Optimismo en máximos desde agosto en acciones y miedo extremo en cripto.
-4. La lista celebra la IA mientras los semiconductores caen en un día en que sube casi todo.
+1. Washington justifica el ataque por una amenaza directa, y Trump admite que no había inteligencia de un ataque inminente.
+2. Hay conflicto en el Caribe y tensión con Irán, con el crudo en baja.
+3. El oro cae en un día de guerra: pesaron más el dólar y las tasas.
+4. Cuba promete no ceder y a la vez pide diálogo.
 
-**Para mañana:** ¿Trump firma los controles de chips y cómo responde China? ¿La suba amplia se repite con volumen normal? ¿El crudo sigue ignorando a Ormuz?
+**Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-25T17:49:53+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:34:04+00:00
