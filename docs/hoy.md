@@ -483,16 +483,42 @@ Sin presentaciones en la ventana.
 - CVD BTC (barras de 15 min, del 27/12 00:00 al 28/12 21:15 UTC): futuros USD 420,80 M · spot −USD 53,51 M
 - CVD BTC (barras de 1 h, del 21/12 08:00 al 28/12 21:00 UTC): futuros USD 1,49 B · spot USD 101,30 M
 - CVD BTC (barras de 4 h, del 28/11 16:00 al 28/12 20:00 UTC): futuros −USD 7,58 B · spot −USD 778,70 M
-- CVD de Coinbase spot por ventana: 15m USD 17,09 M · 1h USD 185,50 M · 4h −USD 588,60 M
 - Libro BTC, futuros agregado ±1%: desbalance compra − venta −3,2% de mediana (entre −3,6% y −0,8%)
 - Libro BTC, spot agregado ±1%: desbalance compra − venta −9,2% de mediana (entre −9,4% y −6,3%)
 - Libro BTC, Coinbase spot ±1%: desbalance compra − venta −7,0% de mediana (entre −8,3% y −6,7%)
 - Libro BTC, Binance perpetuo ±1%: desbalance compra − venta −9,4% de mediana (entre −11,3% y −0,5%)
-- Libro BTC, agregado ±0,5%: desbalance compra − venta −8,7% de mediana (entre −8,9% y +1,4%), cambió de signo
+- Libro BTC, agregado ±0,5%: desbalance compra − venta −8,7% de mediana (entre −8,9% y +1,4%), cambió de signo: sin dirección clara
+- Libro BTC agregado ±0,5%: compra USD 218,9 M · venta USD 260,9 M
+- Libro BTC agregado ±1,95%: compra 15.560 BTC · venta 14.757 BTC
 - Liquidaciones 24 h por activo: BTC USD 130,6 M · ETH USD 59,1 M · Acciones tokenizadas USD 18,4 M · Metales USD 2,8 M
 - Liquidaciones últimas 4 h: largos USD 15,3 M · cortos USD 37,2 M
 - Muros del libro, neto compra − venta por mercado: binance_perp USD 9,8 M · binance_spot −USD 119,0 M · okx_perp −USD 20,3 M · okx_spot −USD 7,0 M · bybit_perp USD 72,4 M · bybit_spot USD 8,6 M · coinbase_spot −USD 389,0 M · hyperliquid_perp USD 72,5 M
 - Muro más cercano: compra 48.772 (USD 1,5 M) · venta 48.861 (USD 1,1 M)
+
+CVD BTC por barra de 4 h (hora de Buenos Aires; compras menos ventas a mercado):
+
+| Barra | BTC | Futuros | Spot | Compras a mercado |
+|---|---:|---:|---:|---:|
+| 27/12 17:00 | −1,84% | −USD 505,6 M | −USD 54,2 M | 45,6% |
+| 27/12 21:00 | −1,37% | −USD 66,2 M | −USD 85,0 M | 48,6% |
+| 28/12 01:00 | −1,22% | −USD 215,2 M | −USD 17,5 M | 48,3% |
+| 28/12 05:00 | +0,32% | USD 40,0 M | USD 7,7 M | 50,6% |
+| 28/12 09:00 | +0,83% | USD 415,6 M | USD 18,2 M | 53,3% |
+| 28/12 13:00 | +0,08% | USD 33,5 M | −USD 6,7 M | 50,4% |
+| 28/12 17:00 (en curso) | +0,49% | USD 97,8 M | USD 9,8 M | 53,7% |
+
+CVD BTC por mercado (neto de cada ventana; las fechas de cada ventana están arriba):
+
+| Mercado | Barras de 15 min | Barras de 1 h | Barras de 4 h |
+|---|---:|---:|---:|
+| Binance perp | USD 378,3 M | USD 796,1 M | −USD 4,1 B |
+| Bybit perp | −USD 31,1 M | USD 80,3 M | −USD 940,9 M |
+| Hyperliquid perp | USD 10,2 M | USD 291,2 M | −USD 1,2 B |
+| OKX perp | USD 63,3 M | USD 326,0 M | −USD 1,3 B |
+| Binance spot | −USD 50,9 M | −USD 70,7 M | −USD 202,6 M |
+| Bybit spot | −USD 303.000 | −USD 68,2 M | −USD 33,0 M |
+| Coinbase spot | USD 17,1 M | USD 185,5 M | −USD 588,6 M |
+| OKX spot | −USD 19,4 M | USD 54,7 M | USD 45,6 M |
 
 On-chain BTC (dato del 27/12):
 
@@ -833,4 +859,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:41:02+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:44:11+00:00
