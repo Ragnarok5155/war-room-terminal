@@ -451,6 +451,210 @@ Tablero del Trader, de la más fuerte a la más débil frente al mercado en tres
 | Intel (INTC) | 57,50 | -1,6% | -2,9% | bajista | bajista | -46,7 | en tendencia |
 | Strategy (MSTR) | 62,61 | -1,6% | -21,3% | bajista | bajista | -55,9 | en tendencia |
 
+## Series oficiales (FRED)
+
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 29/12.
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.96% | 2026-12-28 |
+| BB OAS | 2.05% | 2026-12-28 |
+| B OAS | 3.93% | 2026-12-28 |
+| HY agregado OAS | 3.52% | 2026-12-28 |
+| CCC y peor OAS | 13.39% | 2026-12-28 |
+| Treasury 2Y | 4.85% | 2026-12-24 |
+| Treasury 10Y | 5.04% | 2026-12-24 |
+| Treasury 30Y | 5.43% | 2026-12-24 |
+| Curva 10Y-2Y | 0.19% | 2026-12-28 |
+| Curva 10Y-3M | 0.54% | 2026-12-28 |
+| Breakeven 10Y | 2.17% | 2026-12-28 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8966% | 2026-12-24 |
+| Fed funds efectiva | 4.14% | 2026-12-25 |
+| SOFR | 4.22% | 2026-12-28 |
+| EFFR | 4.14% | 2026-12-28 |
+| VIX | 15.43 | 2026-12-28 |
+| VXN (Nasdaq 100) | 21.02 | 2026-12-28 |
+| OVX (crudo) | 37.47 | 2026-12-28 |
+| Balance de la Fed | 6758063.0 | 2026-12-23 |
+| Cuenta del Tesoro (TGA) | 900374.0 | 2026-12-23 |
+| Reverse repo overnight | 0.725 | 2026-12-29 |
+| NFCI · condiciones financieras (Chicago Fed) | -0.438 | 2026-12-18 |
+| Estres financiero (St. Louis Fed) | -0.2358 | 2026-12-18 |
+| Brent spot (EIA) | 93.05 | 2026-12-22 |
+| WTI spot Cushing (EIA) | 86.64 | 2026-12-22 |
+| Dolar amplio (Fed) | 125.3748 | 2026-12-24 |
+| Hipoteca 30Y | 7.21% | 2026-12-24 |
+| Nasdaq Composite | 25090.63 | 2026-12-28 |
+| BTC Coinbase | 48806.21 | 2026-12-28 |
+| SKEW (Cboe) | 153.73 | 2026-12-28 |
+| VVIX (Cboe) | 78.61 | 2026-12-28 |
+| JGB 10Y (Ministerio de Finanzas) | 2.765% | 2026-12-25 |
+| JGB 30Y (Ministerio de Finanzas) | 4.032% | 2026-12-25 |
+| JGB 40Y (Ministerio de Finanzas) | 4.079% | 2026-12-25 |
+| Distancia CCC - BB | 1134.0 | 2026-12-28 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.87% | 2026-12-24 |
+| Spread Brent - WTI spot (EIA) | 6.409999999999997 | 2026-12-22 |
+| Liquidez neta (Fed - TGA - RRP) | 5856.274 | 2026-12-23 |
+
+## Publicaciones macroeconómicas recientes
+
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |
+|---|---|---|---|---|---|---|---|---|
+| 28/12 10:30 | Goods Trade Balance | -162.70B | -145.70B | -1.7e+10 B | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 10:30 | Wholesale Inventories | 0.2% | 0.5% | -0.3 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 12:30 | Dallas Fed Mfg Business Index | -1.9 | 5.0 | -6.9  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 15:00 | 3-Month Bill Auction | 4.365% | 4.311% | +0.054 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 10:30 | Retail Inventories Ex Auto | -0.3% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 13:30 | 2-Year Note Auction | 4.864% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 13:30 | 6-Month Bill Auction | 4.510% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 15:00 | 5-Year Note Auction | 4.888% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Aluminium speculative net positions | -2.7K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Copper speculative net positions | 13.8K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Corn speculative net positions | -92.9K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Crude Oil speculative net positions | 30.0K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Gold speculative net positions | 169.8K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Nasdaq 100 speculative net positions | 41.2K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Natural Gas speculative net positions | -233.2K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC S&P 500 speculative net positions | -112.2K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Silver speculative net positions | 11.8K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Soybeans speculative net positions | 140.7K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC Wheat speculative net positions | -54.7K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC JPY speculative net positions | 17.5K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 17:30 | CFTC EUR speculative net positions | -83.1K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 18:30 | Fed's Balance Sheet | 6,758B | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 28/12 18:30 | Reserve Balances with Federal Reserve Banks | 3.006T | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production | 0.2% | 1.3% | -1.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Retail Sales | 2.2% | 2.7% | -0.5 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production forecast 1m ahead | 2.4% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Industrial Production forecast 2m ahead | 13.6% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Large Retailers' Sales | -0.9% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 27/12 20:50 | Large Scale Retail Sales | -1.0% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-28 | Dallas Fed Mfg Business Index | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.40% / -1.09% / -1.21% |
+| 2026-12-28 | 2-Year Note Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.25% / +0.67% / -0.43% |
+| 2026-12-28 | 6-Month Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.25% / +0.67% / -0.43% |
+| 2026-12-28 | 3-Month Bill Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.11% / -0.30% / -1.14% |
+| 2026-12-28 | 5-Year Note Auction | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.11% / -0.30% / -1.14% |
+| 2026-12-28 | CFTC Aluminium speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Copper speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Corn speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Crude Oil speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Gold speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Nasdaq 100 speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Natural Gas speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC S&P 500 speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Silver speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Soybeans speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC Wheat speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC JPY speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | CFTC EUR speculative net positions | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.18% / +0.17% / -1.61% |
+| 2026-12-28 | Fed's Balance Sheet | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.10% / -0.42% / pendiente |
+| 2026-12-28 | Reserve Balances with Federal Reserve Banks | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.10% / -0.42% / pendiente |
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · Dallas Fed Mfg Business Index | -1.9 | 6.8 | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · 2-Year Note Auction | 4.864% | 4.700% | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · 6-Month Bill Auction | 4.510% | 4.500% | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · 3-Month Bill Auction | 4.365% | 4.345% | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · 5-Year Note Auction | 4.888% | 4.719% | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Aluminium speculative net positions | -2.7K | -2.7K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Copper speculative net positions | 13.8K | 13.7K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Corn speculative net positions | -92.9K | -79.6K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Crude Oil speculative net positions | 30.0K | 28.8K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Gold speculative net positions | 169.8K | 168.6K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Nasdaq 100 speculative net positions | 41.2K | 22.3K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Natural Gas speculative net positions | -233.2K | -245.7K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC S&P 500 speculative net positions | -112.2K | -46.2K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Silver speculative net positions | 11.8K | 13.5K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Soybeans speculative net positions | 140.7K | 140.3K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · CFTC Wheat speculative net positions | -54.7K | -61.2K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | Japón · CFTC JPY speculative net positions | 17.5K | 4.8K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | Eurozona · CFTC EUR speculative net positions | -83.1K | -80.3K | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · Fed's Balance Sheet | 6,758B | 6,750B | Primera observación |
+| 2026-12-29T20:45:46+00:00 | 2026-12-28 | EE. UU. · Reserve Balances with Federal Reserve Banks | 3.006T | 2.919T | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS.
+
+Última consulta exitosa: 2026-12-29T04:26:06+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-28 | HTT | 0.35 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | AIV | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | LOT | -0.1 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | ENGN | -0.73 | -0.53 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-28 | GDEV | 1.32 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-29 | BHP | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-29 | DRVN | — | 0.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-29 | DRUG | — | -0.79 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-29 | LMNR | — | 0.08 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-29 | DAVA | — | 0.01 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
+
+## Presentaciones SEC EDGAR
+
+Emisores revisados: 33/33 · presentaciones nuevas hoy: 1.
+
+| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |
+|---|---|---|---|---|---|---|
+| NORMAL | GOOGL | Alphabet | 8-K | 29/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm |
+| NORMAL | GOOGL | Alphabet | 8-K | 29/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm |
+
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 47.999
@@ -557,6 +761,51 @@ Renta variable según CoinGlass:
 - SNDK: (−1,35%)
 - Acciones que suben / bajan: 3.605 / 7.317
 
+## Cripto radar · top 20 (datos del 29/12)
+
+- Capitalización total: USD 1,75 T
+- Volumen 24 h: USD 47,83 B
+- Dominancia BTC / ETH: 55,30% / 10,75%
+- Miedo/codicia: 12 (CoinMarketCap) · 12 (alternative.me)
+- Alt season: 36
+- RSI 4 h promedio: 41,1
+- DVOL BTC, volatilidad implícita: 60,39 (cierre previo 60,68)
+- DVOL ETH, volatilidad implícita: 67,73 (cierre previo 67,11)
+- Cuentas largas por corta BTC (OKX): 1,97, hace 24 h 1,80
+- Cuentas largas por corta ETH (OKX): 2,81, hace 24 h 2,74
+- OKX BTC: interés abierto USD 1,64 B, funding anualizado 9,96%
+- OKX ETH: interés abierto USD 1,06 B, funding anualizado 7,52%
+- OKX SOL: interés abierto USD 164,71 M, funding anualizado 10,95%
+- OKX XRP: interés abierto USD 59,33 M, funding anualizado 5,85%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 48.044,94 | −1,26% | +1,75% | −19,85% | 43,9 | USD 967,23 B |
+| 2 | ETH (Ethereum) | 1.537,93 | −1,18% | +0,64% | −7,00% | 44,6 | USD 188,16 B |
+| 3 | USDT (Tether USDt) | 0,9989 | −0,02% | +0,01% | −0,01% | — | USD 169,15 B |
+| 4 | USDC (USDC) | 0,9998 | −0,00% | +0,01% | −0,01% | — | USD 69,21 B |
+| 5 | BNB (BNB) | 458,04 | −0,43% | +0,40% | −17,29% | 46,8 | USD 60,24 B |
+| 6 | XRP (XRP) | 0,7489 | −2,10% | −3,00% | −20,35% | 32,8 | USD 47,74 B |
+| 7 | SOL (Solana) | 59,17 | −0,26% | −1,38% | −17,23% | 45,9 | USD 35,32 B |
+| 8 | TRX (TRON) | 0,2867 | +0,86% | +2,13% | −4,05% | — | USD 27,26 B |
+| 9 | HYPE (Hyperliquid) | 64,67 | −5,09% | −5,18% | −0,42% | — | USD 16,15 B |
+| 10 | ZEC (Zcash) | 859,47 | +6,06% | +16,61% | +16,04% | — | USD 14,64 B |
+| 11 | LEO (UNUS SED LEO) | 8,9588 | −0,28% | −0,16% | −2,28% | — | USD 8,24 B |
+| 12 | XMR (Monero) | 393,59 | −0,38% | +3,70% | −3,05% | — | USD 7,42 B |
+| 13 | DOGE (Dogecoin) | 0,0462 | −1,61% | −8,60% | −19,54% | 35,1 | USD 7,27 B |
+| 14 | LINK (Chainlink) | 7,3877 | −0,82% | −5,65% | −19,57% | 37,9 | USD 5,75 B |
+| 15 | USDe (Ethena USDe) | 0,9994 | −0,03% | +0,02% | −0,04% | — | USD 5,41 B |
+| 16 | ADA (Cardano) | 0,1227 | +0,60% | −3,78% | −14,74% | 41,8 | USD 4,52 B |
+| 17 | DAI (Dai) | 0,9996 | +0,05% | +0,01% | −0,03% | — | USD 4,29 B |
+| 18 | XLM (Stellar) | 0,1096 | −0,76% | −4,15% | −10,53% | — | USD 3,92 B |
+| 19 | BCH (Bitcoin Cash) | 179,11 | −1,18% | −1,82% | −16,78% | — | USD 3,61 B |
+| 20 | CC (Canton) | 0,0875 | +3,19% | +6,00% | +18,57% | — | USD 3,52 B |
+
+## Agenda próxima (hora de Buenos Aires)
+
+- mié 30/12 16:00 · EE. UU. · FOMC Meeting Minutes · importancia alta (consenso —, anterior —)
+- 01/01 · Feriado: la bolsa de Nueva York no abre
+
 ## Curvas de rendimientos: hoy, hace una semana y hace un mes
 
 | País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |
@@ -570,6 +819,36 @@ Renta variable según CoinGlass:
 | Japón | 10Y | 2,806 | +9,6 | +16,9 |
 | Japón | 30Y | 4,112 | +15,1 | +25,3 |
 | Japón | 40Y | 4,298 | +16,5 | +21,8 |
+
+## Tráfico por estrechos marítimos (semana al 20/12)
+
+Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.
+
+| Estrecho | Barcos/día | vs 12 meses | vs hace un año | Petroleros/día | vs 12 meses |
+|---|---:|---:|---:|---:|---:|
+| Ormuz | 3,7 | −79,6% | −92,4% | 0,6 | −93,7% |
+| Bab el-Mandeb | 28,6 | −11,7% | −11,9% | 6,7 | −41,7% |
+| Suez | 43,0 | +4,0% | +4,2% | 14,3 | −10,8% |
+| Buena Esperanza | 72,3 | −17,9% | −8,3% | 13,9 | −24,5% |
+| Bósforo | 51,9 | −27,6% | −45,0% | 15,7 | −15,0% |
+| Kerch | 1,0 | −85,5% | −94,0% | 0,7 | −52,7% |
+| Panamá | 27,6 | −10,4% | −14,6% | 12,6 | −7,0% |
+| Malaca | 213,1 | −5,2% | −10,9% | 71,9 | −4,8% |
+| Taiwán | 205,4 | −11,6% | −11,2% | 43,1 | −8,7% |
+| Gibraltar | 109,9 | −16,9% | −20,7% | 34,4 | −21,7% |
+| Dover | 157,9 | −5,1% | −12,3% | 51,3 | −10,5% |
+| Øresund | 38,7 | −6,5% | −23,0% | 10,0 | +3,6% |
+
+Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elaboración propia. Cuenta barcos con señal AIS: los que la apagan no aparecen.
+
+## Mediana de tasa de la Fed (proyección del 09/12)
+
+- Fin de 2026: 4,1% (anterior 4,1%)
+- Fin de 2027: 4,6% (anterior 4,1%)
+- Fin de 2028: 4,1% (anterior 3,9%)
+- Fin de 2029: 3,6% (anterior 3,6%)
+- Largo plazo: 3,4% (anterior 3,2%)
+- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 37%, en el rango 32%, por encima 31%; Polymarket, por debajo 49%, en el rango 27%, por encima 24%.
 
 ## Contexto del mes (31 sesiones)
 
@@ -759,4 +1038,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Las minutas de la Fed respaldan una suba en enero? ¿El dólar sostiene la ruptura? ¿Hay alto el fuego en Ucrania?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T22:06:49+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T22:07:34+00:00
