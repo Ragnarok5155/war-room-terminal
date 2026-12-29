@@ -361,40 +361,40 @@ Resumen por calificación técnica: Compra fuerte 7 · Compra 78 · Neutral 28 �
 - Venta por sector: tecnología (Nvidia, Salesforce, Taiwan Semiconductor); consumo (Nike); finanzas (Goldman Sachs); salud (Johnson & Johnson); energía (SLB); materiales (Freeport-McMoRan); inmobiliario (Prologis); cripto (Coinbase).
 - Volumen: 45 de 50 acciones operaron con volumen bajo, lo que les resta peso a las señales del día
 
-| Acción | Idea | Tipo | Apareció | Precio | Se confirma en | Se descarta en | Estado | Lectura | Qué mirar |
-|---|---|---|---|---:|---:|---:|---|---|---|
-| Broadcom (AVGO) | compra | ruptura | 28/12 (hoy) | 404,12 | 404,65 | 385,90 | sin confirmar | Dirección clara, momento malo | Gasto en inteligencia artificial, semiconductores y tasas largas |
-| Berkshire Hathaway (BRK.B) | compra | ruptura | 28/12 (hoy) | 589,19 | 591,53 | 580,81 | sin confirmar | Dirección clara, momento malo | Ciclo económico de Estados Unidos, seguros y tasas cortas |
-| AbbVie (ABBV) | compra | reanudación después de una pausa | 28/12 (hoy) | 293,21 | 294,75 | 283,44 | sin confirmar | Sin confirmar | Política de precios de medicamentos |
-| Apple (AAPL) | compra | regreso al promedio | 14/12 | 343,76 | 340,46 | 323,80 | confirmada | Recorrido hecho | Tasas de interés largas, dólar y consumo en China |
-| Palantir (PLTR) | compra | ruptura | 17/12 | 206,82 | 195,95 | 183,43 | confirmada | Dirección clara, momento malo | Apetito por riesgo, tasas largas y gasto público de Estados Unidos |
-| Meta (META) | compra | ruptura | 17/12 | 729,11 | 712,45 | 666,06 | confirmada | Dirección clara, momento malo | Publicidad, consumo y gasto en inteligencia artificial |
-| Disney (DIS) | compra | ruptura | 23/12 | 135,30 | 135,44 | 131,53 | confirmada | Sigue en pie | Consumo de los hogares, turismo y publicidad |
-| Amazon (AMZN) | compra | ruptura | 21/12 | 274,04 | 270,20 | 258,78 | confirmada | Respaldo completo | Ventas minoristas, empleo y tasas largas |
-| McDonald's (MCD) | compra | reanudación después de una pausa | 18/12 | 287,81 | 285,11 | 274,80 | confirmada | Sigue en pie | Consumo de los hogares, inflación de alimentos y dólar |
-| Procter & Gamble (PG) | compra | reanudación después de una pausa | 18/12 | 175,35 | 175,07 | 169,69 | confirmada | Sigue en pie | Inflación, dólar y búsqueda de refugio en acciones defensivas |
-| Visa (V) | compra | ruptura | 24/12 | 447,08 | 447,54 | 434,10 | confirmada | Dirección clara, momento malo | Consumo, viajes y regulación de tarjetas |
-| GE Aerospace (GE) | compra | ruptura | 23/12 | 359,23 | 356,47 | 340,16 | confirmada | Dirección clara, momento malo | Tráfico aéreo, defensa y actividad industrial |
-| RTX | compra | ruptura tras un período quieto | 24/12 | 210,25 | 211,56 | 205,71 | confirmada | Sigue en pie | Gasto en defensa, geopolítica y tráfico aéreo |
-| Constellation Energy (CEG) | compra | ruptura | 18/12 | 275,06 | 275,37 | 259,51 | confirmada | Sigue en pie | Demanda eléctrica de los centros de datos, política energética y tasas largas |
-| Coinbase (COIN) | venta | reanudación después de una pausa | 28/12 (hoy) | 98,08 | 96,86 | 102,96 | sin confirmar | Sin confirmar | Precio de bitcoin, volumen del mercado cripto y apetito por riesgo |
-| Nvidia (NVDA) | venta | reanudación después de una pausa | 22/12 | 141,85 | 133,89 | 145,93 | confirmada | Al borde | Gasto en inteligencia artificial, restricciones de exportación a China y tasas largas |
-| Salesforce (CRM) | venta | ruptura | 15/12 | 156,03 | 159,56 | 172,04 | confirmada | Dirección clara, momento malo | Gasto de las empresas en programas y tasas largas |
-| Taiwan Semiconductor (TSM) | venta | reanudación después de una pausa | 22/12 | 348,03 | 341,33 | 363,14 | confirmada | Sigue en pie | Gasto en inteligencia artificial, tensión entre China y Taiwán, y aranceles |
-| Nike (NKE) | venta | ruptura | 18/12 | 33,69 | 31,71 | 34,17 | confirmada | Al borde | Consumo, China, aranceles y dólar |
-| Goldman Sachs (GS) | venta | reanudación después de una pausa | 22/12 | 817,37 | 803,66 | 833,84 | sin confirmar | Sin confirmar | Actividad en los mercados, volatilidad y condiciones de crédito |
-| Johnson & Johnson (JNJ) | venta | ruptura | 16/12 | 259,13 | 251,34 | 259,79 | confirmada | Al borde | Búsqueda de refugio en acciones defensivas y política de salud |
-| SLB | venta | reanudación después de una pausa | 14/12 | 47,40 | 42,65 | 49,33 | confirmada | Va perdiendo | Precio del petróleo e inversión en perforación |
-| Freeport-McMoRan (FCX) | venta | falso quiebre | 22/12 | 51,47 | 50,21 | 51,65 | sin confirmar | Al borde | Precio del cobre, China y dólar |
-| Prologis (PLD) | venta | regreso al promedio | 24/12 | 133,21 | 131,86 | 135,64 | sin confirmar | Sin confirmar | Tasas largas, comercio electrónico y crédito |
-| Exxon (XOM) | venta | reanudación después de una pausa | 14/12 | 161,40 | 150,72 | 164,30 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
-| Chevron (CVX) | venta | reanudación después de una pausa | 14/12 | 213,21 | 196,49 | 213,92 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
+| Acción | Idea | Tipo | Apareció | Precio | Se confirma en | Se descarta en | Ruedas que quedan | Estado | Lectura | Qué mirar |
+|---|---|---|---|---:|---:|---:|---:|---|---|---|
+| Broadcom (AVGO) | compra | ruptura | 28/12 (hoy) | 404,12 | 404,65 | 385,90 | 5 | sin confirmar | Dirección clara, momento malo | Gasto en inteligencia artificial, semiconductores y tasas largas |
+| Berkshire Hathaway (BRK.B) | compra | ruptura | 28/12 (hoy) | 589,19 | 591,53 | 580,81 | 5 | sin confirmar | Dirección clara, momento malo | Ciclo económico de Estados Unidos, seguros y tasas cortas |
+| AbbVie (ABBV) | compra | reanudación después de una pausa | 28/12 (hoy) | 293,21 | 294,75 | 283,44 | 5 | sin confirmar | Sin confirmar | Política de precios de medicamentos |
+| Apple (AAPL) | compra | regreso al promedio | 14/12 | 343,76 | 340,46 | 323,80 | 1 | confirmada | Recorrido hecho | Tasas de interés largas, dólar y consumo en China |
+| Palantir (PLTR) | compra | ruptura | 17/12 | 206,82 | 195,95 | 183,43 | 4 | confirmada | Dirección clara, momento malo | Apetito por riesgo, tasas largas y gasto público de Estados Unidos |
+| Meta (META) | compra | ruptura | 17/12 | 729,11 | 712,45 | 666,06 | 4 | confirmada | Dirección clara, momento malo | Publicidad, consumo y gasto en inteligencia artificial |
+| Disney (DIS) | compra | ruptura | 23/12 | 135,30 | 135,44 | 131,53 | 8 | confirmada | Sigue en pie | Consumo de los hogares, turismo y publicidad |
+| Amazon (AMZN) | compra | ruptura | 21/12 | 274,04 | 270,20 | 258,78 | 6 | confirmada | Respaldo completo | Ventas minoristas, empleo y tasas largas |
+| McDonald's (MCD) | compra | reanudación después de una pausa | 18/12 | 287,81 | 285,11 | 274,80 | 5 | confirmada | Sigue en pie | Consumo de los hogares, inflación de alimentos y dólar |
+| Procter & Gamble (PG) | compra | reanudación después de una pausa | 18/12 | 175,35 | 175,07 | 169,69 | 5 | confirmada | Sigue en pie | Inflación, dólar y búsqueda de refugio en acciones defensivas |
+| Visa (V) | compra | ruptura | 24/12 | 447,08 | 447,54 | 434,10 | 9 | confirmada | Dirección clara, momento malo | Consumo, viajes y regulación de tarjetas |
+| GE Aerospace (GE) | compra | ruptura | 23/12 | 359,23 | 356,47 | 340,16 | 8 | confirmada | Dirección clara, momento malo | Tráfico aéreo, defensa y actividad industrial |
+| RTX | compra | ruptura tras un período quieto | 24/12 | 210,25 | 211,56 | 205,71 | 9 | confirmada | Sigue en pie | Gasto en defensa, geopolítica y tráfico aéreo |
+| Constellation Energy (CEG) | compra | ruptura | 18/12 | 275,06 | 275,37 | 259,51 | 5 | confirmada | Sigue en pie | Demanda eléctrica de los centros de datos, política energética y tasas largas |
+| Coinbase (COIN) | venta | reanudación después de una pausa | 28/12 (hoy) | 98,08 | 96,86 | 102,96 | 5 | sin confirmar | Sin confirmar | Precio de bitcoin, volumen del mercado cripto y apetito por riesgo |
+| Nvidia (NVDA) | venta | reanudación después de una pausa | 22/12 | 141,85 | 133,89 | 145,93 | 7 | confirmada | Al borde | Gasto en inteligencia artificial, restricciones de exportación a China y tasas largas |
+| Salesforce (CRM) | venta | ruptura | 15/12 | 156,03 | 159,56 | 172,04 | 2 | confirmada | Dirección clara, momento malo | Gasto de las empresas en programas y tasas largas |
+| Taiwan Semiconductor (TSM) | venta | reanudación después de una pausa | 22/12 | 348,03 | 341,33 | 363,14 | 7 | confirmada | Sigue en pie | Gasto en inteligencia artificial, tensión entre China y Taiwán, y aranceles |
+| Nike (NKE) | venta | ruptura | 18/12 | 33,69 | 31,71 | 34,17 | 5 | confirmada | Al borde | Consumo, China, aranceles y dólar |
+| Goldman Sachs (GS) | venta | reanudación después de una pausa | 22/12 | 817,37 | 803,66 | 833,84 | 2 | sin confirmar | Sin confirmar | Actividad en los mercados, volatilidad y condiciones de crédito |
+| Johnson & Johnson (JNJ) | venta | ruptura | 16/12 | 259,13 | 251,34 | 259,79 | 3 | confirmada | Al borde | Búsqueda de refugio en acciones defensivas y política de salud |
+| SLB | venta | reanudación después de una pausa | 14/12 | 47,40 | 42,65 | 49,33 | 1 | confirmada | Va perdiendo | Precio del petróleo e inversión en perforación |
+| Freeport-McMoRan (FCX) | venta | falso quiebre | 22/12 | 51,47 | 50,21 | 51,65 | 2 | sin confirmar | Al borde | Precio del cobre, China y dólar |
+| Prologis (PLD) | venta | regreso al promedio | 24/12 | 133,21 | 131,86 | 135,64 | 4 | sin confirmar | Sin confirmar | Tasas largas, comercio electrónico y crédito |
+| Exxon (XOM) | venta | reanudación después de una pausa | 14/12 | 161,40 | 150,72 | 164,30 | 1 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
+| Chevron (CVX) | venta | reanudación después de una pausa | 14/12 | 213,21 | 196,49 | 213,92 | 1 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
 
-Cómo usar los niveles: una compra se confirma si el precio supera su nivel y se descarta si la acción cierra por debajo del otro; en una venta es al revés. Para descartar hace falta el cierre del día, no alcanza con un toque. Una idea descartada ya no tiene validez. Las ideas también vencen con el tiempo.
+Cómo usar los niveles: una compra se confirma si el precio supera su nivel y se descarta si la acción cierra por debajo del otro; en una venta es al revés. Para descartar hace falta el cierre del día, no alcanza con un toque. Una idea descartada ya no tiene validez. Las ruedas que quedan son días de mercado contados desde el cierre del corte: en una idea confirmada, hasta que termina su seguimiento; en una sin confirmar, el plazo para confirmarse. Pasado ese plazo, la idea vence.
 
 Qué significa cada lectura: **Respaldo completo**, todas las lecturas apuntan al mismo lado; **Sigue en pie**, se mantiene, con respaldo parcial; **Sin confirmar**, apareció, pero el precio todavía no la confirmó; **Dirección clara, momento malo**, la dirección es clara, pero el precio ya recorrió mucho en poco tiempo; **Recorrido hecho**, el precio ya llegó adonde apuntaba la idea; queda poco por capturar; **Va perdiendo**, el precio se movió en contra desde que apareció, sin llegar a descartarla; **Al borde**, cerca de quedar descartada; **Debilitada**, perdió casi todo su respaldo.
 
-Ideas opuestas, sin veredicto: Home Depot (HD), compra (regreso al promedio): se confirma en 332,79 (ya confirmada) y se descarta en 319,43, venta (ruptura): se confirma en 325,59 (ya confirmada) y se descarta en 338,17, mirar tasas hipotecarias y mercado de la vivienda; Walmart (WMT), compra (regreso al promedio): se confirma en 123,18 (ya confirmada) y se descarta en 117,49, venta (ruptura): se confirma en 122,01 (ya confirmada) y se descarta en 125,96, mirar consumo de los hogares, inflación y aranceles.
+Ideas opuestas, sin veredicto: Home Depot (HD), compra (regreso al promedio): se confirma en 332,79 (ya confirmada) y se descarta en 319,43, quedan 6 ruedas, venta (ruptura): se confirma en 325,59 (ya confirmada) y se descarta en 338,17, quedan 3 ruedas, mirar tasas hipotecarias y mercado de la vivienda; Walmart (WMT), compra (regreso al promedio): se confirma en 123,18 (ya confirmada) y se descarta en 117,49, quedan 2 ruedas, venta (ruptura): se confirma en 122,01 (ya confirmada) y se descarta en 125,96, quedan 1 ruedas, mirar consumo de los hogares, inflación y aranceles.
 
 Ideas que se cerraron en el día: Salesforce (CRM), venta del 11/12, terminó su plazo; Meta (META), compra del 11/12, terminó su plazo; Exxon (XOM), venta del 11/12, descartada; Chevron (CVX), venta del 11/12, descartada; SLB, venta del 11/12, descartada; Linde (LIN), venta del 15/12, descartada; Strategy (MSTR), venta del 11/12, terminó su plazo.
 
@@ -1021,4 +1021,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T01:03:30+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T01:08:20+00:00
