@@ -498,6 +498,34 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
 Sin presentaciones en la ventana.
 
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 48.808
@@ -615,6 +643,46 @@ Renta variable según CoinGlass:
 - GOOGL: (−0,94%)
 - SNDK: (+0,27%)
 - Acciones que suben / bajan: 3.825 / 7.092
+
+## Cripto radar · top 20 (datos del 28/12)
+
+- Capitalización total: USD 1,78 T
+- Volumen 24 h: USD 49,03 B
+- Dominancia BTC / ETH: 55,50% / 10,83%
+- Miedo/codicia: 13 (CoinMarketCap) · 13 (alternative.me)
+- Alt season: 37
+- RSI 4 h promedio: 48,0
+- DVOL BTC, volatilidad implícita: 60,64 (cierre previo 62,51)
+- DVOL ETH, volatilidad implícita: 67,29 (cierre previo 68,00)
+- Cuentas largas por corta BTC (OKX): 1,85, hace 24 h 1,58
+- Cuentas largas por corta ETH (OKX): 2,72, hace 24 h 2,02
+- OKX BTC: interés abierto USD 1,64 B, funding anualizado 5,07%
+- OKX ETH: interés abierto USD 1,03 B, funding anualizado −1,03%
+- OKX SOL: interés abierto USD 169,21 M, funding anualizado 2,60%
+- OKX XRP: interés abierto USD 61,21 M, funding anualizado −1,49%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 49.104,12 | −0,00% | +9,16% | −17,21% | 53,5 | USD 988,54 B |
+| 2 | ETH (Ethereum) | 1.577,20 | +0,36% | +6,31% | −4,17% | 54,6 | USD 192,96 B |
+| 3 | USDT (Tether USDt) | 0,9990 | −0,04% | +0,02% | −0,02% | — | USD 169,17 B |
+| 4 | USDC (USDC) | 0,9998 | −0,00% | +0,01% | −0,01% | — | USD 69,25 B |
+| 5 | BNB (BNB) | 462,59 | −0,10% | +4,98% | −16,15% | 52,5 | USD 60,83 B |
+| 6 | XRP (XRP) | 0,7725 | −1,97% | +2,60% | −17,72% | 42,5 | USD 49,25 B |
+| 7 | SOL (Solana) | 60,04 | +0,78% | +3,75% | −14,92% | 52,7 | USD 35,83 B |
+| 8 | TRX (TRON) | 0,2845 | −0,61% | +2,46% | −4,96% | — | USD 27,06 B |
+| 9 | HYPE (Hyperliquid) | 69,09 | −0,17% | +6,03% | +10,10% | — | USD 17,26 B |
+| 10 | ZEC (Zcash) | 820,42 | +3,53% | +34,39% | +14,10% | — | USD 13,97 B |
+| 11 | LEO (UNUS SED LEO) | 8,9781 | +0,80% | +1,34% | −1,60% | — | USD 8,26 B |
+| 12 | DOGE (Dogecoin) | 0,0475 | −0,78% | −0,33% | −16,25% | 42,0 | USD 7,47 B |
+| 13 | XMR (Monero) | 393,28 | −0,93% | +4,48% | −9,47% | — | USD 7,41 B |
+| 14 | LINK (Chainlink) | 7,5698 | −1,35% | −1,37% | −16,31% | 44,4 | USD 5,89 B |
+| 15 | USDe (Ethena USDe) | 0,9996 | −0,03% | +0,03% | −0,02% | — | USD 5,40 B |
+| 16 | ADA (Cardano) | 0,1234 | +0,15% | −2,00% | −15,22% | 42,2 | USD 4,55 B |
+| 17 | DAI (Dai) | 0,9980 | −0,18% | −0,18% | −0,13% | — | USD 4,27 B |
+| 18 | XLM (Stellar) | 0,1116 | −1,18% | +0,27% | −9,62% | — | USD 3,99 B |
+| 19 | BCH (Bitcoin Cash) | 182,73 | −1,16% | +3,66% | −13,58% | — | USD 3,68 B |
+| 20 | CC (Canton) | 0,0883 | −0,21% | +10,69% | +19,14% | — | USD 3,56 B |
 
 ## Agenda próxima (hora de Buenos Aires)
 
@@ -851,4 +919,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T00:19:22+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T00:20:04+00:00
