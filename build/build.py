@@ -346,6 +346,11 @@ TRADER_LECTURAS = {
 }
 
 
+TRADER_NIVELES = ("Cómo usar los niveles: una compra se confirma si el precio supera su nivel y se descarta si la acción cierra por debajo "
+                  "del otro; en una venta es al revés. Para descartar hace falta el cierre del día, no alcanza con un toque. "
+                  "Una idea descartada ya no tiene validez. Las ideas también vencen con el tiempo.")
+
+
 def _accion(x):
     return x["n"] if x["n"] == x["s"] else f"{x['n']} ({x['s']})"
 
@@ -353,8 +358,9 @@ def _accion(x):
 def parse_trader(path):
     """Resultado publicable del Trader: ideas, lectura y tablero.
 
-    Lista cerrada a propósito: los niveles de confirmación y descarte, los argumentos con sus medidas y el
-    registro del archivo son método y NO se copian. Un campo nuevo del insumo no se publica solo."""
+    Lista cerrada a propósito: se publican los niveles de confirmación y descarte (pedido de Elías, 28/12/2026),
+    pero los argumentos con sus medidas, los objetivos y el registro del archivo NO se copian. Un campo nuevo
+    del insumo no se publica solo."""
     fm, cuerpo = split_frontmatter(leer(path))
     if fm.get("doc") != "trader":
         raise ValueError("no es un archivo del Trader")
@@ -366,16 +372,23 @@ def parse_trader(path):
         co = re.search(r"\*\*Para contrastar\.\*\*\s*(.+?\.)(?:\s|$)", blq)
         detalle[sym] = {"mirar": co[1].rstrip(".") if co else None}
         if "no toma partido" in tit:
-            out["opuestas"].append({"n": nombre, "s": sym, "mirar": detalle[sym]["mirar"]})
+            lados = []
+            for lado, tipo, txt in re.findall(r"^\*\*Por la (compra|venta), (.+?)\.\*\* (.+)$", blq, re.M):
+                cf = re.search(r"(?:al superar|al perder|si el precio supera|si el precio baja de) (\d+,\d+)", txt)
+                ds = re.search(r"Se descarta si cierra por (?:debajo|encima) de (\d+,\d+)", txt)
+                lados.append({"lado": lado, "tipo": tipo, "nc": cf[1] if cf else None, "nd": ds[1] if ds else None,
+                              "conf": "Ya se confirmó" in txt})
+            out["opuestas"].append({"n": nombre, "s": sym, "mirar": detalle[sym]["mirar"], "lados": lados})
     for h2, _, cab, filas in tablas_md(cuerpo):
         c = {k: i for i, k in enumerate(cab)}
-        if h2 == "Todas las ideas abiertas" and {"Acción", "Idea", "Apareció", "Precio", "Nivel que la confirma", "Lectura"} <= set(c):
+        if h2 == "Todas las ideas abiertas" and {"Acción", "Idea", "Apareció", "Precio", "Nivel que la confirma", "Nivel que la descarta", "Lectura"} <= set(c):
             for f in filas:
                 nombre, sym = _simbolo(f[c["Acción"]])
                 lado, _, tipo = f[c["Idea"]].partition(", ")
                 d = f[c["Apareció"]]
                 out["ideas"].append({"n": nombre, "s": sym, "lado": lado.lower(), "tipo": tipo, "hoy": d == "hoy",
                                      "desde": ddmm(out["fecha"]) if d == "hoy" else _fecha_larga(d), "precio": f[c["Precio"]],
+                                     "nc": f[c["Nivel que la confirma"]].split(" ")[0], "nd": f[c["Nivel que la descarta"]].split(" ")[0],
                                      "conf": "ya confirmada" in f[c["Nivel que la confirma"]], "lectura": f[c["Lectura"]],
                                      **detalle.get(sym, {})})
         elif h2 == "Tablero completo" and {"Acción", "Precio", "Tendencia diaria", "Situación"} <= set(c):
@@ -1530,14 +1543,15 @@ def texto_ia(data, lectura_md, x_md):
                 L.append(f"- {n}: {td[k]}")
         if td.get("vol_bajo"):
             L.append(f"- Volumen: {td['vol_bajo']} acciones operaron con volumen bajo, lo que les resta peso a las señales del día")
-        L += ["", "| Acción | Idea | Tipo | Apareció | Precio | Estado | Lectura | Qué mirar |", "|---|---|---|---|---:|---|---|---|"]
-        L += [f"| {_accion(x)} | {x['lado']} | {x['tipo']} | {x['desde']}{' (hoy)' if x['hoy'] else ''} | {x['precio']} | "
+        L += ["", "| Acción | Idea | Tipo | Apareció | Precio | Se confirma en | Se descarta en | Estado | Lectura | Qué mirar |", "|---|---|---|---|---:|---:|---:|---|---|---|"]
+        L += [f"| {_accion(x)} | {x['lado']} | {x['tipo']} | {x['desde']}{' (hoy)' if x['hoy'] else ''} | {x['precio']} | {x['nc']} | {x['nd']} | "
               f"{'confirmada' if x['conf'] else 'sin confirmar'} | {x['lectura']} | {x.get('mirar') or '—'} |" for x in co + ve]
         L.append("")
+        L += [TRADER_NIVELES, ""]
         if td["leyenda"]:
             L += ["Qué significa cada lectura: " + "; ".join(f"**{a}**, {b}" for a, b in td["leyenda"]) + ".", ""]
         if td["opuestas"]:
-            L += ["Ideas opuestas, sin veredicto: " + "; ".join(_accion(x) + (f", mirar {x['mirar'][0].lower() + x['mirar'][1:]}" if x.get("mirar") else "") for x in td["opuestas"]) + ".", ""]
+            L += ["Ideas opuestas, sin veredicto: " + "; ".join(_accion(x) + "".join(f", {l['lado']} ({l['tipo']}): se confirma en {l['nc'] or '—'}{' (ya confirmada)' if l['conf'] else ''} y se descarta en {l['nd'] or '—'}" for l in x["lados"]) + (f", mirar {x['mirar'][0].lower() + x['mirar'][1:]}" if x.get("mirar") else "") for x in td["opuestas"]) + ".", ""]
         if td["cerradas"]:
             L += ["Ideas que se cerraron en el día: " + "; ".join(f"{_accion(x)}, {x['lado']} del {x['desde']}, {x['fin']}" for x in td["cerradas"]) + ".", ""]
         L += ["Tablero del Trader, de la más fuerte a la más débil frente al mercado en tres meses:", "",

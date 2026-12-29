@@ -709,7 +709,7 @@ mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, téc
    (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
      return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${pct(q.r)}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
 
-/* TRD · Trader: ideas técnicas sobre acciones de EE. UU.; se publica el resultado, sin niveles ni método */
+/* TRD · Trader: ideas técnicas sobre acciones de EE. UU.; se publican resultado y niveles, no el método */
 mod("TRD","Trader · acciones EE. UU.",["trader"],"Mercados","Ideas de compra y venta por precio, sin validar, y tablero de tendencias",()=>{
   const T=D.trader;if(!T?.tablero?.length)return missing("trader");
   const co=T.ideas.filter(r=>r.lado==="compra"),ve=T.ideas.filter(r=>r.lado==="venta"),
@@ -720,11 +720,13 @@ mod("TRD","Trader · acciones EE. UU.",["trader"],"Mercados","Ideas de compra y 
     kpi("Ideas de compra",co.length,`${co.filter(r=>r.hoy).length} de hoy`,"pos")+kpi("Ideas de venta",ve.length,`${ve.filter(r=>r.hoy).length} de hoy`,"neg")+
     kpi("Tendencia diaria",`<span class="pos">${T.tend.alcista}</span> · <span class="neg">${T.tend.bajista}</span> · <span class="mute">${T.tend["sin definir"]}</span>`,"alza · baja · neutra")+
     (T.vol_bajo?kpi("Volumen bajo",esc(T.vol_bajo),"de las acciones"):"")+`</div>`;
-  const tb=(t,rs)=>rs.length?H(t)+table([{h:"Acción",f:r=>`<b>${esc(r.s)}</b>${r.n!==r.s?`<br><span class="mute" style="font-size:11px">${esc(r.n)}</span>`:""}`},
-    {h:"Lectura",f:r=>`${esc(r.lectura)}<br><span class="mute" style="font-size:11px">${esc(r.tipo)}${r.conf||/sin confirmar/i.test(r.lectura)?"":" · sin confirmar"}</span>`},
-    {h:"Desde",f:r=>r.hoy?'<span class="tag sig">hoy</span>':esc(r.desde)},{h:"Precio",n:1,f:r=>esc(r.precio)}],rs):"";
+  const cf=r=>`${esc(r.nc||"—")}${r.conf?'<br><span class="mute" style="font-size:11px">ya pasó</span>':""}`;
+  const tb=(t,rs)=>rs.length?H(t)+table([{h:"Acción y lectura",f:r=>`<b>${esc(r.s)}</b>${r.n!==r.s?` <span class="mute" style="font-size:11px">${esc(r.n)}</span>`:""}<br>${esc(r.lectura)}<br><span class="mute" style="font-size:11px">${esc(r.tipo)} · ${r.hoy?'<span class="sig">hoy</span>':esc(r.desde)}</span>`},
+    {h:"Precio",n:1,f:r=>esc(r.precio)},{h:"Confirma",n:1,f:cf},{h:"Descarta",n:1,f:r=>esc(r.nd||"—")}],rs):"";
   h+=tb("Compra",co)+tb("Venta",ve);
-  if(T.opuestas.length)h+=`<div class="note">Con ideas opuestas, sin veredicto: ${T.opuestas.map(r=>`<b style="color:var(--tx)">${esc(r.s)}</b>`).join(" · ")}</div>`;
+  h+=`<div class="note"><b style="color:var(--tx)">Niveles.</b> Una compra se confirma si el precio supera su nivel y se descarta si cierra por debajo del otro; en una venta es al revés. Para descartar cuenta el cierre del día, no un toque. Descartada, la idea ya no vale. También vencen con el tiempo.</div>`;
+  const op=T.opuestas.flatMap(r=>(r.lados||[]).map(l=>({...l,n:r.n,s:r.s})));
+  if(op.length)h+=H("Ideas opuestas · sin veredicto")+table([{h:"Acción",f:r=>`<b>${esc(r.s)}</b>`},{h:"Idea",f:r=>`${esc(r.lado)}<br><span class="mute" style="font-size:11px">${esc(r.tipo)}</span>`},{h:"Confirma",n:1,f:cf},{h:"Descarta",n:1,f:r=>esc(r.nd||"—")}],op);
   if(T.leyenda?.length)h+=H("Cómo leerlo")+T.leyenda.map(([a,b])=>`<div class="note" style="margin-top:4px"><b style="color:var(--tx)">${esc(a)}:</b> ${esc(b)}</div>`).join("");
   if(T.cerradas.length)h+=H("Se cerraron hoy")+table([{h:"Acción",f:acc},{h:"Idea",f:r=>`${esc(r.lado)} del ${esc(r.desde)}`},{h:"Final",f:r=>esc(r.fin)}],T.cerradas);
   h+=H(`Tablero · ${T.tablero.length} acciones`)+table([{h:"Acción",f:r=>`<b title="${esc(r.n)}">${esc(r.s)}</b>`},{h:"Día",n:1,f:r=>sg(r.hoy)},{h:"Mes",n:1,f:r=>sg(r.mes)},{h:"Diaria",f:r=>tn(r.dia)},{h:"De fondo",f:r=>tn(r.fondo)},{h:"Vs. mercado 3M",n:1,f:r=>sg(r.rel)}],T.tablero)+

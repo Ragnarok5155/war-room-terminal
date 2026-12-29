@@ -27,7 +27,7 @@ La ventana PRD toma la captura `prediccion_*.md` más reciente con fecha igual o
 
 ## Trader
 
-La ventana TRD publica las ideas, su lectura, las que se cerraron y el tablero de tendencias. Los niveles de confirmación y descarte, los argumentos y el archivo `reglas_trader_*.md` quedan solo en el repo privado: el build toma una lista cerrada de campos. Si el archivo cambia sus títulos o columnas, la ventana queda en ERROR y se reporta.
+La ventana TRD publica las ideas, su lectura, sus niveles de confirmación y descarte, las que se cerraron y el tablero de tendencias. Los argumentos con sus medidas y el archivo `reglas_trader_*.md` quedan solo en el repo privado: el build toma una lista cerrada de campos. Si el archivo cambia sus títulos o columnas, la ventana queda en ERROR y se reporta.
 
 ## Lo que escribe el editor (Claude)
 
