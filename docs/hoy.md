@@ -11,88 +11,88 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 | Símbolo | Último | Var. % |
 |---|---|---|
-| SPY | 738.69 | −0,21% |
-| QQQ | 678.69 | −0,32% |
-| IWM | 267.22 | −0,32% |
+| SPY | 738.58 | −0,22% |
+| QQQ | 678.67 | −0,32% |
+| IWM | 267.21 | −0,32% |
 | DIA | 504.08 | −0,09% |
-| VIX | 15.43 | +4,05% |
+| VIX | 15.44 | +4,11% |
 | MOVE | 88.68 | +7,20% |
-| DXY | 106.445 | +0,30% |
-| US02Y | 4.854% | −0,02% |
-| US10Y | 5.032% | +0,08% |
-| US30Y | 5.434% | +0,04% |
-| XAUUSD | 3,594.550 | −1,17% |
-| SI1! | 41.965 | −1,84% |
-| CL1! | 80.20 | −0,90% |
+| DXY | 106.420 | +0,28% |
+| US02Y | 4.849% | −0,12% |
+| US10Y | 5.026% | −0,04% |
+| US30Y | 5.428% | −0,07% |
+| XAUUSD | 3,596.390 | +0,06% |
+| SI1! | 42.065 | +0,41% |
+| CL1! | 80.14 | +0,31% |
 | BRN1! | 87.99 | −0,26% |
-| HG1! | 5.4800 | −0,61% |
-| USDJPY | 162.730 | +0,47% |
-| EURUSD | 1.06670 | −0,34% |
-| HYG | 76.30 | −0,09% |
-| TLT | 79.69 | +0,03% |
-| BTCUSDT | 48,682.48 | −1,22% |
-| ETHUSDT | 1,556.75 | −1,41% |
-| SOLUSDT | 59.35 | −0,74% |
+| HG1! | 5.4770 | +0,43% |
+| USDJPY | 162.642 | −0,07% |
+| EURUSD | 1.06690 | 0,00% |
+| HYG | 76.29 | −0,10% |
+| TLT | 79.67 | 0,00% |
+| BTCUSDT | 48,732.77 | −1,11% |
+| ETHUSDT | 1,562.27 | −1,06% |
+| SOLUSDT | 59.67 | −0,20% |
 | MSTR | 63.63 | −3,44% |
 | COIN | 98.04 | −3,62% |
 
-## Watchlist completa (TradingView · 135 símbolos en 22 bloques)
+## Watchlist completa (TradingView · 195 símbolos en 22 bloques)
 
 Calificación técnica de TradingView al cierre: «Técnico» resume medias móviles y osciladores; las dos columnas siguientes son cada componente. Es una señal de terceros, no una recomendación del terminal.
 
-Acciones y ETF de acciones de la lista en el día: suben 22 de 79, bajan 55; variación mediana −0,29%. No mide la amplitud del mercado.
+Acciones y ETF de acciones de la lista en el día: suben 48 de 139, bajan 89; variación mediana −0,19%. No mide la amplitud del mercado.
 
-Resumen por calificación técnica: Compra fuerte 2 · Compra 40 · Neutral 16 · Venta 46 · Venta fuerte 8 · sin calificación 23.
-- Compra fuerte: DXY, USDJPY.
-- Compra: HYPEUSDT, SPY, QQQ, RSP, USMV, VUG, VTV, IWD, IWS, USDBRL, USDMXN, XLU, XLC, XLI, XLF, XLV, XLP, XLE, XLRE, XLY, IGV, CIBR, REMX, ITA, META, TSLA, AMZN, AAPL, NEE, SO, APP, GE, RTX, BRK.B, LIN, COST, XOM, CVX, WELL, PLD.
+Resumen por calificación técnica: Compra fuerte 7 · Compra 78 · Neutral 28 · Venta 54 · Venta fuerte 5 · sin calificación 23.
+- Compra fuerte: DXY, USDJPY, CMCSA, ABBV, MO, MCD, SBUX.
+- Compra: HYPEUSDT, SPY, QQQ, RSP, USMV, MTUM, VUG, VTV, IWD, IWS, USDBRL, USDMXN, XLU, XLC, XLI, XLF, XLV, XLP, XLE, XLRE, XLY, IGV, CIBR, REMX, ITA, META, TSLA, AMZN, AAPL, NEE, SO, APP, GE, RTX, BRK.B, LIN, WMT, COST, XOM, CVX, WELL, PLD, DUK, CEG, AEP, T, VZ, TMUS, DIS, AVGO, AMD, CSCO, PLTR, PANW, GEV, UNP, LMT, V, MA, BLK, NUE, MLM, ECL, TMO, AMGN, PG, KO, PM, PEP, COP, VLO, WMB, PSX, EQIX, AMT, VMRK, VTR, TJX.
 
 ### Volatilidad y stress
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| DXY | 106.445 | +0,30% | 2.52% | Compra fuerte | Compra fuerte | Neutral | 66.03 |
-| VIX | 15.43 | +4,05% | −38.01% | Venta | Venta fuerte | Compra | 40.26 |
-| VVIX | 79.22 | +0,13% | — | — | — | — | — |
+| DXY | 106.420 | +0,28% | 2.50% | Compra fuerte | Compra fuerte | Neutral | 65.80 |
+| VIX | 15.44 | +4,11% | −37.97% | Venta | Venta fuerte | Compra | 40.28 |
+| VVIX | 78.61 | −0,64% | — | — | — | — | — |
 | MOVE | 88.68 | +7,20% | −8.12% | Venta | Venta | Neutral | 47.42 |
 
 ### Crédito y bonos
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| HYG | 76.30 | −0,09% | −0.49% | Venta | Venta | Venta | 47.72 |
-| SHY | 81.13 | 0,00% | −0.59% | Venta | Venta fuerte | Neutral | 41.18 |
-| TLT | 79.69 | +0,03% | −2.62% | Venta | Venta fuerte | Neutral | 40.10 |
-| IEF | 90.71 | −0,02% | −1.28% | Venta | Venta fuerte | Neutral | 43.52 |
-| EMB | 89.88 | −0,09% | −1.53% | Venta | Venta fuerte | Compra | 42.61 |
+| HYG | 76.29 | −0,10% | −0.50% | Venta | Venta | Venta | 47.58 |
+| SHY | 81.12 | −0,01% | −0.60% | Venta | Venta fuerte | Neutral | 40.99 |
+| TLT | 79.67 | 0,00% | −2.62% | Venta | Venta fuerte | Neutral | 40.04 |
+| IEF | 90.72 | −0,01% | −1.26% | Venta | Venta fuerte | Neutral | 43.80 |
+| EMB | 89.89 | −0,08% | −1.54% | Venta | Venta fuerte | Neutral | 42.37 |
 
 ### Sentimiento de opciones
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| CPC | 0.61 | −15,28% | — | — | — | — | — |
-| SKEW | 152.37 | −1,57% | — | — | — | — | — |
+| CPC | 0.75 | +22,95% | — | — | — | — | — |
+| SKEW | 153.73 | +0,89% | — | — | — | — | — |
 
 ### Energía
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| WTI | 80.788 | −0,67% | — | — | — | — | — |
-| USO | 135.50 | −0,38% | −3.26% | Venta | Venta fuerte | Neutral | 46.10 |
-| CL1! | 80.20 | −0,90% | −4.67% | Venta | Venta fuerte | Compra | 43.87 |
+| WTI | 80.721 | +0,04% | — | — | — | — | — |
+| USO | 135.50 | −0,38% | −3.20% | Venta | Venta fuerte | Neutral | 46.21 |
+| CL1! | 80.14 | +0,31% | −4.71% | Venta | Venta fuerte | Neutral | 43.98 |
 | BRN1! | 87.99 | −0,26% | −4.19% | Venta | Venta fuerte | Neutral | 44.26 |
-| OVX | 37.38 | +1,60% | — | — | — | — | — |
-| NGAS | 2.7501 | −11,88% | — | — | — | — | — |
-| USDNTG | 3.063 | −12,26% | — | — | — | — | — |
+| OVX | 37.47 | +1,85% | — | — | — | — | — |
+| NGAS | 2.7601 | +0,55% | — | — | — | — | — |
+| USDNTG | 3.063 | +0,16% | — | — | — | — | — |
 
 ### Metales y agro
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| GC1! | 3,604.9 | −1,15% | −0.41% | Venta | Venta fuerte | Venta | 40.13 |
-| XAUUSD | 3,594.550 | −1,17% | 0.78% | Venta | Venta fuerte | Neutral | 40.54 |
-| GVZ | 26.63 | +4,06% | — | — | — | — | — |
-| HG1! | 5.4800 | −0,61% | −0.03% | Venta | Venta fuerte | Compra | 42.83 |
-| SI1! | 41.965 | −1,84% | 0.62% | Venta | Venta fuerte | Neutral | 41.23 |
+| GC1! | 3,606.3 | +0,09% | −0.37% | Venta | Venta fuerte | Neutral | 40.34 |
+| XAUUSD | 3,596.390 | +0,06% | 0.82% | Venta | Venta fuerte | Compra | 40.69 |
+| GVZ | 26.65 | +4,14% | — | — | — | — | — |
+| HG1! | 5.4770 | +0,43% | −0.10% | Venta | Venta fuerte | Neutral | 43.05 |
+| SI1! | 42.065 | +0,41% | 0.88% | Venta | Venta fuerte | Compra | 41.76 |
 | ZW1! | 538'0 | −2,23% | −9.50% | Venta fuerte | Venta fuerte | Venta | 30.81 |
 | SOYBEAN | 1,257.8 | −1,73% | — | — | — | — | — |
 
@@ -100,102 +100,102 @@ Resumen por calificación técnica: Compra fuerte 2 · Compra 40 · Neutral 16 �
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| M2SL | 23.62 T | +0,39% | — | — | — | — | — |
+| M2SL | 23.62 | +0,39% | — | — | — | — | — |
 
 ### Curva EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
 | US03MY | 4.426% | −0,36% | 3.44% | — | — | — | — |
-| US06MY | 4.666% | −0,13% | 3.90% | — | — | — | — |
-| US02Y | 4.854% | −0,02% | 4.16% | — | — | — | — |
-| US10Y | 5.032% | +0,08% | 3.24% | — | — | — | — |
-| US30Y | 5.434% | +0,04% | 3.41% | — | — | — | — |
+| US06MY | 4.668% | −0,09% | 3.94% | — | — | — | — |
+| US02Y | 4.849% | −0,12% | 4.06% | — | — | — | — |
+| US10Y | 5.026% | −0,04% | 3.12% | — | — | — | — |
+| US30Y | 5.428% | −0,07% | 3.29% | — | — | — | — |
 
 ### Cripto
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| BTCUSDT | 48,682.48 | −1,22% | −18.75% | Venta | Venta | Neutral | 45.89 |
-| ETHUSDT | 1,556.75 | −1,41% | −6.40% | Venta | Venta | Neutral | 49.89 |
-| SOLUSDT | 59.35 | −0,74% | −17.19% | Venta | Venta fuerte | Neutral | 43.88 |
-| BNBUSDT | 460.2 | −0,88% | −17.06% | Venta | Venta | Neutral | 43.73 |
-| XRPUSDT | 0.7653 | −3,07% | −19.37% | Venta fuerte | Venta fuerte | Neutral | 40.52 |
-| TRXUSDT | 0.2845 | −0,73% | −5.45% | Venta | Venta | Venta | 50.63 |
-| AVAXUSDT | 5.571 | −2,40% | −15.76% | Venta | Venta fuerte | Neutral | 38.34 |
-| DOGEUSDT | 0.04692 | −2,33% | −18.74% | Venta fuerte | Venta fuerte | Neutral | 40.84 |
-| HYPEUSDT | 68.20 | −1,52% | 7.33% | Compra | Compra fuerte | Neutral | 54.78 |
-| ZECUSDT | 812.8 | +2,15% | 10.49% | Neutral | Compra | Venta | 54.47 |
-| LINKUSDT | 7.456 | −3,22% | −20.49% | Venta fuerte | Venta fuerte | Neutral | 41.26 |
+| BTCUSDT | 48,732.77 | −1,11% | −18.70% | Venta | Venta | Neutral | 45.97 |
+| ETHUSDT | 1,562.27 | −1,06% | −6.06% | Venta | Venta | Venta | 50.47 |
+| SOLUSDT | 59.67 | −0,20% | −16.73% | Venta | Venta fuerte | Neutral | 44.60 |
+| BNBUSDT | 461.5 | −0,60% | −16.82% | Venta | Venta | Neutral | 44.21 |
+| XRPUSDT | 0.7705 | −2,41% | −18.86% | Venta fuerte | Venta fuerte | Neutral | 41.20 |
+| TRXUSDT | 0.2849 | −0,59% | −5.32% | Neutral | Neutral | Venta | 51.20 |
+| AVAXUSDT | 5.586 | −2,14% | −15.48% | Venta | Venta fuerte | Neutral | 38.70 |
+| DOGEUSDT | 0.04723 | −1,69% | −18.20% | Venta fuerte | Venta fuerte | Neutral | 41.51 |
+| HYPEUSDT | 68.56 | −1,00% | 7.87% | Compra | Compra fuerte | Neutral | 55.65 |
+| ZECUSDT | 811.9 | +2,04% | 10.15% | Neutral | Compra | Venta | 54.27 |
+| LINKUSDT | 7.496 | −2,70% | −20.02% | Venta | Venta fuerte | Neutral | 41.96 |
 
 ### Equities cripto
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| MSTR | 63.63 | −3,44% | −24.70% | Venta | Venta fuerte | Neutral | 38.84 |
-| COIN | 98.04 | −3,62% | −9.70% | Venta | Venta fuerte | Neutral | 43.27 |
-| CRCL | 46.27 | −3,43% | −7.93% | Venta | Venta | Neutral | 41.95 |
+| MSTR | 63.63 | −3,44% | −24.69% | Venta | Venta fuerte | Neutral | 38.86 |
+| COIN | 98.04 | −3,62% | −9.63% | Venta | Venta fuerte | Neutral | 43.34 |
+| CRCL | 46.28 | −3,40% | −7.93% | Venta | Venta | Neutral | 41.96 |
 
 ### Índices EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| SPY | 738.69 | −0,21% | 1.70% | Compra | Compra fuerte | Neutral | 55.66 |
-| QQQ | 678.69 | −0,32% | 4.94% | Compra | Compra | Neutral | 55.28 |
-| DIA | 504.08 | −0,09% | −0.54% | Neutral | Neutral | Neutral | 53.09 |
-| IWM | 267.22 | −0,32% | −1.88% | Venta | Venta fuerte | Neutral | 47.38 |
-| RSP | 217.73 | −0,06% | 0.05% | Compra | Compra fuerte | Neutral | 55.20 |
-| IJH | 71.94 | 0,00% | −0.95% | Neutral | Neutral | Neutral | 50.78 |
-| IWC | 164.77 | −0,57% | −1.28% | Venta | Venta fuerte | Venta | 44.95 |
+| SPY | 738.58 | −0,22% | 1.75% | Compra | Compra fuerte | Neutral | 55.86 |
+| QQQ | 678.67 | −0,32% | 5.10% | Compra | Compra | Neutral | 55.70 |
+| DIA | 504.08 | −0,09% | −0.53% | Neutral | Neutral | Neutral | 53.13 |
+| IWM | 267.21 | −0,32% | −1.70% | Venta | Venta fuerte | Neutral | 48.08 |
+| RSP | 217.72 | −0,06% | 0.14% | Compra | Compra fuerte | Compra | 55.73 |
+| IJH | 71.93 | −0,01% | −0.76% | Neutral | Neutral | Neutral | 51.49 |
+| IWC | 164.80 | −0,55% | −0.90% | Venta | Venta fuerte | Neutral | 46.10 |
 
 ### Factores
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| USMV | 103.23 | +0,01% | 1.14% | Compra | Compra fuerte | Compra | 58.46 |
-| MTUM | 67.50 | +0,06% | 7.02% | Neutral | Neutral | Neutral | 53.60 |
-| VUG | 83.29 | −0,35% | 3.32% | Compra | Compra | Neutral | 55.54 |
-| VTV | 223.14 | −0,09% | 0.13% | Compra | Compra fuerte | Compra | 54.41 |
-| IWF | 113.76 | −0,39% | 4.27% | Neutral | Compra | Neutral | 55.04 |
-| IWD | 255.87 | −0,10% | −0.41% | Compra | Compra fuerte | Compra | 55.10 |
-| IWP | 131.91 | −0,42% | 5.09% | Neutral | Compra | Neutral | 54.85 |
-| IWS | 167.16 | −0,02% | −1.32% | Compra | Compra fuerte | Compra | 52.40 |
-| IWO | 346.06 | −0,59% | 0.60% | Venta | Venta | Neutral | 49.85 |
-| IWN | 199.45 | −0,09% | −4.34% | Venta | Venta fuerte | Neutral | 43.96 |
+| USMV | 103.25 | +0,03% | 1.18% | Compra | Compra fuerte | Compra | 58.64 |
+| MTUM | 67.49 | +0,04% | 7.26% | Compra | Compra | Compra | 54.17 |
+| VUG | 83.28 | −0,36% | 3.42% | Compra | Compra | Neutral | 55.76 |
+| VTV | 223.16 | −0,08% | 0.16% | Compra | Compra fuerte | Compra | 54.57 |
+| IWF | 113.78 | −0,37% | 4.40% | Neutral | Compra | Neutral | 55.34 |
+| IWD | 255.89 | −0,09% | −0.39% | Compra | Compra fuerte | Compra | 55.24 |
+| IWP | 131.98 | −0,36% | 5.38% | Neutral | Compra | Neutral | 55.72 |
+| IWS | 167.12 | −0,05% | −1.24% | Compra | Compra fuerte | Compra | 52.80 |
+| IWO | 346.20 | −0,55% | 0.87% | Neutral | Compra | Neutral | 50.88 |
+| IWN | 199.44 | −0,09% | −4.23% | Venta | Venta fuerte | Neutral | 44.52 |
 
 ### Volatilidad por índice
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| VXN | 21.41 | +6,31% | −40.99% | Venta | Venta fuerte | Compra | 39.32 |
-| RVX | 17.73 | +6,68% | — | — | — | — | — |
-| VXD | 14.09 | +8,30% | — | — | — | — | — |
+| VXN | 21.02 | +4,37% | −42.06% | Venta | Venta fuerte | Neutral | 38.55 |
+| RVX | 17.62 | +6,02% | — | — | — | — | — |
+| VXD | 13.88 | +6,69% | — | — | — | — | — |
 
 ### Divisas
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EURUSD | 1.06670 | −0,34% | −2.76% | Venta fuerte | Venta fuerte | Neutral | 34.01 |
-| USDJPY | 162.730 | +0,47% | 2.18% | Compra fuerte | Compra fuerte | Compra | 70.55 |
-| USDBRL | 5.6822 | +0,59% | 0.54% | Compra | Compra fuerte | Neutral | 52.06 |
-| GBPUSD | 1.27715 | −0,15% | −2.57% | Venta fuerte | Venta fuerte | Venta | 31.61 |
-| USDMXN | 19.89910 | +0,28% | 0.99% | Compra | Compra fuerte | Neutral | 60.13 |
+| EURUSD | 1.06690 | 0,00% | −2.73% | Venta | Venta fuerte | Compra | 34.38 |
+| USDJPY | 162.642 | −0,07% | 2.13% | Compra fuerte | Compra fuerte | Neutral | 69.10 |
+| USDBRL | 5.6780 | −0,04% | 0.47% | Compra | Compra | Neutral | 51.59 |
+| GBPUSD | 1.27730 | 0,00% | −2.54% | Venta | Venta fuerte | Compra | 31.92 |
+| USDMXN | 19.89150 | +0,04% | 0.94% | Compra | Compra fuerte | Venta | 59.83 |
 
 ### Sectores EE.UU.
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| XLU | 43.63 | −0,14% | −0.09% | Compra | Compra fuerte | Compra | 56.12 |
-| XLC | 116.97 | −0,90% | 9.23% | Compra | Compra fuerte | Venta | 65.59 |
-| XLK | 167.35 | −0,13% | 4.99% | Neutral | Neutral | Venta | 53.19 |
-| XLI | 169.68 | +0,01% | 2.59% | Compra | Compra fuerte | Neutral | 56.95 |
-| XLF | 56.00 | −0,18% | −1.75% | Compra | Compra fuerte | Neutral | 53.44 |
-| XLB | 49.88 | +0,30% | −3.72% | Venta | Venta fuerte | Neutral | 48.09 |
-| XLV | 181.35 | −0,07% | −0.98% | Compra | Compra fuerte | Compra | 52.57 |
-| XLP | 89.26 | +0,28% | −2.87% | Compra | Compra | Neutral | 49.44 |
-| XLE | 62.31 | +0,37% | 1.05% | Compra | Compra fuerte | Compra | 54.20 |
-| XLRE | 45.18 | +0,02% | 2.62% | Compra | Compra fuerte | Venta | 64.81 |
-| XLY | 118.53 | −0,40% | −0.35% | Compra | Compra fuerte | Neutral | 54.39 |
+| XLU | 43.63 | −0,14% | −0.16% | Compra | Compra fuerte | Compra | 55.74 |
+| XLC | 117.00 | −0,87% | 9.32% | Compra | Compra fuerte | Venta | 65.90 |
+| XLK | 167.34 | −0,13% | 5.24% | Neutral | Neutral | Venta | 53.67 |
+| XLI | 169.66 | 0,00% | 2.68% | Compra | Compra fuerte | Neutral | 57.28 |
+| XLF | 55.98 | −0,21% | −1.77% | Compra | Compra fuerte | Neutral | 53.32 |
+| XLB | 49.87 | +0,28% | −3.63% | Venta | Venta | Compra | 48.42 |
+| XLV | 181.35 | −0,07% | −1.03% | Compra | Compra fuerte | Compra | 52.30 |
+| XLP | 89.29 | +0,31% | −2.96% | Compra | Compra | Neutral | 49.04 |
+| XLE | 62.30 | +0,35% | 1.17% | Compra | Compra fuerte | Compra | 54.52 |
+| XLRE | 45.18 | +0,02% | 2.65% | Compra | Compra fuerte | Venta | 65.13 |
+| XLY | 118.51 | −0,42% | −0.34% | Compra | Compra fuerte | Neutral | 54.41 |
 
 ### Curva Japón
 
@@ -210,86 +210,146 @@ Resumen por calificación técnica: Compra fuerte 2 · Compra 40 · Neutral 16 �
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EEM/DXY | 0.53 | −0,91% | — | — | — | — | — |
-| GOLD/SILVER | 85.862 | +0,93% | — | — | — | — | — |
+| EEM/DXY | 0.53 | −0,87% | — | — | — | — | — |
+| GOLD/SILVER | 85.801 | −0,01% | — | — | — | — | — |
 
 ### Emergentes
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| FXI | 31.42 | −1,12% | −2.04% | Venta | Venta | Neutral | 48.15 |
-| KWEB | 22.02 | −2,44% | −0.59% | Venta | Venta fuerte | Neutral | 47.94 |
-| EEM | 56.76 | −0,61% | −1.98% | Venta | Venta fuerte | Neutral | 44.41 |
-| EWZ | 30.12 | −0,68% | −11.51% | Venta | Venta fuerte | Neutral | 44.12 |
-| EWW | 71.37 | +0,21% | −1.56% | Venta | Venta | Neutral | 49.26 |
-| INDY | 43.84 | −0,52% | −6.49% | Venta | Venta fuerte | Neutral | 34.61 |
-| KSA | 33.51 | −0,86% | −3.69% | Venta fuerte | Venta fuerte | Venta | 31.80 |
-| ARGT | 73.14 | −1,02% | 3.23% | Neutral | Neutral | Venta | 55.10 |
-| COLO | 42.70 | −0,77% | 0.38% | Venta | Venta | Neutral | 46.59 |
-| EPU | 73.08 | −1,40% | −3.63% | Venta | Venta fuerte | Neutral | 41.19 |
-| ECH | 34.37 | −0,41% | −0.26% | Venta | Venta fuerte | Neutral | 45.20 |
+| FXI | 31.42 | −1,10% | −1.90% | Venta | Venta | Neutral | 48.66 |
+| KWEB | 22.04 | −2,35% | −0.36% | Venta | Venta fuerte | Neutral | 48.55 |
+| EEM | 56.77 | −0,60% | −1.80% | Venta | Venta fuerte | Neutral | 44.81 |
+| EWZ | 30.12 | −0,66% | −11.44% | Venta | Venta fuerte | Neutral | 44.29 |
+| EWW | 71.35 | +0,18% | −1.53% | Venta | Venta | Neutral | 49.36 |
+| INDY | 43.85 | −0,50% | −6.44% | Venta | Venta fuerte | Neutral | 34.73 |
+| KSA | 33.51 | −0,86% | −3.71% | Venta fuerte | Venta fuerte | Venta | 31.75 |
+| ARGT | 73.23 | −0,89% | 3.33% | Venta | Neutral | Venta | 55.42 |
+| COLO | 42.75 | −0,65% | 0.94% | Venta | Venta | Neutral | 48.43 |
+| EPU | 73.08 | −1,40% | −3.78% | Venta | Venta fuerte | Neutral | 40.86 |
+| ECH | 34.35 | −0,46% | −0.35% | Venta | Venta fuerte | Neutral | 44.94 |
 
 ### Asia desarrollada
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| EWJ | 89.51 | −0,40% | 0.67% | Neutral | Neutral | Venta | 50.70 |
-| EWY | 124.77 | −1,52% | −6.99% | Venta fuerte | Venta fuerte | Venta | 40.62 |
-| EWT | 75.89 | +0,58% | −12.47% | Venta | Venta fuerte | Neutral | 39.66 |
+| EWJ | 89.50 | −0,41% | 0.82% | Neutral | Neutral | Venta | 51.24 |
+| EWY | 124.96 | −1,37% | −6.79% | Venta fuerte | Venta fuerte | Venta | 40.80 |
+| EWT | 75.88 | +0,57% | −12.19% | Venta | Venta fuerte | Neutral | 40.03 |
 | EWH | 22.07 | −0,32% | −1.08% | Venta | Venta | Neutral | 50.05 |
-| EWS | 27.04 | −0,26% | −4.77% | Venta | Venta fuerte | Compra | 36.31 |
+| EWS | 27.04 | −0,26% | −4.72% | Venta | Venta fuerte | Compra | 36.50 |
 
 ### Tech temático
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| IGV | 104.31 | −0,53% | 7.87% | Compra | Compra fuerte | Neutral | 57.31 |
-| DRAM | 39.92 | −1,11% | 7.77% | Venta | Venta fuerte | Neutral | 46.43 |
-| NCLD | 12.41 | +0,57% | 10.90% | Neutral | Compra | Neutral | 49.71 |
-| ROBT | 53.63 | −1,54% | 5.61% | Neutral | Neutral | Neutral | 52.48 |
-| SOXX | 142.76 | +0,71% | 7.39% | Venta | Venta | Neutral | 50.31 |
-| CIBR | 119.02 | −0,15% | 23.46% | Compra | Compra fuerte | Neutral | 68.18 |
+| IGV | 104.21 | −0,63% | 7.98% | Compra | Compra fuerte | Neutral | 57.66 |
+| DRAM | 39.97 | −0,99% | 8.41% | Venta | Venta fuerte | Neutral | 46.86 |
+| NCLD | 12.40 | +0,49% | 11.71% | Neutral | Compra | Neutral | 50.21 |
+| ROBT | 53.67 | −1,47% | 5.96% | Neutral | Compra | Neutral | 53.27 |
+| SOXX | 142.61 | +0,60% | 8.02% | Neutral | Compra | Neutral | 50.89 |
+| CIBR | 119.02 | −0,15% | 23.85% | Compra | Compra fuerte | Neutral | 69.04 |
 
 ### Defensa y materiales estratégicos
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| REMX | 47.49 | +0,44% | 3.86% | Compra | Neutral | Compra | 51.53 |
-| ITA | 75.52 | −0,44% | 8.29% | Compra | Compra fuerte | Neutral | 61.04 |
+| REMX | 47.46 | +0,38% | 4.15% | Compra | Neutral | Compra | 52.06 |
+| ITA | 75.52 | −0,44% | 8.37% | Compra | Compra fuerte | Neutral | 61.26 |
 
 ### Megacaps
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| GOOG | 285.80 | −1,18% | 3.19% | Neutral | Neutral | Neutral | 53.22 |
-| META | 728.91 | −1,08% | 15.89% | Compra | Compra fuerte | Venta | 65.33 |
-| TSLA | 385.70 | −1,99% | −1.66% | Compra | Compra fuerte | Neutral | 51.08 |
-| AMZN | 273.99 | −0,08% | 9.38% | Compra | Compra fuerte | Venta | 63.34 |
-| MSFT | 463.70 | −0,63% | −7.15% | Venta | Venta | Neutral | 48.55 |
-| NVDA | 141.89 | +0,04% | −6.69% | Venta | Venta | Venta | 47.39 |
-| AAPL | 343.84 | −0,53% | −3.93% | Compra | Compra fuerte | Compra | 51.40 |
+| GOOG | 285.80 | −1,18% | 3.16% | Neutral | Neutral | Neutral | 53.10 |
+| META | 729.11 | −1,06% | 16.03% | Compra | Compra fuerte | Venta | 65.64 |
+| TSLA | 385.83 | −1,95% | −1.41% | Compra | Compra fuerte | Neutral | 51.54 |
+| AMZN | 274.04 | −0,06% | 9.42% | Compra | Compra fuerte | Venta | 63.48 |
+| MSFT | 463.73 | −0,62% | −7.21% | Venta | Venta | Neutral | 48.38 |
+| NVDA | 141.89 | +0,04% | −6.61% | Venta | Venta | Neutral | 47.41 |
+| AAPL | 343.76 | −0,55% | −4.03% | Compra | Compra fuerte | Compra | 50.98 |
 
 ### Líderes sectoriales
 
 | Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |
 |---|---|---|---|---|---|---|---|
-| NEE | 84.14 | +0,23% | −0.20% | Compra | Compra fuerte | Compra | 54.15 |
-| SO | 94.43 | +0,05% | −0.53% | Compra | Compra fuerte | Compra | 57.67 |
-| APP | 499.08 | −1,30% | 25.63% | Compra | Compra fuerte | Venta | 71.17 |
-| GE | 359.30 | −0,23% | 11.43% | Compra | Compra fuerte | Neutral | 62.90 |
-| RTX | 210.23 | −0,54% | 6.07% | Compra | Compra fuerte | Neutral | 63.63 |
-| BRK.B | 589.18 | +0,23% | 1.61% | Compra | Compra fuerte | Compra | 65.38 |
-| JPM | 311.49 | 0,00% | −3.27% | Neutral | Venta | Neutral | 48.53 |
-| LIN | 510.28 | +0,40% | −2.72% | Compra | Compra fuerte | Compra | 52.36 |
-| NEM | 107.98 | −0,65% | 2.20% | Venta | Venta | Neutral | 49.87 |
-| LLY | 1,345.88 | −0,29% | −2.92% | Neutral | Compra | Neutral | 47.54 |
-| JNJ | 259.13 | +0,53% | −4.83% | Neutral | Venta | Compra | 46.08 |
-| WMT | 124.33 | −0,30% | −5.82% | Neutral | Compra | Venta | 50.69 |
-| COST | 1,053.13 | +0,13% | −2.94% | Compra | Compra | Neutral | 50.18 |
-| XOM | 161.40 | +0,77% | 0.89% | Compra | Compra | Compra | 53.80 |
-| CVX | 213.21 | +1,66% | −0.02% | Compra | Compra fuerte | Compra | 57.47 |
-| WELL | 265.29 | −0,57% | 7.70% | Compra | Compra fuerte | Venta | 71.06 |
-| PLD | 133.23 | +0,14% | 4.38% | Compra | Compra fuerte | Venta | 66.06 |
+| NEE | 84.14 | +0,23% | −0.22% | Compra | Compra fuerte | Compra | 54.06 |
+| SO | 94.43 | +0,05% | −0.59% | Compra | Compra fuerte | Compra | 57.30 |
+| APP | 499.06 | −1,30% | 25.59% | Compra | Compra fuerte | Venta | 71.09 |
+| GE | 359.23 | −0,25% | 11.44% | Compra | Compra fuerte | Neutral | 62.93 |
+| RTX | 210.25 | −0,53% | 5.82% | Compra | Compra fuerte | Venta | 62.83 |
+| BRK.B | 589.18 | +0,23% | 1.50% | Compra | Compra fuerte | Compra | 65.01 |
+| JPM | 311.49 | 0,00% | −3.27% | Neutral | Venta | Neutral | 48.54 |
+| LIN | 510.27 | +0,40% | −2.81% | Compra | Compra fuerte | Compra | 52.10 |
+| NEM | 107.98 | −0,65% | 2.30% | Venta | Venta | Neutral | 50.07 |
+| LLY | 1,346.24 | −0,26% | −3.01% | Neutral | Compra | Neutral | 47.23 |
+| JNJ | 259.13 | +0,53% | −5.03% | Neutral | Venta | Compra | 45.15 |
+| WMT | 124.33 | −0,30% | −5.72% | Compra | Compra fuerte | Neutral | 51.12 |
+| COST | 1,053.13 | +0,13% | −3.03% | Compra | Compra | Neutral | 49.89 |
+| XOM | 161.40 | +0,77% | 1.02% | Compra | Compra | Compra | 54.06 |
+| CVX | 213.21 | +1,66% | 0.03% | Compra | Compra fuerte | Compra | 57.59 |
+| WELL | 265.30 | −0,57% | 7.52% | Compra | Compra fuerte | Venta | 70.22 |
+| PLD | 133.21 | +0,13% | 4.40% | Compra | Compra fuerte | Venta | 66.13 |
+| DUK | 129.10 | −0,03% | −1.83% | Compra | Compra fuerte | Neutral | 55.56 |
+| CEG | 275.06 | −1,99% | 13.59% | Compra | Compra fuerte | Neutral | 58.44 |
+| AEP | 126.93 | +0,15% | −0.54% | Compra | Compra fuerte | Compra | 54.35 |
+| T | 24.48 | +0,16% | 6.84% | Compra | Compra fuerte | Venta | 72.08 |
+| NFLX | 64.60 | −1,51% | 7.70% | Neutral | Compra | Venta | 59.84 |
+| VZ | 51.33 | +0,08% | 8.80% | Compra | Compra fuerte | Neutral | 73.18 |
+| TMUS | 171.25 | −0,95% | 2.83% | Compra | Compra fuerte | Neutral | 59.49 |
+| DIS | 135.28 | −0,73% | 7.85% | Compra | Compra fuerte | Venta | 66.84 |
+| CMCSA | 27.53 | +0,62% | 7.00% | Compra fuerte | Compra fuerte | Compra | 64.87 |
+| AVGO | 404.12 | +1,44% | 32.41% | Compra | Compra fuerte | Neutral | 67.71 |
+| AMD | 484.13 | +0,63% | 15.19% | Compra | Compra fuerte | Neutral | 52.48 |
+| MU | 746.26 | −1,83% | 18.43% | Venta | Venta fuerte | Neutral | 48.40 |
+| CSCO | 132.20 | −0,77% | 36.48% | Compra | Compra fuerte | Venta | 74.06 |
+| PLTR | 206.82 | −0,64% | 21.74% | Compra | Compra fuerte | Venta | 67.17 |
+| PANW | 500.11 | −0,17% | 45.62% | Compra | Compra fuerte | Venta | 71.82 |
+| INTC | 58.44 | +2,40% | 3.34% | Neutral | Neutral | Compra | 48.77 |
+| CAT | 586.31 | −0,42% | 4.55% | Neutral | Neutral | Venta | 52.91 |
+| GEV | 816.09 | +0,29% | 11.04% | Compra | Compra | Compra | 55.39 |
+| UNP | 292.95 | +0,98% | −2.04% | Compra | Compra fuerte | Compra | 53.89 |
+| DE | 639.28 | −0,31% | −1.70% | Neutral | Venta | Neutral | 50.09 |
+| ETN | 335.99 | +0,21% | 3.22% | Neutral | Venta | Neutral | 49.94 |
+| BA | 161.74 | −0,30% | −3.44% | Venta | Venta | Neutral | 48.00 |
+| LMT | 623.61 | −0,19% | 3.02% | Compra | Compra fuerte | Neutral | 59.09 |
+| UBER | 60.86 | −1,31% | −9.64% | Venta | Venta fuerte | Neutral | 41.40 |
+| V | 447.08 | −0,07% | 5.51% | Compra | Compra fuerte | Neutral | 66.26 |
+| MA | 682.01 | −0,51% | 3.33% | Compra | Compra fuerte | Venta | 62.85 |
+| BAC | 47.23 | −0,46% | −4.08% | Venta | Venta | Venta | 49.40 |
+| WFC | 79.61 | −0,29% | −2.91% | Neutral | Neutral | Neutral | 51.42 |
+| GS | 817.37 | −0,22% | −0.15% | Venta | Venta | Venta | 47.49 |
+| C | 112.05 | −0,15% | −3.10% | Neutral | Venta | Neutral | 47.15 |
+| BLK | 1,141.48 | −0,05% | −2.17% | Compra | Compra fuerte | Neutral | 54.35 |
+| NUE | 278.68 | +1,06% | 10.35% | Compra | Compra fuerte | Compra | 63.27 |
+| MLM | 566.50 | +0,08% | 5.29% | Compra | Compra fuerte | Neutral | 61.48 |
+| SHW | 344.77 | −0,59% | −5.15% | Neutral | Neutral | Neutral | 48.78 |
+| ECL | 306.30 | −0,17% | −1.68% | Compra | Compra fuerte | Neutral | 54.06 |
+| ABBV | 293.20 | +0,20% | 0.30% | Compra fuerte | Compra fuerte | Compra | 57.63 |
+| MRK | 138.22 | −0,46% | −1.58% | Venta | Venta | Neutral | 46.53 |
+| UNH | 355.23 | +1,39% | 1.34% | Neutral | Neutral | Compra | 49.60 |
+| TMO | 727.25 | −0,14% | 5.71% | Compra | Compra fuerte | Neutral | 61.00 |
+| AMGN | 474.83 | −0,34% | 1.46% | Compra | Compra fuerte | Neutral | 54.47 |
+| PG | 175.35 | −0,65% | 2.08% | Compra | Compra fuerte | Neutral | 59.04 |
+| KO | 94.86 | +0,84% | −1.99% | Compra | Compra fuerte | Neutral | 52.09 |
+| PM | 185.66 | +0,70% | 1.13% | Compra | Compra | Compra | 50.42 |
+| PEP | 141.34 | −0,42% | −1.65% | Compra | Compra fuerte | Neutral | 55.95 |
+| MO | 77.58 | +0,21% | 3.48% | Compra fuerte | Compra fuerte | Compra | 55.45 |
+| COP | 137.63 | +1,02% | 0.92% | Compra | Compra fuerte | Compra | 56.77 |
+| VLO | 366.04 | +0,14% | 10.99% | Compra | Compra fuerte | Neutral | 57.74 |
+| WMB | 74.21 | −0,80% | 9.99% | Compra | Compra fuerte | Neutral | 60.36 |
+| PSX | 253.96 | +0,45% | 4.84% | Compra | Compra fuerte | Neutral | 56.12 |
+| MPC | 365.38 | −0,21% | 2.95% | Neutral | Neutral | Neutral | 48.09 |
+| EQIX | 1,077.65 | +0,44% | 9.33% | Compra | Compra fuerte | Neutral | 64.75 |
+| AMT | 204.34 | +0,02% | 10.47% | Compra | Compra fuerte | Neutral | 73.61 |
+| SPG | 224.09 | +0,21% | −4.27% | Neutral | Compra | Neutral | 48.59 |
+| VMRK | 68.47 | −0,36% | 4.31% | Compra | Compra fuerte | Neutral | 68.86 |
+| VTR | 92.41 | −0,77% | 5.58% | Compra | Compra fuerte | Venta | 63.68 |
+| HD | 331.61 | −0,24% | −7.90% | Venta | Venta fuerte | Venta | 42.20 |
+| MCD | 287.81 | +0,27% | 2.13% | Compra fuerte | Compra fuerte | Neutral | 62.73 |
+| TJX | 140.74 | +0,83% | −3.12% | Compra | Compra fuerte | Neutral | 54.62 |
+| LOW | 219.67 | +0,12% | −6.43% | Neutral | Venta | Neutral | 45.97 |
+| SBUX | 107.89 | +1,15% | 0.02% | Compra fuerte | Compra fuerte | Compra | 56.43 |
 
 ## Series oficiales (FRED)
 
@@ -327,7 +387,7 @@ FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la 
 | Nasdaq Composite | 25187.15 | 2026-12-24 |
 | BTC Coinbase | 49226.34 | 2026-12-27 |
 | SKEW (Cboe) | 152.37 | 2026-12-24 |
-| VVIX (Cboe) | 79.12 | 2026-12-24 |
+| VVIX (Cboe) | 78.61 | 2026-12-28 |
 | JGB 10Y (Ministerio de Finanzas) | 2.765% | 2026-12-25 |
 | JGB 30Y (Ministerio de Finanzas) | 4.032% | 2026-12-25 |
 | JGB 40Y (Ministerio de Finanzas) | 4.079% | 2026-12-25 |
@@ -406,7 +466,7 @@ Una reacción de precios no demuestra causalidad.
 
 Fuente primaria: BLS.
 
-Última consulta exitosa: 2026-12-28T22:18:31+00:00.
+Última consulta exitosa: 2026-12-28T23:20:10+00:00.
 
 | Serie | Período | Valor | Estado | Observado UTC |
 |---|---|---:|---|---|
@@ -437,34 +497,6 @@ El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Veri
 
 Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
 Sin presentaciones en la ventana.
-
-## Factores · Ken French (retornos mensuales en %)
-
-Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
-
-### FF3
-
-| Mes | Mkt-RF | SMB | HML | RF |
-|---|---|---|---|---|
-| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
-| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
-| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
-
-### FF5
-
-| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
-|---|---|---|---|---|---|---|
-| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
-| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
-| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
-
-### MOM
-
-| Mes | Mom |
-|---|---|
-| 2026-08 | −5,94 |
-| 2026-09 | 6,72 |
-| 2026-10 | −6,16 |
 
 ## Cripto
 
@@ -584,46 +616,6 @@ Renta variable según CoinGlass:
 - SNDK: (+0,27%)
 - Acciones que suben / bajan: 3.825 / 7.092
 
-## Cripto radar · top 20 (datos del 28/12)
-
-- Capitalización total: USD 1,77 T
-- Volumen 24 h: USD 49,03 B
-- Dominancia BTC / ETH: 55,52% / 10,80%
-- Miedo/codicia: 12 (CoinMarketCap) · 13 (alternative.me)
-- Alt season: 34
-- RSI 4 h promedio: 43,8
-- DVOL BTC, volatilidad implícita: 61,05 (cierre previo 62,51)
-- DVOL ETH, volatilidad implícita: 67,77 (cierre previo 68,00)
-- Cuentas largas por corta BTC (OKX): 1,82, hace 24 h 1,50
-- Cuentas largas por corta ETH (OKX): 2,84, hace 24 h 1,87
-- OKX BTC: interés abierto USD 1,65 B, funding anualizado 7,25%
-- OKX ETH: interés abierto USD 1,02 B, funding anualizado 3,35%
-- OKX SOL: interés abierto USD 168,98 M, funding anualizado 4,42%
-- OKX XRP: interés abierto USD 61,59 M, funding anualizado −0,52%
-
-| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
-|---|---|---|---|---|---|---|---|
-| 1 | BTC (Bitcoin) | 48.837,00 | −1,53% | +8,46% | — | 50,7 | USD 982,82 B |
-| 2 | ETH (Ethereum) | 1.563,64 | −1,36% | +5,07% | — | 50,8 | USD 191,30 B |
-| 3 | USDT (Tether) | 0,9993 | −0,03% | −0,01% | — | — | USD 169,22 B |
-| 4 | USDC (USDC) | 0,9998 | −0,00% | +0,01% | — | — | USD 69,24 B |
-| 5 | BNB (BNB) | 461,29 | −1,26% | +4,75% | — | 49,7 | USD 60,66 B |
-| 6 | XRP (XRP) | 0,7683 | −3,71% | +1,89% | — | 38,5 | USD 48,98 B |
-| 7 | SOL (Solana) | 59,63 | −1,08% | +3,46% | — | 48,6 | USD 35,58 B |
-| 8 | FIGR_HELOC (Figure Heloc) | 1,0110 | — | +0,90% | — | — | USD 29,16 B |
-| 9 | TRX (TRON) | 0,2844 | −0,74% | +1,76% | — | — | USD 27,05 B |
-| 10 | HYPE (Hyperliquid) | 68,49 | −1,95% | +4,43% | — | — | USD 16,09 B |
-| 11 | ZEC (Zcash) | 811,05 | +1,04% | +30,51% | — | — | USD 13,87 B |
-| 12 | LEO (LEO Token) | 8,9900 | +0,48% | +1,24% | — | — | USD 8,27 B |
-| 13 | USDS (USDS) | 1,0000 | −0,00% | +0,01% | — | — | USD 7,84 B |
-| 14 | XMR (Monero) | 394,89 | −1,77% | +5,92% | — | — | USD 7,44 B |
-| 15 | DOGE (Dogecoin) | 0,0472 | −2,49% | −1,20% | — | 36,8 | USD 7,42 B |
-| 16 | WBT (WhiteBIT Coin) | 49,83 | −1,64% | +6,21% | — | — | USD 5,90 B |
-| 17 | LINK (Chainlink) | 7,4900 | −4,03% | −2,78% | — | 37,2 | USD 5,82 B |
-| 18 | USDE (Ethena USDe) | 0,9996 | −0,03% | +0,02% | — | — | USD 4,81 B |
-| 19 | ADA (Cardano) | 0,1227 | −1,71% | −2,59% | — | 38,2 | USD 4,62 B |
-| 20 | DAI (Dai) | 1,0000 | −0,03% | −0,00% | — | — | USD 4,28 B |
-
 ## Agenda próxima (hora de Buenos Aires)
 
 - mié 30/12 16:00 · EE. UU. · FOMC Meeting Minutes · importancia alta (consenso —, anterior —)
@@ -634,10 +626,10 @@ Renta variable según CoinGlass:
 | País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |
 |---|---|---:|---:|---:|
 | EE. UU. | 3M | 4,426 | +1,3 | +16,3 |
-| EE. UU. | 6M | 4,666 | +2,4 | +17,2 |
-| EE. UU. | 2Y | 4,854 | −0,8 | +14,4 |
-| EE. UU. | 10Y | 5,032 | +1,4 | +9,6 |
-| EE. UU. | 30Y | 5,434 | +3,0 | +10,7 |
+| EE. UU. | 6M | 4,668 | +2,6 | +17,4 |
+| EE. UU. | 2Y | 4,849 | −1,3 | +13,9 |
+| EE. UU. | 10Y | 5,026 | +0,8 | +9,0 |
+| EE. UU. | 30Y | 5,428 | +2,4 | +10,1 |
 | Japón | 3Y | 1,350 | −7,2 | +7,9 |
 | Japón | 10Y | 2,720 | +1,2 | +8,3 |
 | Japón | 30Y | 4,027 | +8,0 | +16,8 |
@@ -679,9 +671,9 @@ Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elabora
 - **Condiciones.** El FCI fue de −0,71 a −1,43: condiciones financieras más tensas.
 - **Semáforo.** El semáforo del informe estuvo en rojo en 16 de 16 lecturas disponibles desde el 04/12.
 - **Acciones.** En la ventana: SPY −2,1%, QQQ −0,2%, IWM −3,7%. SPY está −2,1% bajo su máximo del período (13/11).
-- **Tasas y dólar.** Rendimientos: el 2 años −1 pb hasta 4,85%; el 10 años −11 pb hasta 5,03%; DXY +2,9%; USDJPY +1,9%.
-- **Materias primas.** Oro −7,1%, WTI −9,8%, cobre −9,8%.
-- **Volatilidad.** El VIX se movió entre 14,83 (24/12) y 37,13 (20/11); cierra en 15,43.
+- **Tasas y dólar.** Rendimientos: el 2 años −2 pb hasta 4,85%; el 10 años −12 pb hasta 5,03%; DXY +2,9%; USDJPY +1,8%.
+- **Materias primas.** Oro −7,1%, WTI −9,9%, cobre −9,8%.
+- **Volatilidad.** El VIX se movió entre 14,83 (24/12) y 37,13 (20/11); cierra en 15,44.
 - **Cripto.** BTC −25,2% en la ventana: de USD 65.181 a USD 48.787, con máximo de USD 65.181 el 16/11 y mínimo de USD 43.966 el 16/12. Miedo/codicia promedio 10, mínimo 4.
 - **Flujos ETF.** ETF de BTC: −94.935 BTC netos en 28 días publicados; 20 con salidas.
 - **Liquidaciones.** Liquidaciones capturadas: USD 17,46 B en 30 sesiones, 59% de largos en promedio.
@@ -689,14 +681,14 @@ Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elabora
 ## Hilos y tesis en seguimiento
 
 - Hilo **Crédito** · girado · 18/12 — sigue la mejora, menos pareja: HY 3,53% (−2 pb), IG 0,96% sin cambio y cola CCC−BB 1.130 pb (+6 pb), al 24/12.
-- Hilo **Amplitud** · abierto — medición parcial el 28/12: 61 mínimos y 25 máximos en NYSE, desde 95 mínimos el 23/12. Bajaron 55 de 79 activos seguidos. RSP −0,06% contra SPY −0,21%, con volumen de feriado.
-- Hilo **Fed dura** · abierto · desde la suba del 09/12 — 88% para una suba en enero, sin cambio; 10 años 5,03%. PIB del 4T sobre 1,5%: 34% en Kalshi, desde 56%. Minutas el 30/12.
+- Hilo **Amplitud** · abierto — medición parcial el 28/12: 61 mínimos y 25 máximos en NYSE, desde 95 mínimos el 23/12. Bajaron 89 de 139 activos seguidos. RSP −0,06% contra SPY −0,22%, con volumen de feriado. Asoma rotación defensiva en la semana.
+- Hilo **Fed dura** · abierto · desde la suba del 09/12 — 88% para una suba en enero, sin cambio; 10 años 5,03%. PIB del 4T sobre 1,5%: 34% en Kalshi, desde 56%. Subastas a 2 y 5 años flojas. Minutas el 30/12.
 - Hilo **Demanda spot BTC** · abierto — la compra del 24/12 no siguió: contado −53,5 M desde el 26/12 contra +420,8 M en futuros. ETF +5.990 BTC el 24/12, segunda entrada. Prima Coinbase negativa 96 días.
-- Hilo **Dólar fuerte** · abierto — DXY 106,445 (+0,30%) y yen 162,73 el 28/12. Bono japonés a 30 años en 4,03% (25/12). Oro −1,17%.
+- Hilo **Dólar fuerte** · abierto — DXY 106,420 (+0,28%) y yen 162,73 el 28/12. Bono japonés a 30 años en 4,03% (25/12). Oro −1,17%: no sirvió de refugio.
 - Hilo **Crudo** · girado · 23/12 — Brent 90,15 y WTI 79,89 el 28/12, en baja pese al ataque de EE. UU. a Cuba. Inflación implícita 2,17%.
 - Tesis **T1 · Cola de crédito frena la reentrada** · debilitada; la cola acompañó el 23/12 y volvió a ampliarse el 24/12.
 - Tesis **T3 · BTC vulnerable a purga de largos** · debilitada, sin confirmar — el cierre del 28/12 fue mixto, con ETF en entrada, contado vendedor, 69% de liquidaciones en largos y minoristas en 1,74 largos por corto.
-- Tesis **T4 · Dispersión tecnología vs consumo básico** · descriptiva; XLK −0,13% contra XLP +0,28% el 28/12.
+- Tesis **T4 · Dispersión tecnología vs consumo básico** · descriptiva; XLK −0,13% contra XLP +0,31% el 28/12.
 - Tesis **T7 · Fondeo a un día como tensión nueva** · en observación — SOFR 4,22% (24/12), máximo de un año cerca del cierre de año. Sin mecanismo demostrado.
 
 ## Mercados de predicción (Kalshi y Polymarket · captura 28/12)
@@ -733,39 +725,39 @@ Mercados (Kalshi, solo rangos con 5% o más):
 
 ### Resumen
 
-**Rojo, crédito en mejora, vector al alza: semáforo sin revisión del día, se mantiene el del 24/12.** EE. UU. atacó Cuba en la madrugada y el mercado reaccionó poco: SPY cedió 0,21% y el crudo terminó en baja. Cedieron más el oro, −1,17%, y BTC, −1,84%, con el dólar en alza. El crédito oficial sumó otra mejora: el HY, high yield, bajó 2 pb hasta 3,53% (24/12). La cola no acompañó. El fondo no cambió: tasas altas, amplitud floja y volumen de feriado.
+**Rojo, crédito en mejora, vector al alza.** EE. UU. atacó Cuba en la madrugada y el mercado reaccionó poco: SPY cedió 0,22% y el crudo terminó en baja. El oro no sirvió de refugio, −1,17%, y BTC perdió 1,84%; solo subió el dólar. El HY, high yield, mejoró 2 pb hasta 3,53%, pero es del 24/12, anterior al ataque, y la cola no acompañó. El fondo no cambió: tasas altas, amplitud floja y poco volumen.
 
 ### Cuadrante macro
 
-**Desaceleración con política restrictiva.** El déficit comercial de bienes de EE. UU. fue de USD 162.700 M, contra USD 145.700 M esperados. En Kalshi, la probabilidad de que el PIB del cuarto trimestre crezca más de 1,5% cayó de 56% a 34%, en un mercado chico. La suba de la Fed en enero sigue en 88%.
+**Desaceleración con política restrictiva.** El déficit comercial de bienes fue de USD 162.700 M, contra USD 145.700 M esperados. En Kalshi, un PIB del cuarto trimestre sobre 1,5% cayó de 56% a 34%, en un mercado chico. La suba de la Fed en enero sigue en 88%.
 
 - **Crédito:** IG, grado de inversión, 0,96%, sin cambio. La cola CCC−BB se amplió 6 pb hasta 1.130 pb (24/12).
-- **Tasas:** 10 años 5,032%, 2 años 4,854% y 30 años 5,434%, casi quietos. Tasa real a 10 años, 2,87% (24/12). SOFR, fondeo a un día, 4,22% (+3 pb, 24/12), máximo de un año.
-- **Volatilidad:** VIX 15,43 (+4,05%) y MOVE, volatilidad de bonos, 88,68 (+7,20%): se inquietaron más los bonos.
-- **Dólar:** DXY, índice dólar, 106,445 (+0,30%). Yen 162,730, más débil. Japón a 30 años, 4,032% (25/12).
+- **Tasas:** 10 años 5,026% y 2 años 4,849%, casi quietos. Las subastas a 2 y 5 años salieron flojas: el comprador pidió más rendimiento. SOFR, fondeo a un día, 4,22% (+3 pb, 24/12), máximo de un año.
+- **Volatilidad:** VIX 15,44 (+4,11%) y MOVE, volatilidad de bonos, 88,68 (+7,20%): se inquietaron más los bonos.
+- **Dólar:** DXY, índice dólar, 106,420 (+0,28%). Yen 162,73 en la rueda, más débil. Oro, crudo y divisas se citan al cierre de la rueda; la cinta ya muestra la noche.
 
 ### Acciones y amplitud
 
-Baja leve y extendida. QQQ −0,32%, IWM −0,32% y el equiponderado RSP −0,06%, otra vez mejor que SPY. De 79 acciones y fondos seguidos, bajaron 55. En NYSE hubo 61 mínimos de 52 semanas contra 25 máximos, con medición parcial. Lideraron energía XLE +0,37% y materiales XLB +0,30%; cayeron comunicaciones XLC −0,90% y consumo discrecional XLY −0,40%. Los semiconductores SOXX subieron 0,71%, con Broadcom en +1,44%; la memoria DRAM perdió 1,11%. SPY operó 0,43 veces su volumen habitual.
+Baja leve y extendida. QQQ −0,32%, IWM −0,32% y el equiponderado RSP −0,06%, segunda rueda mejor que SPY. De 139 acciones y fondos seguidos, bajaron 89. En NYSE hubo 61 mínimos de 52 semanas contra 25 máximos, con medición parcial. Lideraron energía XLE +0,35% y consumo básico XLP +0,31%; cayó comunicaciones XLC −0,87%. En semiconductores ganaron Intel (+2,40%) y Broadcom (+1,44%) y perdió Micron (−1,83%). En la semana asoma una rotación defensiva: salud +2,42% y servicios públicos +2,39%, contra 0,99% de SPY. SPY operó 0,69 veces su volumen habitual.
 
 ### Cripto
 
-- **BTC:** USD 48.787 (−1,84% en 24 h) a las 18:23. Tocó 50.469 el domingo y 47.616 el lunes. Miedo/codicia en 12.
+- **BTC:** USD 48.787 (−1,84% en 24 h) a las 18:23. Mínimo del día, 47.616. Miedo/codicia en 12.
 - **Derivados:** funding +0,0060%. Interés abierto en BTC −2,59%. Minoristas con 1,74 largos por corto en Binance, desde 1,60.
 - **Liquidaciones:** USD 336,03 M en 24 h, 69% largos; en las últimas 4 horas dominaron los cortos.
-- **ETF:** +5.990 BTC el 24/12 (USD 281,7 M), segunda entrada seguida y la mayor en diez ruedas.
-- **Flujo spot:** vendedor por USD 53,5 M desde la noche del 26/12, contra compras de USD 420,8 M en futuros. En la semana compran ambos.
+- **ETF:** +5.990 BTC el 24/12 (USD 281,7 M), segunda entrada seguida.
+- **Flujo spot:** vendedor por USD 53,5 M desde la noche del 26/12, contra compras de USD 420,8 M en futuros. En siete días compran ambos.
 - **Libro:** más ventas que compras cerca del precio, tanto en contado como en futuros. La magnitud es inestable.
 
 ### Qué cambió hoy
 
-- **Crédito:** HY mejora, IG queda quieto y la cola se amplía. **Sigue la mejora, menos pareja.**
+- **Crédito:** HY mejora, IG queda quieto y la cola se amplía. **Sigue, menos pareja.**
 - **T1 · cola de crédito frena la reentrada:** la cola volvió a separarse. **Debilitada, sin cerrar.**
-- **T3 · BTC vulnerable a purga de largos:** ETF fuerte, pero contado vendedor y largos liquidados. **El segundo cierre no confirmó la mejora.**
-- **Demanda spot BTC:** la compra del 24/12 no siguió el fin de semana. **Abierto.**
-- **Rebote angosto con tasas altas:** RSP suma 1,26% en la semana contra 0,94% de SPY. **Debilitada.**
+- **T3 · BTC vulnerable a purga de largos:** solo el ETF acompañó. **Debilitada, sin confirmar.**
+- **Demanda spot BTC:** la compra del 24/12 no se sostuvo. **Abierto.**
+- **Rebote angosto con tasas altas:** en la semana RSP suma 1,36% y SPY 0,99%. El avance se ensancha hacia defensivas. **Debilitada por primera vez.**
 - **T7 · fondeo a un día:** SOFR sube cerca del cierre de año. **En observación, sin señal.**
-- **Crudo:** Brent 90,15 y WTI 79,89, en baja pese al ataque. **Sin cambios.**
+- **Crudo:** Brent 90,15 y WTI 79,89. **Sin cambios.**
 
 ### Escenarios
 
@@ -777,11 +769,11 @@ Baja leve y extendida. QQQ −0,32%, IWM −0,32% y el equiponderado RSP −0,06
 
 Los pesos son juicio de mesa, no probabilidades estadísticas. Sin cambios.
 
-**Próximos catalizadores:** miércoles 30/12 a las 16:00, minutas de la Fed. Jueves 31/12, pedidos de desempleo. Viernes, feriado. Sin fecha: nuevos pasos en Cuba.
+**Próximos catalizadores:** martes 29/12, crédito oficial con el ataque adentro y subasta a 7 años. Miércoles 30/12 a las 16:00, minutas de la Fed. Jueves 31/12, pedidos de desempleo.
 
 ### Postura
 
-Defensiva, sin exposición nueva. Que las acciones absorbieran el ataque suma, pero con tan poco volumen prueba poco. Se vigilan la cola de crédito, el fondeo de cierre de año, las minutas y si el contado de BTC vuelve a comprar. Plan agresivo sin exposición y sin novedades.
+Defensiva: liquidez en letras cortas y sin exposición nueva. La calma ante el ataque, con tan poco volumen, prueba poco. El crédito del martes dirá si dejó marca. Se vigilan también la cola, el fondeo de cierre de año y si el contado de BTC vuelve a comprar. Plan agresivo sin exposición.
 
 *No es asesoramiento financiero.*
 
@@ -795,7 +787,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 - **◆ El oro llegó a caer 1,6% hasta USD 3.581** por el dólar más firme; pierde 17% en el año (@FirstSquawk).
 - **◆ Wall Street cerró en rojo leve:** S&P 500 −0,18%, Nasdaq −0,34% y Dow −0,13%, cifras preliminares (@FirstSquawk).
 
-> Contraste: SPY −0,21%, QQQ −0,32%, oro al contado −1,17% y DXY +0,30%. VIX 15,43 (+4,05%). SPY operó 0,43 veces su volumen habitual.
+> Contraste: SPY −0,22%, QQQ −0,32%, oro al contado −1,17% en la rueda y DXY +0,28%. VIX 15,44 (+4,11%). SPY operó 0,69 veces su volumen habitual.
 
 ### Fed y tasas
 
@@ -803,27 +795,27 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 - **◆ El crédito high yield comprimió 36 pb** entre el 15/12 y el 23/12 (27/12, @cacus).
 - **◆ El interés neto de la deuda llegó a USD 1,05 billones en el año fiscal 2026,** contra USD 965.000 M de defensa (@FinanceLancelot).
 
-> Contraste: Kalshi marca 88% y Polymarket 89%. HY bajó otros 2 pb hasta 3,53% (24/12). El 10 años quedó en 5,032%.
+> Contraste: Kalshi marca 88% y Polymarket 89%. HY bajó otros 2 pb hasta 3,53% (24/12). El 10 años quedó en 5,026%.
 
 ### Acciones
 
 - **◆ El 52% del S&P 500 está sobre su media de 50 días,** 10 puntos más en una semana (27/12, @KobeissiLetter).
 - **◆ Los minoristas compraron un récord de USD 336.400 M en acciones en 2026** (27/12, Goldman, vía @KobeissiLetter).
 
-> Contraste: RSP −0,06% contra SPY −0,21%; bajaron 55 de 79 activos seguidos.
+> Contraste: RSP −0,06% contra SPY −0,22%; bajaron 89 de 139 activos seguidos.
 
 ### Dólar y posicionamiento
 
 - **▼ El índice dólar prueba la resistencia de una tendencia bajista de cuatro años y medio,** con posible tercer rechazo (@Barchart).
 
-> Contraste: DXY 106,445 y yen en 162,730, ambos a favor del dólar. Por ahora no hay rechazo.
+> Contraste: DXY 106,420 y yen en 162,73, ambos a favor del dólar. Todavía sin rechazo.
 
 ### Commodities
 
 - **◆ El Brent cerró en 90,15 (−0,72%) y el WTI en 79,89 (−1,29%),** tras un rebote inicial por el ataque (@FirstSquawk, @DeItaone).
 - **◆ La reserva estratégica de petróleo de EE. UU. está en su nivel más bajo registrado** (@staunovo).
 
-> Contraste: OVX, volatilidad del petróleo, sube apenas 1,60% hasta 37,38. Energía XLE +0,37%, el mejor sector.
+> Contraste: OVX, volatilidad del petróleo, sube 1,85% hasta 37,47. Energía XLE +0,35%, el mejor sector.
 
 ### Geopolítica
 
@@ -859,4 +851,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-28T22:44:11+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T00:19:22+00:00
