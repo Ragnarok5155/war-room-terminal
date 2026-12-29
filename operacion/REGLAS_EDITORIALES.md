@@ -12,7 +12,7 @@ Nada de esto puede aparecer en `lectura_*.md`, `x-curado_*.md` ni en la página:
 
 Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatilidad), el semáforo, el régimen, los escenarios con sus pesos y cualquier lectura cualitativa ("el crédito sigue ampliándose").
 
-El **Trader** se publica como resultado (ideas, lectura, niveles de confirmación y descarte, y tendencias), siempre con la marca "sin validar" mientras su archivo lo diga. Los niveles son la única excepción a la prohibición de condiciones de activación y de salida, y solo salen en la ventana TRD y en la versión para IA: el lector los necesita para saber cuándo una idea deja de valer. Nunca sus reglas ni un porcentaje de aciertos. No gobierna el semáforo ni cuenta como confirmación: en la Lectura solo sirve para contrastar.
+El **Trader** se publica como resultado (ideas, lectura, niveles de confirmación y descarte, ruedas que quedan, y tendencias), siempre con la marca "sin validar" mientras su archivo lo diga. Los niveles y el plazo de cada idea son la única excepción a la prohibición de condiciones de activación y de salida, y solo salen en la ventana TRD y en la versión para IA: el lector los necesita para saber cuándo una idea deja de valer. Nunca sus reglas ni un porcentaje de aciertos. No gobierna el semáforo ni cuenta como confirmación: en la Lectura solo sirve para contrastar.
 
 ## Voz
 
