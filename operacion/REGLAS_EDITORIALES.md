@@ -12,6 +12,8 @@ Nada de esto puede aparecer en `lectura_*.md`, `x-curado_*.md` ni en la página:
 
 Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatilidad), el semáforo, el régimen, los escenarios con sus pesos y cualquier lectura cualitativa ("el crédito sigue ampliándose").
 
+El **Trader** se publica como resultado (ideas, lectura y tendencias), siempre con la marca "sin validar" mientras su archivo lo diga. Nunca sus niveles, sus reglas ni un porcentaje de aciertos. No gobierna el semáforo ni cuenta como confirmación: en la Lectura solo sirve para contrastar.
+
 ## Voz
 
 - Español neutro, directo. Frases cortas. Primero el dato, después la lectura.

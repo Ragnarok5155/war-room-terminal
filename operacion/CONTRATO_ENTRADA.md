@@ -15,6 +15,7 @@ Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercad
 | CoinGlass · order flow | `coinglass-orderflow_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
 | CoinGlass · on-chain | `coinglass-onchain_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
 | CoinGlass · institucional | `coinglass-institucional_AAAA-MM-DD.md` | `.md` o `.md.docx` | No |
+| Trader, 50 acciones de EE. UU. (tarea programada) | `trader_AAAA-MM-DD.md` | `.md` | No (ventana TRD) |
 | Informe War Room | `analisis_macro_*.md` | `.md` | No (fuente del semáforo) |
 | Lista X · análisis | `x-analisis_AAAA-MM-DD.docx` | `.docx` | No |
 | Lista X · recopilatorio | `x-posts_AAAA-MM-DD.docx` | `.docx` | No |
@@ -23,6 +24,10 @@ Cada corte vive en `entrada/AAAA-MM-DD/`. La fecha es la de la sesión de mercad
 ## Mercados de predicción
 
 La ventana PRD toma la captura `prediccion_*.md` más reciente con fecha igual o anterior al corte (una captura de sábado o domingo cuenta para el corte del viernes), la anterior para "vs ayer" y las últimas 10 para la serie. Busca en las carpetas del día y en `archivo/prediccion/` del repo privado. A igual fecha manda la captura real sobre una reconstruida (`reconstruido: true`). Si falta, la ventana queda marcada FALTA.
+
+## Trader
+
+La ventana TRD publica las ideas, su lectura, las que se cerraron y el tablero de tendencias. Los niveles de confirmación y descarte, los argumentos y el archivo `reglas_trader_*.md` quedan solo en el repo privado: el build toma una lista cerrada de campos. Si el archivo cambia sus títulos o columnas, la ventana queda en ERROR y se reporta.
 
 ## Lo que escribe el editor (Claude)
 

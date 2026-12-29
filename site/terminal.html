@@ -709,6 +709,28 @@ mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, téc
    (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
      return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${pct(q.r)}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
 
+/* TRD · Trader: ideas técnicas sobre acciones de EE. UU.; se publica el resultado, sin niveles ni método */
+mod("TRD","Trader · acciones EE. UU.",["trader"],"Mercados","Ideas de compra y venta por precio, sin validar, y tablero de tendencias",()=>{
+  const T=D.trader;if(!T?.tablero?.length)return missing("trader");
+  const co=T.ideas.filter(r=>r.lado==="compra"),ve=T.ideas.filter(r=>r.lado==="venta"),
+    acc=r=>`<b>${esc(r.s)}</b>${r.n!==r.s?` <span class="mute">${esc(r.n)}</span>`:""}`,
+    sg=v=>{const n=parseFloat(String(v||"").replace("−","-").replace(",","."));return`<span class="${n>0?"pos":n<0?"neg":"mute"}">${esc(v||"—")}</span>`},
+    tn=v=>`<span class="${v==="alcista"?"pos":v==="bajista"?"neg":"mute"}">${esc(v||"—")}</span>`;
+  let h=`<div class="note" style="margin:0 0 10px">${T.validado?"":'<span class="tag warn">sin validar</span> '}Mira solo precios, sin macro ni sentimiento: sirve para contrastar con la Lectura. No es una recomendación.</div><div class="kpis">`+
+    kpi("Ideas de compra",co.length,`${co.filter(r=>r.hoy).length} de hoy`,"pos")+kpi("Ideas de venta",ve.length,`${ve.filter(r=>r.hoy).length} de hoy`,"neg")+
+    kpi("Tendencia diaria",`<span class="pos">${T.tend.alcista}</span> · <span class="neg">${T.tend.bajista}</span> · <span class="mute">${T.tend["sin definir"]}</span>`,"alza · baja · neutra")+
+    (T.vol_bajo?kpi("Volumen bajo",esc(T.vol_bajo),"de las acciones"):"")+`</div>`;
+  const tb=(t,rs)=>rs.length?H(t)+table([{h:"Acción",f:r=>`<b>${esc(r.s)}</b>${r.n!==r.s?`<br><span class="mute" style="font-size:11px">${esc(r.n)}</span>`:""}`},
+    {h:"Lectura",f:r=>`${esc(r.lectura)}<br><span class="mute" style="font-size:11px">${esc(r.tipo)}${r.conf||/sin confirmar/i.test(r.lectura)?"":" · sin confirmar"}</span>`},
+    {h:"Desde",f:r=>r.hoy?'<span class="tag sig">hoy</span>':esc(r.desde)},{h:"Precio",n:1,f:r=>esc(r.precio)}],rs):"";
+  h+=tb("Compra",co)+tb("Venta",ve);
+  if(T.opuestas.length)h+=`<div class="note">Con ideas opuestas, sin veredicto: ${T.opuestas.map(r=>`<b style="color:var(--tx)">${esc(r.s)}</b>`).join(" · ")}</div>`;
+  if(T.leyenda?.length)h+=H("Cómo leerlo")+T.leyenda.map(([a,b])=>`<div class="note" style="margin-top:4px"><b style="color:var(--tx)">${esc(a)}:</b> ${esc(b)}</div>`).join("");
+  if(T.cerradas.length)h+=H("Se cerraron hoy")+table([{h:"Acción",f:acc},{h:"Idea",f:r=>`${esc(r.lado)} del ${esc(r.desde)}`},{h:"Final",f:r=>esc(r.fin)}],T.cerradas);
+  h+=H(`Tablero · ${T.tablero.length} acciones`)+table([{h:"Acción",f:r=>`<b title="${esc(r.n)}">${esc(r.s)}</b>`},{h:"Día",n:1,f:r=>sg(r.hoy)},{h:"Mes",n:1,f:r=>sg(r.mes)},{h:"Diaria",f:r=>tn(r.dia)},{h:"De fondo",f:r=>tn(r.fondo)},{h:"Vs. mercado 3M",n:1,f:r=>sg(r.rel)}],T.tablero)+
+    `<div class="note">Vs. mercado: puntos de diferencia en tres meses. Capturado al cierre del ${dd(T.fecha)}.</div>`;
+  return h});
+
 /* documentos */
 function docMod(code,name,id,cat,desc,get,cls=""){
   mod(code,name,[id],cat,desc,(el)=>{const html=get();if(!html)return missing(id);
@@ -821,7 +843,7 @@ const SCREENS=[
   {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
   {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD EST EST EST EST"'],rows:"1fr 1.3fr"},
-  {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET MET DES DES DES DES"'],rows:"1fr"},
+  {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET DES DES DES DES DES"','"MET MET MET MET MET MET MET TRD TRD TRD TRD TRD"'],rows:"1fr 1.35fr"},
   {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"','"LEC LEC LEC LEC LEC LEC LEC TES TES TES TES TES"'],rows:"1.4fr 1fr"},
 ];
 const modsOf=sc=>[...new Set(sc.areas.join(" ").replace(/"/g,"").split(/\s+/))];

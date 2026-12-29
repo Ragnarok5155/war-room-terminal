@@ -316,6 +316,93 @@ def parse_coinglass(path):
     return out
 
 
+def _simbolo(s):
+    """'Broadcom (AVGO)' -> ('Broadcom', 'AVGO'); 'RTX' -> ('RTX', 'RTX')."""
+    m = re.match(r"(.+?)\s*\(([A-Z.]+)\)", s.strip())
+    return (m[1], m[2]) if m else (s.strip(), s.strip())
+
+
+def _fecha_larga(s):
+    m = re.search(r"(\d{1,2}) de (\w+)", s)
+    if not m or m[2].lower() not in MESES_ES:
+        return s.strip()
+    return f"{int(m[1]):02d}/{MESES_ES.index(m[2].lower()) + 1:02d}"
+
+
+MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+            "octubre", "noviembre", "diciembre"]
+
+
+# Significado público de cada lectura. Es texto fijo: la frase del archivo puede traer medidas del método.
+TRADER_LECTURAS = {
+    "Respaldo completo": "todas las lecturas apuntan al mismo lado",
+    "Sigue en pie": "se mantiene, con respaldo parcial",
+    "Sin confirmar": "apareció, pero el precio todavía no la confirmó",
+    "Dirección clara, momento malo": "la dirección es clara, pero el precio ya recorrió mucho en poco tiempo",
+    "Recorrido hecho": "el precio ya llegó adonde apuntaba la idea; queda poco por capturar",
+    "Va perdiendo": "el precio se movió en contra desde que apareció, sin llegar a descartarla",
+    "Al borde": "cerca de quedar descartada",
+    "Debilitada": "perdió casi todo su respaldo",
+}
+
+
+def _accion(x):
+    return x["n"] if x["n"] == x["s"] else f"{x['n']} ({x['s']})"
+
+
+def parse_trader(path):
+    """Resultado publicable del Trader: ideas, lectura y tablero.
+
+    Lista cerrada a propósito: los niveles de confirmación y descarte, los argumentos con sus medidas y el
+    registro del archivo son método y NO se copian. Un campo nuevo del insumo no se publica solo."""
+    fm, cuerpo = split_frontmatter(leer(path))
+    if fm.get("doc") != "trader":
+        raise ValueError("no es un archivo del Trader")
+    out = {"fecha": fecha(fm.get("fecha")).isoformat(), "validado": fm.get("validado") is True,
+           "n": fm.get("acciones_leidas"), "ideas": [], "opuestas": [], "cerradas": [], "tablero": []}
+    detalle = {}
+    for tit, blq in re.findall(r"^### (.+?)\n(.*?)(?=^#{2,3} |\Z)", cuerpo, re.M | re.S):
+        nombre, sym = _simbolo(tit.split(" · ")[0])
+        co = re.search(r"\*\*Para contrastar\.\*\*\s*(.+?\.)(?:\s|$)", blq)
+        detalle[sym] = {"mirar": co[1].rstrip(".") if co else None}
+        if "no toma partido" in tit:
+            out["opuestas"].append({"n": nombre, "s": sym, "mirar": detalle[sym]["mirar"]})
+    for h2, _, cab, filas in tablas_md(cuerpo):
+        c = {k: i for i, k in enumerate(cab)}
+        if h2 == "Todas las ideas abiertas" and {"Acción", "Idea", "Apareció", "Precio", "Nivel que la confirma", "Lectura"} <= set(c):
+            for f in filas:
+                nombre, sym = _simbolo(f[c["Acción"]])
+                lado, _, tipo = f[c["Idea"]].partition(", ")
+                d = f[c["Apareció"]]
+                out["ideas"].append({"n": nombre, "s": sym, "lado": lado.lower(), "tipo": tipo, "hoy": d == "hoy",
+                                     "desde": ddmm(out["fecha"]) if d == "hoy" else _fecha_larga(d), "precio": f[c["Precio"]],
+                                     "conf": "ya confirmada" in f[c["Nivel que la confirma"]], "lectura": f[c["Lectura"]],
+                                     **detalle.get(sym, {})})
+        elif h2 == "Tablero completo" and {"Acción", "Precio", "Tendencia diaria", "Situación"} <= set(c):
+            for f in filas:
+                nombre, sym = _simbolo(f[c["Acción"]])
+                g = lambda k: f[c[k]] if k in c else None
+                out["tablero"].append({"n": nombre, "s": sym, "precio": g("Precio"), "hoy": g("Cambio hoy"), "mes": g("Cambio en el mes"),
+                                       "dia": g("Tendencia diaria"), "fondo": g("Tendencia de fondo"),
+                                       "rel": (g("Contra el mercado en tres meses") or "").replace(" puntos", "") or None,
+                                       "sit": g("Situación")})
+    for t, lado, d, txt in re.findall(r"^- \*\*(.+?), (compra|venta) del (.+?):\*\* (.+)$", seccion(cuerpo, "Ideas que se cerraron hoy"), re.M):
+        nombre, sym = _simbolo(t)
+        out["cerradas"].append({"n": nombre, "s": sym, "lado": lado, "desde": _fecha_larga(d),
+                                "fin": "descartada" if txt.startswith("descartada") else "terminó su plazo"})
+    for lado in ("compra", "venta"):
+        m = re.search(rf"\*\*Ideas de {lado}, por sector:\*\*\s*(.+)", cuerpo)
+        out[f"sectores_{lado}"] = m[1].strip() if m else None
+    m = re.search(r"Cuidado con el volumen:\*\*\s*(\d+ de \d+)", cuerpo)
+    out["vol_bajo"] = m[1] if m else None
+    if not out["tablero"]:
+        raise ValueError("el archivo del Trader no trae el tablero")
+    usadas = {x["lectura"] for x in out["ideas"]}
+    out["leyenda"] = [[k, v] for k, v in TRADER_LECTURAS.items() if k in usadas]
+    out["tend"] = {k: sum(x["dia"] == k for x in out["tablero"]) for k in ("alcista", "bajista", "sin definir")}
+    return out
+
+
 def _monto(s):
     """'+420.8M', '−303K', '-1.25B' -> número; None si no es un monto."""
     m = re.fullmatch(r"([+\-−]?)\$?([\d.,]+)([KMB]?)", str(s).strip())
@@ -1429,6 +1516,34 @@ def texto_ia(data, lectura_md, x_md):
                 L.append(f"| {x['sym']} | {re.sub(r'\s+[A-Z]+(\s*/\s*[A-Z]+)?$', '', str(x.get('last') or '—'))} | {sg(x['chg'], 2) if isinstance(x.get('chg'), (int, float)) else '—'} | "
                          f"{pf.get('1M') or '—'} | {rt(t.get('Tech'))} | {rt(t.get('MA'))} | {rt(t.get('Osc'))} | {t.get('RSI (14)') or '—'} |")
             L.append("")
+    td = data.get("trader") or {}
+    if td.get("tablero"):
+        co, ve = ([x for x in td["ideas"] if x["lado"] == k] for k in ("compra", "venta"))
+        L += [f"## Trader · lectura técnica de {td.get('n') or len(td['tablero'])} acciones de EE. UU. ({ddmm(td['fecha'])})", "",
+              ("" if td["validado"] else "**Indicador sin validar:** todavía no se midió si sus ideas ganan dinero. ")
+              + "Mira solo precios: no usa datos macro ni sentimiento, así que sirve para contrastar y puede contradecir a la Lectura. "
+              "No gobierna el semáforo. No es una recomendación de compra ni de venta.", "",
+              f"- Ideas abiertas: {len(co)} de compra y {len(ve)} de venta" + (f"; {len(td['opuestas'])} acciones con ideas opuestas, sin veredicto" if td["opuestas"] else ""),
+              f"- Tendencia diaria: {td['tend']['alcista']} alcistas, {td['tend']['bajista']} bajistas y {td['tend']['sin definir']} sin definir"]
+        for k, n in (("sectores_compra", "Compra por sector"), ("sectores_venta", "Venta por sector")):
+            if td.get(k):
+                L.append(f"- {n}: {td[k]}")
+        if td.get("vol_bajo"):
+            L.append(f"- Volumen: {td['vol_bajo']} acciones operaron con volumen bajo, lo que les resta peso a las señales del día")
+        L += ["", "| Acción | Idea | Tipo | Apareció | Precio | Estado | Lectura | Qué mirar |", "|---|---|---|---|---:|---|---|---|"]
+        L += [f"| {_accion(x)} | {x['lado']} | {x['tipo']} | {x['desde']}{' (hoy)' if x['hoy'] else ''} | {x['precio']} | "
+              f"{'confirmada' if x['conf'] else 'sin confirmar'} | {x['lectura']} | {x.get('mirar') or '—'} |" for x in co + ve]
+        L.append("")
+        if td["leyenda"]:
+            L += ["Qué significa cada lectura: " + "; ".join(f"**{a}**, {b}" for a, b in td["leyenda"]) + ".", ""]
+        if td["opuestas"]:
+            L += ["Ideas opuestas, sin veredicto: " + "; ".join(_accion(x) + (f", mirar {x['mirar'][0].lower() + x['mirar'][1:]}" if x.get("mirar") else "") for x in td["opuestas"]) + ".", ""]
+        if td["cerradas"]:
+            L += ["Ideas que se cerraron en el día: " + "; ".join(f"{_accion(x)}, {x['lado']} del {x['desde']}, {x['fin']}" for x in td["cerradas"]) + ".", ""]
+        L += ["Tablero del Trader, de la más fuerte a la más débil frente al mercado en tres meses:", "",
+              "| Acción | Precio | Día | Mes | Tendencia diaria | Tendencia de fondo | Contra el mercado, 3 meses (puntos) | Situación |", "|---|---:|---:|---:|---|---|---:|---|"]
+        L += [f"| {_accion(x)} | " + " | ".join(str(x.get(k) or "—") for k in ("precio", "hoy", "mes", "dia", "fondo", "rel", "sit")) + " |" for x in td["tablero"]]
+        L.append("")
     series = (data.get("fred") or {}).get("series") or []
     if series:
         ult = max((x.get("fecha_obs") or "" for x in series), default="")
@@ -1710,6 +1825,7 @@ def main():
         "cg_flow": ("coinglass-orderflow_*.md", "CoinGlass · order flow"),
         "cg_onchain": ("coinglass-onchain_*.md", "CoinGlass · on-chain"),
         "cg_inst": ("coinglass-institucional_*.md", "CoinGlass · institucional"),
+        "trader": ("trader_*.md", "Trader · acciones EE. UU."),
         "informe": ("analisis_macro_*.md", "War Room · informe"),
         "lectura": ("lectura_*.md", "War Room · lectura pública"),
         "x": ("x-curado_*.md", "Lista X · curada"),
@@ -1732,6 +1848,8 @@ def main():
                 data[fid] = parse_coinglass(p)
             elif fid == "informe":
                 data[fid] = parse_informe(p)
+            elif fid == "trader":
+                data[fid] = parse_trader(p)
             elif fid == "lectura":
                 fm, cuerpo = split_frontmatter(leer(p))
                 cuerpo = re.sub(r"^\s*# .*\n", "", cuerpo, count=1)
@@ -1743,6 +1861,8 @@ def main():
             else:
                 data[fid] = {}
             obs = corte.isoformat()
+            if fid == "trader":
+                obs = data[fid]["fecha"]
             if fid.startswith("cg_"):
                 obs = data[fid]["kpi"].get("fecha") or obs
             fuente(fid, nombre, "manual", os.path.basename(p), frescura(obs, corte, 0),
