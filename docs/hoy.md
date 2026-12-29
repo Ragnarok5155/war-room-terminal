@@ -351,6 +351,106 @@ Resumen por calificación técnica: Compra fuerte 7 · Compra 78 · Neutral 28 �
 | LOW | 219.67 | +0,12% | −6.43% | Neutral | Venta | Neutral | 45.97 |
 | SBUX | 107.89 | +1,15% | 0.02% | Compra fuerte | Compra fuerte | Compra | 56.43 |
 
+## Trader · lectura técnica de 50 acciones de EE. UU. (28/12)
+
+**Indicador sin validar:** todavía no se midió si sus ideas ganan dinero. Mira solo precios: no usa datos macro ni sentimiento, así que sirve para contrastar y puede contradecir a la Lectura. No gobierna el semáforo. No es una recomendación de compra ni de venta.
+
+- Ideas abiertas: 14 de compra y 12 de venta; 2 acciones con ideas opuestas, sin veredicto
+- Tendencia diaria: 13 alcistas, 17 bajistas y 20 sin definir
+- Compra por sector: tecnología (Apple, Broadcom, Palantir); consumo (Amazon, McDonald's, Procter & Gamble); comunicación (Meta, Disney); finanzas (Visa, Berkshire Hathaway); industria (GE Aerospace, RTX); salud (AbbVie); servicios públicos (Constellation Energy).
+- Venta por sector: tecnología (Nvidia, Salesforce, Taiwan Semiconductor); consumo (Nike); finanzas (Goldman Sachs); salud (Johnson & Johnson); energía (SLB); materiales (Freeport-McMoRan); inmobiliario (Prologis); cripto (Coinbase).
+- Volumen: 45 de 50 acciones operaron con volumen bajo, lo que les resta peso a las señales del día
+
+| Acción | Idea | Tipo | Apareció | Precio | Estado | Lectura | Qué mirar |
+|---|---|---|---|---:|---|---|---|
+| Broadcom (AVGO) | compra | ruptura | 28/12 (hoy) | 404,12 | sin confirmar | Dirección clara, momento malo | Gasto en inteligencia artificial, semiconductores y tasas largas |
+| Berkshire Hathaway (BRK.B) | compra | ruptura | 28/12 (hoy) | 589,19 | sin confirmar | Dirección clara, momento malo | Ciclo económico de Estados Unidos, seguros y tasas cortas |
+| AbbVie (ABBV) | compra | reanudación después de una pausa | 28/12 (hoy) | 293,21 | sin confirmar | Sin confirmar | Política de precios de medicamentos |
+| Apple (AAPL) | compra | regreso al promedio | 14/12 | 343,76 | confirmada | Recorrido hecho | Tasas de interés largas, dólar y consumo en China |
+| Palantir (PLTR) | compra | ruptura | 17/12 | 206,82 | confirmada | Dirección clara, momento malo | Apetito por riesgo, tasas largas y gasto público de Estados Unidos |
+| Meta (META) | compra | ruptura | 17/12 | 729,11 | confirmada | Dirección clara, momento malo | Publicidad, consumo y gasto en inteligencia artificial |
+| Disney (DIS) | compra | ruptura | 23/12 | 135,30 | confirmada | Sigue en pie | Consumo de los hogares, turismo y publicidad |
+| Amazon (AMZN) | compra | ruptura | 21/12 | 274,04 | confirmada | Respaldo completo | Ventas minoristas, empleo y tasas largas |
+| McDonald's (MCD) | compra | reanudación después de una pausa | 18/12 | 287,81 | confirmada | Sigue en pie | Consumo de los hogares, inflación de alimentos y dólar |
+| Procter & Gamble (PG) | compra | reanudación después de una pausa | 18/12 | 175,35 | confirmada | Sigue en pie | Inflación, dólar y búsqueda de refugio en acciones defensivas |
+| Visa (V) | compra | ruptura | 24/12 | 447,08 | confirmada | Dirección clara, momento malo | Consumo, viajes y regulación de tarjetas |
+| GE Aerospace (GE) | compra | ruptura | 23/12 | 359,23 | confirmada | Dirección clara, momento malo | Tráfico aéreo, defensa y actividad industrial |
+| RTX | compra | ruptura tras un período quieto | 24/12 | 210,25 | confirmada | Sigue en pie | Gasto en defensa, geopolítica y tráfico aéreo |
+| Constellation Energy (CEG) | compra | ruptura | 18/12 | 275,06 | confirmada | Sigue en pie | Demanda eléctrica de los centros de datos, política energética y tasas largas |
+| Coinbase (COIN) | venta | reanudación después de una pausa | 28/12 (hoy) | 98,08 | sin confirmar | Sin confirmar | Precio de bitcoin, volumen del mercado cripto y apetito por riesgo |
+| Nvidia (NVDA) | venta | reanudación después de una pausa | 22/12 | 141,85 | confirmada | Al borde | Gasto en inteligencia artificial, restricciones de exportación a China y tasas largas |
+| Salesforce (CRM) | venta | ruptura | 15/12 | 156,03 | confirmada | Dirección clara, momento malo | Gasto de las empresas en programas y tasas largas |
+| Taiwan Semiconductor (TSM) | venta | reanudación después de una pausa | 22/12 | 348,03 | confirmada | Sigue en pie | Gasto en inteligencia artificial, tensión entre China y Taiwán, y aranceles |
+| Nike (NKE) | venta | ruptura | 18/12 | 33,69 | confirmada | Al borde | Consumo, China, aranceles y dólar |
+| Goldman Sachs (GS) | venta | reanudación después de una pausa | 22/12 | 817,37 | sin confirmar | Sin confirmar | Actividad en los mercados, volatilidad y condiciones de crédito |
+| Johnson & Johnson (JNJ) | venta | ruptura | 16/12 | 259,13 | confirmada | Al borde | Búsqueda de refugio en acciones defensivas y política de salud |
+| SLB | venta | reanudación después de una pausa | 14/12 | 47,40 | confirmada | Va perdiendo | Precio del petróleo e inversión en perforación |
+| Freeport-McMoRan (FCX) | venta | falso quiebre | 22/12 | 51,47 | sin confirmar | Al borde | Precio del cobre, China y dólar |
+| Prologis (PLD) | venta | regreso al promedio | 24/12 | 133,21 | sin confirmar | Sin confirmar | Tasas largas, comercio electrónico y crédito |
+| Exxon (XOM) | venta | reanudación después de una pausa | 14/12 | 161,40 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
+| Chevron (CVX) | venta | reanudación después de una pausa | 14/12 | 213,21 | confirmada | Debilitada | Precio del petróleo, inventarios y dólar |
+
+Qué significa cada lectura: **Respaldo completo**, todas las lecturas apuntan al mismo lado; **Sigue en pie**, se mantiene, con respaldo parcial; **Sin confirmar**, apareció, pero el precio todavía no la confirmó; **Dirección clara, momento malo**, la dirección es clara, pero el precio ya recorrió mucho en poco tiempo; **Recorrido hecho**, el precio ya llegó adonde apuntaba la idea; queda poco por capturar; **Va perdiendo**, el precio se movió en contra desde que apareció, sin llegar a descartarla; **Al borde**, cerca de quedar descartada; **Debilitada**, perdió casi todo su respaldo.
+
+Ideas opuestas, sin veredicto: Home Depot (HD), mirar tasas hipotecarias y mercado de la vivienda; Walmart (WMT), mirar consumo de los hogares, inflación y aranceles.
+
+Ideas que se cerraron en el día: Salesforce (CRM), venta del 11/12, terminó su plazo; Meta (META), compra del 11/12, terminó su plazo; Exxon (XOM), venta del 11/12, descartada; Chevron (CVX), venta del 11/12, descartada; SLB, venta del 11/12, descartada; Linde (LIN), venta del 15/12, descartada; Strategy (MSTR), venta del 11/12, terminó su plazo.
+
+Tablero del Trader, de la más fuerte a la más débil frente al mercado en tres meses:
+
+| Acción | Precio | Día | Mes | Tendencia diaria | Tendencia de fondo | Contra el mercado, 3 meses (puntos) | Situación |
+|---|---:|---:|---:|---|---|---:|---|
+| Disney (DIS) | 135,30 | -0,7% | +5,2% | alcista | alcista | +31,7 | en tendencia |
+| McDonald's (MCD) | 287,81 | +0,3% | +3,4% | alcista | alcista | +26,7 | en tendencia |
+| Visa (V) | 447,08 | -0,1% | +4,3% | alcista | alcista | +25,1 | en tendencia, precio muy alejado de su promedio |
+| Procter & Gamble (PG) | 175,35 | -0,6% | +1,4% | alcista | alcista | +21,2 | en tendencia |
+| Berkshire Hathaway (BRK.B) | 589,19 | +0,2% | +2,6% | alcista | alcista | +20,6 | en tendencia, precio muy alejado de su promedio |
+| Broadcom (AVGO) | 404,12 | +1,4% | +24,6% | alcista | sin definir | +19,1 | en tendencia, precio muy alejado de su promedio |
+| Home Depot (HD) | 331,55 | -0,3% | -6,7% | sin definir | alcista | +17,9 | quieta, sin dirección |
+| Walmart (WMT) | 124,33 | -0,3% | -4,4% | sin definir | alcista | +17,9 | quieta, sin dirección |
+| Costco (COST) | 1053,08 | +0,1% | -2,5% | sin definir | alcista | +17,6 | quieta, sin dirección |
+| Eli Lilly (LLY) | 1346,24 | -0,3% | -3,4% | sin definir | alcista | +17,2 | quieta, sin dirección |
+| GE Aerospace (GE) | 359,23 | -0,2% | +8,3% | alcista | alcista | +16,4 | en tendencia, precio muy alejado de su promedio |
+| RTX | 210,25 | -0,5% | +5,6% | alcista | alcista | +15,6 | en tendencia |
+| NextEra Energy (NEE) | 84,14 | +0,2% | -1,0% | bajista | sin definir | +15,0 | tendencia que el resultado contra el mercado no respalda |
+| Amazon (AMZN) | 274,04 | -0,1% | +5,9% | alcista | alcista | +14,9 | en tendencia |
+| Palantir (PLTR) | 206,82 | -0,6% | +22,8% | alcista | alcista | +13,8 | en tendencia, precio muy alejado de su promedio |
+| AbbVie (ABBV) | 293,21 | +0,2% | +0,7% | alcista | alcista | +13,6 | en tendencia |
+| Coca-Cola (KO) | 94,86 | +0,8% | -1,1% | sin definir | alcista | +12,3 | quieta, sin dirección |
+| Linde (LIN) | 510,27 | +0,4% | -3,8% | sin definir | sin definir | +11,6 | quieta, sin dirección |
+| Tesla (TSLA) | 385,83 | -2,0% | -6,7% | sin definir | sin definir | +11,5 | sin dirección |
+| Constellation Energy (CEG) | 275,06 | -2,0% | +14,8% | alcista | sin definir | +9,1 | en tendencia |
+| Chevron (CVX) | 213,21 | +1,7% | +0,6% | sin definir | alcista | +6,8 | quieta, sin dirección |
+| T-Mobile (TMUS) | 171,25 | -0,9% | +1,3% | sin definir | bajista | +6,4 | quieta, sin dirección |
+| Meta (META) | 729,11 | -1,1% | +15,1% | alcista | alcista | +5,4 | en tendencia, precio muy alejado de su promedio |
+| Apple (AAPL) | 343,76 | -0,6% | -2,9% | sin definir | alcista | +5,1 | quieta, sin dirección |
+| Prologis (PLD) | 133,21 | +0,1% | +5,2% | sin definir | bajista | +4,1 | sin dirección |
+| Exxon (XOM) | 161,40 | +0,8% | -0,1% | sin definir | alcista | +2,8 | quieta, sin dirección |
+| Johnson & Johnson (JNJ) | 259,13 | +0,5% | -4,4% | sin definir | sin definir | -1,2 | quieta, sin dirección |
+| UnitedHealth (UNH) | 355,21 | +1,4% | 0,0% | bajista | bajista | -2,5 | en tendencia |
+| Netflix (NFLX) | 64,60 | -1,5% | +4,9% | sin definir | bajista | -3,2 | quieta, sin dirección |
+| Newmont (NEM) | 107,98 | -0,7% | +2,3% | sin definir | sin definir | -3,4 | quieta, sin dirección |
+| Nike (NKE) | 33,69 | +1,2% | -7,1% | bajista | bajista | -3,9 | en tendencia |
+| JPMorgan (JPM) | 311,42 | 0,0% | -3,4% | bajista | sin definir | -3,9 | en tendencia |
+| SLB | 47,40 | +0,8% | -4,1% | bajista | bajista | -4,4 | en tendencia |
+| Microsoft (MSFT) | 463,73 | -0,6% | -4,8% | sin definir | sin definir | -5,4 | sin dirección |
+| Goldman Sachs (GS) | 817,37 | -0,2% | -1,6% | bajista | bajista | -7,3 | en tendencia |
+| Oracle (ORCL) | 117,71 | -1,9% | +6,6% | sin definir | bajista | -7,7 | sin dirección |
+| Boeing (BA) | 161,74 | -0,3% | -5,4% | bajista | bajista | -8,8 | en tendencia |
+| Bank of America (BAC) | 47,23 | -0,5% | -2,9% | bajista | bajista | -11,3 | en tendencia |
+| Alphabet (GOOGL) | 290,16 | -0,9% | -1,7% | bajista | bajista | -11,8 | en tendencia |
+| AMD | 484,13 | +0,6% | +13,2% | sin definir | sin definir | -16,8 | sin dirección |
+| Taiwan Semiconductor (TSM) | 348,03 | 0,0% | -4,7% | bajista | bajista | -19,6 | en tendencia |
+| Freeport-McMoRan (FCX) | 51,47 | +0,6% | +1,5% | bajista | bajista | -24,9 | en tendencia |
+| Caterpillar (CAT) | 586,31 | -0,4% | +2,5% | bajista | bajista | -25,0 | en tendencia |
+| Micron (MU) | 746,26 | -1,8% | +8,1% | sin definir | bajista | -25,7 | sin dirección |
+| Salesforce (CRM) | 156,03 | -0,4% | -19,4% | bajista | bajista | -27,8 | en tendencia, precio muy alejado de su promedio |
+| Robinhood (HOOD) | 73,83 | -3,7% | +6,5% | sin definir | bajista | -33,1 | quieta, sin dirección |
+| Nvidia (NVDA) | 141,85 | 0,0% | -7,0% | bajista | bajista | -34,5 | en tendencia |
+| Coinbase (COIN) | 98,08 | -3,6% | -5,6% | bajista | bajista | -45,3 | en tendencia |
+| Intel (INTC) | 58,44 | +2,4% | -1,3% | bajista | bajista | -46,1 | en tendencia |
+| Strategy (MSTR) | 63,60 | -3,5% | -20,1% | bajista | bajista | -56,0 | en tendencia |
+
 ## Series oficiales (FRED)
 
 FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 28/12.
@@ -919,4 +1019,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h y fin d
 **Para mañana:** ¿Hay una segunda fase en Cuba? ¿El dólar supera la resistencia? ¿BTC recupera compra de contado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T00:20:04+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-29T00:26:50+00:00
