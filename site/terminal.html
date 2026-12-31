@@ -244,6 +244,28 @@ table.t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 }
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
 .swipe-hint{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:10px;color:var(--dim);pointer-events:none}
+/* ── PANTALLA 2026 ── */
+.a26{display:flex;flex-direction:column;min-height:100%;gap:8px}.a26 .chips{margin-bottom:0}
+.a26-b{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.a26-b>span{color:var(--mute);font-size:11px;letter-spacing:.06em}
+.a26-r{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;min-height:26px;font-variant-numeric:tabular-nums}
+.a26-r b{font-size:17px;font-weight:var(--w5)}.a26-r .d{color:var(--mute);margin-left:auto}
+.a26-k{display:inline-block;width:14px;height:0;border-top:2px solid var(--sig);vertical-align:middle;margin-right:6px}.a26-k.b{border-color:var(--tx2);border-top-style:dashed}
+.a26-g{flex:1;min-height:210px;position:relative;touch-action:pan-y}.a26-g svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.a26-g text{font-size:10px;fill:var(--mute)}.a26-g .ln{fill:none;stroke-width:1.7;stroke-linejoin:round}
+.a26-g .ev-n{cursor:pointer}.a26-g .ev-n circle{fill:var(--surf);stroke:var(--line2)}.a26-g .ev-n.on circle{fill:var(--sig);stroke:var(--sig)}.a26-g .ev-n.on text{fill:var(--bg)}
+.a26-g .ma{stroke:var(--mute);stroke-width:1.2}.mm{color:var(--tx2);white-space:nowrap}.mm i{display:inline-block;width:12px;border-top:1px solid var(--mute);vertical-align:middle;margin:0 5px 0 6px}
+.a26-l{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:11px;color:var(--mute)}
+html[data-skin="dia"] .a26 .chip.on,html[data-skin="dia"] .inf-s .chip.on{color:#fff}
+.win[data-code="INF"] .doc-toc{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+.inf-s{display:flex;gap:6px;width:100%}
+.rg{position:relative;height:10px;min-width:90px;background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}
+.rg i{position:absolute;top:0;width:3px;height:10px;background:var(--sig);transform:translateX(-1px)}.rg u{position:absolute;top:3px;width:1px;height:4px;background:var(--mute)}
+.hi{display:grid;grid-template-columns:22px 46px 1fr;gap:8px;width:100%;text-align:left;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.hi:hover{background:var(--surf2)}.hi.on{background:var(--sigbg)}.hi i{font-style:normal;color:var(--sig);font-weight:var(--w6)}.hi .f{color:var(--mute)}.hi .x{display:block;color:var(--tx2);font-size:12px;line-height:17px}
+.hi b{font-weight:var(--w5)}.prov{border-bottom:1px dashed var(--warn)}
+@media(max-width:900px){#foot.f7{grid-template-columns:repeat(7,1fr)}#foot.f7 .sc{font-size:10px}.a26-b .chip,.a26 .chip{padding:9px 11px}.hi{padding:11px 0}.a26-b{gap:6px}.a26-b>span{width:100%}
+  .win[data-code="GRA"] .chips{flex:none}.win[data-code="RNG"] .t td{white-space:nowrap;padding-top:9px;padding-bottom:9px}
+  .rf{display:none}.win[data-code="RNG"] .t th,.win[data-code="RNG"] .t td{padding-right:6px;font-size:12px}.win[data-code="RNG"] .rg{min-width:44px}}
 </style>
 </head>
 <body>
@@ -840,6 +862,74 @@ mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class
   <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla, una ventana o un símbolo (por ejemplo, <b>#SPY</b>).</p>
   <p class="mute">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
 
+/* ───────────────────────── PANTALLA 2026 ───────────────────────── */
+if(D.anio){
+const A26=D.anio,A={inf:Object.keys(D.anio.informes)[0],s:"SP500",c:"",r:"año",e:null,x:null,log:false,ma:true};
+const A_MS=864e5,aT=s=>Date.parse(s+"T00:00:00Z")/A_MS,aS=t=>new Date(t*A_MS).toISOString().slice(0,10);
+const aD=(k,v)=>nf(v,A26.series[k].dec),aPts=k=>A26.series[k].d;
+const A_RG={"año":["2026-01-01","2026-12-31"],"1S":["2026-01-01","2026-06-30"],"2S":["2026-07-01","2026-12-31"],T1:["2026-01-01","2026-03-31"],T2:["2026-04-01","2026-06-30"],T3:["2026-07-01","2026-09-30"],T4:["2026-10-01","2026-12-31"]};
+const aCh=(k,a,b)=>A26.series[k].pb?sgn(Math.round((b-a)*100),0," pb"):pct((b/a-1)*100,1);
+/* base de cada período: el último cierre anterior */
+const aB=(k,d0)=>{let v=A26.series[k].b;for(const p of aPts(k)){if(p[0]>=d0)break;v=p[1]}return v};
+const aSem=t=>{const s=aS(t),r=A26.semaforo.find(q=>s>=q[0]&&s<=q[1]);return r?r[2]:null};
+function aNear(k,t){let m=null;for(const p of aPts(k)){const x=aT(p[0]);if(x>t)break;m=p}return m}
+function aDraw(el){const box=el.querySelector(".a26-g");if(!box)return;const W=box.clientWidth,Hh=box.clientHeight;if(W<40||Hh<60)return;
+  const [d0,d1]=A_RG[A.r],t0=aT(d0),t1=aT(d1),L=4,R=W<500?46:56,top=W<500?14:22,bot=30,ks=[A.s,A.c].filter(Boolean),gap=ks.length>1?18:0,ph=(Hh-top-bot-gap*(ks.length-1))/ks.length;
+  const X=t=>L+(t-t0)/(t1-t0)*(W-L-R);let g="";
+  const ms=[];for(let m=0;m<12;m++){const t=Date.UTC(2026,m,1)/A_MS;if(t>=t0&&t<=t1)ms.push([t,"ene feb mar abr may jun jul ago sep oct nov dic".split(" ")[m]])}
+  ms.forEach(([t,n])=>g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${top}" y2="${Hh-bot}" style="stroke:var(--line)"/><text x="${X(t)+3}" y="${Hh-3}">${n}</text>`);
+  const evs=A26.hitos.map((h,i)=>({i,x:X(aT(h.f)),t:aT(h.f)})).filter(h=>h.t>=t0&&h.t<=t1);
+  evs.forEach(h=>g+=`<line x1="${h.x}" x2="${h.x}" y1="${top}" y2="${Hh-bot}" style="stroke:${A.e===h.i?"var(--sig)":"var(--line2)"}" stroke-dasharray="3 3"/>`);
+  ks.forEach((k,j)=>{const S=A26.series[k],ps=aPts(k).map(p=>[aT(p[0]),p[1],p[2]]).filter(p=>p[0]>=t0&&p[0]<=t1),y0=top+j*(ph+gap);if(!ps.length)return;
+    const ys=ps.map(p=>p[1]).concat(A.ma?ps.map(p=>p[2]):[]),mn=Math.min(...ys),mx=Math.max(...ys),q=A.log?Math.log:v=>v,iq=A.log?Math.exp:v=>v,rg=(q(mx)-q(mn))||1,Y=v=>y0+8+(1-(q(v)-q(mn))/rg)*(ph-20);
+    [mx,iq((q(mx)+q(mn))/2),mn].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${W-R+6}" y="${Y(v)+3}">${aD(k,v)}</text>`);
+    const seg=[];ps.forEach(p=>{const u=seg[seg.length-1];if(u&&p[0]-u[u.length-1][0]<=6)u.push(p);else seg.push([p])});
+    if(A.ma)g+=`<polyline class="ln ma" points="${ps.map(p=>X(p[0]).toFixed(1)+","+Y(p[2]).toFixed(1)).join(" ")}"/>`;
+    seg.forEach(u=>{g+=`<polyline class="ln" style="stroke:${j?"var(--tx2)":"var(--sig)"}" ${j?'stroke-dasharray="5 2"':""} points="${u.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`});
+    if(A.x!=null){const p=aNear(k,A.x);if(p&&aT(p[0])>=t0)g+=`<circle cx="${X(aT(p[0]))}" cy="${Y(p[1])}" r="4" style="fill:${j?"var(--tx2)":"var(--sig)"};stroke:var(--surf)" stroke-width="2"/>`}});
+  A26.semaforo.forEach(([a,b,c])=>{const x0=Math.max(aT(a),t0),x1=Math.min(aT(b)+1,t1+1);if(x1>x0)g+=`<rect x="${X(x0)}" y="${Hh-bot+6}" width="${Math.max(2,X(x1)-X(x0))}" height="7" style="fill:${c?SEMC[c]:"var(--line2)"}"/>`});
+  if(A.x!=null)g+=`<line x1="${X(A.x)}" x2="${X(A.x)}" y1="${top}" y2="${Hh-bot+13}" style="stroke:var(--mute)"/>`;
+  let lx=-99;evs.forEach(h=>{const on=A.e===h.i;if(!on&&(h.x-lx<17||W<500))return;lx=h.x;g+=`<g class="ev-n${on?" on":""}" data-e="${h.i}"><circle cx="${h.x}" cy="9" r="8"/><text x="${h.x}" y="12.5" text-anchor="middle">${h.i+1}</text></g>`});
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${ks.map(k=>A26.series[k].n).join(" y ")} en 2026">${g}</svg>`;box._inv=px=>t0+(px-L)/(W-L-R)*(t1-t0);box._r=[t0,t1];
+  const lee=el.querySelector(".a26-r");
+  lee.innerHTML=ks.map((k,j)=>{const S=A26.series[k],ps=aPts(k).filter(p=>p[0]>=d0&&p[0]<=d1);if(!ps.length)return"";const u=A.x!=null?(aNear(k,A.x)||ps[0]):ps[ps.length-1];
+    return`<span><span class="a26-k${j?" b":""}"></span>${esc(S.n)} <b>${aD(k,u[1])}</b> ${aCh(k,aB(k,d0),u[1])}${A.ma?` <span class="mm"><i></i>media ${aD(k,u[2])}</span>`:""}</span>`}).join("")+
+    `<span class="d">${A.x!=null?(()=>{const c=aSem(A.x);return dd(aS(A.x))+" · semáforo "+(c||"sin informe")})():(A.r==="año"?"desde el cierre de 2025":A.r[1]==="S"?"en el semestre":"en el trimestre")}</span>`}
+const aRef=c=>{const q=`.win[data-code="${c}"] .wbd`,y=[...document.querySelectorAll(q)].map(w=>w.scrollTop);refresh(c);document.querySelectorAll(q).forEach((w,i)=>w.scrollTop=y[i]||0)};
+function aHito(i,ir){A.e=A.e===i?null:i;A.x=A.e==null?null:aT(A26.hitos[i].f);const h=A26.hitos[i];if(A.e!=null&&(h.f<A_RG[A.r][0]||h.f>A_RG[A.r][1]))A.r="año";
+  if(A.e!=null&&h.s&&h.s!==A.c)A.s=h.s;if(A.c===A.s)A.c="";if(ir&&innerWidth<=900)setActive("GRA");["GRA","HIT","RNG"].forEach(aRef)}
+mod("GRA","Gráfico del año",["fred"],"2026","Series de 2026 con semáforo e hitos; compará dos",el=>{
+  const ks=Object.keys(A26.series),ch=(l,on,at)=>`<button class="chip ${on?"on":""}" ${at}>${l}</button>`;
+  setTimeout(()=>{el.querySelectorAll("[data-s1]").forEach(b=>b.onclick=()=>{A.s=b.dataset.s1;if(A.c===A.s)A.c="";A.x=A.e=null;["GRA","RNG","HIT"].forEach(aRef)});
+    el.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{A.r=b.dataset.rg;A.x=A.e=null;["GRA","HIT"].forEach(aRef)});
+    el.querySelectorAll("[data-esc]").forEach(b=>b.onclick=()=>{A.log=b.dataset.esc==="1";aRef("GRA")});const bm=el.querySelector("[data-ma]");if(bm)bm.onclick=()=>{A.ma=!A.ma;aRef("GRA")};
+    const sl=el.querySelector("select");if(sl)sl.onchange=()=>{A.c=sl.value;refresh("GRA")};
+    const fila=el.querySelector(".chips"),act=fila?.querySelector(".on");if(act)fila.scrollLeft=act.offsetLeft-fila.offsetLeft-24;
+    const box=el.querySelector(".a26-g");if(!box)return;const mv=e=>{if(!box._inv)return;const x=e.clientX-box.getBoundingClientRect().left;A.x=Math.round(Math.max(box._r[0],Math.min(box._r[1],aT(A26.hasta),box._inv(x))));aDraw(el)};
+    box.onpointermove=mv;box.onpointerdown=mv;box.onpointerleave=e=>{if(e.pointerType!=="mouse")return;A.x=A.e!=null?aT(A26.hitos[A.e].f):null;aDraw(el)};
+    box.onclick=e=>{const n=e.target.closest("[data-e]");if(n)aHito(+n.dataset.e)};
+    new ResizeObserver(()=>aDraw(el)).observe(box)},0);
+  return`<div class="a26"><div class="chips">${ks.map(k=>ch(esc(A26.series[k].c),k===A.s,`data-s1="${k}"`)).join("")}</div>
+   <div class="a26-b"><div class="chips" style="margin:0;padding:0">${Object.keys(A_RG).map(r=>ch(r==="año"?"Año":r,r===A.r,`data-rg="${r}"`)).join("")}</div>
+   <div class="chips" style="margin:0;padding:0">${ch("Lineal",!A.log,`data-esc="0" aria-pressed="${!A.log}"`)}${ch("Log",A.log,`data-esc="1" aria-pressed="${A.log}"`)}</div><div class="chips" style="margin:0;padding:0">${ch("Media 1 año",A.ma,`data-ma aria-pressed="${A.ma}"`)}</div>
+   <label style="color:var(--mute);font-size:12px">Comparar con <select id="a26-cmp" style="font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line2);padding:3px 6px"><option value="">nada</option>${ks.filter(k=>k!==A.s).map(k=>`<option value="${k}" ${k===A.c?"selected":""}>${esc(A26.series[k].c)}</option>`).join("")}</select></label></div>
+   <div class="a26-r"></div><div class="a26-g"></div>
+   <div class="a26-l"><span>Franja: semáforo</span><span><span class="warn">■</span> amarillo</span><span><span class="neg">■</span> rojo</span><span><span style="color:var(--line2)">■</span> sin informe</span>${A.ma?"<span>Media: promedio de los cierres de los últimos 12 meses</span>":""}${[A.s,A.c].map(k=>A26.series[k]?.nota?`<span>${esc(A26.series[k].nota)}</span>`:"").join("")}<span>${innerWidth<=900?"Líneas punteadas":"Números"}: hitos</span></div></div>`});
+mod("INF","Informes 2026",["fred","informe"],"2026","Informe anual e informe semestral",el=>{
+  const I=A26.informes,ks=Object.keys(I),R=I[A.inf];
+  setTimeout(()=>{el.querySelectorAll("[data-inf]").forEach(b=>b.onclick=()=>{A.inf=b.dataset.inf;refresh("INF")});
+    el.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>goTo(el,el.querySelectorAll(".doc h2")[+b.dataset.h],el.querySelector(".doc-toc").offsetHeight+10))},0);
+  return`<div class="doc-toc">${ks.length>1?`<span class="inf-s">${ks.map(k=>`<button class="chip${k===A.inf?" on":""}" aria-pressed="${k===A.inf}" data-inf="${k}">${k==="anual"?"Anual":"Semestral"}</button>`).join("")}</span>`:""}${R.toc.map((t,i)=>`<button class="chip" data-h="${i}">${esc(t)}</button>`).join("")}</div><div class="doc">${R.html}</div>`});
+mod("HIT","Hitos",["informe"],"2026","Los hechos que cambiaron el año",el=>{
+  setTimeout(()=>el.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>aHito(+b.dataset.e,true)),0);
+  return A26.hitos.map((h,i)=>`<button class="hi${A.e===i?" on":""}" data-e="${i}"><i>${i+1}</i><span class="f">${dd(h.f)}</span><span><b>${esc(h.t)}</b><span class="x">${esc(h.x)}</span></span></button>`).join("")+`<div class="note">Tocá un hito para verlo en el gráfico.</div>`});
+mod("RNG","Rangos del año",["fred"],"2026","Cambio, mínimo, máximo y dónde está hoy cada serie",el=>{
+  const rows=Object.keys(A26.series).map(k=>{const p=aPts(k),y=p.map(q=>q[1]),mn=Math.min(...y),mx=Math.max(...y),u=p[p.length-1];return{k,S:A26.series[k],a:p[0],u,mn:p[y.indexOf(mn)],mx:p[y.indexOf(mx)],q:v=>(v-mn)/((mx-mn)||1)*100}});
+  setTimeout(()=>el.querySelectorAll("tr.click").forEach(tr=>tr.onclick=()=>{A.s=rows[+tr.dataset.i].k;if(A.c===A.s)A.c="";A.x=A.e=null;if(innerWidth<=900)setActive("GRA");["GRA","RNG","HIT"].forEach(aRef)}),0);
+  return table([{h:"Serie",f:r=>`<b${r.k===A.s?' class="sig"':""}>${esc(r.S.c)}</b>`},{h:"Último",n:1,f:r=>`<span title="${dd(r.u[0])}">${aD(r.k,r.u[1])}</span>`},{h:"2026",n:1,f:r=>aCh(r.k,r.S.b,r.u[1])},
+    {h:"Mín.",n:1,f:r=>`${aD(r.k,r.mn[1])} <span class="mute rf">${dd(r.mn[0])}</span>`},{h:"Rango",f:r=>`<div class="rg"><u style="left:${Math.max(0,Math.min(100,r.q(r.S.b)))}%"></u><i style="left:${r.q(r.u[1])}%"></i></div>`},{h:"Máx.",n:1,f:r=>`${aD(r.k,r.mx[1])} <span class="mute rf">${dd(r.mx[0])}</span>`}],rows,{click:1})+
+    `<div class="note">Rango: la marca cian es hoy; la gris, el cierre de 2025. Tocá una serie para verla en el gráfico. Mínimos y máximos son de cierre.</div>`});
+}
 /* ───────────────────────── pantallas ───────────────────────── */
 const SCREENS=[
   {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF CRX CRX CRX CRX"','"CAL CAL CAL CAL MES MES MES MES MES MOV MOV MOV"'],rows:"1fr 1fr"},
@@ -848,6 +938,7 @@ const SCREENS=[
   {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD EST EST EST EST"'],rows:"1fr 1.3fr"},
   {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET DES DES DES DES DES"','"MET MET MET MET MET MET MET TRD TRD TRD TRD TRD"'],rows:"1fr 1.35fr"},
   {id:"docs",name:"Documentos",short:"Docs",areas:['"LEC LEC LEC LEC LEC LEC LEC X X X X X"','"LEC LEC LEC LEC LEC LEC LEC TES TES TES TES TES"'],rows:"1.4fr 1fr"},
+  ...(D.anio?[{id:"2026",name:"2026",areas:['"GRA GRA GRA GRA GRA GRA GRA GRA INF INF INF INF"','"RNG RNG RNG RNG RNG HIT HIT HIT INF INF INF INF"'],rows:"1.45fr 1fr"}]:[]),
 ];
 const modsOf=sc=>[...new Set(sc.areas.join(" ").replace(/"/g,"").split(/\s+/))];
 let CUR=0,ACT=null,MAXC=null;
@@ -893,6 +984,7 @@ function renderTabs(){const sc=SCREENS[CUR];
   document.querySelectorAll(".wt[data-c]").forEach(b=>b.onclick=()=>{setActive(b.dataset.c);const w=document.querySelector(`#desk .win[data-code="${b.dataset.c}"]`);if(w&&window.innerWidth>900)goTo($("#desk"),w,6);w&&flash(w)});
   $('[data-a="src"]').onclick=()=>maximize("SRC");$('[data-a="help"]').onclick=()=>maximize("HLP");setActive(ACT)}
 function renderFoot(){const bad=D.fuentes.filter(f=>f.estado!=="OK").length;
+  $("#foot").classList.toggle("f7",SCREENS.length>6);
   $("#foot").innerHTML=SCREENS.map((s,i)=>`<button class="sc ${i===CUR?"on":""}" data-i="${i}"><i>${i+1}</i><span class="lbl">${s.name}</span><span class="lbl-s">${s.short||s.name}</span></button>`).join("")+
    `<span class="sp"></span><span class="meta"><span class="dot" style="background:${bad?"var(--warn)":"var(--pos)"}"></span><button data-a="src2">${D.fuentes.length-bad}/${D.fuentes.length} fuentes al día</button></span><span class="meta">corte ${dd(D.meta.corte)}/${D.meta.corte.slice(0,4)} · v${esc(D.meta.version)}</span>`;
   document.querySelectorAll(".sc").forEach(b=>b.onclick=()=>renderScreen(+b.dataset.i));$('[data-a="src2"]').onclick=()=>maximize("SRC")}
@@ -956,7 +1048,7 @@ document.addEventListener("keydown",e=>{const inInput=e.target.tagName==="INPUT"
   if((e.key==="`"||(e.ctrlKey&&e.key.toLowerCase()==="k"))&&!inInput){e.preventDefault();palOpen()}
   else if(e.key==="Escape"){if($("#pal").classList.contains("on"))palClose();else if(MAXC)closeMax()}
   else if(e.key==="F1"){e.preventDefault();maximize("HLP")}
-  else if(e.altKey&&!e.ctrlKey&&/^[1-6]$/.test(e.key)){e.preventDefault();renderScreen(+e.key-1)}
+  else if(e.altKey&&!e.ctrlKey&&/^[1-9]$/.test(e.key)&&SCREENS[+e.key-1]){e.preventDefault();renderScreen(+e.key-1)}
   else if(e.ctrlKey&&e.altKey&&(e.key==="["||e.key==="]")){e.preventDefault();renderScreen((CUR+(e.key==="]"?1:SCREENS.length-1))%SCREENS.length)}});
 
 /* ───────────────────────── arranque ───────────────────────── */
@@ -974,7 +1066,7 @@ document.addEventListener("keydown",e=>{if(e.altKey&&e.key.toLowerCase()==="t"){
 renderTop();tick();setInterval(tick,15000);route();window.addEventListener("hashchange",route);
 /* ── recorrido de primera visita: 4 pasos, no bloquea, se puede saltar y repetir desde Ayuda ── */
 const TOUR=[
-  ["Seis pantallas","Abajo cambiás de pantalla: Apertura, Macro, Cripto, Riesgo, Mercados y Documentos. En el celular también podés deslizar entre ventanas.",()=>$("#foot")],
+  [D.anio?"Siete pantallas":"Seis pantallas","Abajo cambiás de pantalla: Apertura, Macro, Cripto, Riesgo, Mercados"+(D.anio?", Documentos y 2026.":" y Documentos.")+" En el celular también podés deslizar entre ventanas.",()=>$("#foot")],
   ["Cada dato con su fuente","Cada ventana dice de dónde sale el dato. El punto indica si está al día (verde), con rezago (amarillo), atrasado (rojo) o si falta (gris).",()=>document.querySelector("#desk .win .src")],
   ["Buscar","Con la lupa (o Ctrl K en la compu) encontrás pantallas, ventanas y los "+(MET.simbolos.length||"")+" símbolos de la watchlist.",()=>innerWidth<=900?$("#cmd-m"):$("#cmd")],
   ["Fichas de símbolo","Los símbolos subrayados se tocan y abren su ficha con precio, rendimiento y técnicos. El ◐ cambia entre día y noche.",()=>$("#skin")]];

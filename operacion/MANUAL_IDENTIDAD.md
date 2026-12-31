@@ -16,9 +16,9 @@
 | Superior | 40 px | Marca WAR ROOM / TERMINAL, línea de comando, semáforo, reloj BA · NY · UTC, tema |
 | Cinta | 22 px | Cotizaciones de la watchlist, en movimiento |
 | Pestañas | 30 px | Nemónicos de la pantalla activa, SRC, ayuda |
-| Pie | 25 px | Pantallas 1–6, fuentes al día, corte, versión |
+| Pie | 25 px | Pantallas 1–7, fuentes al día, corte, versión |
 
-Pantallas: **1 Apertura · 2 Macro · 3 Cripto · 4 Riesgo · 5 Mercados · 6 Documentos.**
+Pantallas: **1 Apertura · 2 Macro · 3 Cripto · 4 Riesgo · 5 Mercados · 6 Documentos · 7 2026.** La séptima solo aparece si están cargados los informes de 2026.
 
 Ventanas: encabezado de 30 px con nemónico (cian), nombre, fuente con punto de frescura y botones de enlace y maximizar.
 
@@ -31,7 +31,7 @@ Misma anatomía, adaptada al pulgar. Es parte del diseño sellado.
 | Barra superior | 40 px, línea de comando y reloj | 48 px: marca, semáforo, botones de búsqueda y tema (40 × 40) |
 | Pestañas | 30 px | 40 px, deslizables, la activa siempre visible |
 | Ventanas | Grilla de la pantalla | Una por vez; se cambia con la pestaña o deslizando de costado |
-| Pantallas | Pie de 25 px | Barra fija de 56 px con las 6 pantallas, respeta el área segura del teléfono |
+| Pantallas | Pie de 25 px | Barra fija de 56 px con todas las pantallas, respeta el área segura del teléfono |
 | Tablas | Ancho completo | Deslizan de costado; los nombres bajan de renglón, los números nunca |
 | Filtros y secciones | Bloque de botones | Una fila deslizable |
 | Búsqueda | Ventana flotante | Pantalla completa, texto de 16 px, botón ✕ |

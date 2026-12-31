@@ -49,7 +49,7 @@ docs/                          sitio publicado (y archivo de los últimos 30 dí
 | Tecla | Acción |
 |---|---|
 | `` ` `` o `Ctrl K` | Línea de comando: funciones, símbolos y documentos |
-| `Alt 1–6` | Cambiar de pantalla |
+| `Alt 1–7` | Cambiar de pantalla |
 | `Alt T` | Tema día / noche |
 | Doble clic en encabezado | Maximizar ventana |
 | `F1` | Ayuda |
