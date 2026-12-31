@@ -6,7 +6,8 @@ Bloquea la publicación si:
   2. el build no corresponde al último corte o le faltan bloques,
   3. la página publicada contiene referencias internas o reglas propias,
   4. la Lectura o la Lista X no respetan plantilla, límites o reglas,
-  5. la memoria pasa sus límites.
+  5. la memoria pasa sus límites,
+  6. un informe de 2026 está en borrador, incompleto, largo o con reglas propias.
 
 Uso:
   python build/verificar.py            verifica el último corte
@@ -17,6 +18,7 @@ import glob, hashlib, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import REGLA, REF_INTERNA, split_frontmatter  # noqa: E402
+from anio import CARPETA, INFORMES  # noqa: E402
 
 PLANTILLA = os.path.join(ROOT, "site/terminal.html")
 CANDADO = os.path.join(ROOT, "operacion/candado.sha256")
@@ -26,7 +28,10 @@ PROHIBIDO_PAGINA = [r"github\.com/Ragnarok", r"\b(?!hoy\.md\b)[\w-]+\.md\b", r"�
                     r"chatgpt\.com", r"drive\.google", r"isFailed", r"_primitives",
                     r"\[(?:arb|met|pan|cg|acta|inf|ins)[ ,\]]", r"lectura privada",
                     r"\bRAW\b", r"\bEMA\b", r"z-score requiere", r"desvío típico", r"\|z\| ?≥", r"cotejo coincide", r"línea base", r"~\s?\d+\s?W\b"]
-LIM = {"lectura": 750, "x": 700, "mem_chars": 6000, "hilos": 6, "tesis": 5, "bitacora": 10}
+# En los informes se cuenta el plan (postura, activo, plazo, resultado), nunca su receta.
+RECETA = re.compile(r"\bstop\b|invalidaci|puntaje|ponderaci|\bz-score|tamaño de (?:la )?posici|% (?:de la cartera|del libro)|"
+                    r"\b(?:entrada|salida|objetivo|compra|venta)s? (?:en|a|de|desde|hasta) (?:US\$ ?)?\d", re.I)
+LIM = {"lectura": 750, "x": 700, "mem_chars": 6000, "hilos": 6, "tesis": 5, "bitacora": 10, "anual": 1800, "semestral": 1500}
 
 fallas, avisos = [], []
 
@@ -268,6 +273,33 @@ def main():
         raros = [e for e in estados if e not in ("abierto", "girado", "cerrado")]
         if raros:
             falla(f"estados de hilo inválidos: {raros} (solo abierto, girado, cerrado)")
+
+    # 6 · informes de 2026 (edición pública)
+    dir_ = os.path.join(ROOT, "entrada", CARPETA)
+    if os.path.isdir(dir_):
+        print("6 · Informes 2026")
+        for k, (_, secs) in INFORMES.items():
+            p = os.path.join(dir_, f"publico-{k}.md")
+            if not os.path.exists(p):
+                aviso(f"falta la edición pública del informe {k}")
+                continue
+            fm, t = split_frontmatter(open(p, encoding="utf-8").read())
+            est, n = fm.get("estado"), palabras(t)
+            (ok(f"{k}: {est}") if est in ("provisorio", "final") else falla(f"{k}: estado {est!r}, no se publica (provisorio o final)"))
+            if est == "final" and re.search(r"\[[^\]\n]+\](?!\()", t):
+                falla(f"{k}: figura como final y quedan cifras entre corchetes")
+            (ok(f"{k}: secciones completas") if secciones_md(t) == [s for s, _ in secs]
+             else falla(f"{k}: secciones {secciones_md(t)}"))
+            (ok(f"{k}: {n} palabras") if n <= LIM[k] else falla(f"{k}: {n} palabras (máx. {LIM[k]})"))
+            malas = [ln.strip()[:90] for ln in t.splitlines() if REGLA.search(ln) or REF_INTERNA.search(ln)]
+            (falla(f"{k} con reglas o referencias internas: {malas[:3]}") if malas else ok(f"{k}: sin reglas ni referencias internas"))
+            malas = [ln.strip()[:90] for ln in t.splitlines() if RECETA.search(ln)]
+            (falla(f"{k} con niveles o tamaños de un plan: {malas[:3]}") if malas else ok(f"{k}: planes sin receta"))
+            if "No es asesoramiento financiero" not in t:
+                falla(f"{k} sin el cierre 'No es asesoramiento financiero'")
+        # Solo se exige con la base a mano: en un corte local los recolectores no están.
+        if d.get("fuentes") and any(f["id"] == "fred" and f["estado"] != "FALTA" for f in d["fuentes"]) and not d.get("anio"):
+            falla("hay informes de 2026 y la pantalla no se construyó")
 
     print()
     if fallas:

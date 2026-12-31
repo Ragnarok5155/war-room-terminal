@@ -19,6 +19,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from releases import macro_releases, earnings_intelligence, historial_observado
 import calendario as cal_nasdaq
+import anio
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -1985,6 +1986,10 @@ def main():
         else:
             fuente("prediccion", "Kalshi + Polymarket", "manual", None, {"estado": "FALTA", "obs": None, "rezago": None})
 
+    data["anio"], anio_ia = anio.cargar(raiz, a.fred, split_frontmatter, md_html)
+    if not data["anio"]:
+        data.pop("anio")
+
     os.makedirs(a.out, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(a.out, "hoy.json"), "w", encoding="utf-8") as f:
@@ -1993,6 +1998,8 @@ def main():
     html = plantilla.replace("/*__DATA__*/null", js.replace("</", "<\\/"))
     # versión para IA: texto oculto a la vista pero legible sin JavaScript
     ia = texto_ia(data, lectura_md, x_md)
+    if anio_ia:
+        ia = ia.rstrip() + "\n\n" + anio_ia + "\n"
     with open(os.path.join(a.out, "hoy.md"), "w", encoding="utf-8") as f:
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
