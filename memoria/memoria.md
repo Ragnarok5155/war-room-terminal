@@ -11,7 +11,7 @@ Límites: 6.000 caracteres · 6 hilos · 5 tesis · 10 sesiones en la bitácora.
 - **Condiciones financieras:** restrictivas; tasa real alta, DXY en máximo del año.
 - **Postura:** defensiva; sin exposición ni duración nuevas. Plan agresivo sin exposición desde el 24/12.
 - **Escenarios (31/12):** rebote frágil 35%, reparación gradual 30%, deterioro con crédito en alza 20%, reparación ordenada 15%. Cambio de método ya aclarado en la Lectura.
-- **Cierre 2026:** S&P 500 7.265 (+6,1%). Crédito, VIX y tasas oficiales del 31/12 salen el 04/01.
+- **Cierre 2026:** S&P 500 7.266 (+6,1%). Crédito, VIX y tasas oficiales del 31/12 salen el 04/01.
 
 ## Hilos (máx. 6)
 
