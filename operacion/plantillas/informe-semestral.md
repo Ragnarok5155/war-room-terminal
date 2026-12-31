@@ -28,7 +28,7 @@ Sale de la 5. Confirmadas, falsadas y cuánto se tardó en aceptarlo.
 Sale de la 6. Tabla: fecha, plan, resultado. Se dice la postura, el activo y el plazo; nunca el nivel, el tamaño ni por qué regla se activó.
 
 ## Pronóstico: enero a junio de 2027
-Sale de la 8. Tabla de proyecciones con su plazo y tres caminos.
+Sale de la 8. Tabla de escenarios con probabilidad y rango, y qué espera el consenso.
 
 ## Veredicto
 Sale de la 10. Cierra con: *No es asesoramiento financiero.*
