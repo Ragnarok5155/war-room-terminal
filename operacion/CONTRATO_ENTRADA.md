@@ -39,7 +39,7 @@ La pantalla 2026 se arma con la carpeta `entrada/informes-2026/` del repo privad
 | `publico-anual.md` y `publico-semestral.md` | Editor, a partir de los completos | Sí |
 | `pantalla.json` | Editor: semáforo del año, hitos y cierres que la base todavía no tiene | Sí |
 
-Las series salen de la base diaria del recolector. `cierres` solo agrega días posteriores al último de la base: nunca pisa un dato oficial. El encabezado `estado` vale `borrador` (el verificador lo frena), `provisorio` (se publica con aviso) o `final` (sin cifras entre corchetes). Un cambio en esta carpeta no reconstruye la página por sí solo: hay que correr el workflow a mano o esperar el próximo corte.
+Las series salen de la base diaria del recolector. `cierres` solo agrega días posteriores al último de la base: nunca pisa un dato oficial. `correcciones` sí lo reemplaza, y solo cuando se comprobó que la serie oficial está corrida de fecha (hoy, Bitcoin desde el 04/12, con el cierre diario de Binance). El encabezado `estado` vale `borrador` (el verificador lo frena), `provisorio` (se publica con aviso) o `final` (sin cifras entre corchetes). Un cambio en esta carpeta no reconstruye la página por sí solo: hay que correr el workflow a mano o esperar el próximo corte.
 
 ## Lo que escribe el editor (Claude)
 

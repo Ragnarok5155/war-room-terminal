@@ -40,8 +40,9 @@ def _ord(s):
     return dt.date.fromisoformat(s).toordinal()
 
 
-def series(ruta, cierres):
-    """Series de 2026 con su media de 365 dias. `cierres` solo agrega dias que la base no tiene."""
+def series(ruta, cierres, correcciones):
+    """Series de 2026 con su media de 365 dias. `cierres` solo agrega dias que la base no tiene;
+    `correcciones` reemplaza un dato oficial que se comprobo corrido de fecha."""
     crudo = {}
     with open(ruta, newline="", encoding="utf-8") as f:
         for x in csv.DictReader(f):
@@ -51,6 +52,7 @@ def series(ruta, cierres):
         d = dict(crudo.get(sid, {}))
         ult = max(d, default="")
         d.update({a: float(v) for a, v in (cierres.get(k) or {}).items() if a > ult})
+        d.update({a: float(v) for a, v in (correcciones.get(k) or {}).items()})
         previos = [a for a in d if a < INI]
         p = sorted((_ord(a), a, v) for a, v in d.items() if a <= FIN)
         if not previos or not any(a >= INI for a in d):
@@ -94,7 +96,7 @@ def cargar(raiz, fred, split_fm, md_html):
         infs[k] = {"t": titulo, "toc": [corto.get(x.strip(), x.strip()) for x in tit],
                    "html": f"<h1>{titulo}</h1>{nota}{html}"}
         ia.append(f"## {titulo}\n\n" + ("Cierre provisorio.\n\n" if prov else "") + re.sub(r"^## ", "### ", t, flags=re.M))
-    S = series(base, c.get("cierres") or {})
+    S = series(base, c.get("cierres") or {}, c.get("correcciones") or {})
     if not infs or not S:
         return None, ""
     hasta = max(x["d"][-1][0] for x in S.values())
