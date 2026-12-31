@@ -895,7 +895,7 @@ Mercados (Kalshi, solo rangos con 5% o más):
 
 ### Resumen
 
-**Rojo, el vector gira a la baja.** Llegó el primer dato de crédito posterior a las minutas de la Fed y borró tres días de mejora: el HY, high yield, subió 5 pb hasta 3,56% (30/12). Hoy el bono a 10 años saltó a 5,20%, con tres motivos juntos: un posible ataque a Irán, un arancel al cobre y una Fed que anticipa más subas. El S&P 500 cedió 0,90% y cerró 2026 en 7.265. Hubo poco volumen, de fin de año.
+**Rojo, el vector gira a la baja.** Llegó el primer dato de crédito posterior a las minutas de la Fed y borró tres días de mejora: el HY, high yield, subió 5 pb hasta 3,56% (30/12). Hoy el bono a 10 años saltó a 5,20%, con tres motivos juntos: un posible ataque a Irán, un arancel al cobre y una Fed que anticipa más subas. El S&P 500 cedió 0,90% y cerró 2026 en 7.266. Hubo poco volumen, de fin de año.
 
 ### Cuadrante macro
 
@@ -1028,4 +1028,284 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Qué pasa con Irán mientras la bolsa está cerrada? ¿El salto del 10 años aguanta cuando vuelva el volumen? ¿BTC sostiene los USD 49 mil durante el feriado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-31T22:56:49+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-31T23:36:55+00:00
+
+## Informe anual 2026
+
+Cierre provisorio.
+
+### El año en una página
+
+**2026 fue el año en que el dinero volvió a costar caro.** Una guerra encareció la energía, la energía sostuvo la inflación y la Fed, de la que se esperaban recortes, subió dos veces. Las acciones lo toleraron mientras la inteligencia artificial creció. Cuando el mercado preguntó con qué deuda se pagaba, cayeron 11,8%.
+
+| Activo | Mínimo | Máximo | Cierre | Año |
+|---|---|---|---|---|
+| S&P 500 | 6.344 (30/03) | 7.819 (06/10) | 7.266 | +6,1% |
+| Nasdaq | 20.795 (30/03) | 27.600 (06/10) | 24.493 | +5,4% |
+| VIX | 14,2 (22/09) | 35,9 (20/11) | [16,8] | [+1,9 pts] |
+| HY, high yield | 2,60% (28/08) | 3,91% (15/12) | [3,56%] | [+75 pb] |
+| Deuda CCC | 8,38% (28/01) | 14,17% (25/11) | [13,44%] | [+459 pb] |
+| Tesoro a 10 años | 3,97% (27/02) | 5,31% (05/10) | [5,06%] | [+88 pb] |
+| Dólar, DXY | 96,2 (27/01) | 107,4 (31/12) | 107,4 | +9,2% |
+| Brent al contado | US$61 (07/01) | US$138 (07/04) | [US$88] | [+44%] |
+| Oro | US$3.512 (30/12) | US$5.541 (28/01) | US$3.573 | −17,6% |
+| Bitcoin | US$43.079 (05/12) | US$96.853 (14/01) | [US$49.235] | [−43,9%] |
+
+Crédito, tasas y VIX son del 30/12: el dato oficial del 31/12 sale el 04/01. El último día el mercado llevó el 10 años a 5,20%.
+
+1. **La causa fue una sola: la tasa real.** Subió casi un punto y explica bonos, oro, Bitcoin y la rotación entre acciones.
+2. **Los refugios clásicos fallaron.** Funcionaron energía, dólar, letras y salud.
+3. **El índice ocultó al mercado.** El día del récord, solo el 47% de las acciones del S&P 500 estaba sobre su promedio de 200 días. En el récord de agosto era el 73%.
+4. **El crédito se partió en dos.** El bueno casi no se movió. El malo se encareció más de 4 puntos.
+5. **La valuación se corrigió sin una baja grande.** El S&P 500 pasó de 22 a 17 veces las ganancias esperadas.
+
+### Los cuatro trimestres
+
+### Enero a marzo · De la calma a la guerra
+
+Enero marcó récord y esperaba recortes. El 28/02 Estados Unidos e Israel atacaron Irán y Ormuz quedó casi cerrado. El Brent se duplicó en el trimestre. El S&P 500 tocó su piso del año el 30/03, en 6.344.
+
+Fue un golpe de oferta: encareció la energía y sacó de precio los recortes. Por eso los bonos no protegieron. Bitcoin avisó primero: había perdido un cuarto de su valor antes del ataque.
+
+**Lo que dejó:** la energía pasó a mandar sobre la inflación, y la inflación sobre la Fed.
+
+*Este trimestre se reconstruyó con series oficiales y prensa.*
+
+### Abril a junio · Récord con la Fed en contra
+
+La tregua dio vuelta el mercado y el S&P 500 ganó 14,9%. El 15/06 se anunció un acuerdo con Irán y el Brent terminó en US$70. El 17/06, en su primera reunión, Kevin Warsh mantuvo la tasa con un mensaje duro y el mercado empezó a esperar subas. La inflación había llegado a 4,2% en mayo.
+
+**El petróleo bajó 44% y las tasas subieron igual.** Fue la pista más importante del trimestre. El récord se apoyó en un solo sector, los semiconductores.
+
+**Semáforo:** amarillo desde el 28/05, con una rueda en rojo el 10/06.
+
+### Julio a septiembre · Las tasas toman el control
+
+Volvió la guerra en el Golfo y el Brent pasó US$100. Los semiconductores cayeron más de 20%. La Fed subió el 16/09 y el 10 años cruzó 5%. El índice terminó arriba, con la volatilidad más baja del año. A fines de septiembre, seis de cada diez acciones del índice estaban bajo su promedio de 200 días.
+
+**Lo que dejó:** índice arriba y mercado abajo. Esa grieta explica el trimestre siguiente.
+
+**Semáforo:** rojo desde el 23/07, con dos regresos breves al amarillo.
+
+### Octubre a diciembre · Se rompe el apoyo
+
+Récord el 06/10 y tres golpes: 05/11, 20/11 y 10/12. El mercado dejó de preguntar cuánto crece la IA y empezó a preguntar quién la paga. El HY llegó a 3,91% el 15/12. La Fed subió otra vez el 09/12. El rebote de Navidad se devolvió en la última semana.
+
+**Lo que cambió de verdad: los bonos volvieron a proteger.** En 14 ruedas con caídas de más de 1%, la tasa a 10 años bajó en 12. Antes, en 5 de 18.
+
+**Semáforo:** rojo todo el trimestre, con el vector a la baja al cierre.
+
+### Activo por activo
+
+- **Tasas.** El 2 años subió [136 pb]: es la Fed. El 30 años pasó de 4,84% a [5,47%]: es la oferta de deuda. La inflación esperada terminó más baja que al empezar, en un año de guerra y petróleo caro.
+- **Crédito.** No fue una fuga general: el mercado eligió a quién prestarle. La distancia entre la deuda más débil y la mejor del HY creció casi sin pausa desde abril. Fue el aviso más temprano del año.
+- **Acciones de EE. UU.** Energía +40%, salud +16% y consumo básico +13% fueron los únicos sectores en alza en los dos semestres. El S&P 500 por peso igual ganó 11%, casi el doble que el tradicional.
+- **Inteligencia artificial.** Los semiconductores subieron 113% en el primer semestre y perdieron 36% en el segundo. Nvidia, cerca de −29% en el año. Ciberseguridad, +72%. El dinero rotó de quien vende el cómputo a quien lo usa y lo protege.
+- **Dólar y yen.** El Banco de Japón subió hasta 1,50% y el yen igual cerró en 163 por dólar.
+- **Emergentes.** Casi sin cambio en el año, tras perder 17,5% en el segundo semestre. China tuvo su peor año desde 2022.
+- **Oro.** Siguió a la tasa real y perdió. La onza al contado cedió 17,2%; la tabla usa PAXG, un token respaldado por una onza. Protege de una moneda que pierde credibilidad, y en 2026 el dólar la ganó.
+- **Bitcoin.** Se comportó como una acción tecnológica con más deuda. Las salidas de fondos pesaron y, en diciembre, el miedo a que la criptografía quede vulnerable.
+
+### Las fuerzas del año
+
+**Una cadena de seis eslabones:** guerra y energía, inflación, Fed, tasa real, crédito débil y acciones caras. Cada uno tardó semanas en pasar al siguiente. Hoy la cadena está en pausa: Irán sigue abierto y el crédito débil no se reparó.
+
+1. **Geopolítica.** Cada tregua con Irán se cobró como paz. Las dos veces salió mal.
+2. **Inflación.** La energía explica los picos; los servicios, el piso. La PCE subyacente, la que mira la Fed, termina en 3,4%, su nivel más alto del año.
+3. **Fed.** El mercado esperaba recortes y hubo dos subas. Proyecta dos más.
+4. **Inteligencia artificial.** Llevó al índice a su récord y después a su peor caída. Si esa inversión se frena, no hay otro motor a la vista.
+5. **Política.** Los demócratas ganaron las dos cámaras el 03/11. Suma ruido a los centros de datos y al tope de deuda.
+
+### Primer semestre contra segundo
+
+| Activo | 1.er semestre | 2.º semestre | Año |
+|---|---|---|---|
+| S&P 500 | +9,6% | −3,1% | +6,1% |
+| Nasdaq | +12,8% | −6,6% | +5,4% |
+| HY, high yield | −6 pb | [+81 pb] | [+75 pb] |
+| Tesoro a 10 años | +26 pb | [+62 pb] | [+88 pb] |
+| Dólar, DXY | +2,9% | +6,2% | +9,2% |
+| WTI al contado | +23,2% | [+14,7%] | [+41,3%] |
+| Oro | −7,7% | −10,8% | −17,6% |
+| Bitcoin | −33,2% | [−16,0%] | [−43,9%] |
+
+El primer semestre tuvo miedo a la guerra; el segundo, al financiamiento. Lo que lidera uno no guía al siguiente.
+
+### Refugios y coberturas
+
+| Refugio | Guerra | Tasas | Crédito |
+|---|---|---|---|
+| Letras | Sí | Sí | Sí |
+| Energía | Sí | Sí | Neutral |
+| Dólar | Sí | Neutral | Sí |
+| Salud | Sin dato | Neutral | Sí |
+| Bonos intermedios | No | No | Sí |
+| Oro | No | Neutral | No |
+| Bitcoin | No | Subió | No |
+
+**La cobertura depende del golpe.** Ninguna sirvió para todo, salvo tener letras.
+
+### Perspectiva 2027
+
+| Escenario | Prob. | S&P 500 al 31/12/27 | En una línea |
+|---|---|---|---|
+| Rango caro | 35% | 7.200 a 8.300 | La Fed frena y mandan las ganancias |
+| Alivio | 25% | 8.300 a 9.300 | Bajan crudo e inflación, el rebote se amplía |
+| Accidente de crédito | 22% | 5.200 a 6.900 | Se corta el financiamiento de la IA o de un banco |
+| Segunda ola de tasas | 18% | 6.500 a 7.700 | Energía o déficit empujan las tasas largas |
+
+Probabilidades y rangos son estimación propia, a doce meses. El consenso pide más: la mediana de estrategas ve el S&P 500 en 8.600.
+
+- **A favor:** acciones más baratas contra sus ganancias, bonos que pagan más y vuelven a cubrir, expectativas bajas en cripto, China y semiconductores.
+- **En contra:** crédito partido, IA financiada con deuda, subastas flojas, bancos regionales débiles y Ormuz sin resolver.
+- **La idea del año:** cobrar por esperar en la primera mitad y tener escrito qué comprar en la segunda.
+- **Tres cosas para mirar:** la distancia entre la deuda CCC y la BB, la tasa real y la inflación subyacente de cada mes.
+- **Riesgos poco mirados:** el tope de deuda entre marzo y agosto, el crédito privado y que todo salga bien con el efectivo afuera.
+
+*Fuentes: Fed, FRED, EIA, TradingView y relevamientos de Wall Street, diciembre de 2026.*
+
+### Veredicto
+
+2026 fue un año de cobro. Se cobró la deuda barata, la concentración y la costumbre de que la Fed acuda al rescate. El índice salió bien parado y por eso cuesta ver cuánto cambió debajo.
+
+**2027 empieza más barato, más tenso y con todos del mismo lado.** Hoy pagan por esperar, los bonos volvieron a proteger y el crédito dirá antes que nadie hacia dónde va.
+
+*El War Room se redacta con Claude, de Anthropic, empresa del sector de IA que se analiza acá.*
+
+*No es asesoramiento financiero.*
+
+## Informe semestral, julio a diciembre
+
+Cierre provisorio.
+
+### El semestre en una página
+
+**El dinero se encareció y el mercado tardó tres meses en acusarlo.** La Fed subió dos veces, el 10 años llegó a 5,31% y el S&P 500 igual hizo récord el 06/10. Después falló lo que lo sostenía: el financiamiento de la inteligencia artificial. El índice cayó 11,8% hasta el 15/12 y cerró en 7.266, un 3,1% abajo en el semestre.
+
+El HY, high yield, pasó de 2,75% a [3,56%]. La deuda CCC, la más débil, de 9,70% a [13,44%]: la grieta estuvo ahí. El oro perdió 10,8% y Bitcoin, [16,0%]. El efectivo ganó cerca de 1,9%.
+
+### Boletín de junio
+
+Qué anticipó el informe del 30/06 y qué pasó hasta el 31/12. La vara fue el S&P 500, medido en fondo, de cierre a cierre y sin dividendos: −3,1%.
+
+| Lo que dijo | Lo que pasó | Resultado |
+|---|---|---|
+| Comprar memoria, su mayor convicción | Micron −41,1% | Falló |
+| Energía y crudo a la baja | Energía +18,1% | Falló |
+| Infraestructura eléctrica | GE Vernova −32,2% | Falló |
+| Industriales | −10,7% | Falló |
+| Inmobiliario débil | −0,8%, mejor que el índice | Falló |
+| Salud | +13,2% | Acertó |
+| Financieras | +2,4% | Acertó |
+| Efectivo | +1,9% estimado | Acertó |
+| Materiales débiles | −3,8% | Acertó |
+| Crecimiento sin ganancias a la baja | −8,4% | Acertó |
+| Evitar los bonos largos | El 30 años subió de 4,91% a [5,47%] | Acertó |
+| Cripto a la baja | Bitcoin subió a US$86 mil y terminó en baja | Acertó |
+
+**Siete de doce: apenas mejor que una moneda.** Los errores estuvieron en las ideas de mayor convicción. La cartera conservadora de ejemplo esperaba ganar de 6 a 10% y perdió cerca de 4%.
+
+Fuera de los sectores acertó la suba de la Fed en septiembre y un yen más fuerte, que tocó 153,5 por dólar y volvió a 163. Comprar oro en las bajas salió en contra.
+
+**Lo que dejó:** el informe avisó que el acuerdo con Irán era frágil y aun así apostó contra la energía. La advertencia estaba escrita y no llegó a la cartera.
+
+### Mes a mes
+
+| Mes | S&P 500 | HY | 30 años | Bitcoin |
+|---|---|---|---|---|
+| Julio | −0,1% | +10 pb | +36 pb | +7,3% |
+| Agosto | +2,6% | −22 pb | −2 pb | +25,0% |
+| Septiembre | −0,5% | +49 pb | +39 pb | +6,2% |
+| Octubre | −0,9% | +32 pb | −33 pb | −7,5% |
+| Noviembre | −3,1% | +16 pb | 0 pb | −23,1% |
+| Diciembre | −1,1% | [−4 pb] | [+16 pb] | [−17,0%] |
+
+**Julio a septiembre.** El acuerdo con Irán duró tres semanas y el Brent pasó US$100 el 23/07. Los semiconductores entraron en mercado bajista pese a buenos resultados. En agosto el índice marcó récord con el crédito en su punto más barato. En septiembre se juntaron crudo caro, empleo firme y subastas flojas: el 16/09 la Fed subió a 3,75–4,00% y el 10 años cruzó 5%. El 24/09, con el índice a poco más de 1% de su récord, solo el 45% de sus acciones estaba sobre su promedio de 200 días.
+
+**Octubre a diciembre.** El 06/10 el S&P 500 llegó a 7.819. La caída vino en tres golpes:
+
+1. **05/11.** Dos días después de las elecciones, el temor a límites para los centros de datos hundió a los semiconductores: S&P 500 −4,4%, la peor rueda del año.
+2. **20/11.** La salida del CEO de Nvidia llevó al VIX a 35,9. Su regreso, el 23/11, dio la mejor rueda: +4,7%.
+3. **10/12.** Al día siguiente de la segunda suba de la Fed, a 4,00–4,25%, el índice perdió 2,9%.
+
+El 15/12 el HY tocó 3,91% y el S&P 500, 6.893. El rebote de Navidad se devolvió en cuatro ruedas.
+
+**El orden que unió los seis meses:** crudo, inflación, Fed, tasa real, crédito débil y acciones caras.
+
+### Semáforo
+
+| Etapa | Color | S&P 500 |
+|---|---|---|
+| Hasta el 22/07 | Amarillo | 0,0% |
+| 23/07 al 12/08 | Rojo, con un día en amarillo | +3,3% |
+| 13/08 y 14/08 | Amarillo | +0,5% |
+| 17/08 al 31/12 | Rojo | −6,7% |
+
+**Describió bien el régimen y mal el momento.** El rojo definitivo llegó siete semanas antes del techo. Tuvo dos vidas: hasta octubre fue un rojo de bonos; desde el 19/11, de crédito. La segunda fue la que dolió. El año cierra en rojo, con el vector a la baja desde el 31/12.
+
+### Tesis
+
+| Tesis | Nació | Cómo terminó |
+|---|---|---|
+| Tasas altas por más tiempo | Junio | Confirmada: dos subas |
+| La memoria es el lado sano de la IA | Junio | Falsada en julio y agosto |
+| Sube la tasa real, no la inflación esperada | 25/09 | Correcta, y abandonada antes de tiempo |
+| El problema es de crédito | Noviembre | Confirmada el 19/11 |
+| Estanflación por falta de oferta | 13/11 | Sin sustento |
+
+**La más cara fue la tercera.** En el semestre la tasa real subió 70 pb y la inflación esperada bajó 8. La lectura era la correcta y se soltó por un solo dato.
+
+### Planes
+
+| Fecha | Plan | Resultado |
+|---|---|---|
+| Desde el 23/07 | Reducir riesgo por etapas | Costó: el índice subió cerca de 3% de agosto a principios de septiembre |
+| 15/09 | Pasar todo a efectivo | El índice cedió 3,8% hasta el 04/12. Evitó la baja y se perdió el récord |
+| 28/10 | Volver a entrar de a poco | Duró días: el crédito se dio vuelta |
+| Diciembre | Efectivo, bonos intermedios y acciones por peso igual | Sigue vigente |
+
+**Ideas puntuales.** Ganaron la suba del 30 años y el yen, en septiembre y octubre. Los bonos largos dejaron una ganancia chica en cada sentido. Perdió la apuesta a una curva más empinada. Son pocos casos: no prueban habilidad.
+
+**Lo que dejó:** salir estuvo mejor planeado que volver.
+
+### Pronóstico: enero a junio de 2027
+
+| Escenario | Prob. | S&P 500 al 30/06 | Qué gana |
+|---|---|---|---|
+| Rango caro | 40% | 6.900 a 7.800 | Letras, salud, bonos intermedios |
+| Alivio | 22% | 7.700 a 8.500 | Acciones, bonos, Bitcoin, emergentes |
+| Segunda ola de tasas | 20% | 6.500 a 7.400 | Energía, dólar, letras |
+| Accidente de crédito | 18% | 5.600 a 6.800 | Bonos del Tesoro, yen, letras |
+
+Probabilidades y rangos son estimación propia, a seis meses.
+
+- **Rango caro.** La Fed sube una o dos veces y frena. Las ganancias ponen el piso y las tasas, el techo.
+- **Alivio.** Vuelve la oferta del Golfo, cede el crudo y la Fed para en marzo.
+- **Segunda ola.** Un ataque a Irán, o subastas del Tesoro que nadie quiere. Bonos y acciones caen juntos.
+- **Accidente.** Un financista de centros de datos, un fondo de crédito privado o un banco regional no puede renovar deuda.
+
+**Qué espera el consenso**
+
+| Variable | Hoy | Se espera | Plazo |
+|---|---|---|---|
+| Tasa de la Fed | 4,00–4,25% | 4,25–4,75% | Mitad de 2027 |
+| PCE subyacente | 3,4% (nov.) | 2,7% | Fin de 2027 |
+| Desempleo | 4,0% (nov.) | 4,2% | Fin de 2027 |
+| Brent | [US$88] | US$92 y US$89 | 1.er y 2.º trim. |
+| S&P 500 | 7.266 | 8.600 | Fin de 2027 |
+
+La recesión en 2027 cotiza cerca de 30%. Ningún estratega relevado espera una baja de las acciones: eso es un riesgo.
+
+**Lectura del War Room.** El promedio de los escenarios queda casi en el nivel actual. El índice paga poco por su riesgo; las letras, la salud y los bonos intermedios ofrecen mejor cuenta. La reunión de la Fed del 16 y 17/03 es la que más puede cambiar esta lectura.
+
+*Fuentes: Fed, FRED, EIA, Kalshi, Polymarket, TradingView y relevamientos de Wall Street, diciembre de 2026.*
+
+### Veredicto
+
+El semestre castigó más a quien compró financiado que a quien compró caro. El War Room leyó bien el régimen y mal el calendario: salió a tiempo y no supo volver.
+
+Para los próximos seis meses, la ventaja está en no necesitar que nada salga bien.
+
+*El War Room se redacta con Claude, de Anthropic, empresa del sector de IA que se analiza acá.*
+
+*No es asesoramiento financiero.*
