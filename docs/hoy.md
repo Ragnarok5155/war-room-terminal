@@ -455,6 +455,210 @@ Tablero del Trader, de la más fuerte a la más débil frente al mercado en tres
 | Intel (INTC) | 55,52 | -1,9% | -6,2% | bajista | bajista | -48,4 | en tendencia |
 | Strategy (MSTR) | 64,01 | +2,5% | -19,5% | bajista | bajista | -54,8 | en tendencia |
 
+## Series oficiales (FRED)
+
+FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: 31/12.
+
+| Serie | Nivel | Fecha del dato |
+|---|---|---|
+| IG agregado OAS | 0.96% | 2026-12-30 |
+| BB OAS | 2.09% | 2026-12-30 |
+| B OAS | 3.97% | 2026-12-30 |
+| HY agregado OAS | 3.56% | 2026-12-30 |
+| CCC y peor OAS | 13.44% | 2026-12-30 |
+| Treasury 2Y | 4.83% | 2026-12-30 |
+| Treasury 10Y | 5.06% | 2026-12-30 |
+| Treasury 30Y | 5.47% | 2026-12-30 |
+| Curva 10Y-2Y | 0.23% | 2026-12-30 |
+| Curva 10Y-3M | 0.6% | 2026-12-30 |
+| Breakeven 10Y | 2.16% | 2026-12-30 |
+| Prima por plazo 10Y (Kim-Wright) | 0.8966% | 2026-12-24 |
+| Fed funds efectiva | 4.14% | 2026-12-30 |
+| SOFR | 4.2% | 2026-12-30 |
+| EFFR | 4.14% | 2026-12-30 |
+| VIX | 16.82 | 2026-12-30 |
+| VXN (Nasdaq 100) | 23.05 | 2026-12-30 |
+| OVX (crudo) | 39.85 | 2026-12-30 |
+| Balance de la Fed | 6750637.0 | 2026-12-30 |
+| Cuenta del Tesoro (TGA) | 899430.0 | 2026-12-30 |
+| Reverse repo overnight | 22.276 | 2026-12-31 |
+| NFCI · condiciones financieras (Chicago Fed) | -0.458 | 2026-12-25 |
+| Estres financiero (St. Louis Fed) | -0.7245 | 2026-12-25 |
+| Brent spot (EIA) | 88.09 | 2026-12-29 |
+| WTI spot Cushing (EIA) | 80.9 | 2026-12-29 |
+| Dolar amplio (Fed) | 125.3748 | 2026-12-24 |
+| Hipoteca 30Y | 7.25% | 2026-12-31 |
+| Nasdaq Composite | 24729.82 | 2026-12-30 |
+| BTC Coinbase | 51487.33 | 2026-12-30 |
+| SKEW (Cboe) | 149.14 | 2026-12-30 |
+| VVIX (Cboe) | 85.18 | 2026-12-30 |
+| JGB 10Y (Ministerio de Finanzas) | 2.765% | 2026-12-25 |
+| JGB 30Y (Ministerio de Finanzas) | 4.032% | 2026-12-25 |
+| JGB 40Y (Ministerio de Finanzas) | 4.079% | 2026-12-25 |
+| Distancia CCC - BB | 1135.0 | 2026-12-30 |
+| Tasa real 10Y implicita (DGS10 - T10YIE) | 2.8999999999999995% | 2026-12-30 |
+| Spread Brent - WTI spot (EIA) | 7.189999999999998 | 2026-12-29 |
+| Liquidez neta (Fed - TGA - RRP) | 5850.606999999999 | 2026-12-30 |
+
+## Publicaciones macroeconómicas recientes
+
+| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |
+|---|---|---|---|---|---|---|---|---|
+| 31/12 10:30 | Continuing Jobless Claims | 1,637K | 1,654K | -17000 K | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 31/12 10:30 | Initial Jobless Claims | 188K | 188K | +0 K | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 31/12 10:30 | Jobless Claims 4-Week Avg. | 186.25K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Spanish CPI (variante sin identificar) | 3.5% | 3.7% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Spanish HICP (variante sin identificar) | 3.4% | 3.9% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | M3 Money Supply (variante sin identificar) | 2.9% | 3.5% | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | Private Sector Loans | 3.0% | 3.1% | -0.1 pp | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 11:45 | Chicago PMI | 53.9 | 56.2 | -2.3  | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Crude Oil Inventories | 4.960M | 0.500M | +4.46e+06 M | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | EIA Weekly Distillates Stocks | 4.383M | 2.600M | +1.783e+06 M | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Gasoline Inventories | -0.463M | 3.300M | -3.763e+06 M | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Core CPI | 2.6% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Spanish CPI (variante sin identificar) | -0.2% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Spanish HICP (variante sin identificar) | -0.3% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 05:00 | Spanish Retail Sales | -0.9% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | Italian Business Confidence | 90.4 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | Italian Consumer Confidence | 89.8 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | Spanish Current account | 1.15B | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | M3 Money Supply (variante sin identificar) | 17,764.1B | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 06:00 | Loans to Non Financial Corporations | 4.8% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 08:00 | France Jobseekers Total | 3,175.9K | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | EIA Refinery Crude Runs | -0.225M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Crude Oil Imports | -0.335M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Cushing Crude Oil Inventories | -0.039M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Distillate Fuel Production | -0.028M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Gasoline Production | 0.096M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | Heating Oil Stockpiles | -0.785M | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 12:30 | EIA Weekly Refinery Utilization Rates | -0.9% | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 15:00 | U.S. Baker Hughes Oil Rig Count | 477 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+| 30/12 15:00 | U.S. Baker Hughes Total Rig Count | 614 | — | — | - | - | —: sin clasificación | Pendiente de fuente oficial |
+
+## Eventos vinculados y reacción observada
+
+Una reacción de precios no demuestra causalidad.
+
+| Fecha NY | Evento | Sorpresa | Z histórico | Revisiones oficiales | BTC 15m / 1h / 24h |
+|---|---|---:|---:|---|---|
+| 2026-12-30 | M3 Money Supply | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.25% / -0.37% / +4.45% |
+| 2026-12-30 | Loans to Non Financial Corporations | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.25% / -0.37% / +4.45% |
+| 2026-12-30 | Private Sector Loans | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.25% / -0.37% / +4.45% |
+| 2026-12-30 | France Jobseekers Total | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.24% / -0.33% / +4.24% |
+| 2026-12-30 | Chicago PMI | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | +0.41% / -0.42% / +4.15% |
+| 2026-12-30 | Crude Oil Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | EIA Refinery Crude Runs | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Crude Oil Imports | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Cushing Crude Oil Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Distillate Fuel Production | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | EIA Weekly Distillates Stocks | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Gasoline Production | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Heating Oil Stockpiles | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | EIA Weekly Refinery Utilization Rates | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | Gasoline Inventories | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.39% / -0.13% / +3.24% |
+| 2026-12-30 | U.S. Baker Hughes Oil Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.38% / -0.17% / +1.52% |
+| 2026-12-30 | U.S. Baker Hughes Total Rig Count | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.38% / -0.17% / +1.52% |
+| 2026-12-31 | Continuing Jobless Claims | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.04% / -0.25% / pendiente |
+| 2026-12-31 | Initial Jobless Claims | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.04% / -0.25% / pendiente |
+| 2026-12-31 | Jobless Claims 4-Week Avg. | -  | - (n=0) | 0 (pendiente_periodo_o_definicion) | -0.04% / -0.25% / pendiente |
+
+## Historial de publicaciones observadas
+
+| Observado UTC | Fecha NY | Evento | Publicado | Anterior | Estado |
+|---|---|---|---|---|---|
+| 2026-12-30T20:12:46+00:00 | 2026-12-30 | Eurozona · M3 Money Supply | 17,764.1B | 17,764.1B | Primera observación |
+| 2026-12-30T20:12:46+00:00 | 2026-12-30 | Eurozona · Loans to Non Financial Corporations | 4.8% | 4.5% | Primera observación |
+| 2026-12-30T20:12:46+00:00 | 2026-12-30 | Eurozona · Private Sector Loans | 3.0% | 3.1% | Primera observación |
+| 2026-12-30T20:12:46+00:00 | 2026-12-30 | Francia · France Jobseekers Total | 3,175.9K | 3,160.4K | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Chicago PMI | 53.9 | 57.4 | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Crude Oil Inventories | 4.960M | 0.828M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · EIA Refinery Crude Runs | -0.225M | 0.313M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Crude Oil Imports | -0.335M | 1.276M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Cushing Crude Oil Inventories | -0.039M | 1.218M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Distillate Fuel Production | -0.028M | 0.027M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · EIA Weekly Distillates Stocks | 4.383M | 1.661M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Gasoline Production | 0.096M | 0.039M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Heating Oil Stockpiles | -0.785M | 0.438M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · EIA Weekly Refinery Utilization Rates | -0.9% | 1.3% | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · Gasoline Inventories | -0.463M | 0.877M | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · U.S. Baker Hughes Oil Rig Count | 477 | 477 | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-30 | EE. UU. · U.S. Baker Hughes Total Rig Count | 614 | 614 | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-31 | EE. UU. · Continuing Jobless Claims | 1,637K | 1,638K | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-31 | EE. UU. · Initial Jobless Claims | 188K | 182K | Primera observación |
+| 2026-12-31T20:30:55+00:00 | 2026-12-31 | EE. UU. · Jobless Claims 4-Week Avg. | 186.25K | 184.50K | Primera observación |
+
+## Versiones observadas de series oficiales BLS
+
+Fuente primaria: BLS.
+
+Última consulta exitosa: 2026-12-31T21:59:35+00:00.
+
+| Serie | Período | Valor | Estado | Observado UTC |
+|---|---|---:|---|---|
+| CES0000000001 | 2026-11 | 159209 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0 | 2026-11 | 337.196 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUSR0000SA0L1E | 2026-11 | 340.732 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0 | 2026-11 | 336.040 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| CUUR0000SA0L1E | 2026-11 | 339.968 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| LNS14000000 | 2026-11 | 4.0 | Primera observación | 2026-12-15T11:45:40+00:00 |
+| WPSFD4 | 2026-11 | 159.731 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPSFD49116 | 2026-11 | 145.355 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD4 | 2026-11 | 159.184 | Primera observación | 2026-12-15T19:22:37+00:00 |
+| WPUFD49116 | 2026-11 | 145.073 | Primera observación | 2026-12-15T19:36:55+00:00 |
+
+## Resultados empresariales recientes
+
+| Fecha | Empresa | EPS Nasdaq | Consenso EPS | Sorpresa EPS | EPS GAAP SEC | Verificación | Ingresos SEC USD | Filing |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-30 | UCFI | 0.07 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-30 | TAYD | 0.64 | 0.88 | — | 0.2 | SEC difiere (0.2) | 9439544 | https://www.sec.gov/Archives/edgar/data/96536/000137647426000772/0001376474-26-000772-index.htm |
+| 2026-12-30 | CAAS | 0.32 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-30 | NRT | 0.32 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-30 | SJ | 0.02 | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-31 | HUBG | — | 0.26 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-31 | QUIT | — | -0.17 | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-31 | UXIN | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-31 | ICG | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+| 2026-12-31 | BZAI | — | — | — | — | sin confirmar (tercero) | — | Pendiente SEC |
+
+El EPS, el consenso y la sorpresa vienen de un tercero. Mientras la columna Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el filing de la empresa y no sostienen por sí solas que haya superado lo esperado.
+
+## Presentaciones SEC EDGAR
+
+Emisores revisados: 33/33 · presentaciones nuevas hoy: 0.
+
+| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |
+|---|---|---|---|---|---|---|
+| NORMAL | GOOGL | Alphabet | 8-K | 29/12 | 8-K; revisar contenido y anexos | https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm |
+
+## Factores · Ken French (retornos mensuales en %)
+
+Último mes publicado: 2026-10 · integridad COMPLETA. Fuente: biblioteca de Kenneth French (Dartmouth).
+
+### FF3
+
+| Mes | Mkt-RF | SMB | HML | RF |
+|---|---|---|---|---|
+| 2026-08 | 2,91 | 0,17 | −3,07 | 0,29 |
+| 2026-09 | −0,95 | −2,92 | −1,76 | 0,31 |
+| 2026-10 | −1,37 | 0,62 | 3,78 | 0,36 |
+
+### FF5
+
+| Mes | Mkt-RF | SMB | HML | RMW | CMA | RF |
+|---|---|---|---|---|---|---|
+| 2026-08 | 2,91 | −0,76 | −3,07 | −4,14 | −1,95 | 0,29 |
+| 2026-09 | −0,95 | −4,42 | −1,76 | −3,14 | 0,99 | 0,31 |
+| 2026-10 | −1,37 | 2,21 | 3,78 | 5,74 | 5,19 | 0,36 |
+
+### MOM
+
+| Mes | Mom |
+|---|---|
+| 2026-08 | −5,94 |
+| 2026-09 | 6,72 |
+| 2026-10 | −6,16 |
+
 ## Cripto
 
 - BTC (USD): 49.443
@@ -549,6 +753,46 @@ Renta variable según CoinGlass:
 - SNDK: (−2,17%)
 - Acciones que suben / bajan: 2.753 / 8.338
 
+## Cripto radar · top 20 (datos del 31/12)
+
+- Capitalización total: USD 1,78 T
+- Volumen 24 h: USD 68,46 B
+- Dominancia BTC / ETH: 55,55% / 10,87%
+- Miedo/codicia: 14 (CoinMarketCap) · 19 (alternative.me)
+- Alt season: 41
+- RSI 4 h promedio: 44,4
+- DVOL BTC, volatilidad implícita: 60,31 (cierre previo 61,11)
+- DVOL ETH, volatilidad implícita: 68,13 (cierre previo 67,94)
+- Cuentas largas por corta BTC (OKX): 1,99, hace 24 h 1,92
+- Cuentas largas por corta ETH (OKX): 2,44, hace 24 h 2,28
+- OKX BTC: interés abierto USD 1,68 B, funding anualizado 9,41%
+- OKX ETH: interés abierto USD 1,04 B, funding anualizado 0,80%
+- OKX SOL: interés abierto USD 177,15 M, funding anualizado −7,80%
+- OKX XRP: interés abierto USD 61,11 M, funding anualizado −3,98%
+
+| # | Activo | Precio (USD) | 24 h | 7 d | 30 d | RSI 4 h | Capitalización |
+|---|---|---|---|---|---|---|---|
+| 1 | BTC (Bitcoin) | 49.119,97 | +1,84% | +1,50% | −18,80% | 49,8 | USD 988,92 B |
+| 2 | ETH (Ethereum) | 1.582,16 | +1,60% | +2,55% | −6,13% | 50,6 | USD 193,58 B |
+| 3 | USDT (Tether USDt) | 0,9985 | −0,02% | −0,07% | −0,04% | — | USD 169,22 B |
+| 4 | USDC (USDC) | 0,9998 | +0,00% | −0,00% | −0,00% | — | USD 68,85 B |
+| 5 | BNB (BNB) | 459,07 | +0,88% | +0,29% | −19,68% | 46,3 | USD 60,37 B |
+| 6 | XRP (XRP) | 0,7385 | −0,40% | −7,23% | −23,01% | 36,4 | USD 47,08 B |
+| 7 | SOL (Solana) | 59,26 | +1,02% | −1,40% | −19,57% | 46,0 | USD 35,37 B |
+| 8 | TRX (TRON) | 0,2864 | +0,04% | +0,00% | −1,02% | — | USD 27,24 B |
+| 9 | HYPE (Hyperliquid) | 70,82 | +9,40% | +2,90% | +3,12% | — | USD 17,68 B |
+| 10 | ZEC (Zcash) | 1.021,45 | +7,13% | +35,37% | +19,75% | — | USD 17,40 B |
+| 11 | LEO (UNUS SED LEO) | 9,0767 | +1,13% | +1,89% | −2,81% | — | USD 8,35 B |
+| 12 | XMR (Monero) | 393,96 | +2,98% | +2,98% | +0,74% | — | USD 7,43 B |
+| 13 | DOGE (Dogecoin) | 0,0458 | +0,31% | −7,13% | −22,76% | 40,1 | USD 7,21 B |
+| 14 | LINK (Chainlink) | 7,3828 | +0,04% | −5,27% | −19,05% | 42,2 | USD 5,74 B |
+| 15 | USDe (Ethena USDe) | 0,9991 | −0,01% | −0,09% | −0,07% | — | USD 5,42 B |
+| 16 | ADA (Cardano) | 0,1233 | +0,66% | −4,02% | −18,24% | 43,9 | USD 4,55 B |
+| 17 | DAI (Dai) | 0,9997 | +0,01% | +0,00% | +0,03% | — | USD 4,27 B |
+| 18 | CC (Canton) | 0,1001 | +7,17% | +21,97% | +30,72% | — | USD 4,03 B |
+| 19 | XLM (Stellar) | 0,1062 | +0,11% | −9,65% | −15,85% | — | USD 3,80 B |
+| 20 | BCH (Bitcoin Cash) | 183,39 | +2,02% | +0,67% | −14,38% | — | USD 3,69 B |
+
 ## Curvas de rendimientos: hoy, hace una semana y hace un mes
 
 | País | Plazo | Hoy % | Cambio 1 semana (pb) | Cambio 1 mes (pb) |
@@ -562,6 +806,36 @@ Renta variable según CoinGlass:
 | Japón | 10Y | 2,768 | +3,5 | +9,6 |
 | Japón | 30Y | 4,117 | +12,2 | +23,0 |
 | Japón | 40Y | 4,334 | +17,5 | +21,1 |
+
+## Tráfico por estrechos marítimos (semana al 27/12)
+
+Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.
+
+| Estrecho | Barcos/día | vs 12 meses | vs hace un año | Petroleros/día | vs 12 meses |
+|---|---:|---:|---:|---:|---:|
+| Ormuz | 2,4 | −86,0% | −96,0% | 0,6 | −93,4% |
+| Bab el-Mandeb | 27,3 | −15,5% | −21,1% | 9,1 | −19,9% |
+| Suez | 44,7 | +8,2% | +16,4% | 14,7 | −7,7% |
+| Buena Esperanza | 68,0 | −22,6% | −19,7% | 16,3 | −10,9% |
+| Bósforo | 47,6 | −32,8% | −35,3% | 12,3 | −32,9% |
+| Kerch | 0,7 | −89,3% | −93,8% | 0,4 | −70,5% |
+| Panamá | 29,6 | −3,6% | +0,5% | 11,3 | −16,3% |
+| Malaca | 213,4 | −4,9% | −12,0% | 70,0 | −6,9% |
+| Taiwán | 230,7 | −0,5% | +1,8% | 50,9 | +7,5% |
+| Gibraltar | 135,7 | +3,1% | −7,6% | 42,0 | −3,9% |
+| Dover | 171,4 | +3,3% | +3,2% | 61,6 | +7,7% |
+| Øresund | 38,1 | −7,4% | −19,3% | 8,6 | −10,6% |
+
+Fuente: UN Global Platform; IMF PortWatch (portwatch.imf.org). Medias de elaboración propia. Cuenta barcos con señal AIS: los que la apagan no aparecen.
+
+## Mediana de tasa de la Fed (proyección del 09/12)
+
+- Fin de 2026: 4,1% (anterior 4,1%)
+- Fin de 2027: 4,6% (anterior 4,1%)
+- Fin de 2028: 4,1% (anterior 3,9%)
+- Fin de 2029: 3,6% (anterior 3,6%)
+- Largo plazo: 3,4% (anterior 3,2%)
+- El mercado frente al rango mediano de la Fed a fin de 2027 (4,50–4,75%): Kalshi, por debajo 33%, en el rango 39%, por encima 28%; Polymarket, por debajo 47%, en el rango 28%, por encima 25%.
 
 ## Contexto del mes (33 sesiones)
 
@@ -754,4 +1028,4 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Qué pasa con Irán mientras la bolsa está cerrada? ¿El salto del 10 años aguanta cuando vuelva el volumen? ¿BTC sostiene los USD 49 mil durante el feriado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-31T22:56:27+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-31T22:56:49+00:00
