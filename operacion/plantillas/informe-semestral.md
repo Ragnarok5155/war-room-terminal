@@ -2,8 +2,8 @@
 estado: borrador   # borrador (no se publica) | provisorio | final
 ---
 
-<!-- Las cifras que faltan cerrar van entre [corchetes]. Fuera: posiciones propias, niveles de entrada y salida,
-condiciones que disparan un cambio, versiones del protocolo, errores internos y nombres de archivos. -->
+<!-- Las cifras que faltan cerrar van entre [corchetes]. Fuera: niveles de entrada y salida, tamaños,
+condiciones que disparan un cambio, cómo se arma un plan, versiones del protocolo, errores internos y nombres de archivos. -->
 
 # Informe semestral, julio a diciembre de 2026
 
@@ -23,6 +23,9 @@ Sale de la 4. Fechas de cada color y qué lo movió, sin condiciones.
 
 ## Tesis
 Sale de la 5. Confirmadas, falsadas y cuánto se tardó en aceptarlo.
+
+## Planes
+Sale de la 6. Tabla: fecha, plan, resultado. Se dice la postura, el activo y el plazo; nunca el nivel, el tamaño ni por qué regla se activó.
 
 ## Pronóstico: enero a junio de 2027
 Sale de la 8. Tabla de proyecciones con su plazo y tres caminos.

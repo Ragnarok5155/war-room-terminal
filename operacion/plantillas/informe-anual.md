@@ -2,8 +2,8 @@
 estado: borrador   # borrador (no se publica) | provisorio | final
 ---
 
-<!-- Las cifras que faltan cerrar van entre [corchetes]. Fuera: posiciones propias, niveles de entrada y salida,
-condiciones que disparan un cambio, versiones del protocolo, errores internos y nombres de archivos. -->
+<!-- Las cifras que faltan cerrar van entre [corchetes]. Fuera: niveles de entrada y salida, tamaños,
+condiciones que disparan un cambio, cómo se arma un plan, versiones del protocolo, errores internos y nombres de archivos. -->
 
 # Informe anual 2026
 

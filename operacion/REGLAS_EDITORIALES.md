@@ -14,6 +14,11 @@ Se puede publicar todo dato de mercado (precios, spreads, tasas, flujos, volatil
 
 El **Trader** se publica como resultado (ideas, lectura, niveles de confirmación y descarte, ruedas que quedan, y tendencias), siempre con la marca "sin validar" mientras su archivo lo diga. Los niveles y el plazo de cada idea son la única excepción a la prohibición de condiciones de activación y de salida, y solo salen en la ventana TRD y en la versión para IA: el lector los necesita para saber cuándo una idea deja de valer. Nunca sus reglas ni un porcentaje de aciertos. No gobierna el semáforo ni cuenta como confirmación: en la Lectura solo sirve para contrastar.
 
+Los **informes anual y semestral** se publican en edición corta, sin la receta (decisión de Elías, 30/12/2026):
+
+- **Sí:** los planes con su postura, activo, plazo y resultado; el boletín de junio con aciertos y fallas; tesis, escenarios y pronóstico.
+- **No:** umbrales, niveles de entrada, salida o descarte, tamaños, condiciones que activan un plan, ni cómo se mide el semáforo.
+
 ## Voz
 
 - Español neutro, directo. Frases cortas. Primero el dato, después la lectura.

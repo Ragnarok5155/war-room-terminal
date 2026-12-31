@@ -31,7 +31,7 @@ INFORMES = {
         ("Perspectiva 2027", "2027"), ("Veredicto", "Veredicto")]),
     "semestral": ("Informe semestral, julio a diciembre", [
         ("El semestre en una página", "Resumen"), ("Boletín de junio", "Boletín"),
-        ("Mes a mes", "Meses"), ("Semáforo", "Semáforo"), ("Tesis", "Tesis"),
+        ("Mes a mes", "Meses"), ("Semáforo", "Semáforo"), ("Tesis", "Tesis"), ("Planes", "Planes"),
         ("Pronóstico: enero a junio de 2027", "Pronóstico"), ("Veredicto", "Veredicto")]),
 }
 

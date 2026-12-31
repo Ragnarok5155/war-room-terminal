@@ -28,6 +28,9 @@ PROHIBIDO_PAGINA = [r"github\.com/Ragnarok", r"\b(?!hoy\.md\b)[\w-]+\.md\b", r"�
                     r"chatgpt\.com", r"drive\.google", r"isFailed", r"_primitives",
                     r"\[(?:arb|met|pan|cg|acta|inf|ins)[ ,\]]", r"lectura privada",
                     r"\bRAW\b", r"\bEMA\b", r"z-score requiere", r"desvío típico", r"\|z\| ?≥", r"cotejo coincide", r"línea base", r"~\s?\d+\s?W\b"]
+# En los informes se cuenta el plan (postura, activo, plazo, resultado), nunca su receta.
+RECETA = re.compile(r"\bstop\b|invalidaci|puntaje|ponderaci|\bz-score|tamaño de (?:la )?posici|% (?:de la cartera|del libro)|"
+                    r"\b(?:entrada|salida|objetivo|compra|venta)s? (?:en|a|de|desde|hasta) (?:US\$ ?)?\d", re.I)
 LIM = {"lectura": 750, "x": 700, "mem_chars": 6000, "hilos": 6, "tesis": 5, "bitacora": 10, "anual": 1800, "semestral": 1500}
 
 fallas, avisos = [], []
@@ -290,6 +293,8 @@ def main():
             (ok(f"{k}: {n} palabras") if n <= LIM[k] else falla(f"{k}: {n} palabras (máx. {LIM[k]})"))
             malas = [ln.strip()[:90] for ln in t.splitlines() if REGLA.search(ln) or REF_INTERNA.search(ln)]
             (falla(f"{k} con reglas o referencias internas: {malas[:3]}") if malas else ok(f"{k}: sin reglas ni referencias internas"))
+            malas = [ln.strip()[:90] for ln in t.splitlines() if RECETA.search(ln)]
+            (falla(f"{k} con niveles o tamaños de un plan: {malas[:3]}") if malas else ok(f"{k}: planes sin receta"))
             if "No es asesoramiento financiero" not in t:
                 falla(f"{k} sin el cierre 'No es asesoramiento financiero'")
         # Solo se exige con la base a mano: en un corte local los recolectores no están.
