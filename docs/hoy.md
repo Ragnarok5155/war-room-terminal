@@ -4,6 +4,17 @@ Terminal diario de mercados financieros (macro, crédito, tasas, acciones y crip
 
 **Semáforo de régimen:** Rojo · Rojo, crédito y tasas en contra ↓
 
+## ¿Qué tan raro fue el día?
+
+Días de los últimos 12 meses con un movimiento igual o mayor, en el mismo sentido:
+
+- Tesoro a 10 años: 12 pb · 4 de 250 días
+- Dólar: 0,48% · 23 de 249 días
+- S&P 500: −0,90% · 34 de 250 días
+- Oro: 1,31% · 49 de 260 días
+- Bitcoin: −1,41% · 84 de 364 días
+- VIX: 4,40% · 64 de 258 días
+
 **Régimen macro:** SLOWDOWN · score −34,9
 **Condiciones financieras (FCI):** −1,39 ▼ (dato 2026-12-29)
 
@@ -1028,7 +1039,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Qué pasa con Irán mientras la bolsa está cerrada? ¿El salto del 10 años aguanta cuando vuelva el volumen? ¿BTC sostiene los USD 49 mil durante el feriado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2026-12-31T23:36:55+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2027-01-01T00:17:58+00:00
 
 ## Informe anual 2026
 
