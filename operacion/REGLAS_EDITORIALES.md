@@ -51,6 +51,11 @@ Los **informes anual y semestral** se publican en edición corta, sin la receta 
 - Un número roto o dudoso del original se omite o se reemplaza por el de los datos, aclarándolo.
 - La lista X es el **canal de rumores**: el violeta del terminal le pertenece solo a ella.
 
+## Hitos del gráfico
+
+- Los hitos de EVO se agregan **solo cuando Elías los pide**. Nunca por iniciativa propia ni como parte de un corte.
+- Cada uno lleva fecha, título corto y una frase con el dato, tomados de un insumo o de una Lectura ya publicada.
+
 ## Memoria y continuidad
 
 - Los hilos tienen nombre estable, número de orden y uno de tres estados: **abierto**, **girado** o **cerrado**. Ningún hilo desaparece sin pasar por *cerrado*.

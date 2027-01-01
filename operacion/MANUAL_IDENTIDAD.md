@@ -76,6 +76,13 @@ Se calculan en cada corte. Si un dato no tiene historia suficiente, el elemento 
 
 Cuatro ventanas: MAC, CRV, CAL y ERN (Empresas: resultados y avisos a la SEC de empresas grandes; las demás, en “Todas”). FIL y FAC no están en la pantalla, pero se abren desde la línea de comando.
 
+## Evolución de 12 meses (EVO)
+
+- Primera ventana de Mercados. Muestra los 12 meses que terminan en el corte y se corre sola. GRA, en la pantalla 2026, queda fija como archivo del año.
+- Una serie en cian; la que se compara, en gris claro y a rayas; la media de un año, en gris fino. Máximo y mínimo del período van marcados con su fecha.
+- En 1 y 3 meses la escala es la del precio: si la media queda afuera, se ve solo su valor.
+- Los grupos de la watchlist son una lista desplegable en escritorio y botones en celular.
+
 ## Tipografía
 
 | Rol | Fuente | Noche | Día |

@@ -41,6 +41,10 @@ La pantalla 2026 se arma con la carpeta `entrada/informes-2026/` del repo privad
 
 Las series salen de la base diaria del recolector. `cierres` solo agrega días posteriores al último de la base: nunca pisa un dato oficial. `correcciones` sí lo reemplaza, y solo cuando se comprobó que la serie oficial está corrida de fecha (hoy, Bitcoin desde el 04/12, con el cierre diario de Binance). El encabezado `estado` vale `borrador` (el verificador lo frena), `provisorio` (se publica con aviso) o `final` (sin cifras entre corchetes). Un cambio en esta carpeta no reconstruye la página por sí solo: hay que correr el workflow a mano o esperar el próximo corte.
 
+## Hitos del gráfico de 12 meses
+
+`entrada/hitos.json` (opcional): lista de `{"f": "AAAA-MM-DD", "t": "título", "x": "qué pasó", "s": "serie"}`. Se suma a los hitos de 2026 y cada uno sale del gráfico cuando cumple 12 meses. Si el archivo no existe, no pasa nada.
+
 ## Lo que escribe el editor (Claude)
 
 | Archivo | Ubicación |

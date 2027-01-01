@@ -19,7 +19,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from releases import macro_releases, earnings_intelligence, historial_observado
 import calendario as cal_nasdaq
-import anio, doce
+import anio, doce, vivo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -1495,6 +1495,14 @@ def texto_ia(data, lectura_md, x_md):
     if raros:
         L += ["## ¿Qué tan raro fue el día?", "", "Días de los últimos 12 meses con un movimiento igual o mayor, en el mismo sentido:", ""]
         L += [f"- {r['n']}: {_n(r['h'], 0 if r['pb'] else 2)}{' pb' if r['pb'] else '%'} · {r['veces']} de {r['dias']} días" for r in raros] + [""]
+    vv = (data.get("vivo") or {}).get("series") or {}
+    if vv:
+        L += ["## Evolución de 12 meses", "", "| Serie | Último | Fecha | 12 meses | Mínimo | Máximo |", "|---|---|---|---|---|---|"]
+        for s in vv.values():
+            u, mn, mx = s["d"][-1], min(s["d"], key=lambda x: x[1]), max(s["d"], key=lambda x: x[1])
+            ch = _n((u[1] - s["b"]) * 100, 0) + " pb" if s.get("pb") else _n((u[1] / s["b"] - 1) * 100, 1) + "%"
+            L.append(f"| {s['n']} | {_n(u[1], s['dec'])} | {ddmm(u[0])} | {ch} | {_n(mn[1], s['dec'])} ({ddmm(mn[0])}) | {_n(mx[1], s['dec'])} ({ddmm(mx[0])}) |")
+        L.append("")
     reg = (data.get("regimen") or {})
     mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
     if mri:
@@ -1993,7 +2001,11 @@ def main():
     data["anio"], anio_ia = anio.cargar(raiz, a.fred, split_frontmatter, md_html)
     if not data["anio"]:
         data.pop("anio")
-    data["doce"] = doce.cargar(data, historia(raiz, corte, 370), a.fred, corte.isoformat())
+    largo = historia(raiz, corte, 370)
+    data["doce"] = doce.cargar(data, largo, a.fred, corte.isoformat())
+    data["vivo"] = vivo.cargar(raiz, a.fred, largo, corte.isoformat())
+    if not data["vivo"]:
+        data.pop("vivo")
 
     os.makedirs(a.out, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
