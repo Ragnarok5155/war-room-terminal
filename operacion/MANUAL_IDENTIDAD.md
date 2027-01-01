@@ -74,7 +74,7 @@ Se calculan en cada corte. Si un dato no tiene historia suficiente, el elemento 
 
 ## Macro
 
-Cuatro ventanas: MAC, CRV, CAL y ERN (Empresas: resultados y avisos a la SEC de empresas grandes; las demás, en “Todas”). FIL y FAC no están en la pantalla, pero se abren desde la línea de comando.
+Cinco ventanas: MAC, IPC, CAL, CRV y ERN (Empresas: resultados y avisos a la SEC de empresas grandes; las demás, en “Todas”). FIL y FAC no están en la pantalla, pero se abren desde la línea de comando.
 
 ## Evolución de 12 meses (EVO)
 
@@ -82,6 +82,20 @@ Cuatro ventanas: MAC, CRV, CAL y ERN (Empresas: resultados y avisos a la SEC de 
 - Una serie en cian; la que se compara, en gris claro y a rayas; la media de un año, en gris fino. Máximo y mínimo del período van marcados con su fecha.
 - En 1 y 3 meses la escala es la del precio: si la media queda afuera, se ve solo su valor.
 - Los grupos de la watchlist son una lista desplegable en escritorio y botones en celular.
+
+## Inflación por grupo (IPC)
+
+Cinco colores propios, que **no se usan en ninguna otra ventana**. El orden de apilado es fijo, de abajo hacia arriba, y no cambia aunque cambie el peso de cada grupo.
+
+| Grupo | Noche | Día |
+|---|---|---|
+| Vivienda | #338CED | #257DE0 |
+| Otros servicios | #00A888 | #009E80 |
+| Alimentos | #D28E05 | #D99400 |
+| Bienes | #8B95A3 | #7C8794 |
+| Energía | #E76624 | #D9581A |
+
+La línea es la inflación total de 12 meses. Un mes sin dato oficial queda como hueco. Cada color va siempre con su nombre y su número en la tabla.
 
 ## Tipografía
 

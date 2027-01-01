@@ -11,7 +11,7 @@ Uso:
 
 Nunca inventa valores: si un insumo falta, el modulo queda marcado FALTA.
 """
-import argparse, datetime as dt, glob, json, os, re, sys
+import csv, argparse, datetime as dt, glob, json, os, re, sys
 
 import markdown
 import yaml
@@ -714,7 +714,31 @@ def parse_contexto(base, corte):
         # PortWatch publica una vez por semana, con varios días de demora.
         out["estrechos"] = {"filas": filas, "obs": est["ultimo_dato"], "cita": est["fuente"],
                             "fresh": frescura(est["ultimo_dato"], corte, 8)}
+    inf = parse_inflacion(os.path.join(base, "inflacion/aportes.csv"), corte)
+    if inf:
+        out["inflacion"] = inf
     return out
+
+
+INFL = ("total", "nucleo", "vivienda", "otros_servicios", "alimentos", "bienes", "energia")
+
+
+def parse_inflacion(ruta, corte):
+    """Últimos 60 meses: [mes, total, núcleo, y el aporte de cada grupo en puntos]. Un mes sin dato queda como hueco."""
+    if not os.path.exists(ruta):
+        return None
+    filas = []
+    with open(ruta, newline="", encoding="utf-8") as f:
+        for x in csv.DictReader(f):
+            filas.append([x["mes"]] + [float(x[k]) if x.get(k) else None for k in INFL])
+    if not filas:
+        return None
+    a, m = (int(z) for z in filas[-1][0].split("-"))
+    desde = f"{a - 5}-{m:02d}"
+    fin = dt.date(a + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1)
+    # Sale una vez por mes, a mediados del siguiente: hasta unos 34 días hábiles es lo normal.
+    return {"filas": [x for x in filas if x[0] > desde], "obs": filas[-1][0],
+            "fresh": {**frescura(fin.isoformat(), corte, 34), "obs": fin.isoformat()}}
 
 
 # ------------------------------------------------------------ contexto mensual
@@ -1715,6 +1739,12 @@ def texto_ia(data, lectura_md, x_md):
                 L.append(f"| {'EE. UU.' if pais == 'us' else 'Japón'} | {pl} | {fmt(c['hoy'][i], 3)} | "
                          + " | ".join(sg(c[k]["pb"][i], 1, "") if c.get(k) else "—" for k in ("sem", "mes")) + " |")
         L.append("")
+    ip = data.get("inflacion") or {}
+    if ip:
+        u = dict(zip(("mes",) + INFL, ip["filas"][-1]))
+        L += [f"## De dónde viene la inflación de EE. UU. ({u['mes']})", "",
+              f"IPC de 12 meses: {_n(u['total'], 1)}%. Núcleo: {_n(u['nucleo'], 1)}%. Aporte de cada grupo, en puntos: "
+              + "; ".join(f"{n} {_n(u[k], 1)}" for k, n in (("vivienda", "vivienda"), ("otros_servicios", "otros servicios"), ("alimentos", "alimentos"), ("bienes", "bienes"), ("energia", "energía"))) + ".", ""]
     es = data.get("estrechos") or {}
     if es:
         L += [f"## Tráfico por estrechos marítimos (semana al {ddmm(es['obs'])})", "",
@@ -1925,6 +1955,7 @@ def main():
         ("kf", "Ken French · factores", "ken-french-arbitro/estado/war_room.json"),
         ("fed_proy", "Fed · proyecciones (FRED)", "fred-arbitro/estado/fed_proyecciones.json"),
         ("estrechos", "IMF PortWatch · estrechos", "fred-arbitro/estado/estrechos.json"),
+        ("inflacion", "BLS · inflación por grupo", "fred-arbitro/inflacion/aportes.csv"),
     ]:
         if k in data:
             fuente(k, nombre, "auto", archivo, data[k]["fresh"])

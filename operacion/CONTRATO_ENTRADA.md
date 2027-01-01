@@ -76,8 +76,10 @@ El workflow los descarga en cada corrida desde GitHub. El editor no los toca.
 
 | Repo | Aporta |
 |---|---|
-| fred-arbitro | 38 series FRED, calendario económico, resultados Nasdaq, SEC EDGAR |
+| fred-arbitro | 38 series FRED, calendario económico, resultados Nasdaq, SEC EDGAR, estrechos, proyecciones de la Fed, base diaria desde 2024 e inflación por grupo |
 | cripto-radar | CoinMarketCap, OKX, Hyperliquid, Deribit, Kraken |
 | ken-french-arbitro | Factores FF3, FF5 y momentum |
+
+**Una vez por año:** cuando sale la inflación de enero (a mediados de febrero), BLS publica los pesos de diciembre. Se cargan en `config/pesos_ipc.json` de fred-arbitro. Si en un corte de febrero o marzo la ventana IPC ya muestra enero y falta ese peso, avisarlo en el cierre.
 
 Para leerlos durante un corte local: clonarlos al lado del repo y pasar `--fred`, `--cripto` y `--kf` al build.
