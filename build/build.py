@@ -545,6 +545,24 @@ def parse_docx(path):
 
 
 # --------------------------------------------------------------- recolectores
+def btc_binance(series, ruta, corte):
+    """La serie de Bitcoin de FRED figura corrida un día desde el 04/12/2026: se usa el cierre UTC de Binance."""
+    s = next((x for x in series if x.get("id") == "CBBTCUSD"), None)
+    if not s or not os.path.exists(ruta):
+        return
+    with open(ruta, newline="", encoding="utf-8") as f:
+        d = sorted((x["fecha"], float(x["valor"])) for x in csv.DictReader(f) if x["serie"] == "BTCUSDT" and x["fecha"] <= corte.isoformat())
+    if len(d) < 60:
+        return
+    v = [x[1] for x in d][-366:]
+    c = [(b / a - 1) * 100 for a, b in zip(v, v[1:])]
+    m = sum(c) / len(c)
+    sd = (sum((x - m) ** 2 for x in c) / len(c)) ** .5
+    s.update({"desc": "Bitcoin (cierre de Binance)", "fecha_obs": d[-1][0], "nivel": d[-1][1], "cambio": c[-1],
+              "z": (c[-1] - m) / sd if sd else None, "percentil_1a": 100 * sum(x <= v[-1] for x in v) / len(v),
+              "frescura": frescura(d[-1][0], corte)["estado"]})
+
+
 def parse_fred(base, corte):
     est = jload(os.path.join(base, "estado/estado.json"))
     cal = jload(os.path.join(base, "estado/calendario.json"))
@@ -567,6 +585,7 @@ def parse_fred(base, corte):
             if d.get("id") in DESC_SERIE:
                 d["desc"] = DESC_SERIE[d["id"]]
             series.append(d)
+        btc_binance(series, os.path.join(base, "base-2026/base_2026.csv"), corte)
         obs = max((s["fecha_obs"] for s in series if s.get("fecha_obs")), default=None)
         out["fred"] = {
             "generado_utc": est.get("generado_utc"),
@@ -846,6 +865,164 @@ def _cripto_extra(data):
     return L
 
 
+def _js_objeto(nombre):
+    """Objeto de textos de la plantilla (glosario, nombres de eventos), para que las dos versiones digan lo mismo."""
+    try:
+        with open(os.path.join(ROOT, "site/terminal.html"), encoding="utf-8") as f:
+            g = re.search(r"const " + nombre + r"=(\{.*?\});?,?\n", f.read(), re.S)
+        return json.loads(re.sub(r'([{,])\s*([A-Za-z_]\w*|\d+(?:\.\d+)?):(?=\s*")', r'\1"\2":', g[1])) if g else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _evento(s, evt, evc):
+    """Nombre del evento en español, igual que en la página."""
+    s = str(s or "—")
+    if s in evt:
+        return evt[s]
+    m = re.match(r"^CFTC (.+) speculative net positions$", s)
+    if m:
+        return f"Apuesta neta de especuladores: {evc.get(m[1], m[1])}"
+    m = re.match(r"^(\d+)-(Year|Month|Week) (Note|Bill|Bond) Auction$", s)
+    return f"Subasta del Tesoro a {m[1]} { {'Year': 'años', 'Month': 'meses', 'Week': 'semanas'}[m[2]] }" if m else s
+
+
+def _cripto_detalle(data):
+    """Derivados, liquidaciones, order flow y on-chain: el resto de lo que muestran DER, LIQ, FLW y ONC."""
+    K = lambda k: (data.get(k) or {}).get("kpi") or {}
+    m, q, f, o = K("cg_mercado"), K("cg_liq"), K("cg_flow"), K("cg_onchain")
+    es = lambda v: isinstance(v, (int, float))
+    L = []
+    der = _lineas([
+        ("Prima Coinbase, media de 30 días", _sg(m.get("coinbase_premium_30d_pct"), 2, "%")),
+        ("Prima Coinbase, días seguidos en negativo", _n(m.get("coinbase_racha_negativa_dias"))),
+        ("Prima Coinbase, percentil de un año", _n(m.get("coinbase_premium_percentil_1y"))),
+        ("Volumen 24 h, futuros / spot", _usd(m.get("vol_futuros_24h")) and f"{_usd(m.get('vol_futuros_24h'))} / {_usd(m.get('vol_spot_24h')) or '—'}"),
+        ("RSI promedio del mercado", _n(m.get("avg_rsi"), 1)),
+        ("Interés abierto en opciones", _usd(m.get("options_oi"))),
+        ("ETF de BTC, días con salidas en las últimas 10 ruedas", _n(m.get("etf_dias_negativos_ultimos_10"))),
+        ("ETF de BTC, fondo con mayor salida", m.get("etf_fondo_mayor_salida")),
+    ] + [(f"Interés abierto en {n}", _usd(((data.get("radar") or {}).get("oi") or {}).get(k))) for n, k in
+         (("perpetuos, según CoinGecko", "coingecko"), ("Hyperliquid", "hyperliquid"), ("Deribit, BTC", "deribit_btc"))])
+    if der:
+        L += ["", "### Derivados, detalle", ""] + der
+    if q:
+        rg = lambda k: str(q.get(k)) if q.get(k) else None
+        iman = lambda l: rg(f"liqlevels_iman_{l}_rango") and f"{rg(f'liqlevels_iman_{l}_rango')} ({_sg(q.get(f'liqlevels_iman_{l}_dist_pct'), 2, '%') or '—'} del precio, fuerza {_n(q.get(f'liqlevels_iman_{l}_fuerza')) or '—'})"
+        L += ["", "### Liquidaciones, detalle", ""] + _lineas([
+            ("Totales 1 h / 4 h / 12 h / 24 h", " / ".join(_usd(q.get(f"liq_{h}_total")) or "—" for h in ("1h", "4h", "12h", "24h"))),
+            ("24 h, largos / cortos", _usd(q.get("liq_24h_long")) and f"{_usd(q.get('liq_24h_long'))} / {_usd(q.get('liq_24h_short')) or '—'}"),
+            ("Precio de BTC en la captura", _n(q.get("btc_precio"))),
+            (f"Zona que atrae el precio arriba (liquida cortos, vista {q.get('liqlevels_vista') or '—'})", iman("short")),
+            ("Zona que atrae el precio abajo (liquida largos)", iman("long")),
+            ("Primer nivel de liquidación arriba / abajo", es(q.get("liqmap_primer_arriba_dist_pct")) and f"{_sg(q.get('liqmap_primer_arriba_dist_pct'), 2, '%')} / {_sg(q.get('liqmap_primer_abajo_dist_pct'), 2, '%') or '—'}" or None),
+            ("Abierto en el mapa", _usd(q.get("liqmap_total_abierto")) and f"{_usd(q.get('liqmap_total_abierto'))}, {_n(q.get('liqmap_shorts_pct')) or '—'}% son cortos arriba del precio"),
+            ("Ratio de cercanía, arriba / abajo", _n(q.get("liqmap_ratio_cercania"), 2)),
+            ("Liquidado en el mapa, 24 h", _usd(q.get("liqmap_liquidado_24h")) and f"{_usd(q.get('liqmap_liquidado_24h'))} (largos {_usd(q.get('liqmap_liquidado_24h_longs')) or '—'}, cortos {_usd(q.get('liqmap_liquidado_24h_shorts')) or '—'})"),
+            ("Orden más grande", _usd(q.get("liq_orden_mayor_usd")) and f"{_usd(q.get('liq_orden_mayor_usd'))}, {q.get('liq_orden_mayor_lado') or '—'}, {q.get('liq_orden_mayor_venue') or '—'}"),
+            ("Operadores liquidados, 24 h", _n(q.get("liq_traders_24h"))),
+        ])
+        if es(q.get("liq_24h_total")) and q["liq_24h_total"]:
+            L += _lineas([("Parte del total de 24 h", ", ".join(f"{n} {fmt(q[k] / q['liq_24h_total'] * 100, 1)}%" for n, k in
+                          (("BTC", "liq_btc_24h"), ("ETH", "liq_eth_24h"), ("acciones tokenizadas", "liq_acciones_tokenizadas_24h"), ("metales", "liq_metales_24h")) if es(q.get(k))))])
+    if f:
+        LE = {"Both buying": "compran futuros y spot", "Both selling": "venden futuros y spot"}
+        L += ["", "### Order flow, detalle", ""] + _lineas(
+            [("Mercados incluidos en el CVD", f.get("cvd_mercados_seleccionados"))]
+            + [(f"Compras a mercado, barras de {w}", _n(f.get(f"cvd_{w}_taker_buy_pct"), 1, "%") and _n(f.get(f"cvd_{w}_taker_buy_pct"), 1, "%") + (f"; {LE.get(f.get(f'cvd_{w}_lectura'), f.get(f'cvd_{w}_lectura'))}" if f.get(f"cvd_{w}_lectura") else "")) for w in ("15m", "1h", "4h")]
+            + [("Muro más cercano, distancia al precio", es(f.get("muro_cercano_bid_dist_pct")) and f"compra {_sg(f.get('muro_cercano_bid_dist_pct'), 2, '%')}, venta {_sg(f.get('muro_cercano_ask_dist_pct'), 2, '%') or '—'}" or None),
+               ("Relación de muros, compra : venta", f.get("muros_bid_ask_ratio")),
+               ("Muros abiertos", _n(f.get("muros_abiertos")) and f"{_n(f.get('muros_abiertos'))}; en 1 h se colocaron {_n(f.get('muros_colocados_1h')) or '—'} y se cancelaron {_n(f.get('muros_cancelados_1h')) or '—'}"),
+               ("Footprint", f.get("footprint_senal") and f"{f['footprint_senal']}; nivel con más volumen en 15 min {_n(f.get('footprint_15m_poc')) or '—'}, delta de la barra {_n(f.get('footprint_15m_delta_barra'), 1) or '—'}")])
+        bk = [(n, k) for n, k in (("Futuros, agregado", "futagg"), ("Spot, agregado", "spotagg"), ("Coinbase spot", "coinbase"), ("Binance perpetuo", "binance")) if es(f.get(f"libro_{k}_bid_depth_1pct"))]
+        if bk:
+            mu = lambda k, l: es(f.get(f"libro_{k}_muro_{l}_precio")) and f"{_n(f[f'libro_{k}_muro_{l}_precio'])} ({_usd(f.get(f'libro_{k}_muro_{l}_usd')) or '—'})" or "—"
+            L += ["", "| Libro a ±1% | Compra | Venta | Muro de compra | Muro de venta |", "|---|---:|---:|---:|---:|"]
+            L += [f"| {n} | {_usd(f.get(f'libro_{k}_bid_depth_1pct')) or '—'} | {_usd(f.get(f'libro_{k}_ask_depth_1pct')) or '—'} | {mu(k, 'bid')} | {mu(k, 'ask')} |" for n, k in bk]
+    if o:
+        pc = lambda k: f"percentil {_n(o[k])} en 4 años" if es(o.get(k)) else None
+        j = lambda *x: "; ".join(y for y in x if y) or None
+        L += ["", "### On-chain, detalle", ""] + _lineas([
+            ("Direcciones activas, cambio diario", _sg(o.get("oc_active_addresses_1d_pct"), 2, "%")),
+            ("Direcciones nuevas", j(_n(o.get("oc_new_addresses")), _sg(o.get("oc_new_addresses_1d_pct"), 2, "% en el día"))),
+            ("Direcciones en ganancia", pc("oc_addresses_in_profit_percentil_4y")),
+            ("Direcciones en pérdida", j(_sg(o.get("oc_addresses_in_loss_1d_pct"), 2, "% en el día"), pc("oc_addresses_in_loss_percentil_4y"))),
+            ("Oferta muy líquida", j(_n(o.get("oc_highly_liquid_supply"), 0, " BTC"), pc("oc_highly_liquid_percentil_4y"))),
+            ("Direcciones que depositan / retiran en exchanges", _n(o.get("oc_exchange_deposit_addresses")) and f"{_n(o.get('oc_exchange_deposit_addresses'))} / {_n(o.get('oc_exchange_withdrawal_addresses')) or '—'}"),
+        ])
+    return L
+
+
+def _inusuales_ia(data):
+    """Ventana MOV: series oficiales con z fuerte y símbolos que se movieron más que en sus sesiones previas."""
+    L = []
+    fz = sorted((x for x in (data.get("fred") or {}).get("series") or [] if isinstance(x.get("z"), (int, float)) and abs(x["z"]) >= 1.5), key=lambda x: -abs(x["z"]))
+    if fz:
+        L += ["Series oficiales con el movimiento más fuerte frente a lo habitual (z): " + "; ".join(f"{x['desc']} {fmt(x['z'], 1)} ({ddmm(x['fecha_obs'])})" for x in fz) + ".", ""]
+    hs, rs = (data.get("hist") or {}).get("sym") or {}, []
+    for s in (data.get("metricas") or {}).get("simbolos") or []:
+        c = [float(v) if isinstance(v, (int, float)) else None for v in hs.get(s["sym"]) or []]
+        d = [(b / a - 1) * 100 if a and b is not None else None for a, b in zip(c, c[1:])]
+        pv = [abs(x) for x in d[:-1] if x is not None]
+        if not d or d[-1] is None or len(pv) < 10:
+            continue
+        p = int(sum(x < abs(d[-1]) for x in pv) / len(pv) * 100 + .5)
+        if p >= 85:
+            rs.append((p, abs(d[-1]), s["sym"], d[-1], len(pv)))
+    rs.sort(key=lambda x: (-x[0], -x[1]))
+    if rs:
+        L += ["Símbolos de la watchlist con un movimiento inusual (percentil frente a sus sesiones anteriores): "
+              + "; ".join(f"{s} {sg(v, 2)}, percentil {p} de {n} sesiones" for p, _, s, v, n in rs[:10]) + ".", ""]
+    return L
+
+
+def _fichas_ia(data):
+    """Ventana DES: lo que la ficha de cada símbolo agrega a la watchlist."""
+    S, ya = (data.get("metricas") or {}).get("simbolos") or [], {"Último", "Chg%", "Vol/Prom", "Tech", "MA", "Osc", "RSI (14)"}
+    cols = []
+    for g in ("pv", "tec", "risk"):
+        for s in S:
+            cols += [(g, k) for k in (s.get(g) or {}) if k not in ya and (g, k) not in cols]
+    if not cols:
+        return []
+    L = ["## Fichas de los símbolos: volumen, indicadores y riesgo", "", "Formato numérico de TradingView. Los cierres de las últimas sesiones de cada símbolo están en el JSON (`hist.sym`, con fechas en `hist.fechas`).", "",
+         "| Símbolo | " + " | ".join(k for _, k in cols) + " |", "|---|" + "---|" * len(cols)]
+    L[-2] = L[-2][:-1] + "| Máximo de la ventana | Mínimo de la ventana |"
+    L[-1] += "---|---|"
+    H = data.get("hist") or {}
+    ext = lambda s, g: (lambda p: f"{_n(g(p)[0], 2)} ({ddmm(g(p)[1])})" if p else "—")([(float(v), f) for v, f in zip((H.get("sym") or {}).get(s) or [], H.get("fechas") or []) if isinstance(v, (int, float))])
+    for s in S:
+        v = [str((s.get(g) or {}).get(k) or "—") for g, k in cols]
+        if any(x != "—" for x in v):
+            L.append(f"| {s['sym']} | " + " | ".join(v) + f" | {ext(s['sym'], max)} | {ext(s['sym'], min)} |")
+    return L + [""]
+
+
+def _fuentes_ia(data):
+    """Ventana SRC y glosario de la página."""
+    L = []
+    if data.get("fuentes"):
+        L += ["## Fuentes y frescura", "", "| Fuente | Estado | Fecha del dato | Nota |", "|---|---|---|---|"]
+        L += [f"| {x['nombre']} | {x.get('estado') or '—'} | {ddmm(x['obs']) if re.match(r'\d{4}-\d\d-\d\d', str(x.get('obs') or '')) else '—'} | {x.get('nota') or '—'} |" for x in data["fuentes"]] + [""]
+    glo = _js_objeto("GLO")
+    if glo:
+        L += ["## Glosario", ""] + [f"- **{k}:** {v}" for k, v in sorted(glo.items(), key=lambda e: e[0].lower())] + [""]
+    return L
+
+
+def _agenda_empresas_ia(data):
+    """Agenda de resultados completa, con las empresas chicas."""
+    A = [x for p in (data.get("resultados") or {}).get("agenda") or [] for x in p.get("filas") or []]
+    P = [x for p in (data.get("resultados") or {}).get("publicados") or [] for x in p.get("filas") or []]
+    v = lambda x: fmt(x, 2) if isinstance(x, (int, float)) else "—"
+    if not A and not P:
+        return []
+    L = ["## Resultados y agenda de todas las empresas", "", "Ganancia por acción en dólares, según Nasdaq.", "",
+         "| Fecha | Empresa | Símbolo | Valor de mercado | Publicado | Se esperaba | Hace un año |", "|---|---|---|---:|---:|---:|---:|"]
+    L += [f"| {ddmm(x['fecha'])} | {x.get('empresa')} | {x.get('simbolos')} | {_usd(x.get('cap_usd')) or '—'} | {v(x.get('eps_publicado'))} | {v(x.get('eps_consenso'))} | {v(x.get('eps_anio_anterior'))} |" for x in P + A]
+    return L + [""]
+
+
 def _cripto_institucional(data):
     """ETF, CME, reservas y opciones (CoinGlass institucional) para la versión texto."""
     i = (data.get("cg_inst") or {}).get("kpi") or {}
@@ -859,17 +1036,20 @@ def _cripto_institucional(data):
         ("Activos netos", _usd(i.get("etf_net_assets_usd"), 2)),
         ("Flujo neto acumulado", _usd(i.get("etf_total_net_inflow_usd"), 2)),
         ("Volumen diario", _usd(i.get("etf_volumen_diario_usd"), 2)),
+        ("IBIT", isinstance(i.get("etf_ibit_precio"), (int, float)) and f"US${fmt(i['etf_ibit_precio'], 2)} ({_sg(i.get('etf_ibit_24h_pct'), 2, '%') or '—'} 24 h), rotación {_n(i.get('etf_ibit_turnover_pct'), 2, '%') or '—'}" or None),
     ])
     au = sorted(((k, v) for k, v in (i.get("etf_aum_por_fondo") or {}).items() if isinstance(v, (int, float))), key=lambda e: -e[1])
     tot = sum(v for _, v in au)
     if au and tot:
         L += ["", "| Fondo | AUM | Participación |", "|---|---:|---:|"]
-        L += [f"| {k} | {_usd(v, 2)} | {fmt(v / tot * 100, 1)}% |" for k, v in au[:5]]
+        L += [f"| {k} | {_usd(v, 2)} | {fmt(v / tot * 100, 1)}% |" for k, v in au]
+        L += ["", f"Participación sobre {_usd(tot, 2)} en {len(au)} fondos."]
     if i.get("cot_fecha_dato"):
         L += ["", f"CME, posiciones COT de la CFTC (reporte semanal, dato del {ddmm(str(i['cot_fecha_dato']))}; en contratos, largos − cortos):", ""]
         L += _lineas([
-            ("Fondos apalancados, neto", _sg(i.get("cot_levfunds_neto"))),
-            ("Gestores de activos, neto", _sg(i.get("cot_assetmgr_neto"))),
+            ("Fondos apalancados, neto", _sg(i.get("cot_levfunds_neto")) and f"{_sg(i.get('cot_levfunds_neto'))} (largos {_n(i.get('cot_levfunds_long')) or '—'}, cortos {_n(i.get('cot_levfunds_short')) or '—'})"),
+            ("Gestores de activos, neto", _sg(i.get("cot_assetmgr_neto")) and f"{_sg(i.get('cot_assetmgr_neto'))} (largos {_n(i.get('cot_assetmgr_long')) or '—'}, cortos {_n(i.get('cot_assetmgr_short')) or '—'})"),
+            ("Operadores en el reporte", _n(i.get("cot_traders_total"))),
             ("Interés abierto", _n(i.get("cot_oi_contratos")) and f"{_n(i.get('cot_oi_contratos'))} ({_sg(i.get('cot_oi_cambio')) or '—'} en la semana)"),
         ])
     filas = [(n, k) for n, k in (("Coinbase", "coinbase"), ("Binance", "binance")) if isinstance(i.get(f"bal_{k}_btc"), (int, float))]
@@ -884,8 +1064,8 @@ def _cripto_institucional(data):
     if isinstance(i.get("opt_oi_call_pct"), (int, float)):
         L += ["", "Opciones BTC:", ""]
         L += _lineas([
-            ("Interés abierto calls / puts", f"{fmt(i['opt_oi_call_pct'], 2)}% / {_n(i.get('opt_oi_put_pct'), 2, '%') or '—'}"),
-            ("Volumen 24 h en calls", _n(i.get("opt_vol24h_call_pct"), 2, "%")),
+            ("Interés abierto calls / puts", f"{fmt(i['opt_oi_call_pct'], 2)}% / {_n(i.get('opt_oi_put_pct'), 2, '%') or '—'} ({_n(i.get('opt_oi_calls_btc')) or '—'} / {_n(i.get('opt_oi_puts_btc')) or '—'} BTC)"),
+            ("Volumen 24 h en calls", _n(i.get("opt_vol24h_call_pct"), 2, "%") and f"{_n(i.get('opt_vol24h_call_pct'), 2, '%')} ({_n(i.get('opt_vol24h_calls_btc')) or '—'} BTC)"),
             ("Contrato con mayor interés abierto", i.get("opt_strike_mayor_oi") and f"{_opt(i['opt_strike_mayor_oi'])} ({_n(i.get('opt_strike_mayor_oi_btc')) or '—'} BTC)"),
             ("Contrato con mayor volumen", i.get("opt_strike_mayor_vol") and f"{_opt(i['opt_strike_mayor_vol'])} ({_n(i.get('opt_strike_mayor_vol_btc')) or '—'} BTC)"),
         ])
@@ -895,6 +1075,8 @@ def _cripto_institucional(data):
             L.append(f"- Flujo del día: {_sg(i['eth_etf_flujo_ultimo_dia_eth'], 0, ' ETH')}")
         if isinstance(i.get("eth_etf_aum_total"), (int, float)):
             L.append(f"- Activos totales: {_usd(i['eth_etf_aum_total'], 2)}")
+        if isinstance(i.get("eth_etf_etha_precio"), (int, float)) or isinstance(i.get("eth_etf_etha_aum"), (int, float)):
+            L.append(f"- ETHA: US${_n(i.get('eth_etf_etha_precio'), 2) or '—'} ({_sg(i.get('eth_etf_etha_24h_pct'), 2, '%') or '—'} 24 h), activos {_usd(i.get('eth_etf_etha_aum'), 2) or '—'}")
         if isinstance(i.get("eth_etf_dias_negativos_ultimos_10"), (int, float)):
             L.append(f"- Días con salidas en las últimas 10 ruedas: {int(i['eth_etf_dias_negativos_ultimos_10'])}")
         if i.get("eth_etf_fondo_mayor_salida") and isinstance(i.get("eth_etf_fondo_mayor_salida_eth"), (int, float)):
@@ -908,7 +1090,7 @@ def _cripto_institucional(data):
                  f", después de hora {_sg(i['eq_nvda_afterhours_pct'], 2, '%')}" if k == "nvda" and isinstance(i.get("eq_nvda_afterhours_pct"), (int, float)) else "")
               for n, k in eq]
         if isinstance(i.get("eq_breadth_up"), (int, float)):
-            L.append(f"- Acciones que suben / bajan: {_n(i['eq_breadth_up'])} / {_n(i.get('eq_breadth_down'))}")
+            L.append(f"- Acciones que suben / bajan: {_n(i['eq_breadth_up'])} / {_n(i.get('eq_breadth_down'))} (relación {_n(i.get('eq_breadth_ratio'), 2) or '—'})")
     L.append("")
     return L
 
@@ -920,6 +1102,9 @@ _MES = {"JAN": "01", "FEB": "02", "MAR": "03", "APR": "04", "MAY": "05", "JUN": 
 def _opt(c):
     """'Deribit BTC-25DEC26-40000-P' → 'Put BTC US$40.000, vence 25/12/26 (Deribit)'."""
     m = re.match(r"^(\S+)\s+([A-Z]+)-(\d{1,2})([A-Z]{3})(\d{2})-(\d+)-([CP])$", str(c or ""))
+    b = re.match(r"^(\S+)\s+([A-Z]+)-(\d{2})(\d{2})(\d{2})-(\d+)-([CP])$", str(c or ""))  # Binance: AAMMDD
+    if b:
+        return f"{'Put' if b[7] == 'P' else 'Call'} {b[2]} US${fmt(int(b[6]), 0)}, vence {b[5]}/{b[4]}/{b[3]} ({b[1]})"
     if not m:
         return str(c)
     return (f"{'Put' if m[7] == 'P' else 'Call'} {m[2]} US${fmt(int(m[6]), 0)}, "
@@ -1480,9 +1665,11 @@ def _edgar_ia(data):
     chk = f"Emisores revisados: {E['companies']}" if E.get("companies") else "Emisores revisados"
     L.append(chk + f" · presentaciones nuevas hoy: {len(E.get('new') or [])}.")
     if todas:
-        L += ["", "| Prioridad | Ticker | Empresa | Formulario | Presentado | Motivo | Documento |", "|---|---|---|---|---|---|---|"]
+        L += ["", "| Prioridad | Ticker | Empresa | Formulario | Aviso | Presentado | Motivo | Documento |", "|" + "---|" * 8]
+        it = _js_objeto("ITEM")
         for r in todas:
             L.append(f"| {r.get('priority') or '—'} | {r.get('ticker') or '—'} | {r.get('name') or '—'} | {r.get('form') or '—'} | "
+                     f"{', '.join(it[x] for x in re.split(r'[,; ]+', str(r.get('items') or '')) if x in it) or '—'} | "
                      f"{ddmm(r['filed']) if r.get('filed') else '—'} | {r.get('reason') or '—'} | {r.get('url') or '—'} |")
     else:
         L.append("Sin presentaciones en la ventana.")
@@ -1508,8 +1695,8 @@ def _kf_ia(data):
 ORDEN_IA = ("Lectura del día", "¿Qué tan raro", "Evolución de 12 meses", "Cotizaciones", "Hilos y tesis", "Contexto del mes", "Agenda",
             "Series oficiales (FRED)", "De dónde viene la inflación", "Curvas", "Mediana de tasa", "Mercados de predicción",
             "Publicaciones macro", "Cripto", "Flujos diarios", "Tráfico", "Resultados de empresas grandes", "Presentaciones SEC", "Lista X curada")
-FINAL_IA = ("Trader", "Watchlist", "Resultados empresariales", "Factores", "Eventos vinculados", "Historial de publicaciones",
-            "Versiones observadas", "Informe anual", "Informe semestral")
+FINAL_IA = ("Trader", "Watchlist", "Fichas", "Resultados y agenda", "Resultados empresariales", "Factores", "Eventos vinculados", "Historial de publicaciones",
+            "Versiones observadas", "Fuentes y frescura", "Glosario", "Informe anual", "Informe semestral")
 
 
 def _ordenar_ia(txt):
@@ -1556,6 +1743,7 @@ def _doce_ia(data):
         L += ["## ¿Qué tan raro fue el día?", "", "Días de los últimos 12 meses, contando hoy, con un movimiento igual o mayor en el mismo sentido. Del más raro al más común:", ""]
         L += [f"- {r['n']}: {sg(r['h'], 0, ' pb') if r['pb'] else sg(r['h'], 2)} · {r['veces']} de {r['dias']} días"
               + (f", 1 de cada {int(r['dias'] / r['veces'] + .5)}" if r["veces"] > 1 else ", el mayor del período") for r in raros] + [""]
+        L += _inusuales_ia(data)
     vv = data.get("vivo") or {}
     if vv.get("series"):
         L += ["## Evolución de 12 meses", "", "| Serie | Último | Fecha | Cambio en 12 meses | Mínimo | Máximo | Media de 12 meses |", "|---|---|---|---|---|---|---|"]
@@ -1644,11 +1832,12 @@ def texto_ia(data, lectura_md, x_md, extra=""):
             filas = [x for x in met["simbolos"] if x.get("grupo") == g]
             if not filas:
                 continue
-            L += [f"### {g}", "", "| Símbolo | Último | Día | 1 mes | Técnico | Medias | Osciladores | RSI 14 |", "|---|---|---|---|---|---|---|---|"]
+            L += [f"### {g}", "", "| Símbolo | Último | Día | 1 sem. | 1 mes | 3 meses | En el año | 1 año | Vol. / promedio | Técnico | Medias | Osciladores | RSI 14 |", "|---|" + "---|" * 12]
             for x in filas:
                 t, pf = x.get("tec") or {}, x.get("perf") or {}
                 L.append(f"| {x['sym']} | {re.sub(r'\s+[A-Z]+(\s*/\s*[A-Z]+)?$', '', str(x.get('last') or '—'))} | {sg(x['chg'], 2) if isinstance(x.get('chg'), (int, float)) else '—'} | "
-                         f"{pf.get('1M') or '—'} | {rt(t.get('Tech'))} | {rt(t.get('MA'))} | {rt(t.get('Osc'))} | {t.get('RSI (14)') or '—'} |")
+                         + " | ".join(str(pf.get(k) or "—") for k in ("1S", "1M", "3M", "YTD", "1A")) + f" | {_n(x.get('volr'), 2, '×') or '—'} | "
+                         f"{rt(t.get('Tech'))} | {rt(t.get('MA'))} | {rt(t.get('Osc'))} | {t.get('RSI (14)') or '—'} |")
             L.append("")
     td = data.get("trader") or {}
     if td.get("tablero"):
@@ -1688,12 +1877,12 @@ def texto_ia(data, lectura_md, x_md, extra=""):
               "| Serie | Nivel | Cambio | Fecha del dato | Mínimo 12 meses | Máximo 12 meses | Posición |", "|---|---|---|---|---|---|---:|"]
         rg = (data.get("doce") or {}).get("rangos") or {}
         for x in series:
-            if x.get("nivel") is None or x["id"] == "CBBTCUSD":  # la de Bitcoin llega corrida un día: va en Evolución
+            if x.get("nivel") is None:
                 continue
             un = x.get("unidad")
             niv = lambda v: (fmt(v / 1000, 1) + " mil M" if un == "mm_usd" else fmt(v, 1) + " mil M" if un == "bn_usd"
                              else f"{fmt(v, 0 if un == 'pb' or abs(v) >= 10000 else 2)}{'%' if un == 'pct' else ' pb' if un == 'pb' else ''}")
-            q = rg.get(x["id"])
+            q = rg.get("BTC" if x["id"] == "CBBTCUSD" else x["id"])
             pos = (x["nivel"] - q["mn"]) / (q["mx"] - q["mn"]) * 100 if q and q["mx"] > q["mn"] else None
             cb = x.get("cambio")
             uni = {"pct": " pb", "pb": " pb", "precio": "%", "mm_usd": " mil M", "bn_usd": " mil M"}.get(un, "")
@@ -1704,21 +1893,26 @@ def texto_ia(data, lectura_md, x_md, extra=""):
     macro = (data.get("macro_releases") or {}).get("eventos") or []
     if macro:
         L += ["## Publicaciones macroeconómicas recientes", "",
-              "| Fecha BA | Evento | Publicado | Consenso | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |",
-              "|---|---|---|---|---|---|---|---|---|"]
-        for e in sorted(macro, key=lambda x: (x.get("fecha") or "", bool(x.get("consenso"))), reverse=True)[:30]:
+              "| Fecha BA | País | Evento | Publicado | Consenso | Anterior | Sorpresa | Consenso previo | Sorpresa previa | Veredicto | Verificación |",
+              "|" + "---|" * 11]
+        evt, evc = _js_objeto("EVT"), _js_objeto("EVC")
+        for e in sorted(macro, key=lambda x: (x.get("fecha") or "", bool(x.get("consenso"))), reverse=True):
             val = e["sorpresa"]
-            sorpresa = (f"{val:+g} {e.get('unidad_sorpresa') or ''}" if val is not None else "—")
-            nombre = e.get('evento') or '—'
+            uni = e.get("unidad_sorpresa") or ""
+            sorpresa = f"{val / {'K': 1e3, 'M': 1e6, 'B': 1e9}.get(uni, 1):+.4g} {uni}".strip() if val is not None else "—"
+            orig = e.get("evento") or "—"
+            nombre = _evento(orig, evt, evc)
+            if nombre != orig:
+                nombre += f" ({orig})"
             if e.get('variante'):
                 nombre += f" ({e['variante']})"
             elif e.get('requiere_desambiguacion'):
-                nombre += " (variante sin identificar)"
+                nombre += " (la fuente no aclara si es mensual o anual)"
             cotejo = "Cotejado con BLS" if e.get("verificacion") == "COTEJADO_BLS" else "Pendiente de fuente oficial"
             pre = e.get("sorpresa_prepublicacion")
             pretexto = f"{pre:+g} pp" if pre is not None else "-"
-            L.append(f"| {e.get('hora_ba') or '-'} | {nombre} | "
-                     f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | "
+            L.append(f"| {e.get('hora_ba') or '-'} | {e.get('pais') or '—'} | {nombre} | "
+                     f"{e.get('publicado') or '—'} | {e.get('consenso') or '—'} | {e.get('anterior') or '—'} | "
                      f"{sorpresa} | {e.get('consenso_prepublicacion') or '-'} | {pretexto} | "
                      f"{e.get('veredicto') or '—'}: {e.get('justificacion') or 'sin clasificación'} | {cotejo} |")
         L.append("")
@@ -1812,6 +2006,7 @@ def texto_ia(data, lectura_md, x_md, extra=""):
             return fmt(v, dec.get(n, 2)) if isinstance(v, (int, float)) else str(v)
         L += [f"- {n}: {num_es(n, v)}" for n, v in filas if v is not None]
         L += _cripto_extra(data)
+        L += _cripto_detalle(data)
         L.append("")
     L += _cripto_institucional(data)
     L += _etf_ia(data)
@@ -1862,12 +2057,19 @@ def texto_ia(data, lectura_md, x_md, extra=""):
         fm_ = fp.get("mercado")
         if fm_:
             L.append(f"- El mercado frente al rango mediano de la Fed a fin de {fm_['anio']} ({fmt(fm_['rango'][0], 2)}–{fmt(fm_['rango'][1], 2)}%): " + "; ".join(
-                f"{n}, por debajo {fmt(fm_[k]['debajo'], 0)}%, en el rango {fmt(fm_[k]['en'], 0)}%, por encima {fmt(fm_[k]['encima'], 0)}%" for k, n in (("k", "Kalshi"), ("p", "Polymarket")) if k in fm_) + ".")
+                f"{n}, por debajo {fmt(fm_[k]['debajo'], 0)}%, en el rango {fmt(fm_[k]['en'], 0)}%, por encima {fmt(fm_[k]['encima'], 0)}%" + (f" (volumen {fmt(fm_[k]['vol'] / 1000, 0)} mil dólares)" if fm_[k].get("vol") else "") for k, n in (("k", "Kalshi"), ("p", "Polymarket")) if k in fm_) + ".")
         L.append("")
     frases = (data.get("mes") or {}).get("frases") or []
     if frases:
         L += [f"## Contexto del mes ({data['mes'].get('n')} sesiones)", ""]
         L += [f"- **{f['t']}.** {f['txt']}" for f in frases]
+        for k, n in (("peores", "Los que más bajaron"), ("mejores", "Los que más subieron")):
+            if data["mes"].get(k):
+                L.append(f"- **{n} de la watchlist en la ventana.** " + ", ".join(f"{s} {sg(v, 1)}" for s, v in data["mes"][k]) + ".")
+        h_ = data.get("hist") or {}
+        mr = [f"{ddmm(f)} {m['regimen']} {_n(m.get('score'), 1) or ''}".rstrip() for f, m in zip(h_.get("fechas") or [], h_.get("mri") or []) if m and m.get("regimen")]
+        if mr:
+            L.append("- **MRI por sesión.** " + "; ".join(mr) + ".")
         L.append("")
     mem = data.get("memoria") or {}
     if mem.get("tesis") or mem.get("hilos"):
@@ -1922,11 +2124,11 @@ def texto_ia(data, lectura_md, x_md, extra=""):
         dl = []
         for k, (nom, div, suf, d) in DN.items():
             rr = (pr.get("distribuciones") or {}).get(k, {}).get("rangos") or []
-            rr = [x for x in rr if max([v for v in (x.get("k"), x.get("p")) if isinstance(v, (int, float))] or [0]) >= 5]
+            rr = [x for x in rr if max([v for v in (x.get("k"), x.get("p")) if isinstance(v, (int, float))] or [0]) > 0]
             if rr:
                 dl.append(f"- {nom}: " + "; ".join(f"{_rng(x, div, suf, d)} {_pp(x.get('k'))} / {_pp(x.get('p'))}" for x in rr) + ".")
         if dl:
-            L += ["Próximo dato, probabilidad por resultado (solo resultados con 5% o más en alguna plataforma; en Kalshi se deriva de sus escalones «por encima de X»):"] + dl + [""]
+            L += ["Próximo dato, probabilidad por resultado (en Kalshi se deriva de sus escalones «por encima de X»):"] + dl + [""]
         rs = [r for r in pr.get("recesion") or [] if r.get("prob") is not None]
         if rs:
             L.append("Recesión en EE. UU. (las plataformas usan reglas distintas):")
@@ -1934,11 +2136,11 @@ def texto_ia(data, lectura_md, x_md, extra=""):
                   + f". Regla: {r.get('criterio') or 'n/d'}." for r in rs]
             L.append("")
         bt = pr.get("btc") or {}
-        fy = [x for x in bt.get("fin_de_anio") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 5]
+        fy = [x for x in bt.get("fin_de_anio") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 1]
         mn = [x for x in bt.get("minimo") or [] if isinstance(x.get("prob"), (int, float))]
-        sp = [x for x in pr.get("sp500") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 5]
+        sp = [x for x in pr.get("sp500") or [] if isinstance(x.get("prob"), (int, float)) and x["prob"] >= 1]
         if fy or mn or sp:
-            L.append("Mercados (Kalshi, solo rangos con 5% o más):")
+            L.append("Mercados (Kalshi, rangos con 1% o más):")
             if fy:
                 L.append("- BTC al cierre del año: " + "; ".join(f"{_rng(x, 1000, ' mil US$', 0)} {_pf(x['prob'])}%" for x in fy) + ".")
             if mn:
@@ -1946,8 +2148,8 @@ def texto_ia(data, lectura_md, x_md, extra=""):
             if sp:
                 L.append("- S&P 500 al cierre del año: " + "; ".join(f"{_rng(x, 1, '', 0)} {_pf(x['prob'], 0)}%" for x in sp) + ".")
             L.append("")
-        top = [b for b in pr.get("brechas") or [] if abs(b["brecha"]) >= 5]
-        L.append("- Brechas de 5 puntos o más entre plataformas: " + ("; ".join(
+        top = (pr.get("brechas") or [])[:8]
+        L.append("- Mayores brechas entre plataformas: " + ("; ".join(
             f"{b['mercado_txt']}, {b['opcion_txt']}: Kalshi {_pf(b['k'])}% / Polymarket {_pf(b['p'])}% ({_ps(b['brecha'], 1, ' pts')}"
             + (", reglas de resolución distintas" if b.get("criterio_distinto") else "") + ")" for b in top) if top else "ninguna") + ".")
         L += ["- Son probabilidades publicadas por cada plataforma, no pronósticos propios ni recomendaciones.", ""]
@@ -1956,6 +2158,7 @@ def texto_ia(data, lectura_md, x_md, extra=""):
     if x_md:
         x = re.sub(r"(?m)^# .*\n", "", x_md, count=1).strip()
         L += ["## Lista X curada (redes sociales, con contraste)", "", re.sub(r"(?m)^## ", "### ", x), ""]
+    L += _agenda_empresas_ia(data) + _fichas_ia(data) + _fuentes_ia(data)
     L = _ordenar_ia("\n".join(L) + ("\n\n" + extra.strip() if extra else "")).split("\n")
     L += ["", "---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
     # "USD" en lugar de "US$": muchos lectores de IA toman dos "$" como una fórmula matemática y pegan el texto
