@@ -60,11 +60,21 @@ Semáforo: rojo = negativo, naranja #FF8C42, amarillo = advertencia, verde = pos
 
 | Elemento | Dónde | Regla |
 |---|---|---|
-| Punto entre mínimo y máximo | SEM, CRX, CRD, VOL, RNG | Línea gris de 2 px, punto cian de 8 px, extremos en gris |
+| Punto entre mínimo y máximo | SEM, CRX, MAC, CRD, VOL, RNG | Línea gris de 2 px, punto cian de 8 px, extremos en gris |
 | ¿Qué tan raro fue el día? | MOV | Histograma gris; cian = hoy; gris claro = días con un movimiento igual o mayor. Del más raro al más común |
 | Línea del semáforo | SEM, debajo del veredicto | Ancho proporcional a los días, desde la primera lectura |
 
 Se calculan en cada corte. Si un dato no tiene historia suficiente, el elemento no aparece.
+
+## Frases y glosario
+
+- **Frase del día:** una o dos oraciones simples al comienzo de cada ventana de datos, en texto principal con una línea debajo. Se calcula con los datos del corte; si falta el dato, no aparece. Describe, nunca recomienda ni muestra umbrales propios. En SEM va debajo de la línea del semáforo.
+- **Glosario:** la primera aparición de cada término en una ventana lleva subrayado de puntos cian. Al tocarlo abre su explicación (globo en escritorio, hoja inferior en celular). La lista completa está en Ayuda y en la línea de comando. Los indicadores propios se definen sin explicar cómo se calculan.
+- **Nombres:** las series oficiales y los eventos del calendario se muestran en español y con su unidad. Un evento sin traducción queda en su idioma original.
+
+## Macro
+
+Cuatro ventanas: MAC, CRV, CAL y ERN (Empresas: resultados y avisos a la SEC de empresas grandes; las demás, en “Todas”). FIL y FAC no están en la pantalla, pero se abren desde la línea de comando.
 
 ## Tipografía
 

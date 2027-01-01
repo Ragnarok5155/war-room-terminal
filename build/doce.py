@@ -5,7 +5,8 @@ se completa con las sesiones guardadas en entrada/. Si no hay historia suficient
 """
 import csv, datetime as dt, os
 
-MIN = 120  # observaciones minimas para mostrar un rango o una frecuencia
+MIN = 120  # dias minimos para mostrar una frecuencia
+MIN_R, MIN_D = 40, 300  # un rango pide 40 datos repartidos en 300 dias (hay series semanales)
 # clave: (nombre, serie de la pantalla 2026, csv oficial, simbolo de la watchlist, encadenar por variacion)
 SERIES = {
     "SP500": ("S&P 500", "SP500", None, "SPY", True),
@@ -20,6 +21,14 @@ SERIES = {
     **{k: (k, None, k, None, False) for k in
        ("BAMLC0A0CM", "BAMLH0A1HYBB", "BAMLH0A2HYB", "BAMLH0A0HYM2", "BAMLH0A3HYC")},
 }
+# series del tablero oficial: punto de 12 meses en la ventana Macro
+OFICIALES = ("DGS2", "DGS10", "DGS30", "T10Y2Y", "T10Y3M", "T10YIE", "THREEFYTP10", "DFF", "SOFR", "EFFR", "VIXCLS",
+             "VXNCLS", "OVXCLS", "WALCL", "WTREGEN", "RRPONTSYD", "NFCI", "STLFSI4", "DCOILBRENTEU", "DCOILWTICO",
+             "DTWEXBGS", "MORTGAGE30US", "NASDAQCOM", "JGB10", "JGB30", "JGB40")
+SERIES.update({k: (k, None, k, None, False) for k in OFICIALES})
+# derivadas: (serie a, serie b, factor)
+RESTAS = {"CCC_BB": ("BAMLH0A3HYC", "BAMLH0A1HYBB", 100), "REAL10": ("DGS10", "T10YIE", 1),
+          "BRENT_WTI": ("DCOILBRENTEU", "DCOILWTICO", 1)}
 RAROS = ("SP500", "BTC", "ORO", "DXY", "US10Y", "VIX")
 TASAS = {"US10Y"}  # el movimiento se mide en puntos basicos
 
@@ -63,6 +72,10 @@ def _rango(s):
     mn, mx = min(s, key=lambda x: x[1]), max(s, key=lambda x: x[1])
     return {"f": s[-1][0], "v": round(s[-1][1], 4), "mn": round(mn[1], 4), "fmn": mn[0],
             "mx": round(mx[1], 4), "fmx": mx[0], "n": len(s)}
+
+
+def _alcanza(s):
+    return len(s) >= MIN_R and (dt.date.fromisoformat(s[-1][0]) - dt.date.fromisoformat(s[0][0])).days >= MIN_D
 
 
 def _raro(k, s, sy, corte):
@@ -112,7 +125,13 @@ def cargar(data, H, fred, corte):
     anio = data.get("anio")
     sy = {s["sym"]: s for s in (data.get("metricas") or {}).get("simbolos", [])}
     S = {k: _serie(k, anio, fred, H, corte) for k in SERIES}
-    rangos = {k: _rango(s) for k, s in S.items() if len(s) >= MIN}
+    for k, (a, b, m) in RESTAS.items():
+        db = dict(S[b])
+        S[k] = [(f, (v - db[f]) * m) for f, v in S[a] if f in db]
+    # liquidez neta (miles de millones): balance semanal de la Fed menos TGA y repo inverso del mismo dia
+    tga, rrp = dict(S["WTREGEN"]), dict(S["RRPONTSYD"])
+    S["LIQ_NETA"] = [(f, v / 1000 - tga[f] / 1000 - rrp[f]) for f, v in S["WALCL"] if f in tga and f in rrp]
+    rangos = {k: _rango(s) for k, s in S.items() if _alcanza(s)}
     raros = [r for r in (_raro(k, S[k], sy.get(SERIES[k][3]), corte) for k in RAROS) if r]
     raros.sort(key=lambda r: r["veces"] / r["dias"])
     return {"rangos": rangos, "raros": raros, "sem": semaforo(anio, H)}

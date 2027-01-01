@@ -275,10 +275,20 @@ html[data-skin="dia"] .a26 .chip.on,html[data-skin="dia"] .inf-s .chip.on{color:
 .fr .a{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fr .a b{font-weight:var(--w6)}.fr .x{color:var(--mute);font-size:11px;line-height:15px}
 .fr .n{text-align:right;line-height:16px}.fr .n b{font-weight:var(--w6);color:var(--tx);white-space:nowrap}.fr .n span{display:block;font-size:11px;color:var(--mute)}
 .fr svg{display:block;width:100%;height:28px}.fr rect{fill:var(--line2)}.fr .t{fill:var(--mute)}.fr .h0{fill:var(--sig)}
+/* frase del día y glosario */
+.fs{color:var(--tx);font-size:13px;line-height:19px;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line);text-wrap:pretty}.note+.fs{margin-top:10px}
+.win[data-code="MAC"] .t{table-layout:fixed}.win[data-code="MAC"] .t th:nth-child(1){width:36%}.win[data-code="MAC"] .t th:nth-child(2){width:18%}.win[data-code="MAC"] .t th:nth-child(3){width:15%}.win[data-code="MAC"] .t th:nth-child(5){width:12.5%}.win[data-code="MAC"] .t td:last-child{padding-right:0;white-space:nowrap}.win[data-code="MAC"] .pt{min-width:0}
+.gl{display:inline;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;border-bottom:1px dotted var(--sig);line-height:1;cursor:help}.gl:hover{color:var(--sig)}
+#glo{position:fixed;z-index:60;width:min(340px,calc(100vw - 20px));background:var(--surf);border:1px solid var(--line2);border-top:2px solid var(--sig);box-shadow:0 20px 60px rgba(0,0,0,.5);padding:11px 14px 13px;display:none}
+#glo.on{display:block}#glo div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#glo b{font-size:14px;color:var(--tx)}#glo button{color:var(--mute);padding:2px 4px}#glo p{margin-top:5px;color:var(--tx2);font-size:13px;line-height:19px}
+.gls{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:0 14px}.gls>*{padding:6px 0;border-bottom:1px solid var(--line)}.gls dt{color:var(--tx);font-weight:var(--w6)}.gls dd{color:var(--tx2)}
+.pt{position:relative;display:block;height:18px;min-width:64px;background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}.pt i{position:absolute;top:50%;width:8px;height:8px;border-radius:50%;background:var(--sig);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surf)}
+.fl{display:block;width:100%;height:150px}.fl text,.cam text{font-size:10px;fill:var(--mute)}.fl .ac{fill:none;stroke:var(--tx);stroke-width:1.5}.cam{display:block;max-width:620px;width:100%}.cam .v{font-size:12px;fill:var(--tx);font-weight:600}.cam .l{fill:none;stroke:var(--sig);stroke-width:1.8}
 .sl{display:flex;gap:1px;height:18px;margin:6px 0 3px}.sl i{display:block;min-width:2px}
 .sl-x{position:relative;height:14px;font-size:10px;color:var(--mute)}.sl-x span{position:absolute;white-space:nowrap;border-left:1px solid var(--line2);padding-left:3px;line-height:12px}
 @media(max-width:900px){#foot.f7{grid-template-columns:repeat(7,1fr)}#foot.f7 .sc{font-size:10px}.a26-b .chip,.a26 .chip{padding:9px 11px}.hi{padding:11px 0}.a26-b{gap:6px}.a26-b>span{width:100%}
   .fr{grid-template-columns:minmax(0,1fr) 98px;gap:6px 12px;padding:11px 0}.fr svg{grid-column:1/-1;grid-row:2;height:34px}.cr{padding:11px 0}.cr-h{grid-template-columns:1fr auto 122px}
+  #glo{left:0!important;right:0;top:auto!important;bottom:calc(var(--foot) + env(safe-area-inset-bottom));width:100%;padding:14px 16px 18px}#glo button{width:40px;height:40px;margin:-10px -10px -10px 0}.gl{padding:3px 0}.fl{height:170px}
   .win[data-code="GRA"] .chips{flex:none}.win[data-code="RNG"] .t td{white-space:nowrap;padding-top:9px;padding-bottom:9px}
   .rf{display:none}.win[data-code="RNG"] .t th,.win[data-code="RNG"] .t td{padding-right:6px;font-size:12px}.win[data-code="RNG"] .rg{min-width:44px}}
 </style>
@@ -298,6 +308,7 @@ html[data-skin="dia"] .a26 .chip.on,html[data-skin="dia"] .inf-s .chip.on{color:
 <div id="max"></div>
 <footer id="foot"></footer>
 <div id="tour" role="dialog" aria-live="polite"></div>
+<div id="glo" role="dialog" aria-live="polite"></div>
 <div id="pal"><div class="box"><div style="display:flex"><input id="pal-in" style="flex:1;min-width:0" placeholder="BTC, LIQ, MACRO, informe…" autocomplete="off" spellcheck="false"><button id="pal-x" aria-label="Cerrar">✕</button></div><div class="res" id="pal-res"></div></div></div>
 
 <script>
@@ -387,13 +398,92 @@ let LINK={sym:"SPY"}; // grupo de enlace (como el "link group" rojo de Roxom)
 const M={};
 function mod(code,name,srcs,cat,desc,render,extra={}){M[code]={code,name,srcs,cat,desc,render,...extra}}
 
+/* ───────────────────────── frases, nombres y glosario ───────────────────────── */
+const zona=(k,v)=>{const R=DO.rangos[k];if(!R)return null;const u=isN(v)?v:R.v,mn=Math.min(R.mn,u),mx=Math.max(R.mx,u),p=(u-mn)/((mx-mn)||1);
+  return{p,t:p<=.2?"cerca de su mínimo de 12 meses":p<.4?"en la parte baja de su rango de 12 meses":p<=.6?"en la mitad de su rango de 12 meses":p<.8?"en la parte alta de su rango de 12 meses":"cerca de su máximo de 12 meses"}};
+function punto(k,d=2,v){const R=DO.rangos[k],z=zona(k,v);if(!z)return'<span class="mute">—</span>';return`<span class="pt" title="12 meses · mínimo ${nf(R.mn,d)} el ${dd(R.fmn)} · máximo ${nf(R.mx,d)} el ${dd(R.fmx)}"><i style="left:${(z.p*100).toFixed(1)}%"></i></span>`}
+/* series oficiales en criollo: nombre corto, nivel con su unidad y cambio con la suya */
+const FN={BAMLC0A0CM:"Crédito IG",BAMLH0A1HYBB:"Crédito BB",BAMLH0A2HYB:"Crédito B",BAMLH0A0HYM2:"Crédito HY",BAMLH0A3HYC:"Crédito CCC",CCC_BB:"Distancia CCC − BB",DGS2:"Tesoro a 2 años",DGS10:"Tesoro a 10 años",DGS30:"Tesoro a 30 años",
+  T10Y2Y:"Curva 10 − 2 años",T10Y3M:"Curva 10 años − 3 meses",T10YIE:"Inflación esperada a 10 años",THREEFYTP10:"Prima por plazo",REAL10:"Tasa real a 10 años",DFF:"Tasa de la Fed",SOFR:"SOFR",EFFR:"EFFR",VIXCLS:"VIX",VXNCLS:"VXN",OVXCLS:"OVX",SKEW:"SKEW",VVIX:"VVIX",
+  WALCL:"Balance de la Fed",WTREGEN:"Caja del Tesoro (TGA)",RRPONTSYD:"Repo inverso",LIQ_NETA:"Liquidez neta",NFCI:"Condiciones financieras (NFCI)",STLFSI4:"Estrés financiero",DCOILBRENTEU:"Petróleo Brent",DCOILWTICO:"Petróleo WTI",BRENT_WTI:"Diferencia Brent − WTI",
+  DTWEXBGS:"Dólar amplio",MORTGAGE30US:"Hipoteca a 30 años",NASDAQCOM:"Nasdaq Composite",CBBTCUSD:"Bitcoin",JGB10:"Japón a 10 años",JGB30:"Japón a 30 años",JGB40:"Japón a 40 años"};
+const BN={Credito:"Crédito",Energia:"Energía",Dolar:"Dólar",Japon:"Japón"};
+const fNom=r=>esc(FN[r.id]||r.desc);
+const fNiv=r=>r.unidad==="pct"?nf(r.nivel)+"%":r.unidad==="pb"?nf(r.nivel,0)+" pb":r.unidad==="mm_usd"?usd(r.nivel*1e6,2):r.unidad==="bn_usd"?usd(r.nivel*1e9,Math.abs(r.nivel)>=1000?2:1):nf(r.nivel,Math.abs(r.nivel)>=1000?0:2);
+const fCam=r=>{const u=r.unidad,c=r.cambio;if(!isN(c))return'<span class="mute">—</span>';const [d,s]=u==="pct"||u==="pb"?[0," pb"]:u==="precio"?[1,"%"]:u==="mm_usd"||u==="bn_usd"?[1," B"]:[2,""];
+  return Math.abs(c)<.5*10**-d?'<span class="mute">igual</span>':inv(r.id,sgn(c,d,s))};
+/* eventos del calendario en español */
+const EVT={"Initial Jobless Claims":"Pedidos de subsidio por desempleo","Continuing Jobless Claims":"Personas que siguen cobrando desempleo","Jobless Claims 4-Week Avg.":"Pedidos de desempleo, promedio de 4 semanas","Chicago PMI":"Actividad de Chicago (PMI)","CB Consumer Confidence":"Confianza del consumidor","Crude Oil Inventories":"Inventarios de petróleo","Cushing Crude Oil Inventories":"Inventarios de petróleo en Cushing","API Weekly Crude Oil Stock":"Inventarios de petróleo (API)","Crude Oil Imports":"Importaciones de petróleo","Gasoline Inventories":"Inventarios de nafta","Gasoline Production":"Producción de nafta","Distillate Fuel Production":"Producción de gasoil","EIA Weekly Distillates Stocks":"Inventarios de gasoil","Heating Oil Stockpiles":"Inventarios de combustible para calefacción","EIA Refinery Crude Runs":"Petróleo procesado en refinerías","EIA Weekly Refinery Utilization Rates":"Uso de las refinerías","Natural Gas Storage":"Inventarios de gas natural",
+  "Goods Trade Balance":"Balanza comercial de bienes","Trade Balance":"Balanza comercial","Adjusted Trade Balance":"Balanza comercial ajustada","Exports":"Exportaciones","Imports":"Importaciones","House Price Index":"Precios de las viviendas","Wholesale Inventories":"Inventarios mayoristas","Retail Inventories Ex Auto":"Inventarios minoristas sin autos","Redbook":"Ventas minoristas semanales (Redbook)","Retail Sales":"Ventas minoristas","Retail Sales m/m":"Ventas minoristas, mensual","Core Retail Sales m/m":"Ventas minoristas sin autos, mensual","Fed's Balance Sheet":"Balance de la Fed","Reserve Balances with Federal Reserve Banks":"Reservas de los bancos en la Fed","Nonfarm Payrolls":"Empleo no agrícola","Non-Farm Employment Change":"Empleo no agrícola","Unemployment Rate":"Desempleo","Average Hourly Earnings m/m":"Salario por hora, mensual","JOLTS Job Openings":"Puestos vacantes (JOLTS)","ADP Non-Farm Employment Change":"Empleo privado (ADP)",
+  "CPI":"Inflación minorista (IPC)","CPI m/m":"Inflación minorista, mensual","CPI y/y":"Inflación minorista, interanual","Core CPI":"Inflación minorista núcleo","Core CPI m/m":"Inflación núcleo, mensual","PPI":"Inflación mayorista","PPI m/m":"Inflación mayorista, mensual","Core PPI":"Inflación mayorista núcleo","Core PPI m/m":"Inflación mayorista núcleo, mensual","Core PCE Price Index m/m":"Inflación PCE núcleo, mensual","Final GDP q/q":"PBI, dato final","Final GDP Price Index q/q":"Precios del PBI, dato final","ISM Manufacturing PMI":"Industria (ISM)","ISM Services PMI":"Servicios (ISM)","FOMC Meeting Minutes":"Minutas de la Fed","Industrial Production":"Producción industrial","Industrial Production forecast 1m ahead":"Producción industrial prevista a 1 mes","Industrial Production forecast 2m ahead":"Producción industrial prevista a 2 meses","Dallas Fed Mfg Business Index":"Industria de Texas (Fed de Dallas)","Dallas Fed Services Revenues":"Ingresos de servicios en Texas","Texas Services Sector Outlook":"Servicios de Texas","NY Empire State Manufacturing Index":"Industria de Nueva York","Philly Fed Manufacturing Index":"Industria de Filadelfia","Revised UoM Consumer Sentiment":"Ánimo del consumidor (Michigan), revisado","S&P/CS HPI Composite - 20 n.s.a.":"Viviendas en 20 ciudades","S&P/CS HPI Composite - 20 s.a.":"Viviendas en 20 ciudades, desestacionalizado","TIC Net Long-Term Transactions including Swaps":"Compras extranjeras de activos de EE. UU.","U.S. Baker Hughes Oil Rig Count":"Perforadoras de petróleo activas","U.S. Baker Hughes Total Rig Count":"Perforadoras activas, total",
+  "Main Refinancing Rate":"Tasa del Banco Central Europeo","M3 Money Supply":"Cantidad de dinero (M3)","Private Sector Loans":"Préstamos al sector privado","Loans to Non Financial Corporations":"Préstamos a empresas","Spanish CPI":"Inflación de España","Spanish HICP":"Inflación armonizada de España","Spanish Retail Sales":"Ventas minoristas de España","Spanish Consumer Confidence":"Confianza del consumidor de España","Spanish Current account":"Cuenta corriente de España","Italian Business Confidence":"Confianza empresarial de Italia","Italian Consumer Confidence":"Confianza del consumidor de Italia","France Jobseekers Total":"Desempleados en Francia","French Flash Manufacturing PMI":"Industria de Francia (PMI), preliminar","French Flash Services PMI":"Servicios de Francia (PMI), preliminar","German Flash Manufacturing PMI":"Industria de Alemania (PMI), preliminar","German Flash Services PMI":"Servicios de Alemania (PMI), preliminar","BOJ Policy Rate":"Tasa del Banco de Japón","Tokyo CPI":"Inflación de Tokio","Tokyo Core CPI":"Inflación núcleo de Tokio","Tokyo Core CPI y/y":"Inflación núcleo de Tokio, interanual","CPI Tokyo Ex Food & Energy":"Inflación de Tokio sin alimentos ni energía","CPI Tokyo Ex Food and Energy":"Inflación de Tokio sin alimentos ni energía","Core Machinery Orders":"Pedidos de maquinaria","Jobs/applications ratio":"Puestos por cada persona que busca trabajo","Large Scale Retail Sales":"Ventas de grandes tiendas","Large Retailers' Sales":"Ventas de grandes tiendas","S&P Global Manufacturing PMI":"Industria (PMI de S&P)"};
+const EVC={Aluminium:"aluminio",Copper:"cobre",Corn:"maíz","Crude Oil":"petróleo",Gold:"oro","Nasdaq 100":"Nasdaq 100","Natural Gas":"gas natural","S&P 500":"S&P 500",Silver:"plata",Soybeans:"soja",Wheat:"trigo",EUR:"euro",JPY:"yen",GBP:"libra"};
+const evt=s=>{s=String(s||"");if(EVT[s])return EVT[s];let m=/^CFTC (.+) speculative net positions$/.exec(s);if(m)return`Apuesta neta de especuladores: ${EVC[m[1]]||m[1]}`;
+  m=/^(\d+)-(Year|Month|Week) (Note|Bill|Bond) Auction$/.exec(s);if(m)return`Subasta del Tesoro a ${m[1]} ${{Year:"años",Month:"meses",Week:"semanas"}[m[2]]}`;return s};
+const evH=s=>{const e=evt(s);return e===s?esc(s):`<span title="${esc(s)}">${esc(e)}</span>`};
+const BLSN={CES0000000001:"Empleo no agrícola, miles",LNS14000000:"Desempleo, %",CUSR0000SA0:"IPC",CUSR0000SA0L1E:"IPC núcleo",CUUR0000SA0:"IPC sin desestacionalizar",CUUR0000SA0L1E:"IPC núcleo sin desestacionalizar",WPSFD4:"Precios mayoristas",WPSFD49116:"Precios mayoristas núcleo",WPUFD4:"Precios mayoristas sin desestacionalizar",WPUFD49116:"Mayoristas núcleo sin desestacionalizar"};
+/* glosario: término → explicación en una o dos frases */
+const GLO={"OAS":"Lo que una empresa paga de más que el Tesoro para conseguir plata. Si sube, prestarle se ve más riesgoso.","HY":"High yield: deuda de empresas con más riesgo de no pagar. Por eso paga más interés.","IG":"Investment grade: deuda de empresas sólidas, con poco riesgo de no pagar.","BB":"La mejor nota dentro de las empresas riesgosas.","CCC":"La nota de las empresas más débiles. Son las primeras en sufrir cuando falta plata.",
+  "MRI":"Indicador propio del War Room. Resume si la economía crece, pierde ritmo o se achica. Negativo: pierde fuerza.","FCI":"Indicador propio del War Room. Mide qué tan fácil es conseguir dinero. Cuando baja, es más difícil o más caro.","NFCI":"Índice de la Fed de Chicago. Sobre cero, conseguir dinero es más difícil que lo habitual; bajo cero, más fácil.","Estrés financiero":"Índice de la Fed de St. Louis. Cero es normal; cuanto más alto, más nervios en los mercados.",
+  "pb":"Punto básico: una centésima de punto. 25 pb es 0,25%.","z":"Cuán grande es el cambio frente a lo habitual. Más de 2 o menos de −2 es un movimiento fuera de lo común.","VIX":"Cuánto movimiento esperan las acciones de EE. UU. en el próximo mes. Sube cuando hay miedo.","VVIX":"Cuánto se espera que se mueva el propio VIX.","VXN":"Como el VIX, pero del Nasdaq 100.","RVX":"Como el VIX, pero de empresas chicas.","VXD":"Como el VIX, pero del Dow Jones.","MOVE":"Como el VIX, pero de los bonos del Tesoro.","OVX":"Como el VIX, pero del petróleo.","GVZ":"Como el VIX, pero del oro.","DVOL":"Como el VIX, pero de Bitcoin o Ethereum.","SKEW":"Cuánto se paga por cubrirse de una caída muy fuerte. Más alto, más demanda de protección.","CPC":"Relación entre opciones de venta y de compra. Sobre 1, hay más gente cubriéndose que apostando a la suba.","DXY":"El dólar contra seis monedas importantes. Si sube, el dólar se fortalece.",
+  "SOFR":"Lo que cuesta pedir dólares prestados por una noche dejando bonos del Tesoro en garantía.","EFFR":"La tasa a la que los bancos se prestan de un día para otro. Es la que maneja la Fed.","Repo inverso":"Plata que los fondos dejan estacionada en la Fed por una noche.","TGA":"La cuenta corriente del Tesoro en la Fed. Cuando se llena, sale plata del mercado.","Liquidez neta":"Balance de la Fed menos la caja del Tesoro y el repo inverso. Aproxima la plata que circula en los mercados.","Prima por plazo":"Lo que se pide de más por prestar a 10 años en lugar de renovar a corto plazo.","Tasa real":"La tasa menos la inflación esperada: lo que se gana de verdad.","Curva":"Diferencia entre la tasa larga y la corta. Negativa suele anticipar problemas.","JGB":"Bono del gobierno de Japón.",
+  "OI":"Interés abierto: el valor de los contratos que siguen abiertos. Si sube, entra más gente a apostar.","Funding":"Lo que pagan los que apuestan a la suba a los que apuestan a la baja, o al revés si es negativo.","Long/short":"Cuántas posiciones apuestan a la suba (long) y cuántas a la baja (short).","longs":"Posiciones que ganan si el precio sube.","shorts":"Posiciones que ganan si el precio baja.","Liq.":"Liquidación: la plataforma cierra a la fuerza una posición que ya no cubre sus pérdidas.","Coinbase premium":"Cuánto más caro se paga Bitcoin en Coinbase, donde compra EE. UU. Negativo: ese público compra poco.","CVD":"Compras menos ventas hechas con apuro, acumuladas. Positivo: compran con más fuerza.","Taker buy":"Parte del volumen que compró al precio del momento, sin esperar. Sobre 50%, domina la compra.","Spot":"Compra al contado: te llevás el activo, sin contrato.","Dominancia":"Parte del valor de todas las criptomonedas que es de Bitcoin.","Alt season":"De 0 a 100: cuántas monedas le ganan a Bitcoin. Sobre 75, temporada de las demás.","Miedo / codicia":"Ánimo del mercado cripto de 0 (miedo extremo) a 100 (codicia extrema).","RSI":"Velocidad del precio de 0 a 100. Bajo 30, cayó muy rápido; sobre 70, subió muy rápido.",
+  "ETF":"Fondo que cotiza en la bolsa como una acción.","AUM":"Plata total que administra un fondo.","COT":"Informe semanal del regulador de EE. UU. con las posiciones de los grandes operadores de futuros.","Leveraged funds":"Fondos de cobertura, que operan con deuda.","Asset managers":"Administradoras grandes, como fondos de pensión.","calls":"Opciones de compra: apuestan a la suba.","puts":"Opciones de venta: apuestan a la baja o cubren una caída.","Ballenas":"Direcciones con 1.000 bitcoins o más.",
+  "Kalshi":"Plataforma de EE. UU. donde se apuesta sobre hechos futuros. El precio se lee como probabilidad.","Polymarket":"Plataforma de apuestas sobre hechos futuros que funciona con criptomonedas.","EPS":"Ganancia de la empresa dividida por su cantidad de acciones.","PMI":"Encuesta a empresas. Sobre 50, la actividad crece; bajo 50, se achica.","Consenso":"El promedio de lo que esperaban los analistas.","Vol/Prom":"Volumen de hoy contra su promedio. 2× es el doble de lo normal.","Beta 1A":"Cuánto se mueve el activo cuando el mercado se mueve 1%."};
+const GLK=Object.keys(GLO).sort((a,b)=>b.length-a.length),GLL=Object.fromEntries(GLK.map(k=>[k.toLowerCase(),k]));
+const GLR=new RegExp("(?<![\\p{L}\\d_/])("+GLK.map(k=>k.replace(/[.*+?^${}()|[\]\\/]/g,"\\$&")).join("|")+")(?![\\p{L}\\d_])","u"),GLI=new RegExp(GLR.source,"iu");
+/* marca la primera aparición de cada término por ventana */
+function gloss(body){const ya=new Set(),ns=[],w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(p&&n.data.trim()&&!p.closest("a,button,svg,select,[data-sym],[data-open],.ev,.chips,.doc-toc,.gls,.lbl,td.num,.cr .c")&&p.closest(".k,.h,th,td,.fs,.note,.prd-note,.q,.s,.doc,.cr,.crv-l"))ns.push(n)}
+  for(let n of ns){for(let i=0;i<4&&n;i++){const et=n.parentElement.closest(".k,.h,th"),m=(et?GLI:GLR).exec(n.data);if(!m)break;const k=GLL[m[1].toLowerCase()];
+    const r2=n.splitText(m.index),r3=r2.splitText(m[1].length);if(k&&!ya.has(k)){ya.add(k);const b=document.createElement("button");b.className="gl";b.dataset.gl=k;b.title=GLO[k];b.textContent=r2.data;r2.replaceWith(b)}n=r3}}}
+function glOpen(k,el){const g=$("#glo");g.innerHTML=`<div><b>${esc(k)}</b><button aria-label="Cerrar" data-glx>✕</button></div><p>${esc(GLO[k])}</p>`;g.classList.add("on");
+  const q=el?el.getBoundingClientRect():{left:innerWidth/2-170,bottom:110,top:110},W=g.offsetWidth,Hh=g.offsetHeight;g.style.left=Math.max(10,Math.min(innerWidth-W-10,q.left-10))+"px";g.style.top=(q.bottom+Hh+14>innerHeight?Math.max(10,q.top-Hh-8):q.bottom+8)+"px"}
+const glClose=()=>$("#glo").classList.remove("on");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-gl]");if(b){e.stopPropagation();e.preventDefault();return glOpen(b.dataset.gl,b)}if(e.target.closest("[data-glx]")||!e.target.closest("#glo"))glClose()},true);
+document.addEventListener("scroll",glClose,true);
+/* una frase por ventana, calculada con los datos del corte. Si falta el dato, no aparece */
+const mAbs=v=>nf(Math.abs(v),0),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const etfSerie=()=>{const o={};(HI.cg.etf_ultimo_dia||[]).forEach((d,i)=>{const v=HI.cg.etf_flujo_ultimo_dia_btc[i];if(d&&isN(v))o[String(d).slice(0,10)]=v});return Object.keys(o).sort().map(k=>[k,o[k]])};
+const FRASE={
+  SEM(){const f=D.regimen?.fci,g=D.regimen?.mri?.regimen,a={SLOWDOWN:"La economía pierde ritmo",CONTRACTION:"La economía se achica",RECESSION:"La economía está en recesión",NEUTRAL:"La economía no muestra un rumbo claro",EXPANSION:"La economía crece",RECOVERY:"La economía se recupera"}[String(g||"").toUpperCase()];
+    const b=isN(f?.pct)?f.pct<=25?"conseguir dinero está más difícil que la mayor parte del tiempo":f.pct>=75?"conseguir dinero está más fácil que la mayor parte del tiempo":"conseguir dinero está en un punto intermedio":"";return a?a+(b?" y "+b:"")+".":b?cap(b)+".":""},
+  MOV(){const x=DO.raros[0];if(!x)return"";const n={US10Y:"la tasa del Tesoro a 10 años",DXY:"el dólar",SP500:"el S&P 500",ORO:"el oro",BTC:"Bitcoin",VIX:"el VIX"}[x.k]||x.n;
+    return x.veces/x.dias>=.25?"Fue un día normal: ninguno de los activos principales se movió de forma poco común.":`Lo más raro de hoy fue ${n}: ${x.h>0?"una suba":"una baja"} así ${x.veces===1?"no había pasado en 12 meses":`aparece 1 de cada ${Math.round(x.dias/x.veces)} días`}.`},
+  CRX(){const z=zona("BTC",CGm.btc_precio),g=CGm.fear_greed;return z?`Bitcoin está ${z.t}${isN(g)?` y el ánimo es de ${g<=25?"miedo extremo":g<45?"miedo":g<=55?"calma":g<75?"codicia":"codicia extrema"}`:""}.`:""},
+  MAC(){const z=FR.map(s=>zona(s.id==="CBBTCUSD"?"BTC":s.id)).filter(Boolean);if(z.length<10)return"";const a=z.filter(x=>x.p>=.8).length,b=z.filter(x=>x.p<=.2).length;return`De ${z.length} series, ${a} están cerca de su máximo de 12 meses y ${b} cerca de su mínimo.`},
+  CRV(){const c=D.curvas?.us,i=c?.plazos?.indexOf("10Y");if(!c?.sem||!(i>=0))return"";const v=c.sem.pb[i],n=c.sem.pb.filter(x=>Math.sign(x)===Math.sign(v)).length;
+    return Math.abs(v)<3?`El Tesoro a 10 años casi no se movió en la semana: rinde ${nf(c.hoy[i])}%.`:`En una semana el Tesoro a 10 años ${v>0?"subió":"bajó"} ${mAbs(v)} pb, hasta ${nf(c.hoy[i])}%. ${n===c.plazos.length?`También ${v>0?"subieron":"bajaron"} los demás plazos.`:`${v>0?"Subieron":"Bajaron"} ${n} de ${c.plazos.length} plazos.`}`},
+  CAL(){const p=D.calendario?.proximos||[];if(p.length)return`Lo próximo: ${esc(evt(p[0].evento).replace(/^./,x=>x.toLowerCase()))}, ${esc(p[0].cuando)}.`;return""},
+  DER(){const l=CGm.long_short_global,o=CGm.oi_total_24h_pct,c=CGm.coinbase_racha_negativa_dias,L=isN(l)?l:parseFloat(l);let s="";
+    if(isN(o))s+=`Las apuestas abiertas ${Math.abs(o)<1?"casi no cambiaron":o>0?`crecieron ${nf(o,1)}%`:`bajaron ${nf(-o,1)}%`} en 24 horas${isN(L)?Math.abs(L-50)<2?" y están parejas entre suba y baja":` y ${nf(Math.max(L,100-L),0)}% apuesta a la ${L>50?"suba":"baja"}`:""}.`;
+    if(isN(c)&&c>=5)s+=` En Coinbase, Bitcoin se paga más barato que en el resto hace ${nf(c,0)} días: EE. UU. compra poco.`;return s.trim()},
+  LIQ(){const v=CGl.liq_24h_total,l=CGl.liq_24h_long_pct;return isN(v)?`En 24 horas se cerraron a la fuerza ${usd(v,0)} en posiciones${isN(l)?`; ${nf(Math.max(l,100-l),0)}% apostaba a la ${l>50?"suba":"baja"}`:""}.`:""},
+  FLW(){const g=k=>{const f=CGf[`cvd_${k}_futuros`],s=CGf[`cvd_${k}_spot`],d=String(CGf[`cvd_${k}_ventana`]||"").slice(0,10);return isN(f)&&isN(s)&&/^\d{4}/.test(d)?{d,s:f>0&&s>0?1:f<0&&s<0?-1:0}:null},a=g("1h"),b=g("4h"),T={1:"domina la compra","-1":"domina la venta",0:"compra y venta están repartidas"};
+    return a?`Desde el ${dd(a.d)} ${T[a.s]}${b?b.s===a.s?`, igual que desde el ${dd(b.d)}`:`; desde el ${dd(b.d)}, ${T[b.s].replace("domina ","")}`:""}.`:""},
+  RDR(){const t_=(D.radar?.top||[]).filter(x=>isN(x.cambio_24h_pct));return t_.length?`En 24 horas suben ${t_.filter(x=>x.cambio_24h_pct>0).length} de las ${t_.length} monedas más grandes; en 30 días, ${t_.filter(x=>x.cambio_30d_pct>0).length}.`:""},
+  ONC(){const v=CGo.oc_addresses_in_profit_pct,p=CGo.oc_addresses_in_profit_percentil_4y;return isN(v)?`${nf(v,0)}% de las direcciones de Bitcoin está en ganancia${isN(p)?p<=50?`: menos que en ${nf(100-p,0)}% de los días de los últimos 4 años`:`: más que en ${nf(p,0)}% de los días de los últimos 4 años`:""}.`:""},
+  INS(){const e=etfSerie();if(e.length<6)return"";const s=a=>a.reduce((t,x)=>t+x[1],0),T=s(e),u=s(e.slice(-5)),v=x=>x<0?"salieron":"entraron";return`De los ETF de Bitcoin ${v(T)} ${mAbs(T)} BTC netos desde el ${dd(e[0][0])}. En las últimas 5 ruedas ${v(u)} ${mAbs(u)}.`},
+  CRD(){const R=["BAMLC0A0CM","BAMLH0A1HYBB","BAMLH0A2HYB","BAMLH0A0HYM2","BAMLH0A3HYC"].map(fs).filter(Boolean),su=R.filter(r=>r.cambio>.05).length,ba=R.filter(r=>r.cambio<-.05).length,z=zona("BAMLH0A0HYM2");
+    return R.length?`El ${dd(R[0].fecha_obs)} el crédito ${su>ba?`se encareció en ${su} de ${R.length} grupos`:ba>su?`se abarató en ${ba} de ${R.length} grupos`:"quedó casi igual"}.${z?` El HY está ${z.t.replace(" de 12 meses","")}.`:""}`:""},
+  VOL(){const s=SYM.VIX,z=s&&zona("VIX",parseFloat(s.last));return z?`El VIX está ${z.t}: ${z.p<.4?"las acciones esperan poca agitación":z.p<=.6?"las acciones esperan una agitación intermedia":"las acciones esperan mucha agitación"}.`:""},
+  PRD(){const S=D.prediccion?.senda_fed;if(!S?.length)return"";const a=S[0],z=S[S.length-1],pr=(k,p)=>{const v=[k,p].filter(isN);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+    const su=pr((a.k?.hike25||0)+(a.k?.hike50plus||0),a.p?(a.p.hike25||0)+(a.p.hike50plus||0):null),ba=pr((a.k?.cut25||0)+(a.k?.cut50plus||0),a.p?(a.p.cut25||0)+(a.p.cut50plus||0):null),ac=pr(z.ak,z.ap),q=su>=ba?["suba",su]:["baja",ba];
+    return isN(ac)?`Para ${prL(a.reunion)} el mercado le da ${nf(q[1],0)}% a una ${q[0]} de la Fed. Hasta ${prL(z.reunion)} espera ${mAbs(ac)} pb ${ac>=0?"más":"menos"}.`:""},
+  EST(){const F=D.estrechos?.filas||[],o=F.find(x=>x.nombre==="Ormuz")?.total,n=F.filter(x=>x.total?.vs_media<=-20).length;return F.length?`${n} de ${F.length} pasos tienen mucho menos tránsito que lo habitual.${isN(o?.d7)?` Por Ormuz pasan ${nf(o.d7,1)} barcos por día, ${mAbs(o.vs_media)}% ${o.vs_media<0?"menos":"más"}.`:""}`:""},
+  MET(){const g=new Set(MET.grupos_acciones||[]),a=MET.simbolos.filter(s=>g.has(s.grupo)&&isN(s.chg));return a.length?`Suben ${a.filter(s=>s.chg>0).length} de ${a.length} acciones y ETF de la lista.`:""},
+  DES(){return GLO[LINK.sym]||""}
+};
+const prL=r=>{const m=/^(\d{4})-(\d{2})/.exec(r||"");return m?["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][+m[2]-1]:esc(r)};
+function frase(code){try{const s=FRASE[code]?.();return s?`<p class="fs">${s}</p>`:""}catch(e){console.warn("frase",code,e);return""}}
+
 /* SEM · veredicto del día */
 mod("SEM","Semáforo y régimen",["informe","regimen"],"Apertura","Veredicto del informe + MRI + FCI",()=>{
   const s=D.informe?.semaforo,r=D.regimen?.mri,f=D.regimen?.fci;let h="";
   if(s)h+=`<div class="verd"><div class="lamp" style="background:${SEMC[s.color]};color:${SEMC[s.color]}"><span style="color:#000">${esc(s.vector||"")}</span></div>
     <div><div class="lbl" style="color:${SEMC[s.color]}">${esc(s.etiqueta)}</div><div class="sub">Vector ${esc(s.vector||"—")} · corte ${dd(D.meta.corte)} · ${ev("LEC","lectura")}</div></div></div>`;
   else h+=missing("informe");
-  h+=semLinea()+`<div class="kpis"${DO.sem.length>1?' style="margin-top:12px"':""}>`;
+  h+=semLinea()+`<!--fs--><div class="kpis">`;
   if(r){const m=/^\s*(\S+)\s*→\s*\S+\s+hace\s+(\d+)\s*W/.exec(r.desde||"");
     h+=kpi("MRI · régimen",esc(r.regimen),m?`antes ${esc(m[1])} · ${m[2]} sem.`:esc(r.desde||""),"neg")+kpi("MRI · score",sgn(r.score,1),serie(HI.mri.map(x=>x?.score)).length>1?spark(HI.mri.map(x=>x?.score),110,16):"")}
   if(f){h+=kpi("FCI",sgn(f.nivel,2)+" "+esc(f.dir),`percentil ${f.pct}${f.regimen?" · "+esc(f.regimen):""}`)
@@ -440,10 +530,10 @@ function movInusuales(){const rs=MET.simbolos.map(s=>({s,q:pctDia(s.sym)})).filt
 mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día y movimientos inusuales de la watchlist",()=>{
   const rows=FR.filter(s=>isN(s.z)&&Math.abs(s.z)>=1.5).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
   if(!FR.length)return raros()+missing("fred")+movInusuales();if(!rows.length)return raros()+`<div class="empty">Sin movimientos fuera de ruido.</div>`+movInusuales();
-  return raros()+(DO.raros.length?H("Series oficiales con más movimiento"):"")+table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
-    {h:"Cambio",n:1,f:r=>camb(r)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
+  return raros()+(DO.raros.length?H("Series oficiales con más movimiento"):"")+table([{h:"Serie",f:r=>fNom(r)},{h:"Nivel",n:1,f:r=>fNiv(r)},
+    {h:"Cambio",n:1,f:r=>fCam(r)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
       return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${inv(r.id,z>=0?"var(--pos)":"var(--neg)")}"></i></div><b>${nf(r.z,1)}</b></div>`}},
-    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)+movInusuales()});
+    {h:"Dato",f:r=>dd(r.fecha_obs)}],rows)+movInusuales()});
 
 /* MES · contexto del mes (calculado) */
 const REGC={NEUTRAL:"var(--dim)",SLOWDOWN:"var(--warn)",CONTRACTION:"var(--neg)",CONTRACCIÓN:"var(--neg)",RECESSION:"var(--neg)",EXPANSION:"var(--pos)",EXPANSIÓN:"var(--pos)",RECOVERY:"var(--sig)"};
@@ -457,9 +547,6 @@ mod("MES","Contexto del mes",["metricas","cg_mercado","regimen"],"Apertura","Nar
     <div class="strip-l"><span>${dd(fs[0])}</span><span><span style="color:var(--dim)">■</span> neutral &nbsp;<span class="warn">■</span> slowdown &nbsp;<span class="neg">■</span> contracción · franja fina: semáforo</span><span>${dd(fs[n-1])}</span></div>`;
   const cards=[["BTC",HI.cg.btc_precio,"CoinGlass"],["SPY",HI.sym.SPY],["QQQ",HI.sym.QQQ],["IWM",HI.sym.IWM],["US10Y",HI.sym.US10Y],["DXY",HI.sym.DXY],["XAUUSD",HI.sym.XAUUSD],["CL1!",HI.sym["CL1!"]],["VIX",HI.sym.VIX],["HYG",HI.sym.HYG],["Miedo/codicia",HI.cg.fear_greed],["FCI",HI.fci]].filter(c=>serie(c[1]).length>1);
   h+=H("Series de la ventana")+`<div class="mini">${cards.map(([k,vs])=>{const c=chgP(vs),l=serie(vs).pop()[1];return`<div class="click" data-sym="${esc(k)}" style="cursor:pointer"><div class="k"><b>${esc(k)}</b><span>${k==="FCI"||k==="Miedo/codicia"||k==="US10Y"?nf(l,2):inv(k,pct(c,1))}</span></div>${inv(k,spark(vs,150,30)).replace('width="150"','width="100%"')}</div>`}).join("")}</div>`;
-  const etf={};HI.cg.etf_ultimo_dia.forEach((d,i)=>{const v=HI.cg.etf_flujo_ultimo_dia_btc[i];if(d&&isN(v))etf[String(d).slice(0,10)]=v});
-  const ek=Object.keys(etf).sort();if(ek.length>2){const mx=Math.max(...ek.map(k=>Math.abs(etf[k])));
-    h+=H("Flujo neto ETF BTC por día publicado")+`<div style="display:flex;align-items:center;gap:2px;height:80px">${ek.map(k=>{const v=etf[k],hh=Math.abs(v)/mx*38;return`<div title="${dd(k)} · ${nf(v,0)} BTC" style="flex:1;height:80px;position:relative"><i style="position:absolute;left:0;right:0;${v>=0?`bottom:40px`:`top:40px`};height:${hh}px;background:${v>=0?"var(--pos)":"var(--neg)"}"></i></div>`}).join("")}</div><div class="strip-l"><span>${dd(ek[0])}</span><span>${dd(ek[ek.length-1])}</span></div>`}
   if(M_.peores?.length)h+=H("Extremos de la watchlist en la ventana")+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">`+
     [["Peores",M_.peores],["Mejores",M_.mejores]].map(([t,a])=>`<div><div class="mute" style="font-size:11px;margin-bottom:4px">${t}</div>${a.map(([s_,c])=>`<div class="click" data-sym="${esc(s_)}" style="display:flex;justify-content:space-between;cursor:pointer;border-bottom:1px solid var(--line);padding:2px 0"><b>${esc(s_)}</b>${pct(c,1)}</div>`).join("")}</div>`).join("")+`</div>`;
   return h});
@@ -474,13 +561,13 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
     const v=r.sorpresa/({K:1000,M:1000000,B:1000000000}[u]||1);
     return `${v>0?"+":""}${nf(v,Math.abs(v)<10?1:0)}${u==="pp"?" pp":u||""}`};
   const sub=t=>`<div class="mute" style="font-size:11px">${t}</div>`,hora=r=>esc((r.hora_ba||"—").replace(/^\d\d\/\d\d /,""));
-  const nom=r=>`${esc(r.evento)}${r.variante?" "+esc(r.variante):""}${sub(esc(r.pais)+(r.requiere_desambiguacion?" · variante sin identificar":"")+
+  const nom=r=>`${evH(r.evento)}${r.variante?" "+esc(r.variante):""}${sub(esc(r.pais)+(r.requiere_desambiguacion?" · la fuente no aclara si es mensual o anual":"")+
       (r.verificacion==="COTEJADO_BLS"?` · <a href="${esc(r.fuente_primaria_url)}" target="_blank" rel="noopener">cotejado con BLS</a>`:""))}${r.veredicto?sub(`<b>${esc(r.veredicto)}</b> · ${esc(r.justificacion||"")}`):""}`;
   let h=H("Próximo · hora de Buenos Aires")+(prox.length?table([{h:"Cuándo",f:r=>`<b>${esc(r.cuando)}</b>`},
-      {h:"Evento",f:r=>`${esc(r.evento)}${sub(`${esc(r.pais)} · importancia ${esc(r.importancia)}`)}`},
+      {h:"Evento",f:r=>`${evH(r.evento)}${sub(`${esc(r.pais)} · importancia ${esc(r.importancia)}`)}`},
       {h:"Consenso",n:1,f:r=>esc(r.consenso||"—")},{h:"Anterior",n:1,f:r=>esc(r.anterior||"—")}],prox):`<div class="empty">Sin eventos de importancia en lo que queda de la semana.</div>`)+
     (fer.length?`<div class="note">Wall Street no abre: ${fer.map(dd).join(", ")}.</div>`:"");
-  if(C.sin_valor?.length)h+=`<div class="note">Ya salieron y su valor entra con la próxima captura: ${C.sin_valor.map(r=>`${esc(r.evento)} (${dd(r.fecha_ny)}, consenso ${esc(r.consenso||"—")})`).join(" · ")}.</div>`;
+  if(C.sin_valor?.length)h+=`<div class="note">Ya salieron y su valor entra con la próxima captura: ${C.sin_valor.map(r=>`${evH(r.evento)} (${dd(r.fecha_ny)}, consenso ${esc(r.consenso||"—")})`).join(" · ")}.</div>`;
   for(const d of dias){const del=pubs.filter(r=>r.fecha===d),con=del.filter(r=>r.consenso),sin=del.filter(r=>!r.consenso);
     h+=H(`Publicado el ${dd(d)}`);
     if(con.length)h+=table([{h:"Hora",f:r=>`<span class="mute">${hora(r)}</span>`},{h:"Evento",f:nom},{h:"Dato",n:1,f:r=>`<b>${esc(r.publicado||"—")}</b>`},
@@ -489,19 +576,18 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
       {h:"Dato",n:1,f:r=>`<b>${esc(r.publicado||"—")}</b>`},{h:"Anterior",n:1,f:r=>esc(r.anterior||"—")}],sin)}
   if(!dias.length)h+=H("Publicado")+`<div class="empty">Sin publicaciones capturadas en los últimos días.</div>`;
   const reac=(D.eventos_verificados?.eventos||[]).filter(e=>e.clave?.[1]==="EE. UU."&&Object.values(e.reaccion_mercado||{}).some(x=>Object.values(x||{}).some(Boolean)));
-  if(reac.length)h+=H("Reacción de BTC tras la publicación")+table([{h:"Evento",f:r=>`${esc(r.clave?.[2]||"—")}${sub(dd(r.clave?.[0]))}`},
+  if(reac.length)h+=H("Reacción de BTC tras la publicación")+table([{h:"Evento",f:r=>`${evH(r.clave?.[2]||"—")}${sub(dd(r.clave?.[0]))}`},
     ...["15m","1h","24h"].map(w=>({h:w,n:1,f:r=>{const v=r.reaccion_mercado?.BTC?.[w];return v?sgn(v.cambio,2,"%"):"—"}}))],reac.slice(-12).reverse());
   const bls=mr.bls_observaciones||[];
   if(bls.length){
     const recientes=new Map();
     for(const r of bls){const p=recientes.get(r.serie);if(!p||r.periodo>=p.periodo)recientes.set(r.serie,r)}
     const cambios=bls.filter(r=>r.estado==="Cambio oficial observado");
-    h+=H("Series oficiales BLS · última observación por serie")+
-      table([{h:"Serie",f:r=>`<a href="${esc(r.fuente_url)}" target="_blank" rel="noopener">${esc(r.serie)}</a>`},
-        {h:"Período",f:r=>esc(r.periodo)},{h:"Valor",n:1,f:r=>esc(r.valor)},
-        {h:"Estado",f:r=>esc(r.estado)}],Array.from(recientes.values()).sort((a,b)=>a.serie.localeCompare(b.serie)));
+    h+=H("Empleo y precios · último dato oficial (BLS)")+
+      table([{h:"Serie",f:r=>`<a href="${esc(r.fuente_url)}" target="_blank" rel="noopener" style="white-space:normal">${esc(BLSN[r.serie]||r.serie)}</a>`},
+        {h:"Período",f:r=>esc(r.periodo)},{h:"Valor",n:1,f:r=>isFinite(+r.valor)?nf(+r.valor,/^CES/.test(r.serie)?0:1):esc(r.valor)}],Array.from(recientes.values()).sort((a,b)=>a.serie.localeCompare(b.serie)));
     if(cambios.length)h+=H(`Cambios oficiales observados · ${cambios.length}`)+
-      table([{h:"Observado UTC",f:r=>esc(r.observado_utc)},{h:"Serie",f:r=>esc(r.serie)},
+      table([{h:"Visto",f:r=>dd(r.observado_utc)},{h:"Serie",f:r=>esc(BLSN[r.serie]||r.serie)},
         {h:"Período",f:r=>esc(r.periodo)},{h:"Antes",n:1,f:r=>esc(r.valor_previo||"-")},
         {h:"Después",n:1,f:r=>esc(r.valor)}],cambios.slice(-20).reverse());
   }
@@ -510,13 +596,13 @@ mod("CAL","Calendario",["calendario"],"Macro","Publicados, discursos y dato ofic
   return h});
 
 /* MAC · tablero FRED completo */
-mod("MAC","Macro · FRED",["fred"],"Macro","38 series oficiales por bloque, con z y percentil",()=>{
+mod("MAC","Macro · series oficiales",["fred"],"Macro","38 series oficiales por bloque, con su lugar en 12 meses",()=>{
   if(!FR.length)return missing("fred");const bl=[...new Set(FR.map(s=>s.bloque))];
   const ob=FR.map(s=>s.fecha_obs).filter(Boolean).sort().pop();
-  return`<div class="note">FRED publica cada serie con uno o más días hábiles de rezago: “Obs” es la fecha de mercado del dato. Último dato disponible: ${dd(ob)}.</div>`+bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
-    {h:"Δ",n:1,f:r=>camb(r)},{h:"z",n:1,f:r=>isN(r.z)?inv(r.id,`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`):"—"},
-    {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>`<span class="${r.frescura==="OK"?"":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
-  (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])}</div>`:"")});
+  return bl.map(b=>H(BN[b]||esc(b))+table([{h:"Serie",f:r=>fNom(r)},{h:"Nivel",n:1,f:r=>`<b>${fNiv(r)}</b>`},{h:"Cambio",n:1,f:r=>fCam(r)},
+    {h:"12 meses",f:r=>punto(r.id==="CBBTCUSD"?"BTC":r.id)},{h:"Dato",f:r=>`<span class="${r.frescura==="OK"?"mute":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
+  `<div class="note">Punto: dónde está hoy entre su mínimo y su máximo de 12 meses. Las series oficiales llegan con uno o más días de rezago; el último dato es del ${dd(ob)}.</div>`+
+  (D.fred.correlacion?`<div class="note">Relación entre el Nasdaq y la tasa a 10 años (−1: se mueven al revés; 1: juntos): ${nf(D.fred.correlacion.ventanas?.["20"])} en 20 ruedas · ${nf(D.fred.correlacion.ventanas?.["60"])} en 60 · ${nf(D.fred.correlacion.ventanas?.["252"])} en un año.</div>`:"")});
 
 /* CRV · curvas: hoy contra hace una semana y hace un mes, con las sesiones guardadas */
 function curveSVG(c,pais){const W=360,Hh=140,p=26,n=c.plazos.length,L=[["mes","crv-m"],["sem","crv-s"]].filter(([k])=>c[k]).map(([k,cl])=>[c[k].v,cl]).concat([[c.hoy,"crv-h"]]);
@@ -538,12 +624,11 @@ mod("CRD","Crédito y fondeo",["fred","metricas"],"Riesgo","OAS por calidad, fon
   const ids=["BAMLC0A0CM","BAMLH0A1HYBB","BAMLH0A2HYB","BAMLH0A0HYM2","BAMLH0A3HYC"];
   const rows=ids.map(fs).filter(Boolean);let h="";
   if(rows.length){const QN={BAMLC0A0CM:["IG","empresas sólidas"],BAMLH0A1HYBB:["BB","riesgo medio"],BAMLH0A2HYB:["B","riesgo alto"],BAMLH0A0HYM2:["HY","todo el riesgo alto"],BAMLH0A3HYC:["CCC","las más débiles"]};
-    const su=rows.filter(r=>r.cambio>.05).length,ba=rows.filter(r=>r.cambio<-.05).length;
-    h+=H("Cuánto más pagan las empresas que el Tesoro")+`<div class="note" style="margin:0 0 4px">El ${dd(rows[0].fecha_obs)} el crédito ${su>ba?`se encareció en ${su} de ${rows.length} grupos`:ba>su?`se abarató en ${ba} de ${rows.length} grupos`:"quedó casi igual"}. Punto: último dato, entre el mínimo y el máximo de 12 meses.</div>`+
+    h+=H("Cuánto más pagan las empresas que el Tesoro")+
       rows.map(r=>{const q=QN[r.id],s=Math.abs(r.cambio)<.05;return`<div class="cr"><div class="cr-h"><span><b>${q[0]}</b><span class="q">${q[1]}</span></span><b>${nf(r.nivel)}%</b><span class="c">${s?'<span class="mute">sin cambio</span>':camb(r,0).replace("</span>",` pb · más ${r.cambio>0?"caro":"barato"}</span>`)}</span></div>${rango(r.id)}</div>`}).join("");
-    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">Distancia entre CCC y BB: <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b></div>`}
+    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">Punto: último dato, entre el mínimo y el máximo de 12 meses. Distancia entre CCC y BB: <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b></div>`}
   const fu=["SOFR","EFFR","DFF","RRPONTSYD","WALCL","WTREGEN","NFCI","STLFSI4"].map(fs).filter(Boolean);
-  if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>esc(r.desc)},{h:"Nivel",n:1,f:r=>nf(r.nivel)},{h:"Δ",n:1,f:r=>camb(r)},{h:"z",n:1,f:r=>nf(r.z,1)},{h:"Obs",f:r=>dd(r.fecha_obs)}],fu);
+  if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>fNom(r)},{h:"Nivel",n:1,f:r=>fNiv(r)},{h:"Cambio",n:1,f:r=>fCam(r)},{h:"12 meses",f:r=>punto(r.id)},{h:"Dato",f:r=>`<span class="mute">${dd(r.fecha_obs)}</span>`}],fu);
   const etf=["HYG","LQD","TLT","IEF","SHY"].map(s=>SYM[s]).filter(Boolean);
   if(etf.length)h+=H("ETFs · TradingView")+table([{h:"",f:r=>`<b>${r.sym}</b>`},{h:"Último",n:1,f:r=>esc(r.last)},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"1M",n:1,f:r=>esc(r.perf?.["1M"]||"—")},{h:"Vol/Prom",n:1,f:r=>isN(r.volr)?nf(r.volr,2)+"×":"—"}],etf);
   return h||missing("fred")});
@@ -603,7 +688,7 @@ mod("FLW","Order flow",["cg_flow"],"Cripto","CVD, footprint, libro agregado y mu
   if(!D.cg_flow)return missing("cg_flow");const F=CGf;
   const cvd=["15m","1h","4h"].map(w=>({w,fut:F[`cvd_${w}_futuros`],spot:F[`cvd_${w}_spot`],tb:F[`cvd_${w}_taker_buy_pct`],lec:F[`cvd_${w}_lectura`]}));
   let h=H("CVD · "+esc(F.cvd_mercados_seleccionados||"")+" mercados")+table([{h:"Ventana",f:r=>r.w},{h:"Futuros",n:1,f:r=>isN(r.fut)?sgn(r.fut/1e6,2," M"):"—"},{h:"Spot",n:1,f:r=>isN(r.spot)?sgn(r.spot/1e6,2," M"):"—"},
-    {h:"Taker buy",n:1,f:r=>isN(r.tb)?nf(r.tb,1)+"%":"—"},{h:"Lectura",f:r=>r.lec?esc(r.lec):'<span class="mute">sin ventana válida</span>'}],cvd);
+    {h:"Taker buy",n:1,f:r=>isN(r.tb)?nf(r.tb,1)+"%":"—"},{h:"Lectura",f:r=>r.lec?esc({"Both buying":"compran los dos","Both selling":"venden los dos"}[r.lec]||r.lec):'<span class="mute">sin ventana válida</span>'}],cvd);
   /* desbalance: mediana de las lecturas y, debajo, mínimo a máximo; gris si cruza el cero (sin dirección) */
   const desb=k=>{const u=F[`libro_${k}`],m=F[`libro_${k}_mediana`],a=F[`libro_${k}_min`],b=F[`libro_${k}_max`];if(!isN(m)||!isN(a)||!isN(b))return sgn(u,1,"%");
     return(a<0&&b>0?`<span class="mute">${nf(m,1)}%</span>`:sgn(m,1,"%"))+`<br><span class="mute" style="font-size:11px;white-space:nowrap">${nf(a,1)} a ${nf(b,1)}</span>`};
@@ -636,13 +721,23 @@ mod("ONC","On-chain BTC",["cg_onchain"],"Cripto","Direcciones, ballenas, oferta 
 
 /* contrato de opciones "Deribit BTC-25DEC26-40000-P" → Put $40.000 · vence 25/12/26 */
 function optK(k,c,btc){const s=String(c||"");const m=s.match(/^(\S+)\s+([A-Z]+)-(\d{1,2})([A-Z]{3})(\d{2})-(\d+)-([CP])$/);
+  const u=s.match(/^(\S+)\s+[A-Z]+-(\d{2})(\d{2})(\d{2})-(\d+)-([CP])$/); /* Binance: AAMMDD */
+  if(u)return kpi(k,`${u[6]==="P"?"Put":"Call"} $${nf(+u[5],0)}`,`vence ${u[4]}/${u[3]}/${u[2]} · ${esc(u[1])} · ${nf(btc,0)} BTC`);
   if(!m)return kpi(k,esc(s||"—"),isN(btc)?nf(btc,0)+" BTC":"");
   const ms={JAN:"01",FEB:"02",MAR:"03",APR:"04",MAY:"05",JUN:"06",JUL:"07",AUG:"08",SEP:"09",OCT:"10",NOV:"11",DEC:"12"};
   return kpi(k,`${m[7]==="P"?"Put":"Call"} $${nf(+m[6],0)}`,`vence ${m[3].padStart(2,"0")}/${ms[m[4]]||m[4]}/${m[5]} · ${esc(m[1])} · ${nf(btc,0)} BTC`)}
+/* flujo diario de los ETF de Bitcoin (barras) y acumulado (línea) */
+function etfFlujo(){const e=etfSerie();if(e.length<3)return"";const W=600,Hh=150,L=6,R=48,tp=14,bt=18,n=e.length;let c=0;const ac=e.map(x=>c+=x[1]),mx=Math.max(1,...e.map(x=>x[1])),mn=Math.min(0,...e.map(x=>x[1]));
+  const a0=Math.min(0,...ac),a1=Math.max(0,...ac),bw=(W-L-R)/n,Y=v=>tp+(mx-v)/((mx-mn)||1)*(Hh-tp-bt),A=v=>tp+(a1-v)/((a1-a0)||1)*(Hh-tp-bt),X=i=>L+i*bw,y0=Y(0),k=v=>nf(v/1000,0)+" mil";
+  return H("ETF de Bitcoin · flujo por rueda")+`<svg class="fl" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Flujo neto diario y acumulado de los ETF de Bitcoin desde el ${dd(e[0][0])}">
+    <line x1="${L}" x2="${W-R}" y1="${y0}" y2="${y0}" style="stroke:var(--line2)"/>
+    ${e.map((x,i)=>`<rect x="${(X(i)+1).toFixed(1)}" width="${(bw-2).toFixed(1)}" y="${Math.min(y0,Y(x[1])).toFixed(1)}" height="${Math.max(1,Math.abs(Y(x[1])-y0)).toFixed(1)}" style="fill:${x[1]>=0?"var(--pos)":"var(--neg)"}"><title>${dd(x[0])} · ${nf(x[1],0)} BTC · acumulado ${nf(ac[i],0)}</title></rect>`).join("")}
+    <polyline class="ac" vector-effect="non-scaling-stroke" points="${ac.map((v,i)=>(X(i)+bw/2).toFixed(1)+","+A(v).toFixed(1)).join(" ")}"/></svg>
+    <div class="strip-l"><span>${dd(e[0][0])}</span><span>${dd(e[n-1][0])}</span></div><div class="note" style="margin-top:4px">Barras: entradas y salidas de cada rueda. Línea: acumulado, ${nf(c,0)} BTC.</div>`}
 /* INS · dinero institucional */
 mod("INS","Dinero institucional",["cg_inst"],"Cripto","ETF spot por fondo, CME (COT), reservas en exchanges y opciones",()=>{
   if(!D.cg_inst)return missing("cg_inst");const I=CGi,fl=I.etf_flujo_diario_btc;
-  let h=H("ETF spot BTC · última fila publicada "+dd(CGm.etf_ultimo_dia))+`<div class="kpis">`+
+  let h=etfFlujo()+H("ETF spot BTC · última fila publicada "+dd(CGm.etf_ultimo_dia))+`<div class="kpis">`+
    kpi("Flujo diario",isN(fl)?sgn(fl,0," BTC"):"—",usd(I.etf_flujo_diario_usd))+
    kpi("Activos netos",usd(I.etf_net_assets_usd,2),"neto acumulado "+usd(I.etf_total_net_inflow_usd,2))+
    kpi("Volumen diario",usd(I.etf_volumen_diario_usd,2))+
@@ -688,13 +783,24 @@ mod("RDR","Cripto radar · top 20",["radar"],"Cripto","Top 20 por capitalizació
   return h});
 
 /* ERN · resultados */
-mod("ERN","Earnings intelligence",["resultados"],"Macro","EPS Nasdaq, ingresos y EPS GAAP SEC, agenda",()=>{
+let ERNV="grandes";
+const ITEM={"1.01":"acuerdo importante","1.02":"fin de un acuerdo importante","1.03":"quiebra","1.05":"incidente de ciberseguridad","2.01":"compra o venta de un negocio","2.02":"resultados","2.03":"deuda nueva","2.05":"costos de reestructuración","2.06":"pérdida de valor de activos","3.01":"aviso de la bolsa","3.02":"emisión privada de acciones","4.01":"cambio de auditor","4.02":"balances anteriores con errores","5.01":"cambio de control","5.02":"cambios en la dirección","5.03":"cambio de estatuto","5.07":"votación de accionistas","7.01":"información a inversores","8.01":"otros hechos"};
+const FORM=r=>{const f=String(r.form||""),it=String(r.items||"").split(/[,;\s]+/).map(x=>ITEM[x]).filter(Boolean);return/^8-K/.test(f)?cap(it.length?it.join(", "):"hecho relevante"):/^10-Q/.test(f)?"Balance trimestral":/^10-K/.test(f)?"Balance anual":/^4$/.test(f)?"Compra o venta de un directivo":f};
+mod("ERN","Empresas",["resultados","edgar"],"Macro","Resultados de empresas grandes, agenda y avisos a la SEC",(el)=>{
   const R=D.resultados;if(!R)return missing("resultados");
   const E=D.earnings_intelligence||{};
+  setTimeout(()=>el.querySelectorAll("[data-ern]").forEach(b=>b.onclick=()=>{ERNV=b.dataset.ern;refresh("ERN")}));
+  const chips=`<div class="chips">${[["grandes","Grandes"],["todas","Todas"]].map(([k,t])=>`<button class="chip ${k===ERNV?"on":""}" data-ern="${k}">${t}</button>`).join("")}</div>`;
+  if(ERNV==="grandes"){const gr=r=>r.cap_usd>=1e10||SYM[r.simbolos],pu=(R.publicados||[]).flatMap(p=>p.filas||[]).filter(gr),ag=(R.agenda||[]).flatMap(p=>p.filas||[]).filter(gr),ch=(R.publicados||[]).reduce((s,p)=>s+(p.total||0),0);
+    const ed=[...(D.edgar?.new||[]),...(D.edgar?.recent||[])],tk=r=>`<b>${esc(r.simbolos)}</b> <span class="mute">${esc(r.empresa)}</span>`,fa=(R.agenda||[]).map(p=>p.fecha).filter(Boolean).sort();
+    return chips+H("Resultados publicados")+(pu.length?table([{h:"Empresa",f:tk},{h:"Ganó por acción",n:1,f:r=>nf(r.eps_publicado)},{h:"Se esperaba",n:1,f:r=>nf(r.eps_consenso)},{h:"Diferencia",n:1,f:r=>pct(r.sorpresa_pct,1)}],pu):`<div class="note">Ninguna empresa grande publicó entre ayer y hoy.${ch?" Las más chicas están en “Todas”.":""}</div>`)+
+      H("Próximos resultados")+(ag.length?table([{h:"Fecha",f:r=>dd(r.fecha)},{h:"Empresa",f:tk},{h:"Se espera",n:1,f:r=>nf(r.eps_consenso)},{h:"Hace un año",n:1,f:r=>nf(r.eps_anio_anterior)}],ag):`<div class="note">Ninguna empresa grande tiene fecha${fa.length?` hasta el ${dd(fa[fa.length-1])}`:""}.</div>`)+
+      (D.edgar?H("Avisos oficiales a la SEC")+(ed.length?table([{h:"Fecha",f:r=>dd(r.filed)},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b> <span class="mute">${esc(r.name||"")}</span>`},{h:"Aviso",f:r=>esc(FORM(r))},{h:"",f:r=>`<a target="_blank" rel="noopener" href="${esc(r.url)}">ver ↗</a>`}],ed):`<div class="note">Sin avisos nuevos de las ${esc(String(D.edgar.companies||"33").split("/")[1]||"33")} empresas que seguimos.</div>`):"")+
+      `<div class="note">Grandes: valen US$10.000 millones o más, o están en la watchlist.</div>`}
   const cols=[{h:"Ticker",f:r=>`<b>${esc(r.simbolos)}</b>`},{h:"Empresa",f:r=>`<span class="mute">${esc(r.empresa)}</span>`},{h:"Cap.",n:1,f:r=>usd(r.cap_usd,0)},
     {h:"EPS",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons.",n:1,f:r=>nf(r.eps_consenso)},{h:"Sorpresa",n:1,f:r=>pct(r.sorpresa_pct,1)}];
-  let h=H("EARNINGS INTELLIGENCE")+
-    table([{h:"Fecha",f:r=>esc(r.fecha||"-")},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b><div class="mute">${esc(r.empresa||"")}</div>`},
+  let h=chips+H("Resultados publicados · todas")+
+    table([{h:"Fecha",f:r=>dd(r.fecha)},{h:"Empresa",f:r=>`<b>${esc(r.ticker)}</b><div class="mute">${esc(r.empresa||"")}</div>`},
       {h:"EPS Nasdaq",n:1,f:r=>nf(r.eps_publicado)},{h:"Cons. Nasdaq",n:1,f:r=>nf(r.eps_consenso)},
       {h:"Sorp. EPS",n:1,f:r=>pct(r.eps_sorpresa_pct,1)},
       {h:"EPS GAAP SEC",n:1,f:r=>nf(r.eps_gaap_sec)},
@@ -842,6 +948,15 @@ function prdFed(){const F=D.fed_proy;if(!F)return"";const p=F.proyeccion,a=F.ant
       <div class="note">Punto medio del rango objetivo, según los miembros del comité. ${ev("SRC","fuentes")}</div></div>`+
     (m?`<div>${H(`Fin de ${m.anio} · el mercado frente a la Fed (%)`)}${prdBars([["encima","Por encima"],["en","En el rango"],["debajo","Por debajo"]].map(([c,t])=>({t,k:m.k?.[c],p:m.p?.[c]})),r=>r.t)}
       <div class="note">Rango de la mediana de la Fed: <b>${nf(m.rango[0],2)}–${nf(m.rango[1],2)}%</b>.${m.p?" Polymarket, normalizado a 100.":""}${vol?` Volumen: ${vol}.`:""}</div></div>`:"")}
+/* camino de la tasa: EFFR de hoy más lo que esperan Kalshi y Polymarket (promedio) en cada reunión */
+function prdCam(S){const b=fs("EFFR")?.nivel;if(!isN(b))return"";const pr=(k,p)=>{const v=[k,p].filter(isN);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null};
+  const P_=[["hoy",b],...S.map(s=>[prM(s.reunion),pr(s.ak,s.ap)]).filter(x=>x[1]!=null).map(([n,a])=>[n,b+a/100])];if(P_.length<2)return"";
+  const F=D.fed_proy?.mercado,md=F?.mediana,ys=[...P_.map(x=>x[1]),...(isN(md)?[md]:[])],mn=Math.min(...ys)-.08,mx=Math.max(...ys)+.12,W=440,Hh=170,L=14,R=14,X=i=>L+20+i/(P_.length-1)*(W-L-R-60),Y=v=>16+(mx-v)/(mx-mn)*(Hh-42);
+  let d=`M${X(0)-20} ${Y(b)}H${X(0)}`;P_.slice(1).forEach((x,i)=>d+=`H${X(i+1)}V${Y(x[1]).toFixed(1)}`);d+=`H${W-R}`;
+  return`<div>${H("Camino esperado de la tasa de la Fed")}<svg class="cam" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Tasa esperada: ${P_.map(x=>x[0]+" "+nf(x[1])+"%").join(", ")}">
+    ${isN(md)?`<line x1="${L}" x2="${W-R}" y1="${Y(md)}" y2="${Y(md)}" style="stroke:var(--mute)" stroke-dasharray="4 4"/><text x="${L}" y="${Y(md)-5}">Fed, fin de ${F.anio}: ${nf(md,1)}%</text>`:""}
+    <path class="l" d="${d}"/>${P_.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="3.5" style="fill:var(--sig)"/><text class="v" x="${X(i)+(i?6:0)}" y="${Y(x[1])+(i?16:-8)}" text-anchor="${i?"start":"middle"}">${nf(x[1])}%</text><text x="${X(i)}" y="${Hh-4}" text-anchor="middle">${x[0]}</text>`).join("")}</svg>
+    <div class="note">Parte de la tasa efectiva de hoy y suma lo que esperan Kalshi y Polymarket, en promedio.${isN(md)?" Línea punteada: lo que proyecta la propia Fed.":""}</div></div>`}
 mod("PRD","Mercados de predicción",["prediccion","fed_proy"],"Riesgo","Fed, inflación, empleo, recesión y BTC según Kalshi y Polymarket",(el)=>{const P=D.prediccion;
   if(!P||!P.senda_fed?.length)return missing("prediccion");
   setTimeout(()=>el.querySelectorAll("[data-prdv]").forEach(b=>b.onclick=()=>{PRDV=b.dataset.prdv;try{localStorage.setItem("wrt-prdv",PRDV)}catch(e){}refresh("PRD")}));
@@ -853,12 +968,12 @@ mod("PRD","Mercados de predicción",["prediccion","fed_proy"],"Riesgo","Fed, inf
     ${isFinite(anioSig)?kpi(`Recesión ${anioSig}`,prKP(rk?.prob,rp?.prob)+'<span class="mute">%</span>',rp?.vs!=null?`P vs ant.: ${sgn(rp.vs,1)}`:"criterios distintos"):""}
     ${kpi("Brecha máx.",isN(P.brecha_max)?`<span class="${Math.abs(P.brecha_max)>=5?"warn":""}">${nf(P.brecha_max,1)} pts</span>`:"—",`${P.brechas?.length||0} opciones comparadas`)}</div>`;
   h+=`<div class="prd-note"><span class="prd-k">■ Kalshi</span> <span class="prd-p">■ Polymarket</span> · captura ${dd(P.fecha)}${P.captura_utc?" "+esc(String(P.captura_utc).slice(11,16))+" UTC":""}${P.reconstruido?' · <span class="warn">reconstruida desde gráficos (±1-2 pts)</span>':""}${ant?` · "vs" compara con ${dd(ant.fecha)}${ant.reconstruido?' <span class="warn">(reconstruida, ±1-2 pts)</span>':""}`:""}${P.anomalias?` · ${P.anomalias} lecturas con anomalía, excluidas de las brechas`:""}</div>`;
-  h+=`<div class="prd-g"><div class="prd-w">${H("Senda Fed · probabilidad por reunión (%)")}${table([
+  const serieH=`<div>${H("Cuánto cambió lo que se espera (pb acumulados)")}${prdSerie(P.serie||[])}<div class="note">Hasta ${prM(fN.reunion)}. Línea llena: Kalshi; punteada: Polymarket. Punto hueco: día reconstruido desde los gráficos de cada plataforma.</div></div>`;
+  h+=`<div class="prd-g">${prdCam(S)}${serieH}<div class="prd-w">${H("Probabilidad por reunión (%)")}${table([
       {h:"Reunión",f:r=>`<b>${prM(r.reunion)}</b>`},{h:"Sin cambios",n:1,f:r=>prKP(r.k.hold,r.p.hold)},{h:"+25 pb",n:1,f:r=>prKP(r.k.hike25,r.p.hike25)},
       {h:"−25 pb",n:1,f:r=>prKP(r.k.cut25,r.p.cut25)},{h:"Δ pb",n:1,f:r=>prKP(r.dk,r.dp)},{h:"Acum.",n:1,f:r=>prKP(r.ak,r.ap)},
       {h:"vs ant.",n:1,f:r=>`${sgn(r.vs_k?.acum,1)} / ${sgn(r.vs_p?.acum,1)}`}],S)}
-    <div class="note">Δ pb: movimiento esperado en esa reunión (Σ probabilidad × pb). Acum.: suma desde la próxima reunión. Las opciones de menos de 1% cuentan como 0,5.</div></div>
-    <div>${H("pb acumulados esperados · serie")}${prdSerie(P.serie||[])}<div class="note">Hasta ${prM(fN.reunion)}. Línea llena: Kalshi; punteada: Polymarket. Punto hueco: día reconstruido desde los gráficos de cada plataforma.</div></div>`;
+    <div class="note">Δ pb: movimiento esperado en esa reunión (Σ probabilidad × pb). Acum.: suma desde la próxima reunión. Las opciones de menos de 1% cuentan como 0,5.</div></div>`;
   h+=prdFed();
   const ds=P.distribuciones||{},dk=Object.keys(PRDD).filter(k=>ds[k]?.rangos?.length),cur=dk.includes(PRDV)?PRDV:dk[0];
   if(cur){const d=ds[cur],div=cur==="nominas"?1000:1;
@@ -902,7 +1017,9 @@ mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class
   <p>El <span style="color:var(--rumor)">violeta</span> se usa solo para el canal de rumores (lista X). El cian marca foco e interacción. Verde y rojo marcan dirección: suba y baja. En crédito, estrés y volatilidad van al revés, porque que suban es mala señal.</p>
   <p>El <span class="sig">punto</span> sobre una línea muestra dónde está un dato entre su mínimo y su máximo de 12 meses. “1 de cada N” cuenta cuántos días de los últimos 12 meses tuvieron un movimiento igual o mayor, en el mismo sentido.</p>
   <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla, una ventana o un símbolo (por ejemplo, <b>#SPY</b>).</p>
-  <p class="mute">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
+  <p>Las palabras con <span class="gl" style="cursor:default">puntitos</span> se tocan y muestran qué significan.</p>
+  <h3>Glosario</h3><dl class="gls">${Object.keys(GLO).sort((a,b)=>a.localeCompare(b,"es",{sensitivity:"base"})).map(k=>`<dt>${esc(k)}</dt><dd>${esc(GLO[k])}</dd>`).join("")}</dl>
+  <p class="mute" style="margin-top:12px">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
 
 /* ───────────────────────── PANTALLA 2026 ───────────────────────── */
 if(D.anio){
@@ -975,7 +1092,7 @@ mod("RNG","Rangos del año",["fred"],"2026","Cambio, mínimo, máximo y dónde e
 /* ───────────────────────── pantallas ───────────────────────── */
 const SCREENS=[
   {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF MOV MOV MOV MOV"','"CRX CRX CRX CRX CAL CAL CAL CAL MES MES MES MES"'],rows:"1fr 1fr"},
-  {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
+  {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC ERN ERN ERN ERN CAL CAL CAL CAL"'],rows:"1.15fr 1fr"},
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
   {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD EST EST EST EST"'],rows:"1fr 1.3fr"},
   {id:"mercados",name:"Mercados",areas:['"MET MET MET MET MET MET MET DES DES DES DES DES"','"MET MET MET MET MET MET MET TRD TRD TRD TRD TRD"'],rows:"1fr 1.35fr"},
@@ -996,7 +1113,7 @@ function winHTML(code,maxed=false){const m=M[code];const ss=m.srcs.map(src).filt
 function linkSyms(body,code){if(code==="DES"||code==="MET")return;
   body.querySelectorAll("td,b").forEach(n=>{if(n.closest("[data-sym],a,button"))return;const s=n.textContent.trim();if(SYM[s]&&n.children.length===0){n.dataset.sym=s;n.classList.add("symlink");n.title="Abrir ficha de "+s}})}
 function fill(el){const code=el.dataset.code;const body=el.querySelector(".wbd");
-  try{body.innerHTML=M[code].render(body);linkSyms(body,code)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
+  try{const h=M[code].render(body),f=frase(code);body.innerHTML=h.includes("<!--fs-->")?h.replace("<!--fs-->",f):(h.startsWith('<div class="empty">Insumo')?"":f)+h;linkSyms(body,code);gloss(body)}catch(e){body.innerHTML=`<div class="empty neg">Error al dibujar ${code}: ${esc(e.message)}</div>`;console.error(e)}
   el.querySelector(".wh").ondblclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="max"]').onclick=()=>MAXC===code?closeMax():maximize(code);
   el.querySelector('[data-act="link"]').onclick=()=>{const u=code==="DES"?symURL(LINK.sym):location.href.split("#")[0]+"#w-"+code;navigator.clipboard?.writeText(u);flash(el)}}
@@ -1061,6 +1178,7 @@ function palItems(q){q=q.trim().toLowerCase();const out=[];
   out.push({t:"Mercados",c:"DIST",d:"Distribución de subas y bajas",x:"histograma de la watchlist por día, semana, mes o año",go:()=>{METV="dist";METB=null;open("MET");refresh("MET")}});
   out.push({t:"Sistema",c:"TOUR",d:"Recorrido de 4 pasos",x:"cómo moverse por el terminal",go:()=>tourStart()});
   out.push({t:"Sistema",c:"SKIN",d:"Cambiar tema día / noche",x:"fondo blanco o negro · Alt T",go:()=>$("#skin").click()});
+  if(q)GLK.forEach(k=>out.push({t:"Glosario",c:"?",d:k,x:GLO[k],go:()=>glOpen(k)}));
   MET.simbolos.forEach(s=>out.push({t:"Símbolo",c:s.sym,d:s.sym+" · "+s.grupo,x:`${s.last||""} ${isN(s.chg)?(s.chg>0?"+":"")+s.chg+"%":""}`,go:()=>{selSym(s.sym)}}));
   if(!q){const by=c=>out.find(o=>o.c===c);
     const rec=recGet().map(by).filter(Boolean).map(o=>({...o,t:"Recientes"}));
@@ -1088,7 +1206,7 @@ $("#pal-in").onkeydown=e=>{if(e.key==="ArrowDown"){PSEL=Math.min(PSEL+1,PI.lengt
   else if(e.key==="Enter"&&PI[PSEL]){palClose();recAdd(PI[PSEL].c);PI[PSEL].go()}else if(e.key==="Escape")palClose()};
 document.addEventListener("keydown",e=>{const inInput=e.target.tagName==="INPUT";
   if((e.key==="`"||(e.ctrlKey&&e.key.toLowerCase()==="k"))&&!inInput){e.preventDefault();palOpen()}
-  else if(e.key==="Escape"){if($("#pal").classList.contains("on"))palClose();else if(MAXC)closeMax()}
+  else if(e.key==="Escape"){if($("#glo").classList.contains("on"))return glClose();if($("#pal").classList.contains("on"))palClose();else if(MAXC)closeMax()}
   else if(e.key==="F1"){e.preventDefault();maximize("HLP")}
   else if(e.altKey&&!e.ctrlKey&&/^[1-9]$/.test(e.key)&&SCREENS[+e.key-1]){e.preventDefault();renderScreen(+e.key-1)}
   else if(e.ctrlKey&&e.altKey&&(e.key==="["||e.key==="]")){e.preventDefault();renderScreen((CUR+(e.key==="]"?1:SCREENS.length-1))%SCREENS.length)}});
