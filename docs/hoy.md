@@ -15,6 +15,23 @@ Días de los últimos 12 meses con un movimiento igual o mayor, en el mismo sent
 - Bitcoin: −1,41% · 84 de 364 días
 - VIX: 4,40% · 64 de 258 días
 
+## Evolución de 12 meses
+
+| Serie | Último | Fecha | 12 meses | Mínimo | Máximo |
+|---|---|---|---|---|---|
+| S&P 500 | 7.266 | 31/12 | 6,1% | 6.344 (30/03) | 7.819 (06/10) |
+| Nasdaq Composite | 24.493 | 31/12 | 5,4% | 20.795 (30/03) | 27.600 (06/10) |
+| VIX | 17,6 | 31/12 | 17,4% | 14,2 (22/09) | 35,9 (20/11) |
+| High yield, % | 3,56 | 30/12 | 75 pb | 2,60 (28/08) | 3,91 (15/12) |
+| CCC y peor, % | 13,44 | 30/12 | 459 pb | 8,38 (28/01) | 14,17 (25/11) |
+| Tesoro 2 años, % | 4,98 | 31/12 | 151 pb | 3,38 (27/02) | 4,98 (31/12) |
+| Tesoro 10 años, % | 5,20 | 31/12 | 102 pb | 3,97 (27/02) | 5,31 (05/10) |
+| Tesoro 30 años, % | 5,58 | 31/12 | 74 pb | 4,64 (27/02) | 5,67 (07/10) |
+| Dólar, DXY | 107,4 | 31/12 | 9,2% | 96,2 (27/01) | 107,4 (31/12) |
+| WTI al contado, US$ | 80,9 | 29/12 | 41,3% | 56,0 (07/01) | 114,6 (07/04) |
+| Bitcoin, US$ | 49.383 | 31/12 | −43,7% | 43.079 (05/12) | 96.853 (14/01) |
+| Oro, US$ | 3.560 | 31/12 | −17,9% | 3.512 (30/12) | 5.541 (28/01) |
+
 **Régimen macro:** SLOWDOWN · score −34,9
 **Condiciones financieras (FCI):** −1,39 ▼ (dato 2026-12-29)
 
@@ -1039,7 +1056,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Qué pasa con Irán mientras la bolsa está cerrada? ¿El salto del 10 años aguanta cuando vuelva el volumen? ¿BTC sostiene los USD 49 mil durante el feriado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2027-01-01T00:56:35+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2027-01-01T02:13:02+00:00
 
 ## Informe anual 2026
 
