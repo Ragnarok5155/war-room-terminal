@@ -835,6 +835,10 @@ Renta variable según CoinGlass:
 | Japón | 30Y | 4,117 | +12,2 | +23,0 |
 | Japón | 40Y | 4,334 | +17,5 | +21,1 |
 
+## De dónde viene la inflación de EE. UU. (2026-11)
+
+IPC de 12 meses: 3,7%. Núcleo: 2,9%. Aporte de cada grupo, en puntos: vivienda 1,3; otros servicios 0,9; alimentos 0,5; bienes 0,1; energía 0,9.
+
 ## Tráfico por estrechos marítimos (semana al 27/12)
 
 Barcos por día, media de 7 días. Comparación contra la media de los 365 días previos y contra la misma semana de hace un año.
@@ -1056,7 +1060,7 @@ Fuentes: análisis y recopilatorio de la lista X WAR ROOM, últimas 24 h. Marcas
 **Para mañana:** ¿Qué pasa con Irán mientras la bolsa está cerrada? ¿El salto del 10 años aguanta cuando vuelva el volumen? ¿BTC sostiene los USD 49 mil durante el feriado?
 
 ---
-Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2027-01-01T02:13:02+00:00
+Página interactiva: https://ragnarok5155.github.io/war-room-terminal/ · Versión texto: https://ragnarok5155.github.io/war-room-terminal/hoy.md · Generado 2027-01-01T02:23:15+00:00
 
 ## Informe anual 2026
 
