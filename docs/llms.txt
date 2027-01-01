@@ -2,5 +2,7 @@
 
 > Terminal diario de mercados financieros en español. Se actualiza cada día hábil.
 
-- [Corte del día en texto](https://ragnarok5155.github.io/war-room-terminal/hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, curvas de rendimientos, estrechos marítimos, proyecciones de la Fed, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.
-- [Datos del corte en JSON](https://ragnarok5155.github.io/war-room-terminal/hoy.json)
+- [Corte del día en texto](https://ragnarok5155.github.io/war-room-terminal/hoy.md): va de lo esencial al detalle. Primero el semáforo y su historia, la lectura del día, qué tan raro fue cada movimiento, la evolución de 12 meses, cotizaciones, hilos y tesis, agenda, series oficiales con su rango de 12 meses, inflación por grupo, curvas, Fed y mercados de predicción. Después cripto, flujos de ETF, estrechos marítimos, empresas grandes, SEC EDGAR y la lista X curada. Al final las tablas largas: trader, watchlist completa, factores de Ken French, historiales e informes de 2026.
+- [Datos del corte en JSON](https://ragnarok5155.github.io/war-room-terminal/hoy.json): las mismas cifras, estructuradas. Claves útiles: `vivo.series` (12 series diarias de 12 meses: fecha, valor y media de un año), `doce.rangos` (mínimo y máximo de 12 meses de cada serie), `doce.raros` (frecuencia del movimiento del día), `doce.sem` (tramos del semáforo), `inflacion.filas` (mes, total, núcleo, vivienda, otros servicios, alimentos, bienes y energía), `fred.series` (series oficiales), `prediccion` (Kalshi y Polymarket).
+
+Cómo citarlo: cada cifra con su fecha. Las series oficiales llegan con rezago. La lista X son publicaciones de redes, no datos confirmados. No es asesoramiento financiero.
