@@ -1504,7 +1504,101 @@ def _kf_ia(data):
     return L
 
 
-def texto_ia(data, lectura_md, x_md):
+# Muchos lectores de IA cortan los textos largos: lo que explica el día va primero y las tablas extensas, al final.
+ORDEN_IA = ("Lectura del día", "¿Qué tan raro", "Evolución de 12 meses", "Cotizaciones", "Hilos y tesis", "Contexto del mes", "Agenda",
+            "Series oficiales (FRED)", "De dónde viene la inflación", "Curvas", "Mediana de tasa", "Mercados de predicción",
+            "Publicaciones macro", "Cripto", "Flujos diarios", "Tráfico", "Resultados de empresas grandes", "Presentaciones SEC", "Lista X curada")
+FINAL_IA = ("Trader", "Watchlist", "Resultados empresariales", "Factores", "Eventos vinculados", "Historial de publicaciones",
+            "Versiones observadas", "Informe anual", "Informe semestral")
+
+
+def _ordenar_ia(txt):
+    """Ordena las secciones (##) y agrega un índice. Una sección que no figura en las listas va al medio."""
+    cab, *sec = re.split(r"(?m)^(?=## )", txt)
+
+    def clave(s):
+        tit = s[3:].split("\n", 1)[0]
+        for i, k in enumerate(ORDEN_IA):
+            if tit.startswith(k):
+                return i
+        for i, k in enumerate(FINAL_IA):
+            if tit.startswith(k):
+                return 100 + i
+        return 50
+    sec = sorted((s.strip() for s in sec), key=clave)
+    ind = "; ".join(s[3:].split("\n", 1)[0].strip() for s in sec)
+    return cab.strip() + "\n\n**Secciones, de lo esencial al detalle:** " + ind + ".\n\n" + "\n\n".join(sec)
+
+
+def _regimen_ia(data):
+    """Historia del semáforo, régimen y condiciones financieras, arriba de todo."""
+    L, T = [], (data.get("doce") or {}).get("sem") or []
+    if len(T) > 1:
+        n = lambda a, b: (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days + 1
+        u = T[-1]
+        L += [f"En {u[2]} desde el {ddmm(u[0])} ({n(u[0], u[1])} días). Desde la primera lectura, el {ddmm(T[0][0])}/{T[0][0][:4]}, estuvo en {u[2]} "
+              f"{sum(n(a, b) for a, b, c in T if c == u[2])} de {n(T[0][0], u[1])} días. Tramos: "
+              + "; ".join(f"{c} {ddmm(a)}" + (f" a {ddmm(b)}" if a != b else "") for a, b, c in T) + ".", ""]
+    reg = data.get("regimen") or {}
+    mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
+    if mri:
+        L += [f"**Régimen macro (MRI, indicador propio):** {mri.get('regimen')} · score {fmt(mri.get('score'))}. Negativo: la economía pierde fuerza.", ""]
+    if fci.get("nivel") is not None:
+        L += [f"**Condiciones financieras (FCI, indicador propio):** {fmt(fci['nivel'], 2)} {fci.get('dir', '')} (dato del {ddmm(fci['data_as_of']) if fci.get('data_as_of') else '—'}). "
+              "Cuando baja, conseguir dinero es más difícil o más caro.", ""]
+    return L
+
+
+def _doce_ia(data):
+    """Frecuencia del movimiento del día, evolución de 12 meses e hitos."""
+    L, raros = [], (data.get("doce") or {}).get("raros") or []
+    if raros:
+        L += ["## ¿Qué tan raro fue el día?", "", "Días de los últimos 12 meses, contando hoy, con un movimiento igual o mayor en el mismo sentido. Del más raro al más común:", ""]
+        L += [f"- {r['n']}: {sg(r['h'], 0, ' pb') if r['pb'] else sg(r['h'], 2)} · {r['veces']} de {r['dias']} días"
+              + (f", 1 de cada {int(r['dias'] / r['veces'] + .5)}" if r["veces"] > 1 else ", el mayor del período") for r in raros] + [""]
+    vv = data.get("vivo") or {}
+    if vv.get("series"):
+        L += ["## Evolución de 12 meses", "", "| Serie | Último | Fecha | Cambio en 12 meses | Mínimo | Máximo | Media de 12 meses |", "|---|---|---|---|---|---|---|"]
+        for s in vv["series"].values():
+            u, mn, mx = s["d"][-1], min(s["d"], key=lambda x: x[1]), max(s["d"], key=lambda x: x[1])
+            ch = sg((u[1] - s["b"]) * 100, 0, " pb") if s.get("pb") else sg((u[1] / s["b"] - 1) * 100, 1)
+            L.append(f"| {s['n']} | {_n(u[1], s['dec'])} | {ddmm(u[0])} | {ch} | {_n(mn[1], s['dec'])} ({ddmm(mn[0])}) | {_n(mx[1], s['dec'])} ({ddmm(mx[0])}) | {_n(u[2], s['dec'])} |")
+        if vv.get("hitos"):
+            L += ["", "Hechos que movieron el período:"] + [f"- {ddmm(h['f'])}/{h['f'][:4]} · **{h['t']}.** {h['x']}." for h in vv["hitos"]]
+        L.append("")
+    return L
+
+
+def _grandes_ia(data):
+    """Resultados y agenda de empresas de US$10.000 millones o más, o que están en la watchlist."""
+    R = data.get("resultados") or {}
+    if not R:
+        return []
+    wl = {s["sym"] for s in (data.get("metricas") or {}).get("simbolos") or []}
+    gr = lambda k: [x for p in R.get(k) or [] for x in p.get("filas") or [] if (x.get("cap_usd") or 0) >= 1e10 or x.get("simbolos") in wl]
+    v = lambda x: fmt(x, 2) if isinstance(x, (int, float)) else "—"
+    L = ["## Resultados de empresas grandes", "", "Valen US$10.000 millones o más, o están en la watchlist. Ganancia por acción en dólares.", ""]
+    pu, ag = gr("publicados"), gr("agenda")
+    L += [f"- {ddmm(x['fecha'])} · publicó {x['empresa']} ({x['simbolos']}): {v(x.get('eps_publicado'))}, se esperaba {v(x.get('eps_consenso'))}." for x in pu] or ["- Ninguna publicó entre ayer y hoy."]
+    L += [f"- {ddmm(x['fecha'])} · publica {x['empresa']} ({x['simbolos']}): se espera {v(x.get('eps_consenso'))}; hace un año, {v(x.get('eps_anio_anterior'))}." for x in ag] or ["- Ninguna tiene fecha en los próximos días."]
+    return L + [""]
+
+
+def _etf_ia(data):
+    """Flujo neto de los ETF de Bitcoin por rueda, con las sesiones guardadas."""
+    cg, d = (data.get("hist") or {}).get("cg") or {}, {}
+    for f, v in zip(cg.get("etf_ultimo_dia") or [], cg.get("etf_flujo_ultimo_dia_btc") or []):
+        if f and isinstance(v, (int, float)):
+            d[str(f)[:10]] = v
+    if len(d) < 3:
+        return []
+    fs = sorted(d)
+    return ["## Flujos diarios de los ETF de Bitcoin (en BTC)", "",
+            f"Desde el {ddmm(fs[0])}: neto de {sg(sum(d.values()), 0, '')} BTC en {len(fs)} ruedas. Últimas 5 ruedas: {sg(sum(d[f] for f in fs[-5:]), 0, '')} BTC.", "",
+            "; ".join(f"{ddmm(f)} {sg(d[f], 0, '')}" for f in fs) + ".", ""]
+
+
+def texto_ia(data, lectura_md, x_md, extra=""):
     """Versión en texto plano del corte, para que una IA pueda leer el link."""
     m = data["meta"]; inf = data.get("informe") or {}; sem = inf.get("semaforo") or {}
     c = dt.date.fromisoformat(m["corte"]).strftime("%d/%m/%Y")
@@ -1515,25 +1609,8 @@ def texto_ia(data, lectura_md, x_md):
     if sem:
         col = (sem.get("color") or "").capitalize()
         L += [f"**Semáforo de régimen:** {(col + ' · ') if col else ''}{sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
-    raros = (data.get("doce") or {}).get("raros") or []
-    if raros:
-        L += ["## ¿Qué tan raro fue el día?", "", "Días de los últimos 12 meses con un movimiento igual o mayor, en el mismo sentido:", ""]
-        L += [f"- {r['n']}: {_n(r['h'], 0 if r['pb'] else 2)}{' pb' if r['pb'] else '%'} · {r['veces']} de {r['dias']} días" for r in raros] + [""]
-    vv = (data.get("vivo") or {}).get("series") or {}
-    if vv:
-        L += ["## Evolución de 12 meses", "", "| Serie | Último | Fecha | 12 meses | Mínimo | Máximo |", "|---|---|---|---|---|---|"]
-        for s in vv.values():
-            u, mn, mx = s["d"][-1], min(s["d"], key=lambda x: x[1]), max(s["d"], key=lambda x: x[1])
-            ch = _n((u[1] - s["b"]) * 100, 0) + " pb" if s.get("pb") else _n((u[1] / s["b"] - 1) * 100, 1) + "%"
-            L.append(f"| {s['n']} | {_n(u[1], s['dec'])} | {ddmm(u[0])} | {ch} | {_n(mn[1], s['dec'])} ({ddmm(mn[0])}) | {_n(mx[1], s['dec'])} ({ddmm(mx[0])}) |")
-        L.append("")
-    reg = (data.get("regimen") or {})
-    mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
-    if mri:
-        L.append(f"**Régimen macro:** {mri.get('regimen')} · score {fmt(mri.get('score'))}")
-    if fci.get("nivel") is not None:
-        L.append(f"**Condiciones financieras (FCI):** {fmt(fci['nivel'], 2)} {fci.get('dir','')} (dato {fci.get('data_as_of','')})")
-    L.append("")
+    L += _regimen_ia(data)
+    L += _doce_ia(data)
     tape = (data.get("metricas") or {}).get("tape") or []
     if tape:
         L += ["## Cotizaciones del cierre", "", "| Símbolo | Último | Var. % |", "|---|---|---|"]
@@ -1607,9 +1684,22 @@ def texto_ia(data, lectura_md, x_md):
         ult = max((x.get("fecha_obs") or "" for x in series), default="")
         L += ["## Series oficiales (FRED)", "",
               f"FRED publica cada serie con uno o más días hábiles de rezago; la fecha es la de mercado del dato. Último dato disponible: {ddmm(ult) if ult else '—'}.", "",
-              "| Serie | Nivel | Fecha del dato |", "|---|---|---|"]
-        L += [f"| {x.get('desc')} | {x.get('nivel')}{'%' if x.get('unidad')=='pct' else ''} | {x.get('fecha_obs')} |"
-              for x in series if x.get("nivel") is not None]
+              "Posición: 0 es el mínimo de 12 meses y 100 el máximo. Cambio: contra el dato anterior.", "",
+              "| Serie | Nivel | Cambio | Fecha del dato | Mínimo 12 meses | Máximo 12 meses | Posición |", "|---|---|---|---|---|---|---:|"]
+        rg = (data.get("doce") or {}).get("rangos") or {}
+        for x in series:
+            if x.get("nivel") is None or x["id"] == "CBBTCUSD":  # la de Bitcoin llega corrida un día: va en Evolución
+                continue
+            un = x.get("unidad")
+            niv = lambda v: (fmt(v / 1000, 1) + " mil M" if un == "mm_usd" else fmt(v, 1) + " mil M" if un == "bn_usd"
+                             else f"{fmt(v, 0 if un == 'pb' or abs(v) >= 10000 else 2)}{'%' if un == 'pct' else ' pb' if un == 'pb' else ''}")
+            q = rg.get(x["id"])
+            pos = (x["nivel"] - q["mn"]) / (q["mx"] - q["mn"]) * 100 if q and q["mx"] > q["mn"] else None
+            cb = x.get("cambio")
+            uni = {"pct": " pb", "pb": " pb", "precio": "%", "mm_usd": " mil M", "bn_usd": " mil M"}.get(un, "")
+            dc = 0 if uni == " pb" else 1 if uni else 2
+            L.append(f"| {x.get('desc')} | {niv(x['nivel'])} | {sg(round(cb, dc) + 0.0, dc, uni) if isinstance(cb, (int, float)) else '—'} | {ddmm(x['fecha_obs'])} | "
+                     + (f"{niv(q['mn'])} ({ddmm(q['fmn'])}) | {niv(q['mx'])} ({ddmm(q['fmx'])}) | {max(0, min(100, round(pos)))} |" if pos is not None else "— | — | — |"))
         L.append("")
     macro = (data.get("macro_releases") or {}).get("eventos") or []
     if macro:
@@ -1702,6 +1792,7 @@ def texto_ia(data, lectura_md, x_md):
               "Verificación no diga «SEC coincide», esas cifras no están reconciliadas con el "
               "filing de la empresa y no sostienen por sí solas que haya superado lo esperado.",
               ""]
+    L += _grandes_ia(data)
     L += _edgar_ia(data)
     L += _kf_ia(data)
     k = {}
@@ -1723,6 +1814,7 @@ def texto_ia(data, lectura_md, x_md):
         L += _cripto_extra(data)
         L.append("")
     L += _cripto_institucional(data)
+    L += _etf_ia(data)
     L += _radar_ia(data)
     cal = data.get("calendario") or {}
     if cal.get("proximos") or cal.get("feriados"):
@@ -1742,9 +1834,15 @@ def texto_ia(data, lectura_md, x_md):
     ip = data.get("inflacion") or {}
     if ip:
         u = dict(zip(("mes",) + INFL, ip["filas"][-1]))
-        L += [f"## De dónde viene la inflación de EE. UU. ({u['mes']})", "",
-              f"IPC de 12 meses: {_n(u['total'], 1)}%. Núcleo: {_n(u['nucleo'], 1)}%. Aporte de cada grupo, en puntos: "
-              + "; ".join(f"{n} {_n(u[k], 1)}" for k, n in (("vivienda", "vivienda"), ("otros_servicios", "otros servicios"), ("alimentos", "alimentos"), ("bienes", "bienes"), ("energia", "energía"))) + ".", ""]
+        NG = (("vivienda", "Vivienda"), ("otros_servicios", "Otros servicios"), ("alimentos", "Alimentos"), ("bienes", "Bienes"), ("energia", "Energía"))
+        L += [f"## De dónde viene la inflación de EE. UU. (IPC, {u['mes'][5:]}/{u['mes'][:4]})", "",
+              f"IPC de 12 meses: {_n(u['total'], 1)}%. Núcleo, sin alimentos ni energía: {_n(u['nucleo'], 1)}%. Las columnas de grupos son el aporte de cada uno en puntos y suman el total. "
+              "Cálculo propio con índices y pesos oficiales de BLS. Octubre de 2025 y de 2026 no existen: BLS no relevó precios durante el cierre del gobierno.", "",
+              "| Mes | Total % | Núcleo % | " + " | ".join(n for _, n in NG) + " |", "|---|---:|---:|" + "---:|" * len(NG)]
+        for x in reversed(ip["filas"][-13:]):
+            q = dict(zip(("mes",) + INFL, x))
+            L.append(f"| {q['mes'][5:]}/{q['mes'][:4]} | {_n(q['total'], 1)} | {_n(q['nucleo'], 1) or '—'} | " + " | ".join(_n(round(q[k], 1) + 0.0, 1) for k, _ in NG) + " |")
+        L.append("")
     es = data.get("estrechos") or {}
     if es:
         L += [f"## Tráfico por estrechos marítimos (semana al {ddmm(es['obs'])})", "",
@@ -1795,6 +1893,15 @@ def texto_ia(data, lectura_md, x_md):
               + (" · reconstruida" if pr.get("reconstruido") else "") + ")", "",
               "Cada par de cifras es Kalshi / Polymarket. pb acumulados: movimiento esperado de la tasa sumado desde la próxima reunión (probabilidad × puntos básicos)."
               + (f" «vs anterior» compara con la captura del {ddmm(ant['fecha'])}" + (", reconstruida desde los gráficos de cada plataforma (precisión ±1-2 puntos)." if ant.get("reconstruido") else ".") if ant else ""), ""]
+        ef = next((x["nivel"] for x in (data.get("fred") or {}).get("series") or [] if x["id"] == "EFFR"), None)
+        if isinstance(ef, (int, float)):
+            cam = []
+            for f in pr["senda_fed"]:
+                v = [x for x in (f.get("ak"), f.get("ap")) if isinstance(x, (int, float))]
+                if v:
+                    cam.append(f"{fmt(ef + sum(v) / len(v) / 100, 2)}% tras la reunión de {f['reunion'][5:7]}/{f['reunion'][:4]}")
+            if cam:
+                L += [f"Camino esperado de la tasa de la Fed (tasa efectiva de hoy más lo que esperan Kalshi y Polymarket, en promedio): {fmt(ef, 2)}% hoy; " + "; ".join(cam) + ".", ""]
         L.append("Senda de la Fed:")
         for f in pr["senda_fed"]:
             vs = ""
@@ -1849,7 +1956,8 @@ def texto_ia(data, lectura_md, x_md):
     if x_md:
         x = re.sub(r"(?m)^# .*\n", "", x_md, count=1).strip()
         L += ["## Lista X curada (redes sociales, con contraste)", "", re.sub(r"(?m)^## ", "### ", x), ""]
-    L += ["---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
+    L = _ordenar_ia("\n".join(L) + ("\n\n" + extra.strip() if extra else "")).split("\n")
+    L += ["", "---", f"Página interactiva: {URL_SITIO} · Versión texto: {URL_SITIO}hoy.md · Generado {m['generado_utc']}"]
     # "USD" en lugar de "US$": muchos lectores de IA toman dos "$" como una fórmula matemática y pegan el texto
     return re.sub(r"US\$(?![\s\d−\-+])", "USD", re.sub(r"US\$\s?(?=[\d−\-+])", "USD ", "\n".join(L)))
 
@@ -2045,15 +2153,14 @@ def main():
     plantilla = leer(os.path.join(ROOT, "site/terminal.html"))
     html = plantilla.replace("/*__DATA__*/null", js.replace("</", "<\\/"))
     # versión para IA: texto oculto a la vista pero legible sin JavaScript
-    ia = texto_ia(data, lectura_md, x_md)
-    if anio_ia:
-        ia = ia.rstrip() + "\n\n" + anio_ia + "\n"
+    ia = texto_ia(data, lectura_md, x_md, anio_ia)
     with open(os.path.join(a.out, "hoy.md"), "w", encoding="utf-8") as f:
         f.write(ia)
     with open(os.path.join(a.out, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(f"# WAR ROOM TERMINAL\n\n> Terminal diario de mercados financieros en español. Se actualiza cada día hábil.\n\n"
-                f"- [Corte del día en texto]({URL_SITIO}hoy.md): semáforo, cotizaciones, watchlist completa, series oficiales, calendario y resultados, presentaciones SEC EDGAR, factores de Ken French, cripto, cripto institucional (ETF, CME, reservas, opciones), cripto radar top 20, agenda, curvas de rendimientos, estrechos marítimos, proyecciones de la Fed, contexto del mes, hilos y tesis, mercados de predicción, lectura y lista X curada.\n"
-                f"- [Datos del corte en JSON]({URL_SITIO}hoy.json)\n")
+                f"- [Corte del día en texto]({URL_SITIO}hoy.md): va de lo esencial al detalle. Primero el semáforo y su historia, la lectura del día, qué tan raro fue cada movimiento, la evolución de 12 meses, cotizaciones, hilos y tesis, agenda, series oficiales con su rango de 12 meses, inflación por grupo, curvas, Fed y mercados de predicción. Después cripto, flujos de ETF, estrechos marítimos, empresas grandes, SEC EDGAR y la lista X curada. Al final las tablas largas: trader, watchlist completa, factores de Ken French, historiales e informes de 2026.\n"
+                f"- [Datos del corte en JSON]({URL_SITIO}hoy.json): las mismas cifras, estructuradas. Claves útiles: `vivo.series` (12 series diarias de 12 meses: fecha, valor y media de un año), `doce.rangos` (mínimo y máximo de 12 meses de cada serie), `doce.raros` (frecuencia del movimiento del día), `doce.sem` (tramos del semáforo), `inflacion.filas` (mes, total, núcleo, vivienda, otros servicios, alimentos, bienes y energía), `fred.series` (series oficiales), `prediccion` (Kalshi y Polymarket).\n\n"
+                f"Cómo citarlo: cada cifra con su fecha. Las series oficiales llegan con rezago. La lista X son publicaciones de redes, no datos confirmados. No es asesoramiento financiero.\n")
     bloque = ('<article id="ia-texto" aria-label="Versión en texto del corte" '
               'style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">'
               + md_html(ia) + '</article>')

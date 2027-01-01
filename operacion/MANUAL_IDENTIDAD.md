@@ -97,6 +97,11 @@ Cinco colores propios, que **no se usan en ninguna otra ventana**. El orden de a
 
 La línea es la inflación total de 12 meses. Un mes sin dato oficial queda como hueco. Cada color va siempre con su nombre y su número en la tabla.
 
+## Versión para IA (`hoy.md` y `llms.txt`)
+
+- Va de lo esencial al detalle, porque muchas IA cortan los textos largos: semáforo, Lectura, contexto de 12 meses y macro primero; tablas extensas e informes de 2026 al final.
+- Cada ventana nueva del terminal suma ahí sus datos, con fecha y unidad.
+
 ## Tipografía
 
 | Rol | Fuente | Noche | Día |
