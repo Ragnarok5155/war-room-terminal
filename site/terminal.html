@@ -259,11 +259,26 @@ html[data-skin="dia"] .a26 .chip.on,html[data-skin="dia"] .inf-s .chip.on{color:
 .win[data-code="INF"] .doc-toc{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
 .inf-s{display:flex;gap:6px;width:100%}
 .rg{position:relative;height:10px;min-width:90px;background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}
-.rg i{position:absolute;top:0;width:3px;height:10px;background:var(--sig);transform:translateX(-1px)}.rg u{position:absolute;top:3px;width:1px;height:4px;background:var(--mute)}
+.rg u{position:absolute;top:3px;width:1px;height:4px;background:var(--mute)}
 .hi{display:grid;grid-template-columns:22px 46px 1fr;gap:8px;width:100%;text-align:left;padding:6px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .hi:hover{background:var(--surf2)}.hi.on{background:var(--sigbg)}.hi i{font-style:normal;color:var(--sig);font-weight:var(--w6)}.hi .f{color:var(--mute)}.hi .x{display:block;color:var(--tx2);font-size:12px;line-height:17px}
 .hi b{font-weight:var(--w5)}.prov{border-bottom:1px dashed var(--warn)}
+/* ── 12 MESES: rango, frecuencia y línea del semáforo ── */
+.ra{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ra .p{position:relative;height:10px;margin:0 4px;background:linear-gradient(var(--line2),var(--line2)) center/100% 2px no-repeat}
+.ra .p i,.rg i{position:absolute;top:50%;left:0;width:8px;height:8px;border-radius:50%;background:var(--sig);transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--surf)}
+.kpi .ra{margin-top:3px;gap:6px;font-size:10px}
+.cr .ra{line-height:14px}.cr{padding:4px 0 5px;border-bottom:1px solid var(--line)}.cr:last-of-type{border-bottom:0}
+.cr-h{display:grid;grid-template-columns:1fr auto 124px;gap:10px;align-items:baseline;margin-bottom:3px}.cr-h .q{color:var(--mute);font-size:11px;margin-left:8px}.cr-h b{font-weight:var(--w6)}
+.cr-h .c{text-align:right;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 96px 98px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.fr:last-of-type{border-bottom:0}
+.fr .a{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.fr .a b{font-weight:var(--w6)}.fr .x{color:var(--mute);font-size:11px;line-height:15px}
+.fr .n{text-align:right;line-height:16px}.fr .n b{font-weight:var(--w6);color:var(--tx);white-space:nowrap}.fr .n span{display:block;font-size:11px;color:var(--mute)}
+.fr svg{display:block;width:100%;height:28px}.fr rect{fill:var(--line2)}.fr .t{fill:var(--mute)}.fr .h0{fill:var(--sig)}
+.sl{display:flex;gap:1px;height:18px;margin:6px 0 3px}.sl i{display:block;min-width:2px}
+.sl-x{position:relative;height:14px;font-size:10px;color:var(--mute)}.sl-x span{position:absolute;white-space:nowrap;border-left:1px solid var(--line2);padding-left:3px;line-height:12px}
 @media(max-width:900px){#foot.f7{grid-template-columns:repeat(7,1fr)}#foot.f7 .sc{font-size:10px}.a26-b .chip,.a26 .chip{padding:9px 11px}.hi{padding:11px 0}.a26-b{gap:6px}.a26-b>span{width:100%}
+  .fr{grid-template-columns:minmax(0,1fr) 98px;gap:6px 12px;padding:11px 0}.fr svg{grid-column:1/-1;grid-row:2;height:34px}.cr{padding:11px 0}.cr-h{grid-template-columns:1fr auto 122px}
   .win[data-code="GRA"] .chips{flex:none}.win[data-code="RNG"] .t td{white-space:nowrap;padding-top:9px;padding-bottom:9px}
   .rf{display:none}.win[data-code="RNG"] .t th,.win[data-code="RNG"] .t td{padding-right:6px;font-size:12px}.win[data-code="RNG"] .rg{min-width:44px}}
 </style>
@@ -302,7 +317,31 @@ const dd=s=>s?s.slice(8,10)+"/"+s.slice(5,7):"—";
 const FRESH={OK:["var(--pos)","al día"],REZAGO:["var(--warn)","rezago"],ATRASADO:["var(--neg)","atrasado"],FALTA:["var(--dim)","falta"],ERROR:["var(--neg)","error"]};
 const SEMC={rojo:"var(--neg)",naranja:"#FF8C42",amarillo:"var(--warn)",verde:"var(--pos)"};
 const src=id=>(D.fuentes||[]).find(f=>f.id===id);
-function kpi(k,v,s="",cls=""){return`<div class="kpi"><div class="k" title="${esc(k)}">${k}</div><div class="v ${cls}">${v}</div>${s?`<div class="s" title="${esc(String(s).replace(/<[^>]+>/g,""))}">${s}</div>`:""}</div>`}
+function kpi(k,v,s="",cls="",x=""){return`<div class="kpi"><div class="k" title="${esc(k)}">${k}</div><div class="v ${cls}">${v}</div>${s?`<div class="s" title="${esc(String(s).replace(/<[^>]+>/g,""))}">${s}</div>`:""}${x}</div>`}
+/* 12 meses: punto entre el mínimo y el máximo; v reemplaza al último dato oficial si es más nuevo */
+const DO=D.doce||{rangos:{},raros:[],sem:[]};
+function rango(k,d=2,v){const R=DO.rangos[k];if(!R)return"";const u=isN(v)?v:R.v,mn=Math.min(R.mn,u),mx=Math.max(R.mx,u);
+  return`<div class="ra" title="12 meses · mínimo ${nf(R.mn,d)} el ${dd(R.fmn)} · máximo ${nf(R.mx,d)} el ${dd(R.fmx)}"><span>${nf(mn,d)}</span><span class="p"><i style="left:${((u-mn)/((mx-mn)||1)*100).toFixed(1)}%"></i></span><span>${nf(mx,d)}</span></div>`}
+/* crédito, estrés y volatilidad: que suban es mala señal, por eso van en rojo */
+const PEOR=new Set(["BAMLC0A0CM","BAMLH0A1HYBB","BAMLH0A2HYB","BAMLH0A0HYM2","BAMLH0A3HYC","CCC_BB","NFCI","STLFSI4","VIXCLS","VXNCLS","OVXCLS","VVIX","HY","CCC",
+  "VIX","VXN","RVX","VXD","MOVE","OVX","GVZ"]);
+const inv=(k,h)=>PEOR.has(k)?h.replace(/class="(pos|neg)"|var\(--(pos|neg)\)/g,(m,a,b)=>a?`class="${a==="pos"?"neg":"pos"}"`:`var(--${b==="pos"?"neg":"pos"})`):h;
+const camb=(r,d=1)=>inv(r.id,sgn(r.cambio,d));
+function raros(){if(!DO.raros.length)return"";
+  const W=124,Hh=28;return H("¿Qué tan raro fue el día?")+DO.raros.map(r=>{const mx=Math.max(...r.b),w=W/r.b.length,ab=r.h<0,N=Math.round(r.dias/r.veces),p=r.veces/r.dias;
+    const g=r.b.map((c,i)=>{const h=c?Math.max(1.5,c/mx*(Hh-2)):0;return`<rect class="${i===r.i?"h0":(ab?i<r.i:i>r.i)?"t":""}" x="${(i*w).toFixed(1)}" y="${(Hh-h).toFixed(1)}" width="${(w-1).toFixed(1)}" height="${h.toFixed(1)}"/>`}).join("");
+    return`<div class="fr"><div><div class="a"><b>${esc(r.n)}</b>${r.pb?sgn(r.h,0," pb"):inv(r.k,pct(r.h,2))}</div><div class="x">${r.veces===1?`${ab?"La mayor baja":"La mayor suba"} en 12 meses`:`${ab?"Bajó":"Subió"} esto o más ${r.veces} de ${r.dias} días`}</div></div>
+      <svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Distribución de los movimientos diarios de ${esc(r.n)}">${g}</svg>
+      <div class="n"><b>${r.veces===1?"1 vez":`1 de cada ${N}`}</b><span>${p>=.25?"normal":p>=.1?"poco común":p>=.03?"raro":"muy raro"}</span></div></div>`}).join("")+
+    `<div class="note">Cada barra agrupa días de los últimos 12 meses, de bajas (izquierda) a subas (derecha). Cian: hoy.</div>`}
+/* línea del semáforo desde la primera lectura */
+const DAY=864e5,dT=s=>Date.parse(s+"T00:00:00Z")/DAY;
+function semLinea(){const T=DO.sem;if(T.length<2)return"";const a=dT(T[0][0]),b=dT(T[T.length-1][1])+1,n=b-a,ul=T[T.length-1],dias=x=>dT(x[1])-dT(x[0])+1;
+  const tot=T.filter(x=>x[2]===ul[2]).reduce((s,x)=>s+dias(x),0),ms=[];const d=new Date(a*DAY);d.setUTCDate(1);
+  for(d.setUTCMonth(d.getUTCMonth()+1);d.getTime()/DAY<b-n*.05;d.setUTCMonth(d.getUTCMonth()+1))ms.push([d.getTime()/DAY,["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][d.getUTCMonth()]]);
+  return H(`Semáforo desde el ${dd(T[0][0])}`)+`<div class="sl" role="img" aria-label="Color del semáforo desde el ${dd(T[0][0])}">${T.map(x=>`<i title="${esc(x[2])} · ${dd(x[0])}${x[0]===x[1]?"":" a "+dd(x[1])}" style="flex:${dias(x)} 0 0;background:${SEMC[x[2]]}"></i>`).join("")}</div>
+    <div class="sl-x">${ms.map(([t,m])=>`<span style="left:${((t-a)/n*100).toFixed(1)}%">${m}</span>`).join("")}</div>
+    <div class="note">En ${esc(ul[2])} ${tot} de ${n} días. El color cambió ${T.length-1} veces.</div>`}
 function table(cols,rows,opt={}){
   return`<div class="tw"><table class="t"><thead><tr>${cols.map(c=>`<th class="${c.n?"num":""}">${c.h}</th>`).join("")}</tr></thead><tbody>${
   rows.map((r,i)=>`<tr ${opt.click?`class="click" data-i="${i}"`:""}>${cols.map(c=>`<td class="${c.n?"num":""}">${c.f(r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
@@ -354,18 +393,20 @@ mod("SEM","Semáforo y régimen",["informe","regimen"],"Apertura","Veredicto del
   if(s)h+=`<div class="verd"><div class="lamp" style="background:${SEMC[s.color]};color:${SEMC[s.color]}"><span style="color:#000">${esc(s.vector||"")}</span></div>
     <div><div class="lbl" style="color:${SEMC[s.color]}">${esc(s.etiqueta)}</div><div class="sub">Vector ${esc(s.vector||"—")} · corte ${dd(D.meta.corte)} · ${ev("LEC","lectura")}</div></div></div>`;
   else h+=missing("informe");
-  h+=`<div class="kpis">`;
+  h+=semLinea()+`<div class="kpis"${DO.sem.length>1?' style="margin-top:12px"':""}>`;
   if(r){const m=/^\s*(\S+)\s*→\s*\S+\s+hace\s+(\d+)\s*W/.exec(r.desde||"");
     h+=kpi("MRI · régimen",esc(r.regimen),m?`antes ${esc(m[1])} · ${m[2]} sem.`:esc(r.desde||""),"neg")+kpi("MRI · score",sgn(r.score,1),serie(HI.mri.map(x=>x?.score)).length>1?spark(HI.mri.map(x=>x?.score),110,16):"")}
   if(f){h+=kpi("FCI",sgn(f.nivel,2)+" "+esc(f.dir),`percentil ${f.pct}${f.regimen?" · "+esc(f.regimen):""}`)
        +kpi("FCI · dato",dd(f.data_as_of),f.data_as_of<D.meta.corte?'<span class="warn">no es del corte</span>':"al día")}
-  const hy=fs("BAMLH0A0HYM2");if(hy)h+=kpi("HY OAS",nf(hy.nivel)+"%",`obs ${dd(hy.fecha_obs)} · z ${nf(hy.z,1)}`,"");
+  const hy=fs("BAMLH0A0HYM2");if(hy)h+=kpi("Crédito HY",nf(hy.nivel)+"%",`dato del ${dd(hy.fecha_obs)}`,"",rango("BAMLH0A0HYM2"));
   /* racha: lecturas seguidas con el mismo color; los días sin informe no la cortan */
   const lec=HI.sem.map((x,i)=>x&&{c:x.color,e:x.etiqueta,f:HI.fechas[i]}).filter(Boolean);
-  if(s&&lec.length){let i=lec.length-1;while(i>0&&lec[i-1].c===s.color)i--;const n=lec.length-i;
+  const ul=DO.sem[DO.sem.length-1];
+  if(s&&ul&&ul[2]===s.color)h+=kpi("Semáforo · racha",`${dT(ul[1])-dT(ul[0])+1} días`,`en ${esc(s.color)} desde ${dd(ul[0])}`);
+  else if(s&&lec.length){let i=lec.length-1;while(i>0&&lec[i-1].c===s.color)i--;const n=lec.length-i;
     h+=kpi("Semáforo · racha",`${n} ${n===1?"lectura":"lecturas"}`,`en ${esc(s.color)} desde ${dd(lec[i].f)}`)}
   h+=`</div>`;
-  if(lec.length>1)h+=H("Semáforo por lectura")+`<div class="strip" style="grid-template-columns:repeat(${lec.length},1fr)">${lec.map(x=>`<i title="${dd(x.f)} · ${esc(x.e)}" style="background:${SEMC[x.c]}"></i>`).join("")}</div>
+  if(DO.sem.length<2&&lec.length>1)h+=H("Semáforo por lectura")+`<div class="strip" style="grid-template-columns:repeat(${lec.length},1fr)">${lec.map(x=>`<i title="${dd(x.f)} · ${esc(x.e)}" style="background:${SEMC[x.c]}"></i>`).join("")}</div>
     <div class="strip-l"><span>${dd(lec[0].f)}</span><span>${lec.length} lecturas</span><span>${dd(lec[lec.length-1].f)}</span></div>`;
   return h});
 
@@ -380,7 +421,7 @@ mod("BRF","Resumen ejecutivo",["informe"],"Apertura","Resumen y postura del día
 mod("CRX","Cripto · vistazo",["cg_mercado","cg_liq","radar"],"Apertura","BTC, miedo/codicia, funding, OI, liquidaciones, ETF",()=>{
   const R=D.radar||{};const fg=CGm.fear_greed??R.miedo_codicia?.coinmarketcap?.valor;
   let h=`<div class="kpis">`;
-  h+=kpi("BTC",(isN(CGm.btc_precio)?"$"+nf(CGm.btc_precio,0):"—")+" "+spark(HI.cg.btc_precio,56,16).replace('class="spk"','class="spk" style="display:inline;vertical-align:middle"'),pct(CGm.btc_24h_pct)+" 24h · "+pct(chgP(HI.cg.btc_precio),1)+" ventana");
+  h+=kpi("BTC",(isN(CGm.btc_precio)?"$"+nf(CGm.btc_precio,0):"—")+" "+spark(HI.cg.btc_precio,56,16).replace('class="spk"','class="spk" style="display:inline;vertical-align:middle"'),pct(CGm.btc_24h_pct)+" 24h · "+pct(chgP(HI.cg.btc_precio),1)+" ventana","",rango("BTC",0,CGm.btc_precio));
   h+=kpi("Miedo / codicia",isN(fg)?fg:"—",fg<=25?'<span class="neg">miedo extremo</span>':"",fg<=25?"neg":"");
   h+=kpi("Funding BTC",isN(CGm.btc_funding_pct)?nf(CGm.btc_funding_pct,4)+"%":"—","CoinGlass");
   h+=kpi("OI BTC",usd(CGm.oi_btc_total),pct(CGm.oi_btc_24h_pct)+" 24h");
@@ -394,14 +435,14 @@ mod("CRX","Cripto · vistazo",["cg_mercado","cg_liq","radar"],"Apertura","BTC, m
 /* MOV · movimientos significativos */
 function movInusuales(){const rs=MET.simbolos.map(s=>({s,q:pctDia(s.sym)})).filter(x=>x.q&&x.q.p>=85).sort((a,b)=>b.q.p-a.q.p||Math.abs(b.q.r)-Math.abs(a.q.r)).slice(0,10);
   if(!MET.simbolos.length)return"";
-  return H("Watchlist · movimientos inusuales del día")+(rs.length?table([{h:"Símbolo",f:x=>`<b>${esc(x.s.sym)}</b><div class="mute" style="font-size:11px">${esc(x.s.grupo)}</div>`},{h:"Día",n:1,f:x=>pct(x.q.r)},
+  return H("Watchlist · movimientos inusuales del día")+(rs.length?table([{h:"Símbolo",f:x=>`<b>${esc(x.s.sym)}</b><div class="mute" style="font-size:11px">${esc(x.s.grupo)}</div>`},{h:"Día",n:1,f:x=>inv(x.s.sym,pct(x.q.r))},
     {h:"Percentil",n:1,f:x=>`<b class="${x.q.p>=95?"sig":""}">P${x.q.p}</b>`},{h:"Base",n:1,f:x=>`<span class="mute">${x.q.n} ses.</span>`}],rs)+`<div class="note">Percentil: el movimiento de hoy es mayor que ese porcentaje de los movimientos diarios de las sesiones anteriores del historial (${rs[0].q.n} como máximo). Se listan los ≥ P85.</div>`:`<div class="empty">Ningún símbolo se movió por encima de su P85 reciente.</div>`)}
 mod("MOV","Movimientos destacados",["fred"],"Apertura","Series FRED con los cambios más fuertes del día y movimientos inusuales de la watchlist",()=>{
   const rows=FR.filter(s=>isN(s.z)&&Math.abs(s.z)>=1.5).sort((a,b)=>Math.abs(b.z)-Math.abs(a.z));
-  if(!FR.length)return missing("fred")+movInusuales();if(!rows.length)return`<div class="empty">Sin movimientos fuera de ruido.</div>`+movInusuales();
-  return table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
-    {h:"Cambio",n:1,f:r=>sgn(r.cambio,1)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
-      return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${z>=0?"var(--pos)":"var(--neg)"}"></i></div><b>${nf(r.z,1)}</b></div>`}},
+  if(!FR.length)return raros()+missing("fred")+movInusuales();if(!rows.length)return raros()+`<div class="empty">Sin movimientos fuera de ruido.</div>`+movInusuales();
+  return raros()+(DO.raros.length?H("Series oficiales con más movimiento"):"")+table([{h:"Serie",f:r=>`${esc(r.desc)}<div class="mute" style="font-size:11px">${esc(r.id)}</div>`},{h:"Nivel",n:1,f:r=>nf(r.nivel)},
+    {h:"Cambio",n:1,f:r=>camb(r)},{h:"z",f:r=>{const z=Math.max(-4,Math.min(4,r.z)),w=Math.abs(z)/4*50;
+      return`<div style="display:flex;align-items:center;gap:6px"><div class="zbar"><i style="${z>=0?"left:50%":"right:50%"};width:${w}%;background:${inv(r.id,z>=0?"var(--pos)":"var(--neg)")}"></i></div><b>${nf(r.z,1)}</b></div>`}},
     {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>dd(r.fecha_obs)}],rows)+movInusuales()});
 
 /* MES · contexto del mes (calculado) */
@@ -415,7 +456,7 @@ mod("MES","Contexto del mes",["metricas","cg_mercado","regimen"],"Apertura","Nar
     <div class="strip" style="grid-template-columns:repeat(${n},1fr)">${HI.sem.map((x,i)=>`<i title="${dd(fs[i])} · ${x?esc(x.etiqueta):"sin informe"}" style="height:6px;background:${x?SEMC[x.color]:"transparent"}"></i>`).join("")}</div>
     <div class="strip-l"><span>${dd(fs[0])}</span><span><span style="color:var(--dim)">■</span> neutral &nbsp;<span class="warn">■</span> slowdown &nbsp;<span class="neg">■</span> contracción · franja fina: semáforo</span><span>${dd(fs[n-1])}</span></div>`;
   const cards=[["BTC",HI.cg.btc_precio,"CoinGlass"],["SPY",HI.sym.SPY],["QQQ",HI.sym.QQQ],["IWM",HI.sym.IWM],["US10Y",HI.sym.US10Y],["DXY",HI.sym.DXY],["XAUUSD",HI.sym.XAUUSD],["CL1!",HI.sym["CL1!"]],["VIX",HI.sym.VIX],["HYG",HI.sym.HYG],["Miedo/codicia",HI.cg.fear_greed],["FCI",HI.fci]].filter(c=>serie(c[1]).length>1);
-  h+=H("Series de la ventana")+`<div class="mini">${cards.map(([k,vs])=>{const c=chgP(vs),l=serie(vs).pop()[1];return`<div class="click" data-sym="${esc(k)}" style="cursor:pointer"><div class="k"><b>${esc(k)}</b><span>${k==="FCI"||k==="Miedo/codicia"||k==="US10Y"?nf(l,2):pct(c,1)}</span></div>${spark(vs,150,30).replace('width="150"','width="100%"')}</div>`}).join("")}</div>`;
+  h+=H("Series de la ventana")+`<div class="mini">${cards.map(([k,vs])=>{const c=chgP(vs),l=serie(vs).pop()[1];return`<div class="click" data-sym="${esc(k)}" style="cursor:pointer"><div class="k"><b>${esc(k)}</b><span>${k==="FCI"||k==="Miedo/codicia"||k==="US10Y"?nf(l,2):inv(k,pct(c,1))}</span></div>${inv(k,spark(vs,150,30)).replace('width="150"','width="100%"')}</div>`}).join("")}</div>`;
   const etf={};HI.cg.etf_ultimo_dia.forEach((d,i)=>{const v=HI.cg.etf_flujo_ultimo_dia_btc[i];if(d&&isN(v))etf[String(d).slice(0,10)]=v});
   const ek=Object.keys(etf).sort();if(ek.length>2){const mx=Math.max(...ek.map(k=>Math.abs(etf[k])));
     h+=H("Flujo neto ETF BTC por día publicado")+`<div style="display:flex;align-items:center;gap:2px;height:80px">${ek.map(k=>{const v=etf[k],hh=Math.abs(v)/mx*38;return`<div title="${dd(k)} · ${nf(v,0)} BTC" style="flex:1;height:80px;position:relative"><i style="position:absolute;left:0;right:0;${v>=0?`bottom:40px`:`top:40px`};height:${hh}px;background:${v>=0?"var(--pos)":"var(--neg)"}"></i></div>`}).join("")}</div><div class="strip-l"><span>${dd(ek[0])}</span><span>${dd(ek[ek.length-1])}</span></div>`}
@@ -473,7 +514,7 @@ mod("MAC","Macro · FRED",["fred"],"Macro","38 series oficiales por bloque, con 
   if(!FR.length)return missing("fred");const bl=[...new Set(FR.map(s=>s.bloque))];
   const ob=FR.map(s=>s.fecha_obs).filter(Boolean).sort().pop();
   return`<div class="note">FRED publica cada serie con uno o más días hábiles de rezago: “Obs” es la fecha de mercado del dato. Último dato disponible: ${dd(ob)}.</div>`+bl.map(b=>H(b)+table([{h:"Serie",f:r=>`${esc(r.desc)} <span class="mute" style="font-size:11px">${esc(r.id)}</span>`},{h:"Nivel",n:1,f:r=>`<b>${nf(r.nivel)}</b>`},
-    {h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>isN(r.z)?`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`:"—"},
+    {h:"Δ",n:1,f:r=>camb(r)},{h:"z",n:1,f:r=>isN(r.z)?inv(r.id,`<span class="${Math.abs(r.z)>=1.5?(r.z>0?"pos":"neg"):"mute"}">${nf(r.z,1)}</span>`):"—"},
     {h:"Pct 1a",n:1,f:r=>nf(r.percentil_1a,0)},{h:"Obs",f:r=>`<span class="${r.frescura==="OK"?"":"warn"}">${dd(r.fecha_obs)}</span>`}],FR.filter(s=>s.bloque===b))).join("")+
   (D.fred.correlacion?`<div class="note">Correlación Nasdaq vs Δ DGS10 · ρ20 ${nf(D.fred.correlacion.ventanas?.["20"])} · ρ60 ${nf(D.fred.correlacion.ventanas?.["60"])} · ρ252 ${nf(D.fred.correlacion.ventanas?.["252"])}</div>`:"")});
 
@@ -496,13 +537,13 @@ mod("CRV","Curvas EE.UU. y Japón",["metricas"],"Macro","Rendimientos de hoy con
 mod("CRD","Crédito y fondeo",["fred","metricas"],"Riesgo","OAS por calidad, fondeo y ETFs de crédito",()=>{
   const ids=["BAMLC0A0CM","BAMLH0A1HYBB","BAMLH0A2HYB","BAMLH0A0HYM2","BAMLH0A3HYC"];
   const rows=ids.map(fs).filter(Boolean);let h="";
-  if(rows.length){const mx=Math.max(...rows.map(r=>r.nivel));
-    h+=H("OAS ICE BofA")+rows.map(r=>`<div style="display:grid;grid-template-columns:110px 1fr 64px 46px;gap:8px;align-items:center;margin:4px 0">
-      <span>${esc(r.desc.replace(" OAS",""))}</span><div class="bar"><i style="left:0;width:${r.nivel/mx*100}%;background:${r.z>=1.5?"var(--neg)":"var(--line2)"}"></i></div>
-      <span class="num"><b>${nf(r.nivel)}%</b></span><span class="num">${sgn(r.cambio,0)}</span></div>`).join("");
-    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">CCC − BB = <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b> (obs ${dd(c.fecha_obs)})</div>`}
+  if(rows.length){const QN={BAMLC0A0CM:["IG","empresas sólidas"],BAMLH0A1HYBB:["BB","riesgo medio"],BAMLH0A2HYB:["B","riesgo alto"],BAMLH0A0HYM2:["HY","todo el riesgo alto"],BAMLH0A3HYC:["CCC","las más débiles"]};
+    const su=rows.filter(r=>r.cambio>.05).length,ba=rows.filter(r=>r.cambio<-.05).length;
+    h+=H("Cuánto más pagan las empresas que el Tesoro")+`<div class="note" style="margin:0 0 4px">El ${dd(rows[0].fecha_obs)} el crédito ${su>ba?`se encareció en ${su} de ${rows.length} grupos`:ba>su?`se abarató en ${ba} de ${rows.length} grupos`:"quedó casi igual"}. Punto: último dato, entre el mínimo y el máximo de 12 meses.</div>`+
+      rows.map(r=>{const q=QN[r.id],s=Math.abs(r.cambio)<.05;return`<div class="cr"><div class="cr-h"><span><b>${q[0]}</b><span class="q">${q[1]}</span></span><b>${nf(r.nivel)}%</b><span class="c">${s?'<span class="mute">sin cambio</span>':camb(r,0).replace("</span>",` pb · más ${r.cambio>0?"caro":"barato"}</span>`)}</span></div>${rango(r.id)}</div>`}).join("");
+    const b=fs("BAMLH0A1HYBB"),c=fs("BAMLH0A3HYC");if(b&&c)h+=`<div class="note">Distancia entre CCC y BB: <b class="">${nf((c.nivel-b.nivel)*100,0)} pb</b></div>`}
   const fu=["SOFR","EFFR","DFF","RRPONTSYD","WALCL","WTREGEN","NFCI","STLFSI4"].map(fs).filter(Boolean);
-  if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>esc(r.desc)},{h:"Nivel",n:1,f:r=>nf(r.nivel)},{h:"Δ",n:1,f:r=>sgn(r.cambio,1)},{h:"z",n:1,f:r=>nf(r.z,1)},{h:"Obs",f:r=>dd(r.fecha_obs)}],fu);
+  if(fu.length)h+=H("Fondeo y liquidez")+table([{h:"Serie",f:r=>esc(r.desc)},{h:"Nivel",n:1,f:r=>nf(r.nivel)},{h:"Δ",n:1,f:r=>camb(r)},{h:"z",n:1,f:r=>nf(r.z,1)},{h:"Obs",f:r=>dd(r.fecha_obs)}],fu);
   const etf=["HYG","LQD","TLT","IEF","SHY"].map(s=>SYM[s]).filter(Boolean);
   if(etf.length)h+=H("ETFs · TradingView")+table([{h:"",f:r=>`<b>${r.sym}</b>`},{h:"Último",n:1,f:r=>esc(r.last)},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"1M",n:1,f:r=>esc(r.perf?.["1M"]||"—")},{h:"Vol/Prom",n:1,f:r=>isN(r.volr)?nf(r.volr,2)+"×":"—"}],etf);
   return h||missing("fred")});
@@ -512,7 +553,7 @@ mod("VOL","Volatilidad y opciones",["metricas","radar"],"Riesgo","VIX, MOVE, VVI
   const grp=["Volatilidad y stress","Volatilidad por índice","Sentimiento de opciones"];
   const rows=MET.simbolos.filter(s=>grp.includes(s.grupo));
   if(!rows.length)return missing("metricas");
-  let h=`<div class="kpis">${rows.map(s=>kpi(s.sym,esc(unit(s.last)),pct(s.chg)+(s.perf?.["1M"]?` · 1M ${esc(s.perf["1M"])}`:""))).join("")}`;
+  let h=`<div class="kpis">${rows.map(s=>kpi(s.sym,esc(unit(s.last)),inv(s.sym,pct(s.chg))+(s.perf?.["1M"]?` · 1M ${esc(s.perf["1M"])}`:""),"",rango(s.sym,1,parseFloat(String(s.last).replace(/,/g,""))))).join("")}`;
   const dv=D.radar?.dvol;if(dv)h+=kpi("DVOL BTC",nf(dv.BTC?.valor,1),"cierre prev. "+nf(dv.BTC?.ultimo_cierre,1))+kpi("DVOL ETH",nf(dv.ETH?.valor,1),"cierre prev. "+nf(dv.ETH?.ultimo_cierre,1));
   const v=fs("VIXCLS");h+=`</div>`;if(v)h+=`<div class="note">VIXCLS oficial (FRED) ${nf(v.nivel)} · obs ${dd(v.fecha_obs)} · pct 1a ${nf(v.percentil_1a,0)}. El valor de TradingView es de cierre de sesión.</div>`;
   return h});
@@ -684,8 +725,8 @@ function metMapa(rows){const vs=rows.map(r=>metVal(r,METK)).filter(isN).map(Math
   const grupos=[...new Set(rows.map(r=>r.grupo))];
   return grupos.map(g=>{const rs=rows.filter(r=>r.grupo===g);return`<div class="hm-g"><div class="hm-gt">${esc(g)}</div><div class="hm">${rs.map(r=>{const v=metVal(r,METK);
     const a=isN(v)?Math.round(Math.min(Math.abs(v)/esc_,1)*62+8):0;const bg=isN(v)?`color-mix(in srgb,${v>=0?"var(--pos)":"var(--neg)"} ${a}%,var(--surf))`:"var(--surf2)";
-    return`<button class="hm-t${r.sym===LINK.sym?" sel":""}" data-sym="${esc(r.sym)}" style="background:${bg}" title="${esc(r.sym)} · ${esc(r.grupo)}"><b>${esc(r.sym)}</b><span>${isN(v)?(v>0?"+":"")+nf(v,2)+"%":"—"}</span></button>`}).join("")}</div></div>`}).join("")+
-    `<div class="note">Color por ${esc(METKS.find(k=>k[0]===METK)[1])}: intensidad relativa al 90% de los movimientos del universo (±${nf(esc_,2)}%). Gris = sin dato. En índices de volatilidad, verde es suba de la volatilidad. Tocá un símbolo → ficha DES.</div>`}
+    return`<button class="hm-t${r.sym===LINK.sym?" sel":""}" data-sym="${esc(r.sym)}" style="background:${inv(r.sym,bg)}" title="${esc(r.sym)} · ${esc(r.grupo)}"><b>${esc(r.sym)}</b><span>${isN(v)?(v>0?"+":"")+nf(v,2)+"%":"—"}</span></button>`}).join("")}</div></div>`}).join("")+
+    `<div class="note">Color por ${esc(METKS.find(k=>k[0]===METK)[1])}: intensidad relativa al 90% de los movimientos del universo (±${nf(esc_,2)}%). Gris = sin dato. En volatilidad los colores van al revés: rojo es suba. Tocá un símbolo → ficha DES.</div>`}
 /* distribución: cuántos símbolos suben o bajan y cuánto. Por defecto solo acciones y ETF: en el VIX o en una tasa, "sube" significa otra cosa */
 const METE={chg:[-3,-2,-1,-.5,0,.5,1,2,3],"1S":[-10,-5,-2,-1,0,1,2,5,10],"1M":[-20,-10,-5,-2,0,2,5,10,20],YTD:[-40,-20,-10,-5,0,5,10,20,40]};
 let METB=null;
@@ -695,7 +736,7 @@ function metDist(rows){const E=METE[METK],vs=rows.map(r=>({r,v:metVal(r,METK)}))
   const bin=v=>E.filter(e=>v>0?e<v:e<=v).length,B=Array.from({length:10},()=>[]);vs.forEach(x=>{if(x.v!==0)B[bin(x.v)].push(x)});
   const up=vs.filter(x=>x.v>0).length,dn=vs.filter(x=>x.v<0).length,mx=Math.max(1,...B.map(b=>b.length)),l=e=>(e>0?"+":"")+nf(e,e%1?1:0);
   const rng=i=>i===0?`menos de ${l(E[0])}%`:i===9?`más de ${l(E[8])}%`:`de ${l(E[i-1])}% a ${l(E[i])}%`;
-  const tile=x=>`<button class="hm-t${x.r.sym===LINK.sym?" sel":""}" data-sym="${esc(x.r.sym)}" title="${esc(x.r.sym)} · ${esc(x.r.grupo)}"><b>${esc(x.r.sym)}</b><span class="${x.v>0?"pos":x.v<0?"neg":"mute"}">${x.v>0?"+":""}${nf(x.v,2)}%</span></button>`;
+  const tile=x=>`<button class="hm-t${x.r.sym===LINK.sym?" sel":""}" data-sym="${esc(x.r.sym)}" title="${esc(x.r.sym)} · ${esc(x.r.grupo)}"><b>${esc(x.r.sym)}</b>${inv(x.r.sym,`<span class="${x.v>0?"pos":x.v<0?"neg":"mute"}">${x.v>0?"+":""}${nf(x.v,2)}%</span>`)}</button>`;
   let h=`<div class="kpis ds-k">${kpi("Suben",`${up} de ${n}`,`${nf(up/n*100,0)}% de la selección`)+kpi("Bajan",String(dn),n-up-dn?`${n-up-dn} sin cambio`:`${nf(dn/n*100,0)}% de la selección`)+
     kpi("Mediana",sgn(q(.5),2,"%"),"el del medio")+kpi("Mitad central",`${l(+q(.25).toFixed(1))} a ${l(+q(.75).toFixed(1))}%`,"50% del medio")}</div>
     <div class="ds" role="group" aria-label="Cantidad de símbolos por tramo de variación">${B.map((b,i)=>`<button data-b="${i}" class="${i<5?"dn":"up"}${METB===i?" on":""}" ${b.length?"":"disabled"} title="${b.length} ${rng(i)}" aria-label="${b.length} símbolos, ${rng(i)}"><span>${b.length||""}</span><i style="height:calc((100% - 18px)*${(b.length/mx).toFixed(3)})"></i></button>`).join("")}</div>
@@ -716,8 +757,8 @@ mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length
   if(METV==="mapa")return vista+grp+metMapa(rows);
   if(METV==="dist"){const ac=new Set(MET.grupos_acciones||[]);return vista+grp.replace(">Todos<",">Acciones y ETF<")+metDist(METG==="Todos"&&ac.size?rows.filter(r=>ac.has(r.grupo)):rows)}
   return vista+grp+
-   table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>pct(r.chg)},{h:"Ventana",f:r=>spark(HI.sym[r.sym],64,16)},
-     ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`:'<span class="mute">—</span>'}})),
+   table([{h:"Símbolo",f:r=>`<b>${esc(r.sym)}</b>`},{h:"Último",n:1,f:r=>esc(unit(r.last))},{h:"Día",n:1,f:r=>inv(r.sym,pct(r.chg))},{h:"Ventana",f:r=>inv(r.sym,spark(HI.sym[r.sym],64,16))},
+     ...["1S","1M","3M","YTD","1A"].map(k=>({h:k,n:1,f:r=>{const v=r.perf?.[k];const n=parseFloat(String(v).replace("−","-"));return isN(n)?inv(r.sym,`<span class="${n>0?"pos":n<0?"neg":""}">${esc(v)}</span>`):'<span class="mute">—</span>'}})),
      {h:"Vol/Prom",n:1,f:r=>isN(r.volr)?`<span class="${r.volr>=1.4?"sig":""}">${nf(r.volr,2)}×</span>`:'<span class="mute">—</span>'},
      {h:"Téc.",f:r=>{const t=r.tec?.Tech||"—";return`<span class="${/buy/i.test(t)?"pos":/sell/i.test(t)?"neg":"mute"}">${esc(t)}</span>`}},
      {h:"RSI",n:1,f:r=>esc(r.tec?.["RSI (14)"]||"—")}],rows,{click:1}).replace(new RegExp(`(<tr class="click" data-i="${rows.findIndex(r=>r.sym===LINK.sym)}")`),'<tr class="click sel" data-i="'+rows.findIndex(r=>r.sym===LINK.sym)+'"')+
@@ -727,9 +768,9 @@ mod("MET","Metricas · watchlist",["metricas"],"Mercados",`${MET.simbolos.length
 mod("DES","Ficha de símbolo",["metricas"],"Mercados","Precio, performance, técnicos y riesgo de un símbolo",()=>{
   const s=SYM[LINK.sym];if(!s)return`<div class="empty">Elegí un símbolo en MET o escribilo en la línea de comando.</div>`;
   const blk=(t,o,col=true)=>o?H(t)+`<div class="kpis">${Object.entries(o).map(([k,v])=>{const n=parseFloat(String(v).replace("−","-").replace(/,/g,""));const c=!col?"":/%/.test(v)&&isN(n)?(n>0?"pos":n<0?"neg":""):/buy/i.test(v)?"pos":/sell/i.test(v)?"neg":"";return kpi(esc(k),`<span class="${c}">${esc(v)}</span>`)}).join("")}</div>`:"";
-  return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${pct(s.chg)}</div><button class="ev" data-share="${esc(s.sym)}">⧉ compartir esta ficha</button>`+
-   (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${pct(chgP(HI.sym[s.sym]),1)}`)+lineChart(HI.sym[s.sym],HI.fechas):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
-     return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${pct(q.r)}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+blk("Performance",s.perf)+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
+  return`<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:10px"><span style="font:24px/1 var(--disp)">${esc(s.sym)}</span><span class="mute">${esc(s.grupo)}</span><span style="margin-left:auto;font-size:18px">${esc(s.last)}</span>${inv(s.sym,pct(s.chg))}</div><button class="ev" data-share="${esc(s.sym)}">⧉ compartir esta ficha</button>`+
+   (serie(HI.sym[s.sym]).length>1?H(`Últimas ${HI.fechas.length} sesiones · ${inv(s.sym,pct(chgP(HI.sym[s.sym]),1))}`)+inv(s.sym,lineChart(HI.sym[s.sym],HI.fechas)):"")+(()=>{const q=pctDia(s.sym);if(!q)return"";
+     return`<div class="note" style="margin:6px 0 2px">Movimiento del día <b>${inv(s.sym,pct(q.r))}</b> · <b class="${q.p>=95?"sig":""}">percentil ${q.p}</b>: mayor que el ${q.p}% de los movimientos diarios de las ${q.n} sesiones anteriores.</div>`})()+blk("Precio y volumen",s.pv)+inv(s.sym,blk("Performance",s.perf))+blk("Técnicos",s.tec)+blk("Riesgo",s.risk,false)});
 
 /* TRD · Trader: ideas técnicas sobre acciones de EE. UU.; se publican resultado y niveles, no el método */
 mod("TRD","Trader · acciones EE. UU.",["trader"],"Mercados","Ideas de compra y venta por precio, sin validar, y tablero de tendencias",()=>{
@@ -858,7 +899,8 @@ mod("HLP","Ayuda",[],"Sistema","Atajos y cómo leer el terminal",()=>`<div class
   <tr><td><span class="kbd">Doble clic</span> en encabezado</td><td>Maximizar / restaurar ventana</td></tr><tr><td><span class="kbd">Esc</span></td><td>Cerrar ventana maximizada o comando</td></tr><tr><td><span class="kbd">Alt T</span></td><td>Tema día / noche</td></tr><tr><td><span class="kbd">F1</span></td><td>Esta ayuda</td></tr></table>
   <h3>Cómo leer</h3><p>Cada ventana muestra su fuente y un punto de frescura: <span class="pos">●</span> al día · <span class="warn">●</span> rezago · <span class="neg">●</span> atrasado · <span class="mute">●</span> falta.
   Los resúmenes llevan a su <span class="sig">→ evidencia</span>: el documento o la captura de donde sale el dato.</p>
-  <p>El <span style="color:var(--rumor)">violeta</span> se usa solo para el canal de rumores (lista X). El cian marca foco e interacción. Verde y rojo, solo dirección.</p>
+  <p>El <span style="color:var(--rumor)">violeta</span> se usa solo para el canal de rumores (lista X). El cian marca foco e interacción. Verde y rojo marcan dirección: suba y baja. En crédito, estrés y volatilidad van al revés, porque que suban es mala señal.</p>
+  <p>El <span class="sig">punto</span> sobre una línea muestra dónde está un dato entre su mínimo y su máximo de 12 meses. “1 de cada N” cuenta cuántos días de los últimos 12 meses tuvieron un movimiento igual o mayor, en el mismo sentido.</p>
   <p>Cada vista tiene enlace propio: copiá la URL para compartir en Discord una pantalla, una ventana o un símbolo (por ejemplo, <b>#SPY</b>).</p>
   <p class="mute">No es asesoramiento financiero. Los datos provienen de fuentes de terceros y pueden contener errores o rezagos.</p></div>`);
 
@@ -868,7 +910,7 @@ const A26=D.anio,A={inf:Object.keys(D.anio.informes)[0],s:"SP500",c:"",r:"año",
 const A_MS=864e5,aT=s=>Date.parse(s+"T00:00:00Z")/A_MS,aS=t=>new Date(t*A_MS).toISOString().slice(0,10);
 const aD=(k,v)=>nf(v,A26.series[k].dec),aPts=k=>A26.series[k].d;
 const A_RG={"año":["2026-01-01","2026-12-31"],"1S":["2026-01-01","2026-06-30"],"2S":["2026-07-01","2026-12-31"],T1:["2026-01-01","2026-03-31"],T2:["2026-04-01","2026-06-30"],T3:["2026-07-01","2026-09-30"],T4:["2026-10-01","2026-12-31"]};
-const aCh=(k,a,b)=>A26.series[k].pb?sgn(Math.round((b-a)*100),0," pb"):pct((b/a-1)*100,1);
+const aCh=(k,a,b)=>A26.series[k].pb?inv(k,sgn(Math.round((b-a)*100),0," pb")):inv(k,pct((b/a-1)*100,1));
 /* base de cada período: el último cierre anterior */
 const aB=(k,d0)=>{let v=A26.series[k].b;for(const p of aPts(k)){if(p[0]>=d0)break;v=p[1]}return v};
 const aSem=t=>{const s=aS(t),r=A26.semaforo.find(q=>s>=q[0]&&s<=q[1]);return r?r[2]:null};
@@ -932,7 +974,7 @@ mod("RNG","Rangos del año",["fred"],"2026","Cambio, mínimo, máximo y dónde e
 }
 /* ───────────────────────── pantallas ───────────────────────── */
 const SCREENS=[
-  {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF CRX CRX CRX CRX"','"CAL CAL CAL CAL MES MES MES MES MES MOV MOV MOV"'],rows:"1fr 1fr"},
+  {id:"apertura",name:"Apertura",areas:['"SEM SEM SEM SEM BRF BRF BRF BRF MOV MOV MOV MOV"','"CRX CRX CRX CRX CAL CAL CAL CAL MES MES MES MES"'],rows:"1fr 1fr"},
   {id:"macro",name:"Macro",areas:['"MAC MAC MAC MAC CRV CRV CRV CRV CAL CAL CAL CAL"','"MAC MAC MAC MAC FIL FIL FIL FIL ERN ERN FAC FAC"'],rows:"1fr 1fr"},
   {id:"cripto",name:"Cripto",areas:['"DER DER DER DER LIQ LIQ LIQ LIQ FLW FLW FLW FLW"','"RDR RDR RDR RDR RDR ONC ONC ONC INS INS INS INS"'],rows:"1fr 1fr"},
   {id:"riesgo",name:"Riesgo",areas:['"CRD CRD CRD CRD VOL VOL VOL VOL MOV MOV MOV MOV"','"PRD PRD PRD PRD PRD PRD PRD PRD EST EST EST EST"'],rows:"1fr 1.3fr"},
@@ -1000,7 +1042,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("[data-open]");if
 function renderTop(){const s=D.informe?.semaforo;
   $("#sem-mini").innerHTML=s?`<span class="dot" style="background:${SEMC[s.color]};box-shadow:0 0 8px ${SEMC[s.color]}"></span><span style="color:${SEMC[s.color]}">${esc(s.etiqueta.toUpperCase())} ${esc(s.vector||"")}</span>`:"";
   $("#sem-mini").onclick=()=>open("SEM");$("#sem-mini").style.cursor="pointer";
-  const tk=MET.tape.map(t=>`<div class="tk" data-s="${esc(t.sym)}"><b>${esc(t.sym)}</b><span>${esc(t.last)}</span>${pct(t.chg)}</div>`).join("");
+  const tk=MET.tape.map(t=>`<div class="tk" data-s="${esc(t.sym)}"><b>${esc(t.sym)}</b><span>${esc(t.last)}</span>${inv(t.sym,pct(t.chg))}</div>`).join("");
   const c=(D.meta?.corte||"").split("-");$("#tape-lbl").innerHTML=c.length===3?`CIERRE<b>${c[2]}/${c[1]}</b>`:"CIERRE";
   $("#tape-in").style.paddingLeft=$("#tape-lbl").offsetWidth+"px";
   $("#tape-in").innerHTML=tk+tk}

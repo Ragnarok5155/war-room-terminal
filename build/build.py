@@ -19,7 +19,7 @@ import yaml
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from releases import macro_releases, earnings_intelligence, historial_observado
 import calendario as cal_nasdaq
-import anio
+import anio, doce
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VERSION = "0.2.0"
@@ -1491,6 +1491,10 @@ def texto_ia(data, lectura_md, x_md):
     if sem:
         col = (sem.get("color") or "").capitalize()
         L += [f"**Semáforo de régimen:** {(col + ' · ') if col else ''}{sem.get('etiqueta','')} {sem.get('vector') or ''}".rstrip(), ""]
+    raros = (data.get("doce") or {}).get("raros") or []
+    if raros:
+        L += ["## ¿Qué tan raro fue el día?", "", "Días de los últimos 12 meses con un movimiento igual o mayor, en el mismo sentido:", ""]
+        L += [f"- {r['n']}: {_n(r['h'], 0 if r['pb'] else 2)}{' pb' if r['pb'] else '%'} · {r['veces']} de {r['dias']} días" for r in raros] + [""]
     reg = (data.get("regimen") or {})
     mri, fci = reg.get("mri") or {}, reg.get("fci") or {}
     if mri:
@@ -1989,6 +1993,7 @@ def main():
     data["anio"], anio_ia = anio.cargar(raiz, a.fred, split_frontmatter, md_html)
     if not data["anio"]:
         data.pop("anio")
+    data["doce"] = doce.cargar(data, historia(raiz, corte, 370), a.fred, corte.isoformat())
 
     os.makedirs(a.out, exist_ok=True)
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

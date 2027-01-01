@@ -46,13 +46,25 @@ Probar siempre en 390 px de ancho (iPhone estándar) además del escritorio.
 | Superficie | #0F1215 | #FFFFFF | Ventanas |
 | Texto | #E6E8EC | #0D1117 | Contenido |
 | Atenuado | #7D838E | #5A6270 | Etiquetas, fechas |
-| Positivo | #3CCF6E | #0B8A3C | Solo dirección al alza |
+| Positivo | #3CCF6E | #0B8A3C | Solo dirección al alza (ver excepción) |
 | Negativo | #FF6B64 | #CC2F27 | Solo dirección a la baja y alertas |
 | Advertencia | #F2B33D | #A86A0C | Rezago, dato no actual, slowdown |
 | Señal | #3FD9E0 | #00758A | Foco, interacción, nemónicos, enlaces |
 | Rumor | #8B5CF6 | #6A3BD4 | **Solo** la Lista X |
 
+**Excepción:** en crédito (OAS), estrés financiero y volatilidad (VIX, VVIX, VXN, RVX, VXD, MOVE, OVX, GVZ) los colores van al revés: suba en rojo, baja en verde.
+
 Semáforo: rojo = negativo, naranja #FF8C42, amarillo = advertencia, verde = positivo. El semáforo, el veredicto y los colores de los activos cuentan la misma historia.
+
+## Lecturas de 12 meses
+
+| Elemento | Dónde | Regla |
+|---|---|---|
+| Punto entre mínimo y máximo | SEM, CRX, CRD, VOL, RNG | Línea gris de 2 px, punto cian de 8 px, extremos en gris |
+| ¿Qué tan raro fue el día? | MOV | Histograma gris; cian = hoy; gris claro = días con un movimiento igual o mayor. Del más raro al más común |
+| Línea del semáforo | SEM, debajo del veredicto | Ancho proporcional a los días, desde la primera lectura |
+
+Se calculan en cada corte. Si un dato no tiene historia suficiente, el elemento no aparece.
 
 ## Tipografía
 
